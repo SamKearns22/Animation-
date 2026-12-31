@@ -5,13 +5,21 @@ colours: grass 64 90 70
 
 ## plan (the village green at midnight)
 village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 1 (the night sky)
-fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3 (the fireworks)
+fireworks: x -60 to 60, z 0 to 80, depth 150 to 151, seed 3, low 58, high 98, across 48, big 21 (the fireworks)
 village green: x -60 to 60, z -0.05 to 0, depth -20 to 120, dark 0.42 (the village green)
+
+## view: above (high over the village, the ring small on the green)
+camera: up 20, horizon 560, lens 1290, at 0.12 -40, facing 0
+people: farage 5.7
 
 ## view: village (the whole circle, from a little above, the church and the sky over them)
 camera: up 2.5, horizon 850, lens 1290, at 0.12 0, facing 0
 people: farage 5.7, binface 5.35, yusuf 5.35
 
+## view: close (Farage by himself, inside the ring)
+camera: up 1.6, horizon 800, lens 2000, at 0 4.2, facing 0
+people: farage 5.7
+
 ## view: three (Farage with Yusuf and Count Binface, as near as all three heads fit inside the safe part of the page)
-camera: up 1.5, horizon 950, lens 1500, at 0.13 0, facing 0
-people: farage 3.3, binface 3.25, yusuf 3.25
+camera: up 1.55, horizon 830, lens 1450, at 0 2.9, facing 0
+people: farage 5.7, binface 5.5, yusuf 5.5

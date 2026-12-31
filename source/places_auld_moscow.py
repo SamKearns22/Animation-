@@ -5,14 +5,20 @@ square; and turned round to their faces, the lit stone building behind them. z 0
   moscow night ........ the dark sky in flat layers, the far city's roofs with a few lit windows, the square's cobbles with trodden snow, tiny people, lamps
   red square .......... everything that stands on it, far to near: St Basil's, the clock tower with its star, the Kremlin wall and its firs, the stepped mausoleum, the long arcade with its strings of lights, a lit New Year
                         tree; and, behind the building, a second Kremlin tower with its star (so that the camera on their faces still has one beside them)
+  red square parade ... the parade, crossing the square from left to right on the song's beat, near to far: blocks of marching troops, tanks, mobile missile launchers; beyond them blocks that mark time, flags, a crowd
+                        that waves. `song from` S: the second of the track the film starts at, so that every boot falls on a beat
   moscow terrace ...... the balcony's floor and the stone front of the building behind them: door, windows, a lamp
   moscow parapet ...... the stone balustrade, snow on its rail; the square shows between its balusters
   falling snow ........ flakes, near 0 (behind everybody) | 1 (a few in front); n how many. The same flakes at the same second, always
 St Basil's stands about 60 m nearer and a fifth larger than it is, the tower likewise: at its true size it was a thumbnail between their heads.
-Photos: references/red-square.
+Photos: references/red-square (07 to 11 the parade).
 """
+import json
 import math
+import os
 import random
+
+import numpy as np
 
 from body import INK
 from places_furniture import DT, Fr, piece
@@ -310,8 +316,26 @@ def tomb(C, x=38., d=128.):
         C.quad([(a[0], d - w, G0 + z1), (a[1], d - w, G0 + z1), (a[1], d + w, G0 + z1), (a[0], d + w, G0 + z1)], far(SHADE, C.D(x, d)))
 
 
+def senate(C, d0=70., d1=186., x=66., h=21.):
+    """The long yellow palace inside the wall: white pilasters, lit windows, a snowy roof, the green dome."""
+    if C.pc.cam_at[1] > 5:
+        return
+    T = Tower(C, x + 20, 150)
+    T.rect(-9, 9, 20, 27, (214, 184, 118)); T.poly([(9 * math.cos(q), 27 + 9.5 * math.sin(q)) for q in [math.pi * i / 14 for i in range(15)]], GREEN); T.line([(0, 36.5), (0, 47)], (90, 90, 96), 1.4)
+    n = 14
+    for i in reversed(range(n)):
+        a, b = d0 + (d1 - d0) * i / n, d0 + (d1 - d0) * (i + 1) / n
+        D = C.D(x, (a + b) / 2)
+        q = lambda s0, s1, z0, z1, c, line=INK: C.quad([(x, s0, G0 + z0), (x, s1, G0 + z0), (x, s1, G0 + z1), (x, s0, G0 + z1)], far(c, D), line)      # noqa: E731,B023
+        q(a, b, 0, h, (206, 176, 112)); q(a, a + 1.2, 0, h, TRIM, None)
+        for z in (11.8, 16.4):
+            q(a + 3.2, b - 1.9, z, z + 3., LIT if (i * 3 + int(z)) % 4 else DARK)
+        q(a, b, h - .9, h, TRIM, None)
+        C.quad([(x, a, G0 + h), (x, b, G0 + h), (x + 22, b, G0 + h + 4), (x + 22, a, G0 + h + 4)], far(SNOW, D * 1.5))
+
+
 # ================================================================================================ the words for places.py
-@piece('moscow night', (400, 1, 90), band=True)
+@piece('moscow night', (400, 1, 90), {'swept': 'n'}, {'swept': 0}, band=True, ground=True)
 def night(p, img, cam, a, t):
     C = City(p, a)
     pc = a['piece']
@@ -348,13 +372,30 @@ def night(p, img, cam, a, t):
         p.poly(q, (84, 90, 112), None)
     for i in range(70):
         x, d = r.uniform(-42, 44), 60 + 190 * r.random() ** 1.2
-        if C.D(x, d) < 20:
-            continue
         w, l = r.uniform(3, 11), r.uniform(4, 13)
+        if C.D(x, d) < 20 or a['swept'] and d < 176:              # a parade has its square swept
+            continue
         P = [(x + w * math.cos(v) * r.uniform(.7, 1.1), G0, d + l * math.sin(v) * r.uniform(.7, 1.1)) for v in [2 * math.pi * j / 9 for j in range(9)]]
         s = pc.poly3(P)
         if s:
             p.poly(s, (150, 160, 184) if i % 3 else (120, 130, 156), None)
+    if a['swept']:                                                # the paviours' courses, and the painted lines the lanes keep to
+        for d in range(54, 176, 4):
+            C.quad([(-46, d, G0), (46, d, G0), (46, d + .16, G0), (-46, d + .16, G0)], (76, 82, 103), None)
+        rr = random.Random(9)
+        for d, n in ((405, 17), (350, 15), (300, 13)):            # the streets beyond, row on row of snowy roofs
+            for i in range(n):
+                x, w, h = -190 + 400 * (i + rr.uniform(-.25, .25)) / n, rr.uniform(20, 34), rr.uniform(9, 19)
+                T = Tower(C, x, d)
+                if T.on and abs(T.x0 - 540) < 900:
+                    T.rect(-w / 2, w / 2, 0, h, (70, 74, 100), (44, 48, 70)); T.poly([(-w / 2 - .6, h), (w / 2 + .6, h), (w / 2 - 3, h + 3.4), (-w / 2 + 3, h + 3.4)], (142, 152, 178), (44, 48, 70))
+                    for u in range(int(-w / 2) + 3, int(w / 2) - 2, 4):
+                        for z in (h * .28, h * .66):
+                            T.rect(u, u + 1.7, z, z + 2.2, (214, 176, 112) if rr.random() < .45 else (52, 56, 80), None)
+        for d in (70.5, 85.5, 104.5):
+            for x in range(-46, 46, 8):
+                C.quad([(x, d, G0), (x + 4.5, d, G0), (x + 4.5, d + .5, G0), (x, d + .5, G0)], (150, 158, 178), None)
+        return
     for i in range(34):                                           # people far below: a coat, a head, a hat or none
         x, d = r.uniform(-34, 30), 86 + 130 * r.random()
         T = Tower(C, x, d)
@@ -366,22 +407,270 @@ def night(p, img, cam, a, t):
 @piece('red square', (130, 200, 80), band=True)
 def square(p, img, cam, a, t):
     C = City(p, a)
-    J = [(C.D(-7, 236), lambda: basil(C)), (C.D(47, 196), lambda: clock_tower(C)), (C.D(47, 125), lambda: wall(C, (48, 190), (47, 44))), (C.D(38, 126), lambda: tomb(C)),
-         (C.D(-43, 130), lambda: arcade(C)), (C.D(15, 172), lambda: fir(C, 15, 172, 21, 4, 1)), (C.D(41, -200), lambda: clock_tower(C, 41., -200., 1.1, 0))]
+    J = [(C.D(76, 168), lambda: senate(C)), (C.D(-7, 236), lambda: basil(C)), (C.D(47, 196), lambda: clock_tower(C)), (C.D(47, 125), lambda: wall(C, (48, 190), (47, 44))), (C.D(38, 126), lambda: tomb(C)),
+         (C.D(-43, 130), lambda: arcade(C)), (C.D(15, 172), lambda: fir(C, 15, 172, 21, 4, 1)), (C.D(34, -200), lambda: clock_tower(C, 34., -200., 1.1, 0))]
     J += [(C.D(42.5, 66 + 9.4 * i) - 1.5, lambda i=i: fir(C, 42.5, 66 + 9.4 * i, 9.5 + (i * 37 % 5) * .5, i)) for i in range(13) if not 5 <= i <= 7]
     for D, draw in sorted(J, key=lambda q: -q[0]):
         if D > 6:
             draw()
 
 
-@piece('moscow terrace', (16, 6, 9), {'wall': 'n', 'corner': 'n'}, {'wall': 1, 'corner': 1.30}, band=True, ground=True)
+# ================================================================================================ the parade
+OLIVE, OLIVE2, TUBE, RUBBER, STEEL = (82, 98, 78), (114, 130, 104), (104, 122, 98), (34, 35, 40), (120, 124, 126)
+FLESH = (208, 168, 142)
+UNITS = (dict(coat=(98, 108, 126), hat=(150, 154, 162), leg=(40, 42, 52)), dict(coat=(38, 44, 66), hat=(224, 226, 230), leg=(28, 30, 42)), dict(coat=(96, 102, 76), hat=(74, 80, 60), leg=(40, 42, 40)),
+         dict(coat=(108, 116, 132), hat=(74, 128, 178), leg=(48, 54, 70)))      # grey greatcoats and fur hats; sailors; olive; blue berets
+STRIDE = .95                                                     # metres to a step, one step to a beat
+
+
+def prism(C, prof, d0, d1, side, top, end=None, line=INK, w=DT):
+    """A thing with one outline all through, standing across the picture: prof [(x, z above the square)] round its near face, from d0 (near) to d1. Its top and ends first, then the face."""
+    n = len(prof)
+    area = sum(prof[i][0] * prof[(i + 1) % n][1] - prof[(i + 1) % n][0] * prof[i][1] for i in range(n))
+    for i in range(n):
+        (xa, za), (xb, zb) = prof[i], prof[(i + 1) % n]
+        nx, nz = ((zb - za), -(xb - xa)) if area > 0 else (-(zb - za), (xb - xa))
+        L = math.hypot(nx, nz) or 1
+        if nz / L > .3:
+            c = top
+        elif nz / L > -.3:
+            c = end or dk(side, .84)
+            if nx * (C.pc.cam_at[0] - xa) <= 0:                   # turned from us
+                continue
+        else:
+            continue
+        C.quad([(xa, d0, G0 + za), (xb, d0, G0 + zb), (xb, d1, G0 + zb), (xa, d1, G0 + za)], c, line, w)
+    C.quad([(x, d0, G0 + z) for x, z in prof], side, line, w)
+
+
+def ring(x, z, r, n=14, a0=0.):
+    return [(x + r * math.cos(a0 + 2 * math.pi * i / n), z + r * math.sin(a0 + 2 * math.pi * i / n)) for i in range(n)]
+
+
+def face(C, P, d, c, line=INK, w=DT):
+    C.quad([(x, d, G0 + z) for x, z in P], c, line, w)
+
+
+def wheel(C, x, d, r, gone, hub, bolts=5):
+    """A wheel that rolls: gone, metres driven."""
+    face(C, ring(x, r, r, 16), d, RUBBER)
+    face(C, ring(x, r, r * .58, 12), d, hub, None)
+    q = -gone / r
+    for i in range(bolts):
+        a = q + 2 * math.pi * i / bolts
+        face(C, ring(x + r * .36 * math.cos(a), r + r * .36 * math.sin(a), r * .13, 5), d, RUBBER, None)
+
+
+def shadow(C, x0, x1, d0, d1):
+    C.quad([(x0, d0 - .7, G0), (x1, d0 - .7, G0), (x1 + .4, d1, G0), (x0 + .4, d1, G0)], (58, 62, 82), None)
+
+
+def tank(C, x, d, gone, seed=0):
+    """A main battle tank side on, driving to the right, its commander up in the hatch saluting."""
+    D = C.D(x, d)
+    if abs(x) > 540 / 1250 * D + 12:
+        return
+    o, o2 = far(OLIVE, D * .8), far(OLIVE2, D * .8)
+    X = lambda P: [(x + u, z) for u, z in P]                      # noqa: E731
+    W = 3.4
+    shadow(C, x - 3.6, x + 3.6, d, d + W)
+    prism(C, X([(-3.0, .08), (2.7, .08), (3.45, .62), (3.3, .98), (-3.4, .98), (-3.5, .55)]), d, d + W, RUBBER, RUBBER)      # the track
+    for i in range(16):                                           # its links go round
+        u = -3.0 + ((i * .37 - gone) % 5.9)
+        face(C, X([(u, .02), (u + .16, .02), (u + .16, .16), (u, .16)]), d, (92, 94, 98), None)
+    for i in range(6):
+        wheel(C, x - 2.35 + i * .93, d, .36, gone, mix(o, STEEL, .3), 4)
+    prism(C, X([(-3.55, .84), (3.0, .84), (3.62, 1.02), (2.55, 1.46), (-3.55, 1.46)]), d - .04, d + W, o, o2)
+    for u in (-2.3, -1.05, .2, 1.45):                             # the skirt's plates
+        C.seg((x + u, d - .04, G0 + .84), (x + u, d - .04, G0 + 1.30), dk(o, .7))
+    m = d + W / 2
+    y = 1.98
+    C.quad([(x + 1.0, m, G0 + y - .11), (x + 5.9, m, G0 + y - .02), (x + 5.9, m, G0 + y + .15), (x + 1.0, m, G0 + y + .13)], o2)
+    C.quad([(x + 3.2, m, G0 + y - .13), (x + 4.0, m, G0 + y - .13), (x + 4.0, m, G0 + y + .20), (x + 3.2, m, G0 + y + .20)], o)
+    prism(C, X([(-2.0, 1.46), (1.1, 1.46), (1.75, 1.72), (1.1, 2.24), (-1.6, 2.30), (-2.3, 1.95)]), d + .55, d + W - .5, o, o2)
+    star(C, x - .45, d + .54, 1.86, .24)
+    man(C, x - .35, m, 2.34, UNITS[2], salute=1)
+
+
+def star(C, x, d, z, r, c=STAR):
+    face(C, [(x + (r if i % 2 == 0 else r * .42) * math.sin(math.pi * i / 5), z + (r if i % 2 == 0 else r * .42) * math.cos(math.pi * i / 5)) for i in range(10)], d, c, None)
+
+
+def man(C, x, d, z, U, salute=0):
+    """Somebody from the waist up in a hatch."""
+    f = lambda P, c: face(C, [(x + u, z + v) for u, v in P], d, c, None)                          # noqa: E731
+    f([(-.27, 0), (.27, 0), (.24, .52), (.10, .62), (-.10, .62), (-.24, .52)], U['coat'])
+    f([(u, v + .78) for u, v in ring(0, 0, .15, 8)], FLESH)
+    f([(-.19, .82), (.19, .82), (.17, 1.0), (-.17, 1.0)], (52, 56, 48))
+    if salute:
+        f([(.20, .50), (.46, .56), (.18, .88), (.12, .80), (.32, .60), (.18, .40)], U['coat'])
+
+
+def launcher(C, x, d, gone):
+    """A mobile missile launcher side on, driving to the right: eight axles, the low cab, the great tube along its back and out over the cab."""
+    D = C.D(x, d)
+    if abs(x) > 540 / 1250 * D + 14:
+        return
+    o, o2, tb = far(OLIVE, D * .8), far(OLIVE2, D * .8), far(TUBE, D * .8)
+    X = lambda P: [(x + u, z) for u, z in P]                      # noqa: E731
+    W = 3.3
+    shadow(C, x - 10.4, x + 10.6, d, d + W)
+    prism(C, X([(-10.4, 1.0), (10.0, 1.0), (10.0, 1.95), (-10.4, 1.95)]), d, d + W, o, o2)
+    for i in range(8):                                            # eight axles, nearly shoulder to shoulder, the last a little ahead under the cab
+        wheel(C, x - 9.3 + i * 2.13 + (1.2 if i == 7 else .4 if i > 4 else 0), d - .05, .82, gone, mix(o, STEEL, .25))
+    for u in range(-9, 8, 2):                                     # the lockers along its side
+        C.seg((x + u + .6, d, G0 + 1.55), (x + u + .6, d, G0 + 1.95), dk(o, .66))
+    prism(C, X([(8.5, .75), (10.9, .75), (11.1, 1.6), (10.75, 2.62), (8.5, 2.62)]), d, d + W, o, o2)                      # the cab, low under the nose
+    face(C, X([(9.75, 1.72), (10.82, 1.72), (10.58, 2.42), (9.75, 2.42)]), d, (186, 204, 214)); face(C, X([(8.75, 1.72), (9.5, 1.72), (9.5, 2.42), (8.75, 2.42)]), d, (186, 204, 214))
+    face(C, X([(10.7, .95), (11.05, .95), (11.05, 1.25), (10.7, 1.25)]), d, BULB, None)
+    m, z, r = d + W / 2, 3.12, 1.0
+    for u in (-8.0, -3.0, 2.2, 6.6):                              # the cradles
+        prism(C, X([(u - .35, 1.95), (u + .35, 1.95), (u + .35, 2.6), (u - .35, 2.6)]), d + .3, d + W - .3, dk(o, .9), o)
+    R = 1.24                                                      # the fat collar and the domed nose, standing out over the cab
+    nose = [(9.6 + 2.6 * math.sin(q), z + .1 + R * math.cos(q)) for q in [math.pi * i / 10 for i in range(11)]]
+    face(C, X([(-10.9, z - r), (-10.9, z + r), (5.6, z + r), (5.6, z - r)]), m, tb)
+    face(C, X([(-10.9, z + r * .40), (-10.9, z + r), (5.6, z + r), (5.6, z + r * .40)]), m, mix(tb, (232, 236, 226), .24), None)         # its top, lighter
+    face(C, X([(5.4, z + .1 - R), (5.4, z + .1 + R)] + nose), m, tb)
+    face(C, X([(5.4, z + .1 + R * .40), (5.4, z + .1 + R), (9.6, z + .1 + R), (11.9, z + .1 + R * .40)]), m, mix(tb, (232, 236, 226), .24), None)
+    face(C, X([(5.4, z + .1 - R), (5.4, z + .1 + R)] + nose), m, None)
+    C.seg((x + 9.6, m, G0 + z + .1 - R), (x + 9.6, m, G0 + z + .1 + R), dk(tb, .6))
+    for u in (-9.6, -6.4, -3.2, 0., 3.2):                         # the bands round it
+        face(C, X([(u - .22, z - r - .05), (u + .22, z - r - .05), (u + .22, z + r + .05), (u - .22, z + r + .05)]), m, dk(tb, .82))
+    star(C, x + 1.9, m, z - .05, .50)
+
+
+def trooper(C, x, d, U, ph, legs=1, rifle=1, k=1.):
+    """One soldier side on, marching to the right. ph: steps taken; the leading leg goes straight up in front."""
+    f = lambda P, c: face(C, [(x + u * k, z * k) for u, z in P], d, c, None)                      # noqa: E731
+    s = math.sin(math.pi * ph)
+    bob = .035 * abs(s)
+    if legs:
+        for sg in (-1, 1):
+            th = math.radians(14 + 36 * s * sg) if s * sg > 0 else math.radians(20 * s * sg)
+            hx, hz, L = 0., .84 + bob, .82
+            ax, az = hx + L * math.sin(th), hz - L * math.cos(th)
+            nx, nz = math.cos(th) * .085, math.sin(th) * .085
+            f([(hx - nx, hz - nz), (hx + nx, hz + nz), (ax + nx, az + nz), (ax + nx + .16 * math.cos(th), az + nz + .16 * math.sin(th) - .02), (ax - nx, az - nz - .03)], U['leg'] if sg > 0 else dk(U['leg'], .8))
+    f([(-.24, .74 + bob), (.24, .74 + bob), (.19, 1.44 + bob), (.08, 1.54 + bob), (-.10, 1.54 + bob), (-.20, 1.42 + bob)], U['coat'])
+    if legs:                                                      # the belt, and the arm that swings across
+        f([(-.225, .98 + bob), (.225, .98 + bob), (.22, 1.05 + bob), (-.22, 1.05 + bob)], (222, 222, 218))
+        q = math.radians(-34 * s + 8)
+        ex, ez = .30 * math.sin(q), 1.40 + bob - .30 * math.cos(q)
+        q2 = q + math.radians(50 if s < 0 else 12)
+        gx, gz = ex + .28 * math.sin(q2), ez - .28 * math.cos(q2)
+        f([(-.07, 1.42 + bob), (.07, 1.42 + bob), (ex + .06, ez), (gx + .05, gz), (gx - .05, gz), (ex - .06, ez)], dk(U['coat'], .78))
+        f(ring(gx, gz, .06, 6), (236, 236, 232))
+    f(ring(.02, 1.66 + bob, .125, 8), FLESH)
+    f([(-.17, 1.68 + bob), (.13, 1.70 + bob), (.17, 1.86 + bob), (-.15, 1.88 + bob)], U['hat'])
+    if rifle:
+        f([(-.13, 1.30 + bob), (-.09, 1.28 + bob), (-.24, 2.10 + bob), (-.28, 2.10 + bob)], (60, 48, 44))
+
+
+FLAGS = (((236, 236, 240), (66, 96, 168), (196, 52, 56)), ((186, 40, 46),) * 3)
+
+
+def flag(C, x, d, z0, h, w, kind, t, seed=0, lean=0.):
+    """A flag on its pole, blowing to the left behind whoever carries it."""
+    top = z0 + h
+    C.seg((x, d, G0 + z0), (x + lean, d, G0 + top + .15), (214, 190, 130), 1.4)
+    n, hh = 7, w * .64
+    def e(i, v):                                                  # noqa: E306
+        u = i / n
+        return x + lean * (1 - .3 * v) - w * u, top - hh * v - .10 * w * u * math.sin(6.3 * (u * 1.1 - t * 1.25) + seed) - .05 * w * u
+    for j, c in enumerate(FLAGS[kind]):
+        a, b = j / 3, (j + 1) / 3
+        face(C, [e(i, a) for i in range(n + 1)] + [e(i, b) for i in reversed(range(n + 1))], d, c, None)
+    face(C, [e(i, 0) for i in range(n + 1)] + [e(i, 1) for i in reversed(range(n + 1))], d, None, INK, .8)
+
+
+def block(C, x, d, U, ph, t, cols=9, rows=6, bearer=1, seed=0):
+    """A block of marching troops, x its middle, d its nearest file: `cols` ranks along the way it goes, `rows` files deep, and three flags in front."""
+    D = C.D(x, d)
+    if abs(x) > 540 / 1250 * D + 13:
+        return
+    gx, gd = 1.28, 1.35
+    C.quad([(x - cols * gx / 2 - .3, d - .5, G0), (x + cols * gx / 2, d - .5, G0), (x + cols * gx / 2, d + rows * gd - .4, G0), (x - cols * gx / 2 - .3, d + rows * gd - .4, G0)], (64, 69, 89), None)
+    r = random.Random(seed)
+    for j in reversed(range(rows)):
+        V = dict(U, coat=mix(U['coat'], (30, 34, 50), .05 * j + (.05 if j % 2 else 0)))
+        for i in range(cols):
+            trooper(C, x + (i - (cols - 1) / 2) * gx + r.uniform(-.03, .03), d + j * gd, V, ph, legs=1, rifle=1, k=r.uniform(.98, 1.03))
+        if bearer and j == rows // 2:
+            for q in (-1, 0, 1):
+                fx, fd = x + cols * gx / 2 + 1.9 + (q + 1) * 2.4, d + rows * gd / 2 + q * .5
+                trooper(C, fx, fd, U, ph, rifle=0)
+                flag(C, fx + .25, fd, 1.0, 2.9, 1.95, 0 if q else 1, t, 2.1 * q + seed)
+
+
+def lane(t, speed, gap, off, lo=-60., hi=60.):
+    """Where the things of one endless column are now."""
+    x0 = (off + speed * t) % gap
+    n = int((hi - lo) / gap) + 2
+    return [(int(math.floor((off + speed * t) / gap)) - i, lo + x0 + i * gap) for i in range(n)]
+
+
+@piece('red square parade', (90, 130, 6), {'song from': 'n'}, {'song from': 36.1733}, band=True, moves=True)
+def parade(p, img, cam, a, t):
+    C = City(p, a)
+    if C.pc.cam_at[1] > 5:                                        # the lens is turned the other way
+        return
+    t = t or 0.
+    b = BEAT(a['song from'], t)
+    r = random.Random(21)
+    for i in range(150):                                          # the crowd: along the arcade, along the wall, at the far end, arms up in time
+        if i < 60:
+            x, d = r.uniform(-41.5, -36), 106 + 96 * r.random()
+        elif i < 90:
+            x, d = r.uniform(24, 33), 150 + 44 * r.random()
+        else:
+            x, d = r.uniform(-30, 22), r.uniform(188, 200)
+        c = r.choice(((128, 60, 62), (70, 48, 52), (62, 96, 100), (150, 132, 96), (74, 88, 134), (186, 182, 176)))
+        up = .10 * abs(math.sin(math.pi * (b / 2 + (i % 3) * .06)))
+        q = r.random()
+        T = lambda P, c, x=x: face(C, [(x + u, z + up) for u, z in P], d, c, None)                # noqa: E731,B023
+        T([(-.36, 0), (.36, 0), (.28, 1.42), (-.28, 1.42)], c); T(ring(0, 1.64, .24, 6), FLESH)
+        if q < .4:
+            sw = .5 * math.sin(math.pi * b + i)
+            T([(.2, 1.3), (.34, 1.3), (.50 + sw * .3, 2.5), (.42 + sw * .3, 2.5)], c)
+            T([(.46 + sw * .3, 2.4), (1.4 + sw * .5, 2.5), (1.4 + sw * .5, 3.1), (.46 + sw * .3, 3.0)], STAR if q < .2 else (236, 236, 240))
+    for d, X in ((148, (-22, -7, 8)), (120, (-29, -13, 3, 19))):  # the blocks that stand and mark time, their flags over them
+        for n, x in enumerate(X):
+            U = UNITS[(n + d) % 4]
+            C.quad([(x - 6, d - .8, G0), (x + 6, d - .8, G0), (x + 6, d + 11, G0), (x - 6, d + 11, G0)], (66, 71, 92), None)
+            for j in reversed(range(6)):
+                for i in range(10):
+                    k = .10 * abs(math.sin(math.pi * b / 1.)) * (1 if (i + j) % 2 else .6)
+                    xx, dd = x - 5.4 + i * 1.2, d + j * 1.9
+                    f = lambda P, c: face(C, [(xx + u, z + k) for u, z in P], dd, c, None)        # noqa: E731,B023
+                    f([(-.33, 0), (.33, 0), (.27, 1.48), (-.27, 1.48)], mix(far(U['coat'], d), (30, 34, 50), .06 * j)); f(ring(0, 1.64, .18, 6), FLESH); f([(-.22, 1.68), (.22, 1.68), (.2, 1.92), (-.2, 1.92)], U['hat'])
+            for q in (-1, 1):
+                flag(C, x + q * 4.6, d - 1.2, .9, 4.2, 3.4, (n + (q > 0)) % 2, t, n + q)
+    for n, x in lane(t, 3.6, 29., 20.):
+        launcher(C, x, 93., 3.6 * t)
+    for n, x in lane(t, 5.2, 14.5, 6.):
+        tank(C, x, 76.5, 5.2 * t, n)
+    for n, x in lane(b, STRIDE, 23., 15.):
+        block(C, x, 60.5, UNITS[n % 4], b, t, seed=n)
+
+
+_BEATS = []
+
+
+def BEAT(frm, t):
+    """Beats of the song gone by at a film time (the same count as songs.Song.beat, without loading the track)."""
+    if not _BEATS:
+        _BEATS.append(np.array(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', 'auld-lang-syne.beats.json'), encoding='utf-8'))['beats'], float))
+    return float(np.interp(t + frm, _BEATS[0], np.arange(len(_BEATS[0]))))
+
+
+@piece('moscow terrace', (16, 6, 9), {'wall': 'n', 'corner': 'n', 'shift': 'n'}, {'wall': 1, 'corner': 1.30, 'shift': 0.}, band=True)
 def terrace(p, img, cam, a, t):
-    """The balcony's floor (d -1.2 to 4.9 on the plan) and the front of the building at d -1.2, its corner at x `corner`."""
+    """The balcony's floor (d -1.2 to 4.9 on the plan) and the front of the building at d -1.2, its corner at x `corner` + `shift` (its door, windows and lanterns move with it)."""
     C = City(p, a); pc = a['piece']
     r = random.Random(11)
     d0, d1 = -1.2, 5.0
     if pc.cam_at[1] > d1:                                         # looking back: the end of the balcony beside the building
-        _balusters(C, (a['corner'], d0), (3.7, d0), 5)
+        _balusters(C, (a['corner'] + a['shift'], d0), (3.7, d0), 5)
         _balusters(C, (3.7, d0), (3.7, d1 - .3), 9)
     C.quad([(-8, d0, 0), (8, d0, 0), (8, d1, 0), (-8, d1, 0)], (146, 142, 140), None)
     for i in range(-6, 7):                                        # flagstones
@@ -392,13 +681,13 @@ def terrace(p, img, cam, a, t):
     C.quad(P, SNOW, None)
     if not a['wall'] or pc.cam_at[1] < d0 + .3:
         return
-    front(C, a['corner'], d0)
+    front(C, a['corner'], d0, a['shift'])
 
 
-def front(C, x1, d):
+def front(C, x1, d, o=0.):
     """The building's stone front, seen from the square's side."""
     x0 = -8.
-    R = lambda a, b, z0, z1, c, line=INK, w=DT, dd=0.: C.quad([(a, d + dd, z0), (b, d + dd, z0), (b, d + dd, z1), (a, d + dd, z1)], c, line, w)      # noqa: E731
+    R = lambda a, b, z0, z1, c, line=INK, w=DT, dd=0.: C.quad([(a + o, d + dd, z0), (b + o, d + dd, z0), (b + o, d + dd, z1), (a + o, d + dd, z1)], c, line, w)      # noqa: E731
     R(x0, x1, 0, 12, STONE)
     for z in [.62 + .56 * i for i in range(20)]:                  # courses of stone
         R(x0, x1, z - .006, z + .006, dk(STONE, .84), None)
@@ -418,8 +707,8 @@ def front(C, x1, d):
 
     def opening(x, w, z0, h, door=0):
         """A round-headed door or window, warm inside, with its stone surround."""
-        def arch(w, z0, h, c, line=INK, lw=DT):
-            q = w / 2
+        def arch(w, z0, h, c, line=INK, lw=DT, x_=x):
+            q, x = w / 2, x_ + o
             C.quad([(x - q, d, z0), (x - q, d, z0 + h - q)] + [(x - q * math.cos(v), d, z0 + h - q + q * math.sin(v)) for v in [math.pi * j / 12 for j in range(1, 12)]] + [(x + q, d, z0 + h - q), (x + q, d, z0)], c, line, lw)
         arch(w + .34, z0, h + .17, pale); arch(w, z0, h, (86, 58, 44)); arch(w - .16, z0 + (.0 if door else .08), h - (.08 if door else .16), LIT)
         wood = (86, 58, 44)
@@ -477,7 +766,7 @@ def parapet(p, img, cam, a, t):
     C.quad(P + Q, SNOW)
 
 
-@piece('falling snow', (1, 1, 1), {'near': 'n', 'n': 'n'}, {'near': 0, 'n': 150}, band=True)
+@piece('falling snow', (1, 1, 1), {'near': 'n', 'n': 'n'}, {'near': 0, 'n': 150}, band=True, moves=True)
 def snow(p, img, cam, a, t):
     """Thin dry snow, slowly down and a little to one side. Twelve drawings a second."""
     T = math.floor((t or 0) * 12) / 12

@@ -34,6 +34,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A points: R at the notice from TIME               the finger on a thing beside him, the arm at its real length, laid over the thing; `nothing from TIME`: down again
     A shuffles: some from TIME by TIME                restless: his weight goes from foot to foot at his own uneven pace (no two people in step), feet planted; `big`, `slight`
     A sways: some from TIME by TIME                   side to side with the song (`song:`), two beats each way, everybody the same way at the same time; feet planted; `big`, `slight`; `other way`: he starts to the other side
+    A laughs: from TIME by TIME                       his shoulders shake and his head goes back, in bursts with a breath between, everybody at their own pace; give him the face as well (`face: joyful big`). `slight`: a chuckle
     A sighs: at TIME                                  a breath in, the shoulders up; out, and they stay dropped
     A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
     A nods: at TIME (sized to the shot by itself)     A turns: 12 from TIME (the head, degrees, 25 at most; + is to the right of the picture); `left` | `right`: right round, drawn side on; `in` (his body side on): his face turned in to a three-quarter view, so that it can be read while he watches
@@ -54,6 +55,8 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A rides: the trolley                              laid on it (a trolley of places_medical), side on or from its foot, and goes where it goes: no mark, no sits; face, looks and lines as anybody
     A rides: the lifeboat                             aboard a boat of places_sea: his ordinary mark (and sits), as if it lay where the set file has it; he goes up, down and along with it
     camera turns: 0 to 180, from TIME by TIME                 (of the shot) the lens turns on the spot, degrees to the right of the way the view faces: a whip pan, with its streaks
+    camera travels: village on farage from 0 by 3 | close on farage from 3.2 by 4.6      (of the shot) the camera itself moves through the place, from the shot's `view:` to the next one named, softly out and in: what is near
+                                                      goes by, as it would. `on SOMEBODY`: whoever it is going towards; they slide straight from where the one view has them to where the next does. The views are of one place, facing one way
     rolls: the trolley from 0 6 to 0 3, from TIME by TIME      (of the shot, not of a person) a thing of the set moves over the floor, at one pace; `slowing`: it rolls to a stop
     changes: the doors swing 0 0 to 88 84, from TIME by TIME   (of the shot) a number of a thing of the set goes from one to another (doors that swing; `evenly`: at one pace, not eased). Whoever is further off than `swing doors` is seen through them
   Nothing goes through anything, vanishes or pops up: physical.py puts the plan right by itself and says so (`DONE FOR YOU`), or says it cannot (`CANNOT`), whenever the film's stills, check or video are made
@@ -96,7 +99,7 @@ SHAKE = 2.2
 LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
-CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sways', 'sighs', 'plays')
+CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sways', 'sighs', 'laughs', 'plays')
 
 
 class Bad(ValueError):
@@ -228,6 +231,8 @@ def parse(text):
             if not m:
                 raise bad('`camera turns: DEGREES to DEGREES, from TIME by TIME` (added to the way the view faces)')
             shot['turns'] = dict(a=float(m.group(1)), b=float(m.group(2)), rest=m.group(3) or '', n=n)
+        elif head == 'camera travels':
+            shot['travels'] = dict(val=val, n=n)
         elif head == 'rolls':
             m = re.match(rf'(.+?)\s+from\s+({NUM})\s+({NUM})\s+to\s+({NUM})\s+({NUM})\s*(?:,\s*(.*))?$', val)
             if not m:
@@ -560,6 +565,9 @@ class Film:
                 if w not in self.cast or self.bed(s, name, s['t0']) is None:
                     raise Bad(f'line {n}: {w} rides {name}: nobody, or nothing, of that name in this shot')
         for s in self.D['shots']:
+            if s.get('travels'):
+                self._legs(s)
+        for s in self.D['shots']:
             s['sitting'] = {a['who'] for a in s['acts'] if a['ch'] == 'sits'}
             for w, mk in s['marks'].items():
                 if w not in s['sitting'] and w not in s['rides']:
@@ -666,6 +674,10 @@ class Film:
                 if not m or self.song is None:
                     raise Bad('`sways: some`, `big` or `slight` (and `other way`), all through the shot or from TIME by TIME; it needs the song (`song: NAME`)')
                 k.update(by={None: .05, 'some': .05, 'big': .08, 'slight': .03}[m.group(1)] * (-1 if m.group(2) else 1), t0=k['given'][0] if k['given'][0] is not None else s['t0'], t1=k['given'][1] if k['given'][1] is not None else s['t1'])
+            elif ch == 'laughs':
+                if what not in ('', 'some', 'slight') or k['given'] == (None, None):
+                    raise Bad('`laughs: from TIME by TIME`, or `laughs: slight from TIME by TIME`')
+                k.update(by=.5 if what == 'slight' else 1., t0=k['given'][0] if k['given'][0] is not None else s['t0'], t1=k['given'][1] if k['given'][1] is not None else s['t1'])
             elif ch == 'sighs':
                 t = self.when(re.sub(r'^at\s+', '', what), n, s)
                 k.update(t0=t, t1=max(s['t1'], t + 2.))
@@ -772,7 +784,55 @@ class Film:
     # -------------------------------------------------------- what is where at t
     def shot(self, t):
         s = next((s for s in self.D['shots'] if t < s['t1'] - 1e-9), self.D['shots'][-1])
-        return self._facing(s, t) if s.get('turns') else s
+        return self._facing(s, t) if s.get('turns') else self._gone(s, t) if s.get('legs') else s
+
+    def _legs(self, s):
+        """`camera travels:` read: every leg with its two views, its times and whom it goes towards."""
+        n, was, s['legs'] = s['travels']['n'], s['view'], []
+        for k in keys(s['travels']['val']):
+            m = re.match(r'(.+?)\s+on\s+(\S+)$', k['what'])
+            to, who = m.groups() if m else (k['what'], None)
+            V = self.sets['views']
+            if to not in V or V[to]['place'] != V[was]['place'] or V[to]['camera'].get('facing', 0.) != V[was]['camera'].get('facing', 0.) or V[to]['camera'].get('tilt') or V[was]['camera'].get('tilt'):
+                raise Bad(f'line {n}: the camera travels to "{to}": a view of the same place, facing the same way, not tilted')
+            if who is None or who not in self.cast or not k['frm'] or not k['by']:
+                raise Bad(f'line {n}: `camera travels: VIEW on SOMEBODY from TIME by TIME`')
+            leg = dict(a=was, b=to, who=who, t0=self.when(k['frm'], n, s), t1=self.when(k['by'], n, s))
+            if leg['t1'] <= leg['t0'] or s['legs'] and leg['t0'] < s['legs'][-1]['t1'] - 1e-6:
+                raise Bad(f'line {n}: the camera cannot start for "{to}" at {leg["t0"]:.2f} s: one leg after the other')
+            s['legs'].append(leg)
+            was = to
+
+    def _gone(self, s, t):
+        """The shot as it is at t, its camera on its way from one view to the next (Auld Lang Syne's village, 31 Dec): its place in the room, so things near it go by. Nearer by the same share every drawing."""
+        kept = s.setdefault('at_', {})
+        q = round(t * 48)
+        if q in kept:
+            return kept[q]
+        s.setdefault('wobble', {})                                                            # (one number a shot, however the camera moves)
+        leg = next((g for g in reversed(s['legs']) if t >= g['t0'] - 1e-9), None)
+        if leg is None or t >= leg['t1'] - 1e-9:
+            kept[q] = dict(s, view=leg['b'] if leg else s['view'])
+            return kept[q]
+        u, V, m = smooth((t - leg['t0']) / (leg['t1'] - leg['t0'])), self.sets['views'], next(m for m in reversed(self.marks[leg['who']]) if m['t'] <= t + 1e-6)
+        A, Z = (V[leg[v]]['camera'] for v in 'ab')
+        z = (m.get('up') or 0.) + P.tall(leg['who']) - .2
+        at = lambda c: c.get('at', (0., 0.))                                                 # noqa: E731
+        a_ = math.radians(A.get('facing', 0.))
+        fwd = lambda c: (m['x'] - at(c)[0]) * math.sin(a_) + (m['d'] - at(c)[1]) * math.cos(a_)      # noqa: E731
+        side = lambda c, x=None: (m['x'] - at(c)[0]) * math.cos(a_) - (m['d'] - at(c)[1]) * math.sin(a_)      # noqa: E731
+        page = lambda c: (c.get('centre', 540.) + c['lens'] * side(c) / fwd(c), c['horizon'] + c['lens'] * (c['up'] - z) / fwd(c))      # noqa: E731
+        d0, d1 = fwd(A), fwd(Z)
+        d = d0 * (d1 / d0) ** u
+        k = (d0 - d) / (d0 - d1) if abs(d0 - d1) > .05 else u
+        mix = lambda p, q, k: p + (q - p) * k                                                 # noqa: E731
+        c = dict(A, at=tuple(mix(p, q, k) for p, q in zip(at(A), at(Z))), up=mix(A['up'], Z['up'], k), lens=A['lens'] * (Z['lens'] / A['lens']) ** u)
+        X, Y = (mix(p, q, u) for p, q in zip(page(A), page(Z)))
+        c['centre'], c['horizon'] = X - c['lens'] * side(c) / fwd(c), Y - c['lens'] * (c['up'] - z) / fwd(c)
+        name = f'{leg["a"]}>{leg["b"]}@{u:.4f}'
+        V.setdefault(name, dict(V[leg['b']], camera=c))
+        kept[q] = dict(s, view=name)
+        return kept[q]
 
     def _facing(self, s, t):
         """A shot whose camera turns on the spot (a whip pan: one camera in one set, so both ends are the same place; Keyboard Karen, 29 Dec): the shot as it is at t, its view facing where the lens points."""
@@ -957,6 +1017,8 @@ class Film:
             f = self.frame(s, to[1], o, t, plain_=True)
             q = P.laid(to[1], f[0], f[1])['hand' + to[2]]
             ox, od = self.seen(s['view'], o['x'], o['d'])
+            if min(d, od) < .25:                                                             # one of them is beside the lens or behind it (`camera travels:`): not drawn, and no picture to join them in
+                return self.named_at(w, mk, sd, 'hang', t, view)
             X, Y = cam.p(ox, od, o['up'])
             X0, Y0 = cam.p(x, d, mk['up'])
             return np.array([(X + q[0] * cam.ppm(od) - X0) / cam.ppm(d), (Y0 - Y + q[1] * cam.ppm(od)) / cam.ppm(d), .20])
@@ -1102,7 +1164,7 @@ class Film:
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
         best = (9., None)
         for tries in range(8 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again; the closest try is kept (the last one was, however far it had swung past: a hand near his middle hung in the air with the arm folded, 28 Dec)
-            act.elbows = {sd: .45 for sd in toy['hands']} if toy else {}                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
+            act.elbows = {sd: .45 for sd in toy['hands']} if toy else dict(getattr(self, 'elbows', {}).get(w, {}))                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
@@ -1131,6 +1193,9 @@ class Film:
             for q in K['sighs']:
                 if q['t0'] <= t < q['t1']:
                     P.sigh(f, t - q['t0'])
+            for q in K['laughs']:
+                if q['t0'] <= t < q['t1']:
+                    P.laugh(f, t - q['t0'], q['t1'] - t, list(self.cast).index(w), q['by'])
         if beside:
             f['rest_on'] = beside
         f['shake'] = self.shake(s, w, mk, t)
@@ -1729,6 +1794,7 @@ class Film:
     def wobble(self, s, st):
         """How big (dots to a metre) each person's rough line is made for, one number a shot: read anew at every size it crawled over somebody who walks to us or is zoomed in on."""
         R = s.setdefault('wobble', {})
+        sees = lambda t: self.shot(t)['view'] if s.get('legs') else s['view']                     # noqa: E731
         for p in st['people']:
             w = p['who']
             if w not in R:
@@ -1736,7 +1802,9 @@ class Film:
                 for t in np.linspace(s['t0'], s['t1'] - .01, 5):
                     mk = self.mark(w, t)
                     if mk is not None and w not in s['rides']:
-                        m.append(self.level(s['view'])[0].ppm(self.seen(s['view'], mk['x'], mk['d'])[1], mk['up']))
+                        d = self.seen(sees(t), mk['x'], mk['d'])[1]
+                        if d > .25:
+                            m.append(self.level(sees(t))[0].ppm(d, mk['up']))
                 R[w] = (math.sqrt(min(m) * max(m)) if m else 1. / p['m']) * self.still_zoom(s)
         return R
 
@@ -1764,7 +1832,8 @@ class Film:
         st = self.state(t)
         return self._print(*([['rough', self.still_zoom(self.shot(t)), self.wobble(self.shot(t), st)]] if rustic.ON[0] else []), *([['house', houseline.LW, houseline.DT]] if rustic.fine() else []), st['view'], st['cam'], [[p[k] for k in ('who', 'f', 'view', 'X', 'Y', 'm', 'd', 'behind', 'touch', 'on')] for p in st['people']], st['things'], st['beds'], st['changed'], [list(e[2:]) for e in extra],
                            self._set_print(st['view']), [self._who_print(p['who']) for p in st['people']],
-                           *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind])
+                           *[p.kind['told'](p.view, self.crowd(self.shot(t), t), t) for p in self.pieces(st['view']) if 'told' in p.kind],
+                           *[['set moves', round(t, 3)]] * any(p.kind.get('moves') for p in self.pieces(st['view'])))       # a piece that moves by itself, @kind(..., moves=True): a drawing with nobody stirring was used twice and the parade hitched (31 Dec)
 
     _lent = []
 

@@ -29,6 +29,7 @@ RED, WHITE, YELLOW, BLUE, DARK, CREAM = (206, 52, 44), (240, 236, 224), (240, 19
 MOVES = {'aeroplane': 'dive', 'toys big': 'hit'}        # each move and the thing that happens in it on a word
 PRESS = ('press', 'press big')                          # the official and the boy: any of CUES, in any order, each on its word
 CUES = ('serious', 'play', 'dive', 'show', 'hit')
+OWN = {}                                                # a move that belongs to one person's own file (blocks_trump's medal): name -> fn(u, beat); its name and its word go in MOVES
 
 
 # ------------------------------------------------------------------------------------------------ the two toys
@@ -251,7 +252,7 @@ def press(u, cues, big=False):
 def flight(name, u, beat=None):
     if name in PRESS:
         return press(u, beat or [], name == 'press big')
-    return {'aeroplane': aeroplane, 'toys big': toys_big}[name](u, beat)
+    return {'aeroplane': aeroplane, 'toys big': toys_big, **OWN}[name](u, beat)
 
 
 # ------------------------------------------------------------------------------------------------ the rule, measured

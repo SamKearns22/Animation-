@@ -1,27 +1,36 @@
-# The "musk" group's place (31 Dec; Sam named none, so this is our choice and he may change it): a hall of tall computers with small lights, cable trays overhead, a polished tiled floor. No logos.
-# One piece a line, metres: x across, z up, depth away from the camera. The pieces: source/places_auld_musk.py.
+# Auld Lang Syne: the grounds of SpaceX in California at night (Sam, 31 Dec: "Watching a swarm of drones spell out Happy New Year over the grounds of SpaceX in California"). Pieces: the foot of source/places_auld_musk.py. Metres: x across, z up, depth away from the camera.
+# (The hall of computers drawn first, before Sam named the place, is spare: its pieces are still in source/places_auld_musk.py.)
 
-# place: computer hall
-colours: wall 176 190 206 | floor 158 170 184 | ceiling 206 214 222 | trim 128 140 158
+# place: spacex
+colours: paving 150 154 166
 
-## plan (the computer hall)
-dressed room: x -5.6 to 5.6, z 0 to 3.7, depth -1 to 15, style office, wall wall, floor floor, ceiling ceiling, trim trim, floor kind lino, ceiling kind tiles, seed 4 (the hall)
-server racks: at 0 0, depth 14.2, wide 4.8, faces us, seed 31, shine 0 (the racks at the far end)
-server racks: at -2.55 0, depth 10.6, wide 5.4, faces right, seed 11 (the far racks on the left)
-server racks: at 2.55 0, depth 10.6, wide 5.4, faces left, seed 12 (the far racks on the right)
-server racks: at -2.55 0, depth 4.6, wide 5.4, faces right, seed 13 (the near racks on the left)
-server racks: at 2.55 0, depth 4.6, wide 5.4, faces left, seed 14 (the near racks on the right)
-cable tray: at -2.45 2.62, depth 3.4, faces right (the cable tray on the left, near)
-cable tray: at -2.45 2.62, depth 9.4, faces right (the cable tray on the left, far)
-cable tray: at 2.45 2.62, depth 3.4, faces left (the cable tray on the right, near)
-cable tray: at 2.45 2.62, depth 9.4, faces left (the cable tray on the right, far)
-cable tray: at 0 2.86, depth 11.2, faces us (the cable tray across)
-hologram projector: at 0.55 0, depth 3.4, beam .24 (the projector)
+## plan (the grounds of SpaceX, the way they look)
+village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 5, stars 60 (the night sky)
+spacex grounds: x -60 to 60, z -0.05 to 0, depth -20 to 120, side 0, dark 0.34 (the grounds)
+drone show: x -25 to 25, z 10 to 50, depth 58 to 59 (the drones)
 
-## view: hall (the whole group, heads to feet, all three side by side; they stand left of the middle, clear of TikTok's buttons)
-camera: up 1.45, horizon 800, lens 1400, at 0.15 0, facing 0
-people: musk 3.4, huang 3.4, hologram 3.4
+hologram projector: at -0.99 0, depth 4.75, beam .30 (the projector)
 
-## view: hall_waist (the same three close, from about the knees up: a tall picture that is wide enough for three shows no less; `camera: waist musk` in a plan comes nearer by itself)
-camera: up 1.50, horizon 860, lens 2900, at 0.05 0, facing 0
-people: musk 3.4, huang 3.7, hologram 3.7
+## view: drones (from behind the four of them: the yard, the factory, the booster, the whole sky)
+camera: up 1.60, horizon 1180, lens 1290, at 0 0, facing 0
+people: hologram 4.7, musk 4.7, huang 4.7, dancer 4.85
+
+# place: spacex_yard
+colours: paving 150 154 166
+
+## plan (the grounds of SpaceX, what is behind them)
+village sky: x -400 to 400, z -5 to 400, depth 399 to 400, seed 2, stars 70 (the night sky)
+spacex grounds: x -60 to 60, z -0.05 to 0, depth -20 to 120, side 1, dark 0.34 (the grounds)
+hologram projector: at 0.76 0, depth 3.55, beam .30 (the projector)
+
+## view: four (all four from the front, head to foot)
+camera: up 1.45, horizon 640, lens 1400, at 0.03 0, facing 0
+people: dancer 3.35, huang 3.5, musk 3.5, hologram 3.5
+
+## view: pair_jensen (Jensen and the dancer, from the thigh up)
+camera: up 1.50, horizon 740, lens 2450, at -0.50 0.4, facing 0
+people: dancer 2.95, huang 3.1
+
+## view: pair_musk (Musk and Cortana, from the thigh up)
+camera: up 1.50, horizon 736, lens 2520, at 0.56 0.4, facing 0
+people: musk 3.1, hologram 3.1

@@ -1,0 +1,2684 @@
+{
+ "film": "auld-lang-syne-handover",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-31",
+   "chat": "3cbff014",
+   "stage": "auto",
+   "round": null,
+   "notes": 7,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.55,
+   "src": "estimate",
+   "sid": "session_01J1JB7WyADyjwBNcf6zC67y",
+   "effort": "xhigh",
+   "steps": 81,
+   "hist_k": 256,
+   "kinds": {
+    "tool search": 14.7,
+    "whole-file .py read": 4.6,
+    "page.py": 0.3,
+    "routine": 0.2,
+    "renders": 2.7,
+    "pictures": 5.7,
+    "tool lookups": 0.1,
+    "reading notes": 4.3,
+    "reading chat records": 4.3,
+    "app tools (chats, files sent)": 10.3,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "running checks and tools": 0.2,
+    "Claude's words (thinking and writing)": 38.7,
+    "start-up reading": 11.6,
+    "messages and reminders": 1.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 36,
+    "whole-file .py read": 8,
+    "page.py": 1,
+    "routine": 1,
+    "renders": 10,
+    "pictures": 13,
+    "other": 79
+   },
+   "split": {
+    "usd": 5.6814,
+    "total": 5.6814,
+    "floor_k": 34,
+    "blocks": {
+     "carried history": 34.3,
+     "new writes": 30.9,
+     "Claude's words": 23.0,
+     "start-up floor": 11.8
+    },
+    "origins": {
+     "Claude's words": 39.2,
+     "result: tool search": 19.4,
+     "result: other": 17.7,
+     "start-up floor": 11.8,
+     "result: pictures": 7.8,
+     "messages and reminders": 1.5,
+     "result: whole-file .py read": 1.1,
+     "result: renders": 1.0,
+     "result: page.py": 0.4
+    },
+    "named": {
+     "reading notes": 13.0,
+     "start-up reading (rules, tools, first files)": 11.8,
+     "thinking": 10.7,
+     "commands": 8.3,
+     "helper and chat prompts": 7.9,
+     "looking at pictures": 7.8,
+     "reading chat records": 7.0,
+     "writing code": 6.6,
+     "app tools (chats, files sent)": 5.7,
+     "reading kit code": 4.1,
+     "writing notes": 4.0,
+     "renders": 2.7,
+     "small shell commands (listing, moving, copying)": 2.7,
+     "running checks and tools": 2.3,
+     "start-up and handover tools": 2.1,
+     "messages to Sam": 1.6,
+     "our hooks (start-up, checks after each step)": 0.7,
+     "background-job notices": 0.5,
+     "the app's notices and reminders": 0.3,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 34,
+    "work_step": 41,
+    "work_pct": 0.69,
+    "reads": [
+     [
+      "notes/auld-lang-syne-parts.md",
+      4.3,
+      0.1011
+     ],
+     [
+      "notes/auld-lang-syne-blessed.md",
+      3.3,
+      0.0722
+     ],
+     [
+      "notes/auld-lang-syne-scenes.md",
+      2.7,
+      0.0628
+     ],
+     [
+      ".claude/hooks/chainguard.py",
+      2.5,
+      0.0568
+     ],
+     [
+      "notes/auld-lang-syne.md",
+      2.0,
+      0.0474
+     ],
+     [
+      "source/auld_lang_syne.py",
+      1.5,
+      0.0335
+     ],
+     [
+      "notes/auld-lang-syne-handover.md",
+      1.4,
+      0.0329
+     ],
+     [
+      "notes/auld-lang-syne-pics/hutt-group.jpg",
+      1.6,
+      0.031
+     ],
+     [
+      "/home/user/Animation-/out/hutt-picture.jpg",
+      1.6,
+      0.0298
+     ],
+     [
+      "/tmp/hutt.png",
+      1.6,
+      0.0275
+     ],
+     [
+      "/tmp/sheet1.jpg",
+      1.6,
+      0.0269
+     ],
+     [
+      "source/film_plan.py",
+      1.5,
+      0.0262
+     ],
+     [
+      "source/auld_hutt.py",
+      0.8,
+      0.0147
+     ],
+     [
+      "source/finish.py",
+      0.9,
+      0.0145
+     ],
+     [
+      "source/subtitles.py",
+      0.9,
+      0.0144
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      0.6,
+      0.0139
+     ],
+     [
+      ".claude/settings.json",
+      0.6,
+      0.0139
+     ],
+     [
+      "source/fireworks.py",
+      0.7,
+      0.0139
+     ],
+     [
+      "source/house_look.py",
+      0.6,
+      0.0118
+     ],
+     [
+      "story/auld_hutt-plan.txt",
+      0.6,
+      0.0103
+     ],
+     [
+      "/tmp/bl.png",
+      0.1,
+      0.0021
+     ]
+    ],
+    "base_pct": 9.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 13,
+     "film notes": 3,
+     "shared:fireworks.py": 5,
+     "shared:chainguard.py": 1,
+     "shared:auld_lang_syne.py": 2,
+     "shared:house_look.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:film_plan.py": 3,
+     "shared:finish.py": 1,
+     "shared:songs.py": 3,
+     "shared:subtitles.py": 1,
+     "shared:places.py": 1,
+     "shared:words.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "date && git status --short | head && git branch -a | head -20 && git fetch origi",
+      "",
+      792
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-handover.md",
+      "wc -c notes/auld-lang-syne-handover.md && cat notes/auld-lang-syne-handover.md; ",
+      "",
+      5575
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git commit -q --allow-empty-message --dry-run >/dev/null 2>&1; git log --since=\"",
+      "",
+      6442
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne.md",
+      "cat notes/auld-lang-syne.md; git fetch origin 'refs/heads/claude/auld-*:refs/rem",
+      "",
+      8102
+     ],
+     [
+      7,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-blessed.md notes/auld-lang-syne- notes/auld-lang-syne-pics ",
+      "cat notes/auld-lang-syne-blessed.md; for p in binface trump kyiv boats hutt prot",
+      "",
+      10039
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-beats.md .claude/settings.json",
+      "cat notes/auld-lang-syne-beats.md; git merge --no-edit origin/claude/auld-binfac",
+      "",
+      4801
+     ],
+     [
+      11,
+      "other",
+      "shared:chainguard.py",
+      "notes/ledger/auld-lang-syne-parts.md .claude/hooks/chainguard.py source/ledger.p",
+      "<<<<<<<",
+      "",
+      9872
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "notes/auld-lang-syne-",
+      "for p in binface kyiv boats; do echo \"=== $p\"; head -c 2600 notes/auld-lang-syne",
+      "",
+      7090
+     ],
+     [
+      13,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne- source/fireworks.py source/blocks_auld* source/places_auld",
+      "for p in hutt protest musk; do echo \"=== $p\"; head -c 3300 notes/auld-lang-syne-",
+      "",
+      9291
+     ],
+     [
+      23,
+      "other",
+      "shared:fireworks.py",
+      "notes/auld-lang-syne-handover.md source/fireworks.py source/auld_lang_syne.py",
+      "python3 - <<'E' p='notes/auld-lang-syne-handover.md' s=open(p).read() add=''' ##",
+      "",
+      3052
+     ],
+     [
+      25,
+      "other",
+      "shared:auld_lang_syne.py",
+      "source/auld_lang_syne.py",
+      "mkdir -p out && time python3 source/auld_lang_syne.py join out/auld-join-test.mp",
+      "",
+      2962
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "fireworks.py|animations/parts|auld-lang-syne-pics/.*group",
+      "",
+      498
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "notes/ledger/meter.tsv source/*.py .claude/hooks/*.py",
+      "five_hour\\|5-hour\\|five hour",
+      "",
+      1942
+     ],
+     [
+      41,
+      "other",
+      "shared:fireworks.py",
+      "source/fireworks.py",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --ff-only FET",
+      "",
+      193
+     ],
+     [
+      42,
+      "other",
+      "shared:fireworks.py",
+      "source/fireworks.py",
+      "git status --short | head -5; git log --oneline FETCH_HEAD..HEAD | head -5; git ",
+      "",
+      2553
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "notes/auld-lang-syne-pics/*group*",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      341
+     ],
+     [
+      49,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/film_plan.py source/auld_hutt.py source/auld_trump.p",
+      "for_sam\\|def paper\\|grain",
+      "",
+      1867
+     ],
+     [
+      51,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/film_plan.py source/house_look.py",
+      "house_look\\|rustic\\|for_sam\\|paper",
+      "",
+      5036
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "notes/auld-lang-syne-pics/hutt-paper.jpg notes/auld-lang-syne-pics/",
+      "git status --short && mv out/hutt-picture.jpg notes/auld-lang-syne-pics/hutt-pap",
+      "",
+      158
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/nice-mendel-imhtpc && git log --oneline HEAD..FETCH_H",
+      "",
+      191
+     ],
+     [
+      61,
+      "other",
+      "shared:film_plan.py",
+      "notes/auld-lang-syne-pics/*bless* notes/auld-lang-syne-blessed.md source/film_pl",
+      "nostamp\\|captions",
+      "",
+      3296
+     ],
+     [
+      69,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/subtitles.py source/finish.py",
+      "^def ",
+      "",
+      7116
+     ],
+     [
+      70,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "sed -n 86,175p source/finish.py # all",
+      "",
+      3618
+     ],
+     [
+      74,
+      "other",
+      "shared:songs.py",
+      "source/songs.py",
+      "python3 source/songs.py auld-lang-syne 75.84 82.17 2>&1 | tail -20; echo; python",
+      "",
+      425
+     ],
+     [
+      78,
+      "other",
+      "shared:auld_lang_syne.py",
+      "source/auld_lang_syne.py notes/auld-lang-syne-pics/*-paper.jpg notes/auld-lang-s",
+      "not there",
+      "",
+      287
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "notes/auld-lang-syne-pics/*-paper.jpg",
+      "cp /tmp/show.py /tmp/keep_show.py; git add notes/auld-lang-syne-pics/*-paper.jpg",
+      "",
+      114
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "notes/auld-lang-syne-pics/*-paper.jpg",
+      "cat > /tmp/save.sh <<'E' cd /home/user/Animation- && git add notes/auld-lang-syn",
+      "",
+      114
+     ],
+     [
+      105,
+      "other",
+      "shared:songs.py",
+      "source/songs.py source/subtitles.py source/data/*.json",
+      "^def \\|^class \\|    def ",
+      "",
+      4174
+     ],
+     [
+      106,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py",
+      "^def caption_at",
+      "",
+      2990
+     ],
+     [
+      107,
+      "other",
+      "shared:songs.py",
+      "source/songs.py source/data",
+      "song|auld",
+      "",
+      3687
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "source/audio/auld-lang-syne.words.json source/*.py",
+      "words-model",
+      "",
+      2229
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "mid|term",
+      "",
+      351
+     ],
+     [
+      114,
+      "other",
+      "shared:places.py",
+      "notes/auld-lang-syne.md notes/auld-lang-syne-scenes.md source/places.py source/p",
+      "drone",
+      "",
+      3236
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git log -4 --format='%h %s'; git diff --stat; git add",
+      "",
+      494
+     ],
+     [
+      127,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "sed -n 1,60p source/words.py | cut -c1-200; cat > /tmp/wh.py <<'E' import sys; s",
+      "",
+      3863
+     ],
+     [
+      129,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_speech.py source/songs.py source/subtitles.py",
+      "said(\\|\\.words",
+      "",
+      1214
+     ]
+    ]
+   },
+   "notes_auto": 7,
+   "repeats_maybe": [
+    "Read CLAUDE.md, then notes/auld-lang-syne-handover.md. That page is the whole handover: ev",
+    "Save on usage: draw people front on only, unless the scene needs another view.",
+    "Show me each scene's picture as it's finished. Then join the scenes to the song and send m"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "cdb7c928",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.46,
+   "src": "estimate",
+   "sid": "session_01J1JB7VM1Zw9EdoF4K4nG9m",
+   "effort": "xhigh",
+   "steps": 30,
+   "hist_k": 116,
+   "kinds": {
+    "tool search": 25.4,
+    "page.py": 0.8,
+    "renders": 6.3,
+    "pictures": 9.0,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "app tools (chats, files sent)": 1.6,
+    "reading chat records": 2.3,
+    "Claude's words (thinking and writing)": 34.3,
+    "start-up reading": 18.1,
+    "messages and reminders": 2.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 31,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 7,
+    "other": 7
+   },
+   "split": {
+    "usd": 1.6682,
+    "total": 1.6682,
+    "floor_k": 36,
+    "blocks": {
+     "new writes": 38.4,
+     "Claude's words": 24.5,
+     "start-up floor": 19.9,
+     "carried history": 17.2
+    },
+    "origins": {
+     "Claude's words": 37.8,
+     "result: tool search": 23.8,
+     "start-up floor": 19.9,
+     "result: pictures": 10.2,
+     "result: other": 3.1,
+     "messages and reminders": 2.2,
+     "result: renders": 2.1,
+     "result: page.py": 0.9
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.9,
+     "reading notes": 13.3,
+     "commands": 12.0,
+     "thinking": 11.9,
+     "looking at pictures": 10.2,
+     "writing notes": 6.8,
+     "renders": 4.3,
+     "running checks and tools": 4.2,
+     "writing code": 3.4,
+     "reading chat records": 3.0,
+     "reading kit code": 2.2,
+     "start-up and handover tools": 2.1,
+     "messages to Sam": 2.1,
+     "the app's notices and reminders": 1.9,
+     "helper and chat prompts": 1.7,
+     "reading guides": 0.3,
+     "git and saving": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "background-job notices": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 36,
+    "work_step": 5,
+    "work_pct": 0.11,
+    "reads": [
+     [
+      "source/blocks_auld_hutt.py",
+      2.8,
+      0.0369
+     ],
+     [
+      "notes/auld-lang-syne-pics/hutt-wip-group.jpg",
+      1.6,
+      0.0211
+     ],
+     [
+      "notes/auld-lang-syne-hutt.md",
+      1.1,
+      0.015
+     ],
+     [
+      "source/auld_hutt.py",
+      1.0,
+      0.0138
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      0.7,
+      0.0086
+     ],
+     [
+      "story/auld_hutt-plan.txt",
+      0.4,
+      0.0058
+     ]
+    ],
+    "base_pct": 12.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 9,
+     "film notes": 6,
+     "shared:auld_hutt.py": 4,
+     "shared:blocks_auld_hutt.py": 5,
+     "shared:film_plan.py": 2,
+     "guides": 1,
+     "shared:film_engine.py": 1,
+     "shared:clipstamp.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status | head -5; git branch --show-current; ls; python3 source/handover.py ",
+      "",
+      3331
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git fetch --shallow-since=\"9 days ago\" origin claude/auld-hutt claude/create-cla",
+      "",
+      992
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-hutt.md notes/auld-lang-syne-scenes.md",
+      "git checkout -q -B claude/auld-hutt origin/claude/auld-hutt && git merge --no-ed",
+      "",
+      4486
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-parts.md",
+      "^#",
+      "",
+      1175
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-parts.md",
+      "sed -n '1,6p;22,46p' notes/auld-lang-syne-scenes.md; echo ------; sed -n '1,14p;",
+      "",
+      13415
+     ],
+     [
+      5,
+      "other",
+      "shared:auld_hutt.py",
+      "story/auld_hutt-*.txt source/auld_hutt.py source/blocks_auld_hutt.py source/plac",
+      "cat story/auld_hutt-*.txt source/auld_hutt.py; wc -l source/blocks_auld_hutt.py ",
+      "",
+      4816
+     ],
+     [
+      7,
+      "other",
+      "shared:auld_hutt.py",
+      "story/auld_hutt-plan.txt source/auld_hutt.py notes/auld-lang-syne-beats.md sourc",
+      "hutt\\|andrew",
+      "",
+      3581
+     ],
+     [
+      8,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "source/blocks_auld_hutt.py",
+      "^def \\|^[A-Z_]* *=",
+      "",
+      6253
+     ],
+     [
+      9,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "notes/auld-lang-syne-beats.md source/blocks_auld_hutt.py",
+      "sed -n '/Shot 7/,/Shot 8/p' notes/auld-lang-syne-beats.md; sed -n 455,629p sourc",
+      "",
+      5380
+     ],
+     [
+      10,
+      "other",
+      "shared:film_plan.py",
+      "story/auld_hutt-plan.txt source/film_plan.py source/auld_hutt.py",
+      "python3 - <<'E' p='story/auld_hutt-plan.txt'; s=open(p).read() s=s.replace(\"hook",
+      "",
+      1838
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "source/blocks_auld_hutt.py source/songs.py",
+      "cuff [LR]\\|chained",
+      "",
+      3327
+     ],
+     [
+      16,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "source/blocks_auld_hutt.py source/auld_hutt.py",
+      "sed -i \"s/G\\['neck'\\]\\[1\\] \\/ p\\['m'\\]/(G['shL'][1] + .02) \\/ p['m']/\" source/bl",
+      "",
+      233
+     ],
+     [
+      18,
+      "other",
+      "shared:auld_hutt.py",
+      "source/data source/auld_hutt.py source/data/auld_hutt-small.mp4 notes/auld-lang-",
+      "mkdir -p source/data animations/parts && (nohup python3 source/auld_hutt.py fina",
+      "",
+      528
+     ],
+     [
+      21,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "^#",
+      "",
+      1226
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "source/data/auld_hutt-small.mp4 source/data",
+      "auld_hutt.py final",
+      "",
+      417
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-hutt.md notes/auld-lang-syne-pics/hutt-group.jpg story/auld",
+      "python3 - <<'E' p='notes/auld-lang-syne-hutt.md'; s=open(p).read() a=s.index('##",
+      "",
+      2056
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "source/data",
+      "PROGRESS 100\\|wrote\\|Traceback",
+      "",
+      332
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "source/data/auld_hutt-small.mp4",
+      "ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,r_fr",
+      "",
+      683
+     ],
+     [
+      31,
+      "other",
+      "shared:film_plan.py",
+      "source/data/auld_hutt-small.mp4 source/film_plan.py",
+      "auld_hutt.py final",
+      "",
+      2474
+     ],
+     [
+      34,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-blessed.md",
+      "auld_hutt.py final",
+      "",
+      1709
+     ],
+     [
+      35,
+      "other",
+      "film notes",
+      "source/data/auld_hutt-small.mp4 notes/auld-lang-syne-hutt.md guides/kit-catalogu",
+      "auld_hutt.py final",
+      "",
+      839
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_auld_hutt.py",
+      "notes/auld-lang-syne-pics/hutt-paper.jpg source/blocks_auld_hutt.py story/auld_h",
+      "hutt-paper",
+      "",
+      1948
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "auld_hutt.py final",
+      "",
+      1590
+     ],
+     [
+      38,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n '/now the clipping/,/Traceback/p' /tmp/hutt-clip.log | cut -c1-700 | head",
+      "",
+      2186
+     ],
+     [
+      39,
+      "other",
+      "shared:auld_hutt.py",
+      "source/auld_hutt.py source/data/auld_hutt-small.mp4",
+      "(nohup python3 source/auld_hutt.py final source/data/auld_hutt-small.mp4 --small",
+      "",
+      336
+     ],
+     [
+      41,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "^def \\|argv",
+      "",
+      1318
+     ],
+     [
+      42,
+      "other",
+      "shared:clipstamp.py",
+      "source/data/auld_hutt-small.mp4 source/clipstamp.py",
+      "pkill -f 'auld_hutt.py final source/data/auld_hutt-small.mp4'; sed -n 187,212p s",
+      "",
+      977
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "for i in $(seq 1 11); do pgrep -f clipcheck.py >/dev/null || break; sleep 5; don",
+      "",
+      50
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "source/data/world/--main--/ source/data/world/--main--/auld_hutt-small.mp4",
+      "clipcheck|auld_hutt",
+      "",
+      1364
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "source/data/world/--main--/auld_hutt-small.mp4/report.txt",
+      "for i in $(seq 1 20); do [ -s /tmp/clipcheck.log ] && break; pgrep -f clipcheck.",
+      "",
+      307
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "source/data/world",
+      "git add animations/parts/auld-hutt.mp4.clip.json source/data/world && git status",
+      "",
+      411
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "edb7e4d0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.74,
+   "src": "estimate",
+   "sid": "session_01J1JB7VkesksAcK6XHQwEY8",
+   "effort": "xhigh",
+   "steps": 27,
+   "hist_k": 177,
+   "kinds": {
+    "tool search": 35.5,
+    "page.py": 1.6,
+    "renders": 3.3,
+    "pictures": 11.1,
+    "reading chat records": 1.0,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "app tools (chats, files sent)": 0.6,
+    "Claude's words (thinking and writing)": 36.0,
+    "start-up reading": 9.1,
+    "messages and reminders": 1.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 33,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 15,
+    "other": 6
+   },
+   "split": {
+    "usd": 2.6909,
+    "total": 2.6909,
+    "floor_k": 36,
+    "blocks": {
+     "new writes": 41.9,
+     "Claude's words": 29.7,
+     "carried history": 16.9,
+     "start-up floor": 11.5
+    },
+    "origins": {
+     "Claude's words": 45.8,
+     "result: tool search": 24.7,
+     "start-up floor": 11.5,
+     "result: pictures": 10.7,
+     "result: page.py": 2.5,
+     "result: renders": 2.0,
+     "messages and reminders": 1.5,
+     "result: other": 1.2
+    },
+    "named": {
+     "thinking": 21.6,
+     "start-up reading (rules, tools, first files)": 11.5,
+     "reading notes": 11.3,
+     "writing code": 11.0,
+     "looking at pictures": 10.7,
+     "commands": 7.1,
+     "reading kit code": 7.0,
+     "writing notes": 4.3,
+     "running checks and tools": 4.1,
+     "start-up and handover tools": 3.1,
+     "renders": 2.0,
+     "reading guides": 1.3,
+     "reading chat records": 1.2,
+     "the app's notices and reminders": 1.1,
+     "helper and chat prompts": 1.0,
+     "messages to Sam": 0.8,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "git and saving": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 36,
+    "work_step": 8,
+    "work_pct": 0.31,
+    "reads": [
+     [
+      "source/toys.py",
+      5.6,
+      0.068
+     ],
+     [
+      "source/film_plan.py",
+      3.8,
+      0.0468
+     ],
+     [
+      "notes/auld-lang-syne-scenes.md",
+      3.0,
+      0.0381
+     ],
+     [
+      "source/blocks_flat.py",
+      2.2,
+      0.0259
+     ],
+     [
+      "source/auld_trump.py",
+      1.8,
+      0.0213
+     ],
+     [
+      "notes/auld-lang-syne-pics/trump-waist.jpg",
+      1.6,
+      0.0198
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0195
+     ],
+     [
+      "notes/auld-lang-syne-trump.md",
+      1.3,
+      0.0162
+     ],
+     [
+      "guides/satire.md",
+      1.1,
+      0.013
+     ],
+     [
+      "source/blocks_trump.py",
+      1.0,
+      0.0127
+     ],
+     [
+      "story/song-proof-plan.txt",
+      1.0,
+      0.0127
+     ],
+     [
+      "source/proprows.py",
+      0.9,
+      0.0106
+     ],
+     [
+      "source/sizes.py",
+      0.9,
+      0.0106
+     ],
+     [
+      "source/physical.py",
+      0.7,
+      0.0083
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      0.4,
+      0.0046
+     ],
+     [
+      "story/auld_trump-plan.txt",
+      0.4,
+      0.0046
+     ],
+     [
+      "story/auld_trump-people.txt",
+      0.4,
+      0.0046
+     ],
+     [
+      "story/auld_trump-places.txt",
+      0.4,
+      0.0046
+     ],
+     [
+      "notes/auld-lang-syne-pics/trump-group.jpg",
+      0.2,
+      0.002
+     ]
+    ],
+    "base_pct": 7.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "other": 10,
+     "film notes": 5,
+     "shared:blocks_trump.py": 2,
+     "shared:toys.py": 3,
+     "shared:film_plan.py": 4,
+     "shared:songs.py": 1,
+     "shared:blocks_protest.py": 1,
+     "shared:limits.py": 1,
+     "shared:house_look.py": 1,
+     "shared:auld_trump.py": 1,
+     "guides": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git log --oneline -3; python3 source/handover.py star",
+      "",
+      3154
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git fetch --shallow-since=\"9 days ago\" origin claude/auld-trump claude/create-cl",
+      "",
+      763
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-trump.md notes/auld-lang-syne-pics",
+      "git status -sb | head -5; git checkout -B claude/auld-trump origin/claude/auld-t",
+      "",
+      5072
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-parts.md notes/auld-lang-syn",
+      "Make your own scene",
+      "",
+      12089
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md",
+      "FRONT ON ONLY\\|True for every part",
+      "",
+      14602
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-beats.md story/auld_trump-plan.txt story/auld_trump-people.",
+      "sed -n 1,60p notes/auld-lang-syne-beats.md | cut -c1-1200; cat story/auld_trump-",
+      "",
+      5838
+     ],
+     [
+      10,
+      "other",
+      "shared:blocks_trump.py",
+      "source/blocks_trump.py source/*.py source/toys.py story/song-proof-plan.txt sour",
+      "toymissile\\|toyplane\\|toyjet",
+      "",
+      8181
+     ],
+     [
+      11,
+      "other",
+      "shared:toys.py",
+      "source/toys.py",
+      "sed -n '71,215p' source/toys.py # all",
+      "",
+      9567
+     ],
+     [
+      12,
+      "other",
+      "shared:toys.py",
+      "source/toys.py source/film_plan.py",
+      "sed -n '215,364p' source/toys.py # all sed -n 1238,1330p source/film_plan.py # a",
+      "",
+      11574
+     ],
+     [
+      15,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_flat.py source/*.py source/toys.py",
+      "HELD\\b\\|HELD\\[",
+      "",
+      8083
+     ],
+     [
+      16,
+      "other",
+      "shared:songs.py",
+      "source/songs.py source/blocks_*.py source/proprows.py source/sizes.py source/phy",
+      "class Sheet\\|class S\\b\\|def shape\\|def line\\|def poly\\|def disc\\|def stroke",
+      "",
+      7035
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_protest.py",
+      "source/blocks_protest.py source/*protest*.py source/blocks_flat.py",
+      "FREE\\b\\|OPPOSE\\|def .*S, G",
+      "",
+      6032
+     ],
+     [
+      18,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/auld_trump.py source/data source/physical.py",
+      "def held_true",
+      "",
+      5599
+     ],
+     [
+      19,
+      "other",
+      "shared:toys.py",
+      "source/toys.py source/proprows.py source/physical.py source/sizes.py source/bloc",
+      "\\",
+      "",
+      2543
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "story/auld_trump-plan.txt notes/auld-lang-syne-beats.md source/film_plan.py. /ho",
+      "cat > story/auld_trump-plan.txt <<'E' # Auld Lang Syne, scene 1 of Sam's film: t",
+      "",
+      2390
+     ],
+     [
+      21,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/s1.jpg /tmp/medal.png $",
+      "",
+      25
+     ],
+     [
+      23,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py notes/auld-lang-syne-pics/trump-group.jpg source/film_engine",
+      "paper\\|flat=\\|rough",
+      "",
+      11709
+     ],
+     [
+      26,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/film_engine.py source/blocks_poses.py source/blocks_",
+      "^def ",
+      "",
+      2540
+     ],
+     [
+      27,
+      "other",
+      "shared:auld_trump.py",
+      "source/auld_trump.py",
+      "nproc; (python3 source/auld_trump.py stills /tmp/ta 0.5 2.12 > /tmp/ta.log 2>&1 ",
+      "",
+      314
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_trump.py",
+      "source/blocks_trump.py story/auld_trump-places.txt story/auld_trump-plan.txt sou",
+      "math.sin(f)",
+      "",
+      293
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "cat /tmp/render.log | tail -12",
+      "",
+      663
+     ],
+     [
+      35,
+      "other",
+      "film notes",
+      "notes/auld*trump* notes/_template.md notes/auld-lang-syne-binface.md",
+      "Plan extras",
+      "",
+      3485
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "auld_trump.py fina[l]",
+      "",
+      109
+     ],
+     [
+      38,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md source/data",
+      "Auld Lang Syne\\|auld",
+      "",
+      3864
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "tail -2 /tmp/render.log",
+      "",
+      43
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "source/*.py",
+      "git add -A notes story source/*.py && git commit -q -F - <<'E' Auld Lang Syne, T",
+      "",
+      278
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "Error\\|Traceback",
+      "",
+      266
+     ],
+     [
+      45,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "Oval\\|Red Square\\|Trump",
+      "",
+      4555
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "source/data/auld_trump-small.mp4",
+      "auld_trump.py final",
+      "",
+      282
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "source/data/auld_trump-small.mp4",
+      "auld_trump.py final",
+      "",
+      174
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "source/data/auld_trump-small.mp4 notes/auld-lang-syne-pics/trump-group.jpg",
+      "cp source/data/auld_trump-small.mp4 animations/parts/auld-trump.mp4 && git add a",
+      "",
+      994
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "auld_trump.py final",
+      "",
+      799
+     ],
+     [
+      56,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; timeout 100 python3 source/handover.py end --film aul",
+      "",
+      462
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "512fb148",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.95,
+   "src": "estimate",
+   "sid": "session_01J1JB7a3gf3yhkk8rDpzomk",
+   "effort": "xhigh",
+   "steps": 39,
+   "hist_k": 203,
+   "kinds": {
+    "tool search": 38.4,
+    "page.py": 3.3,
+    "renders": 0.1,
+    "pictures": 6.0,
+    "reading chat records": 0.2,
+    "reading notes": 0.9,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "tool lookups": 0.3,
+    "app tools (chats, files sent)": 0.7,
+    "Claude's words (thinking and writing)": 38.3,
+    "start-up reading": 10.2,
+    "messages and reminders": 1.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 43,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 12,
+    "other": 7
+   },
+   "split": {
+    "usd": 3.4653,
+    "total": 3.4653,
+    "floor_k": 36,
+    "blocks": {
+     "new writes": 38.7,
+     "Claude's words": 27.0,
+     "carried history": 22.8,
+     "start-up floor": 11.5
+    },
+    "origins": {
+     "Claude's words": 43.3,
+     "result: tool search": 30.5,
+     "start-up floor": 11.5,
+     "result: pictures": 8.1,
+     "result: other": 2.9,
+     "result: page.py": 2.6,
+     "messages and reminders": 1.2
+    },
+    "named": {
+     "thinking": 21.2,
+     "reading notes": 13.3,
+     "start-up reading (rules, tools, first files)": 11.5,
+     "reading kit code": 11.0,
+     "commands": 8.8,
+     "looking at pictures": 8.1,
+     "writing code": 7.9,
+     "writing notes": 4.5,
+     "start-up and handover tools": 3.2,
+     "running checks and tools": 3.1,
+     "small shell commands (listing, moving, copying)": 2.5,
+     "reading guides": 2.3,
+     "the app's notices and reminders": 0.9,
+     "messages to Sam": 0.9,
+     "app tools (chats, files sent)": 0.3,
+     "git and saving": 0.2,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "background-job notices": 0.1,
+     "reading chat records": 0.1,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 36,
+    "work_step": 13,
+    "work_pct": 0.38,
+    "reads": [
+     [
+      "source/blocks_auld_protest.py",
+      6.4,
+      0.0923
+     ],
+     [
+      "source/film_plan.py",
+      3.6,
+      0.0489
+     ],
+     [
+      "source/places_auld_protest.py",
+      3.3,
+      0.0474
+     ],
+     [
+      "notes/auld-lang-syne-scenes.md",
+      2.6,
+      0.0393
+     ],
+     [
+      "source/auld_protest.py",
+      1.7,
+      0.0248
+     ],
+     [
+      "notes/auld-lang-syne-pics/protest-people-draft.jpg",
+      1.6,
+      0.0237
+     ],
+     [
+      "guides/satire.md",
+      1.6,
+      0.0234
+     ],
+     [
+      "/tmp/w/sheet.jpg",
+      1.6,
+      0.0234
+     ],
+     [
+      "source/places_furniture.py",
+      1.2,
+      0.0161
+     ],
+     [
+      "source/fireworks.py",
+      1.2,
+      0.0158
+     ],
+     [
+      "notes/auld-lang-syne-protest.md",
+      1.0,
+      0.015
+     ],
+     [
+      "story/auld_binface-places.txt",
+      1.0,
+      0.014
+     ],
+     [
+      "story/auld_protest-plan.txt",
+      0.9,
+      0.0137
+     ],
+     [
+      "story/auld_protest-places.txt",
+      0.9,
+      0.0137
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      0.9,
+      0.0134
+     ],
+     [
+      "source/auld_kyiv.py",
+      0.9,
+      0.0122
+     ],
+     [
+      "source/places_rooms.py",
+      0.9,
+      0.0122
+     ],
+     [
+      "source/places_boxroom.py",
+      0.9,
+      0.0122
+     ],
+     [
+      "source/places_estate.py",
+      0.7,
+      0.0094
+     ],
+     [
+      "story/auld_protest-people.txt",
+      0.6,
+      0.0089
+     ],
+     [
+      "story/song-proof-plan.txt",
+      0.3,
+      0.0047
+     ],
+     [
+      "notes/auld-lang-syne-pics/protest-draft-unseen.jpg",
+      0.2,
+      0.0025
+     ]
+    ],
+    "base_pct": 8.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 9,
+     "film notes": 4,
+     "shared:auld_protest.py": 2,
+     "shared:blocks_auld_protest.py": 7,
+     "shared:film_plan.py": 4,
+     "shared:places_auld_binface.py": 1,
+     "shared:auld_kyiv.py": 1,
+     "shared:fireworks.py": 2,
+     "shared:blocks_flat.py": 1,
+     "shared:places_furniture.py": 2,
+     "shared:songs.py": 1,
+     "shared:places_auld_protest.py": 2,
+     "shared:blocks_people.py": 1,
+     "shared:blocks_poses.py": 1,
+     "shared:limits.py": 1,
+     "shared:auld_protest_sign.py": 2,
+     "shared:places.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git log --oneline -2; python3 source/handover.py star",
+      "",
+      3057
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git fetch origin claude/auld-protest claude/create-claude-md-oe8z4g 2>&1 | tail ",
+      "",
+      849
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-protest.md",
+      "git status --short | head; git diff --stat | tail -3; git stash list; git checko",
+      "",
+      3948
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md",
+      "git status -sb | head -3; git log --oneline -4 origin/claude/create-claude-md-oe",
+      "",
+      10475
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne-beats.md notes/auld-lang-syne",
+      "FRONT ON ONLY",
+      "",
+      16667
+     ],
+     [
+      6,
+      "other",
+      "shared:auld_protest.py",
+      "source/*auld_protest*.py story/auld_protest* source/auld_protest.py story/auld_p",
+      "auld_protest\\|protest-\\|power-crime\\|power_crime",
+      "",
+      5143
+     ],
+     [
+      7,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py guides/satire.md",
+      "cat source/blocks_auld_protest.py; sed -n '/^## The look/,/^## /p' guides/satire",
+      "",
+      12653
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-beats.md",
+      "firework",
+      "",
+      3730
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py",
+      "sed -n '225,440p' source/blocks_auld_protest.py # all",
+      "",
+      9618
+     ],
+     [
+      15,
+      "other",
+      "shared:auld_protest.py",
+      "source/auld_protest.py source/places_auld_protest.py",
+      "cat source/auld_protest.py; sed -n '1,150p' source/places_auld_protest.py # all",
+      "",
+      11115
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py",
+      "sed -n '440,650p' source/blocks_auld_protest.py # all",
+      "",
+      9641
+     ],
+     [
+      18,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places_rooms.py source/places_boxroom.py story/first_",
+      "PEOPLE_DARK\\|def _dark\\|dark",
+      "",
+      10441
+     ],
+     [
+      19,
+      "other",
+      "shared:places_auld_binface.py",
+      "source/places_auld_binface.py",
+      "auld",
+      "",
+      5393
+     ],
+     [
+      20,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py story/song-proof-plan.txt",
+      "sways\\|joyful\\|zoom\\|push in\\|camera moves\\|move camera\\|view:",
+      "",
+      2666
+     ],
+     [
+      22,
+      "other",
+      "shared:auld_kyiv.py",
+      "source/auld_kyiv.py",
+      "git fetch -q origin claude/create-claude-md-oe8z4g; git log --oneline HEAD..orig",
+      "",
+      3547
+     ],
+     [
+      23,
+      "other",
+      "shared:fireworks.py",
+      "source/fireworks.py story/auld_binface-places.txt source/film_plan.py source/pla",
+      "fireworks",
+      "",
+      536
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/places_furniture.py",
+      "seat_drawn\\|def chair",
+      "",
+      3600
+     ],
+     [
+      25,
+      "other",
+      "shared:fireworks.py",
+      "source/fireworks.py story/auld_binface-places.txt",
+      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2; git",
+      "",
+      8373
+     ],
+     [
+      26,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/blocks_folk.py source/blocks_flat.py source/bl",
+      "def someone",
+      "",
+      4811
+     ],
+     [
+      27,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/songs.py source/places.py source/blocks_*.py source/p",
+      "band\\b.*sort\\|order",
+      "",
+      5713
+     ],
+     [
+      28,
+      "other",
+      "shared:songs.py",
+      "source/songs.py source/places_auld_protest.py story/auld_protest-places.txt sour",
+      "piece",
+      "",
+      3623
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "sky\\|firework\\|square ground\\|village",
+      "",
+      1233
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py source/film_plan.py",
+      "ls references/auld-binface/fireworks-2.jpg && sed -i '/^square ground:/a square ",
+      "",
+      1107
+     ],
+     [
+      31,
+      "other",
+      "shared:places_auld_protest.py",
+      "source/places_auld_protest.py story/auld_protest-plan.txt source/film_plan.py so",
+      "^FACES\\|NO LIST",
+      "",
+      744
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "head -20 /tmp/w/st.log | cut -c1-200; python3 -c \" import cv2,numpy as np I=[cv2",
+      "",
+      424
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/*.py source/physical.py",
+      "^def draw",
+      "",
+      4735
+     ],
+     [
+      35,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/film_engine.py source/film_plan.py",
+      "def _prop",
+      "",
+      3927
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py source/auld_protest.py source/auld_protest_sign.py",
+      "spawn",
+      "",
+      58
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "blank\\|rug\\|tartan",
+      "",
+      181
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "(time timeout 110 python3 -c \" import sys; sys.path.insert(0,'source') import re",
+      "",
+      43
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/ph; curl -s -m 20 -A \"reference-fetch/1.0\" \"https://commons.wikimedia.",
+      "",
+      485
+     ],
+     [
+      41,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "blanket",
+      "",
+      43
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/ph; curl -s -m 25 -A \"reference-fetch/1.0\" \"https://commons.wikimedia.",
+      "",
+      1070
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      " | head -c 400; echo; echo ---; curl -s -m 25 -A ",
+      "",
+      1486
+     ],
+     [
+      46,
+      "other",
+      "shared:auld_protest_sign.py",
+      "story/auld_protest-places.txt source/auld_protest_sign.py",
+      " > /tmp/w/ph/o.json; python3 -I -c ",
+      "",
+      660
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/ph; curl -s -m 25 -A \"reference-fetch/1.0\" \"https://api.vam.ac.uk/v2/o",
+      "",
+      486
+     ],
+     [
+      52,
+      "other",
+      "shared:places_auld_protest.py",
+      "source/places_auld_protest.py source/blocks_auld_protest.py story/auld_protest-p",
+      "^FACES\\|^LOOK",
+      "",
+      814
+     ],
+     [
+      54,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "source/blocks_auld_protest.py source/film_plan.py",
+      "import places",
+      "",
+      1259
+     ],
+     [
+      56,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "for m in places places_parts places_furniture sets \"places_furniture, places_est",
+      "",
+      5515
+     ],
+     [
+      57,
+      "other",
+      "shared:places_furniture.py",
+      "source/places_furniture.py source/places_estate.py source/places_street.py sourc",
+      "^from\\|^import\\|^    from places\\|__import__('places",
+      "",
+      7947
+     ],
+     [
+      58,
+      "other",
+      "shared:blocks_auld_protest.py",
+      "story/auld_protest-places.txt source/blocks_auld_protest.py source/auld_protest_",
+      "sed -i 's/^knee blanket: at -0.10 0, depth 2.43 (/knee blanket: at -0.10 0, dept",
+      "",
+      127
+     ],
+     [
+      60,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/film_engine.py source/places.py",
+      "'over'",
+      "",
+      4446
+     ],
+     [
+      61,
+      "other",
+      "shared:auld_protest_sign.py",
+      "story/auld_protest-places.txt source/auld_protest_sign.py",
+      "sed -i 's/depth 2.43, layer over (/depth 2.43, layer front (/' story/auld_protes",
+      "",
+      611
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-31",
+   "chat": "af242816",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.36,
+   "src": "estimate",
+   "sid": "session_01J1JB7XQsnqzxZxC9RfweRq",
+   "effort": "xhigh",
+   "steps": 46,
+   "hist_k": 259,
+   "kinds": {
+    "tool search": 34.2,
+    "whole-file .py read": 1.9,
+    "page.py": 0.5,
+    "routine": 0.4,
+    "renders": 4.6,
+    "pictures": 6.7,
+    "reading chat records": 0.4,
+    "reading notes": 0.5,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "app tools (chats, files sent)": 0.7,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 37.1,
+    "start-up reading": 11.1,
+    "messages and reminders": 1.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 44,
+    "whole-file .py read": 3,
+    "page.py": 1,
+    "routine": 2,
+    "renders": 4,
+    "pictures": 19,
+    "other": 9
+   },
+   "split": {
+    "usd": 4.9737,
+    "total": 4.9737,
+    "floor_k": 36,
+    "blocks": {
+     "new writes": 35.9,
+     "carried history": 26.4,
+     "Claude's words": 25.3,
+     "start-up floor": 12.4
+    },
+    "origins": {
+     "Claude's words": 41.6,
+     "result: tool search": 30.4,
+     "start-up floor": 12.4,
+     "result: pictures": 7.9,
+     "result: whole-file .py read": 3.3,
+     "messages and reminders": 1.9,
+     "result: other": 1.5,
+     "result: page.py": 0.7,
+     "result: renders": 0.1,
+     "result: routine": 0.1
+    },
+    "named": {
+     "thinking": 21.8,
+     "reading kit code": 18.3,
+     "writing code": 13.8,
+     "start-up reading (rules, tools, first files)": 12.4,
+     "reading notes": 11.6,
+     "looking at pictures": 7.9,
+     "commands": 4.7,
+     "running checks and tools": 3.7,
+     "the app's notices and reminders": 1.5,
+     "start-up and handover tools": 1.3,
+     "writing notes": 0.6,
+     "messages to Sam": 0.6,
+     "reading chat records": 0.5,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "helper and chat prompts": 0.2,
+     "renders": 0.2,
+     "background-job notices": 0.2,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 36,
+    "work_step": 5,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "notes/auld-lang-syne-parts.md",
+      2.4,
+      0.0401
+     ],
+     [
+      "story/auld_boats-places.txt",
+      2.2,
+      0.0354
+     ],
+     [
+      "notes/auld-lang-syne-scenes.md",
+      1.9,
+      0.0321
+     ],
+     [
+      "guides/satire.md",
+      1.9,
+      0.0312
+     ],
+     [
+      "story/auld_boats-people.txt",
+      1.7,
+      0.0282
+     ],
+     [
+      "source/places_auld_boats.py",
+      1.7,
+      0.0282
+     ],
+     [
+      "notes/auld-lang-syne-pics/boats-atsea.jpg",
+      1.6,
+      0.0259
+     ],
+     [
+      "story/auld_boats-plan.txt",
+      1.2,
+      0.02
+     ],
+     [
+      "notes/auld-lang-syne-beats.md",
+      1.0,
+      0.0164
+     ],
+     [
+      "notes/auld-lang-syne-boats.md",
+      1.0,
+      0.0163
+     ],
+     [
+      "source/auld_boats.py",
+      0.4,
+      0.0073
+     ],
+     [
+      "notes/auld-lang-syne-pics/boats-group.jpg",
+      0.2,
+      0.0026
+     ]
+    ],
+    "base_pct": 6.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 11,
+     "film notes": 8,
+     "shared:songs.py": 1,
+     "shared:film_plan.py": 7,
+     "shared:blocks_auld_kyiv.py": 2,
+     "shared:blocks_people.py": 1,
+     "shared:auld_kyiv.py": 1,
+     "shared:places_sea.py": 1,
+     "shared:actingset.py": 1,
+     "shared:cover.py": 1,
+     "shared:auld_boats.py": 4,
+     "shared:blocks_poses.py": 1,
+     "shared:blocks_auld_boats.py": 3,
+     "shared:limits.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation-; git status | head; git log --oneline | head -3; git re",
+      "",
+      3640
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "auld|create-claude-md",
+      "",
+      644
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-boats.md notes/auld-lang-syne-scenes.md",
+      "oats",
+      "",
+      3918
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md notes/auld-lang-syne-parts.md",
+      "Make your own scene",
+      "",
+      4153
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-parts.md notes/auld-lang-syne-beats.md",
+      "boat",
+      "",
+      9788
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-scenes.md guides/satire.md",
+      "The look",
+      "",
+      7232
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-beats.md guides/satire.md",
+      "cd /home/user/Animation-; sed -n 20,32p notes/auld-lang-syne-beats.md; sed -n '/",
+      "",
+      8084
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "story/auld_boats-plan.txt",
+      "cd /home/user/Animation-; sed -n 26,136p story/auld_boats-plan.txt # all",
+      "",
+      3149
+     ],
+     [
+      17,
+      "other",
+      "shared:songs.py",
+      "source/songs.py story/song-proof-plan.txt",
+      "cd /home/user/Animation-; python3 source/songs.py auld-lang-syne 52.34 64.34; ca",
+      "",
+      1001
+     ],
+     [
+      19,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 1,215p source/film_plan.py | cut -c1-900 # all",
+      "",
+      20460
+     ],
+     [
+      20,
+      "other",
+      "shared:blocks_auld_kyiv.py",
+      "source/blocks_auld_kyiv.py notes/auld-lang-syne-kyiv.md story/auld_* source/auld",
+      "cd /home/user/Animation-; sed -n 290,420p source/blocks_auld_kyiv.py; cat notes/",
+      "",
+      5035
+     ],
+     [
+      21,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "^    def |^def |^class ",
+      "",
+      3588
+     ],
+     [
+      22,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_poses.py source/places_sea.py source/block",
+      "^def |^class |^[A-Z_]+ *=",
+      "",
+      7619
+     ],
+     [
+      23,
+      "other",
+      "shared:auld_kyiv.py",
+      "story/auld_kyiv-plan.txt source/auld_kyiv.py source/auld_",
+      "cd /home/user/Animation-; cat story/auld_kyiv-plan.txt | cut -c1-300; cat source",
+      "",
+      5299
+     ],
+     [
+      24,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 860,1055p source/film_plan.py | cut -c1-420 # a",
+      "",
+      14157
+     ],
+     [
+      25,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 1056,1320p source/film_plan.py | cut -c1-360 # ",
+      "",
+      20117
+     ],
+     [
+      26,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 1519,1725p source/film_plan.py | cut -c1-360 # ",
+      "",
+      14837
+     ],
+     [
+      27,
+      "other",
+      "shared:places_sea.py",
+      "source/places_sea.py",
+      "cd /home/user/Animation-; sed -n 25,42p source/places_sea.py; sed -n 64,110p sou",
+      "",
+      7184
+     ],
+     [
+      28,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cd /home/user/Animation-; sed -n 386,420p source/film_plan.py | cut -c1-300; sed",
+      "",
+      12776
+     ],
+     [
+      29,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/blocks_people.py source/blocks_poses.py source/songs.",
+      "def sway",
+      "",
+      11195
+     ],
+     [
+      30,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/blocks_auld_boats.py",
+      "cd /home/user/Animation-; sed -n 1,75p source/cover.py | cut -c1-500; sed -n 24,",
+      "",
+      9965
+     ],
+     [
+      31,
+      "other",
+      "shared:auld_boats.py",
+      "story/auld_boats-plan.txt notes/auld-lang-syne-scenes.md /home/user/Animation-/s",
+      "cd /home/user/Animation-; cp story/auld_boats-plan.txt /tmp/old-boats-plan.txt c",
+      "",
+      4497
+     ],
+     [
+      32,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/auld_boats.py",
+      "cd /home/user/Animation-; sed -n 2163,2245p source/film_plan.py | cut -c1-260; (",
+      "",
+      4904
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/bt; cat > /tmp/q.py <<'E' \"\"\"quick looks: q.py OUT.jpg T T T [--hi",
+      "",
+      80
+     ],
+     [
+      35,
+      "other",
+      "shared:auld_boats.py",
+      "/home/user/Animation-/story/auld_boats-places.txt /home/user/Animation-/source/a",
+      "sits",
+      "",
+      2000
+     ],
+     [
+      38,
+      "other",
+      "shared:blocks_auld_kyiv.py",
+      "source/blocks_auld_kyiv.py source/places_sea.py source/film_plan.py source/cover",
+      "def _hand",
+      "",
+      6498
+     ],
+     [
+      39,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "if name|name ==|name in",
+      "",
+      3710
+     ],
+     [
+      42,
+      "other",
+      "shared:blocks_auld_boats.py",
+      "/home/user/Animation-/source/blocks_auld_boats.py /home/user/Animation-/source/a",
+      "cd /home/user/Animation-; python3 - <<'E' s=open('/tmp/mk.py').read() s=s.replac",
+      "",
+      192
+     ],
+     [
+      45,
+      "other",
+      "shared:blocks_auld_boats.py",
+      "/home/user/Animation-/source/blocks_auld_boats.py source/film_plan.py source/fil",
+      "paper\\|rustic\\.\\|look",
+      "",
+      7082
+     ],
+     [
+      46,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "Read\\|picture within\\|allow",
+      "",
+      1008
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; cat > /tmp/dbg.py <<'E' import sys,os sys.path.insert(",
+      "",
+      2844
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'E' s=open('/tmp/dbg.py').read() i=s.index",
+      "",
+      2087
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'E' s=open('/tmp/mk.py').read() s=s.replac",
+      "",
+      314
+     ],
+     [
+      54,
+      "other",
+      "shared:auld_boats.py",
+      "notes/auld-lang-syne-pics/boats-group.jpg source/auld_boats.py source/blocks_aul",
+      "^(UU|AA)",
+      "",
+      466
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "notes/phone/made.tsv",
+      "cd /home/user/Animation-; git checkout notes/phone/made.tsv; bash /tmp/push.sh 2",
+      "",
+      211
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; cat > /tmp/faults.py <<'E' import sys,os,time sys.path",
+      "",
+      152
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; (timeout 118 python3 /tmp/q.py /tmp/bt/e2.jpg 5.333 6.",
+      "",
+      7315
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_auld_boats.py",
+      "source/*.py source/blocks_auld_boats.py source/auld_boats.py story/auld_boats-pl",
+      "'straight'",
+      "",
+      4583
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "sleep 45; tail -c 600 /tmp/render.log; python3 - <<'E' E",
+      "",
+      599
+     ],
+     [
+      66,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md notes/_template.md",
+      "oats\\|inghy\\|gang",
+      "",
+      6514
+     ],
+     [
+      68,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-boats.md",
+      "cd /home/user/Animation-; sed -i 's/alone runs for ever, because two people each",
+      "",
+      363
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "png$",
+      "",
+      263
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "png$",
+      "",
+      2
+     ],
+     [
+      80,
+      "other",
+      "shared:auld_boats.py",
+      "guides/kit-catalogue.md notes/auld-lang-syne-boats.md source/auld_boats.py sourc",
+      "cd /home/user/Animation-; git add guides/kit-catalogue.md notes/auld-lang-syne-b",
+      "",
+      89
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
