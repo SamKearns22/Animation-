@@ -15,3 +15,6 @@ Fix this and make it seamless. Make the positions more natural and the whole thi
 Patriot and his gang should be  active and expressive in line with other films
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-31T17:15:51
+Y continue. Read acting notes for patriot films to understand his character
+
