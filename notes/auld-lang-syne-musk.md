@@ -1,22 +1,17 @@
 # Auld Lang Syne, the part "musk": the drones over SpaceX
 
-## Where it stands (31 Dec, second account): the scene is drawn
-- **Picture:** `notes/auld-lang-syne-pics/musk-group.jpg` (all four from the front) and `musk-drones.jpg` (the opening). **Small clip:** `animations/parts/auld-musk.mp4`, 146 frames, 12 a second, 540 x 960. Make it again: `python3 source/auld_musk.py final source/data/auld_musk-small.mp4 --small --nostamp` (about 3 minutes). No full-size render before Sam's yes.
-- **What happens** (scene seconds; every cut on a beat): 0 to 4.25, from behind the four of them, the drones swarm and spell HAPPY (1.4), NEW (2.1), YEAR (2.8), then turn gold (3.5); to 6.33, all four from the front, singing up at them; to 9.25, Jensen holds the dancer and gazes at her, she glances sideways at him; to 12.17, Musk gazes at Cortana, who laughs at his jokes twice.
+## Where it stands (31 Dec, round two: Sam's notes of 16:03): redrawn
+- **Small clip:** `animations/parts/auld-musk.mp4`, 69 frames, 12 a second, 540 x 960. Make it again: `python3 source/auld_musk.py final source/data/auld_musk-small.mp4 --small --nostamp`. Full size: the same without `--small`, when the main chat says so.
+- **What happens** (scene seconds): 0 to 3.0, facing all four: Jensen holds the dancer and looks at her, she glances sideways at him; Musk looks at Cortana on his palm, who laughs at two of his jokes (0.45 to 1.4, 1.8 to 2.95). 2.75 to 3.3: the camera whips right round. To 5.75: from behind them, the drones finish HAPPY NEW YEAR (whole at 4.2, gold, held).
+- **Cortana** is small, as in Halo No-No (dark bob, jagged fringe, big eyes, light belt, scan lines, blue glow, hands at her cheeks), .66 m tall over a little projector on Musk's left palm: `cortana` at the foot of source/blocks_auld_musk.py. Our own drawing, a plain suit from neck to toe, a grown woman; Sam's ask, 31 Dec.
+- Lost: the close shots of each pair, and the life-size Cortana (her old clothes and head are still in the kit).
 - **Parody, our own drawings:** the tech bosses sing in the New Year with a hologram and a dancer.
 
-## Chosen without asking (the main chat tells Sam)
-- Added: the plain word SPACEX on the rocket and on the wall, in our own letters, not the company's logo, so a stranger knows where we are.
-- Added: the short shot of all four from the front (2 seconds); his three beats are all there.
-- The dancer is one of Huang-derful's six (`lin`), drawn new; no spy props, as he said. She and the men sing; Cortana doesn't, she laughs.
-- The first place, a hall of computers, is spare: its pieces stay in source/places_auld_musk.py.
-
-## For the film
-- Files: `source/auld_musk.py`, `story/auld_musk-plan.txt`, `-people.txt`, `-places.txt`; clothes and Jensen's arm `source/blocks_auld_musk.py`; the grounds and the drones, the foot of `source/places_auld_musk.py`.
-- The drones' words land at `one`, `two`, `three`, gold from `gold` (seconds of THIS scene's clip): if the scene is ever drawn inside one long plan, add 65.17 to each.
-- A fond look with `worry` over .5 is taken for a grave one, and the brows drop on the sung words: keep `loving` under that (Musk looked stern on "my dear", put right).
-- **The clipping check still flags one drawing** ("not sendable"): Jensen's left arm against his own chest at 5.75 s, as he reaches for her hand. Looked at, big: the arm is drawn in front of him, nothing shows wrong. The full-size render will say the same. (It had found a real one, his sleeve sinking into her back from behind: put right, and the check is now clear there.)
-- The plan check says Jensen's hand is 3 to 4 cm short of the dancer's arm: looked at, it touches. It also says Musk sings with his back to us in the first shot: that is meant.
+## Traps
+- The turn: the night sky must be wide (x -1600 to 1600), or black shows at the picture's edge as the camera turns; the second shot's turn starts at -28 for the same reason.
+- A fond look with `worry` over .5 is taken for a grave one: keep `loving` under that.
+- The plan check says the hands are about 4 cm short and that Musk sings with his back to us: looked at, they touch, and the back is meant.
+- The plain word SPACEX is in our own letters, not the company's logo.
 
 ## Plan extras (rules 24, 26, 28, 100)
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
@@ -24,4 +19,5 @@
 | Musk, Jensen, Cortana, the dancer in red | NEW, story/auld_musk-people.txt, blocks_auld_musk | - | flat; front, and backs for the first shot | drawn |
 | the grounds of SpaceX, two ways round | NEW, places_auld_musk.spacex_grounds | booster 47.5 m; 1x | references/auld-musk/04, 05 | drawn |
 | the drones spell HAPPY NEW YEAR | NEW, places_auld_musk.drone_show | - | references/auld-musk/06, 07 | drawn |
+| Cortana, small, on Musk's palm | NEW, blocks_auld_musk.cortana | .66 m; 1x | flat; front and back | drawn |
 | Jensen's arm round the dancer | NEW, blocks_auld_musk.round_her | - | behind her from the front, across her back from behind | drawn |
