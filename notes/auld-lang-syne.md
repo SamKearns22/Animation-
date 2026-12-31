@@ -5,8 +5,8 @@
 - **Rules that bite next:** 86, 3, 38
 - **Done:** 31 Dec: nine side chats opened, one a group, Opus on Extra, as Sam asked; who draws what: notes/auld-lang-syne-parts.md. Song chosen by Sam: music/auld-lang-syne-vocals.mp3.
 - **Main chat since 13:44, 31 Dec:** "Creative commons Auld Lang Syne backing tracks" (session_01GznaARa8ZUURXcUbHdNW2W); the chat that opened the nine handed it over. Sam's scenes: notes/auld-lang-syne-scenes.md.
-- **Next:** the running order set to the song, for Sam's yes; each chat's picture to Sam as it lands; the plan; the first animatic.
-- **Needs Sam:** (asked 31 Dec, 13:45) does the gang drop into the travellers' boat or bring their own; is the Met Police and Palestine protest scene in the film; the Badenoch and Burnham ending, which he is writing. Crossed arms: asked in the other chat; only the village circle still turns on it.
+- **Next:** Sam's yes to the running order (notes/auld-lang-syne-beats.md, sent 31 Dec); each chat's picture to Sam as it lands; the plan; the first animatic. The blessed chat has still not started (too many running): send it one short message when the first side chat finishes.
+- **Needs Sam:** his yes to the running order; the ending with Badenoch and Burnham, which he is writing. (Answered 31 Dec: the gang drop into the travellers' boat; the protest is in, Trafalgar Square on New Year's night.)
 - **Read:** guides/job-packs.md "Plan"
 - **Done, shared:** the song's Scots words are taught to the mouths (source/data/sounds.json, 31 Dec).
 - **Lost / Added:** my first places (a pub, a computer hall, a beach) went when Sam's scenes came: notes/auld-lang-syne-scenes.md.
