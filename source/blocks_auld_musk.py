@@ -235,6 +235,7 @@ def _one_piece(S, G):
         r = np.ones((2 * int(S.lw * 2.2 + 2) + 1,) * 2, np.uint8)
         new = band & whole & ~on
         hem = S.poly(body(G, [(-.24, -.036), (.24, -.036), (.24, -.076), (-.24, -.076)])) & cv2.erode(whole, r)
+        hem |= S.poly(body(G, [(-.07, -.030), (.07, -.030), (.07, -.150), (-.07, -.150)])) & cv2.erode(whole, r)      # and no speck of the old seam left in the middle, where the legs begin
         S.im[(cv2.dilate(new, r) & band & cv2.erode(whole, np.ones((3, 3), np.uint8)) | hem) > 0] = np.array(BLUE, np.uint8)
         for e in S.edge(whole):
             S.stroke(e, 1, clip=band, closed=True)
@@ -344,7 +345,8 @@ def round_her(F):
     F.spot = spot
     import flatsolid
     deep_as, holder = flatsolid.zs, {'huang'}                                                                  # (from the front his whole arm is behind her: worked out from its length alone, his cuff came out through her chest)
-    flatsolid.zs = lambda G, sd: (-.02, -.12, -.12) if sd == 'R' and G.get('view') == 'front' and G['s'].get('face') in holder else deep_as(G, sd)
+    lies = dict(front=(-.02, -.12, -.12), back=(.05, .28, .30))                                                # (from behind it lies ON her back, all of it: his forearm sank into her and his hand was left on its own)
+    flatsolid.zs = lambda G, sd: lies[G['view']] if sd == 'R' and G.get('view') in lies and G['s'].get('face') in holder else deep_as(G, sd)
 
     def extra(t):
         s, st = F.shot(t), F.state(t)

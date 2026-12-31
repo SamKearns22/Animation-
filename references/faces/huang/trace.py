@@ -23,7 +23,7 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=113, jaw_drop=26, rest=dict(l
     lines=[dict(p=q, w=2.0, smile=1) for q in ([(42, 62), (60, 80), (70, 106)], [(-42, 62), (-60, 80), (-70, 106)])]
         + [dict(p=q, w=1.5) for q in ([(90, 4), (99, 3), (107, 6)], [(-90, 4), (-99, 3), (-107, 6)], [(88, 10), (96, 14), (102, 21)], [(-88, 10), (-96, 14), (-102, 21)])]
         + [dict(p=[(-15, 146), (0, 143), (15, 146)], w=1.7), dict(p=[(-56, -88), (-18, -85), (20, -85), (58, -89)], w=1.4, brow=1)],
-    looks=dict(loving=dict(smile=1.25, lids=.80, brow=.60, worry=.55, squint=.20)),      # Auld Lang Syne (Sam, 31 Dec): the fond gaze; a line sung in it moves the mouth on top of it
+    looks=dict(loving=dict(smile=1.25, lids=.80, brow=.75, worry=.44, squint=.20)),      # Auld Lang Syne (Sam, 31 Dec): the fond gaze; a line sung in it moves the mouth on top of it
     mouth=dict(ot=[(-50, 111), (-22, 107), (-7, 105), (0, 107), (7, 105), (22, 107), (50, 111)], it=[(-50, 111), (-18, 114), (0, 115), (18, 114), (50, 111)], ib=[(-50, 111), (-18, 114), (0, 115), (18, 114), (50, 111)], ob=[(-38, 116), (-18, 125), (0, 127), (18, 125), (38, 116)], w=2.6, teeth=9),
     glasses=dict(rim=[(13, -22), (24, -28), (60, -31), (94, -28), (101, -18), (99, 14), (88, 28), (60, 32), (36, 30), (22, 20), (15, 2)], z=62, bow=.0042, bridge=[(-106, -24), (-94, -29), (-60, -32), (-26, -30), (-12, -25), (0, -24), (12, -25), (26, -30), (60, -32), (94, -29), (106, -24)], arm=(105, -23, -6), w=1.7, bar=6, c=(34, 32, 36), glint=0, arm_w=5),
     clothes=suit(shirt=(30, 30, 34), tie=None, jacket_dark=(44, 44, 50), top=222, w=74))

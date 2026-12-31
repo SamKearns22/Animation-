@@ -805,6 +805,7 @@ auld_musk	place	hall	ff2514e3a94c	2026-12-31	notes/phone/auld_musk/place-hall.pn
 auld_musk	place	hall_waist	9717b2553524	2026-12-31	notes/phone/auld_musk/place-hall_waist.png
 auld_kyiv	place	bunker	bb98da502829	2026-12-31	notes/phone/auld_kyiv/place-bunker.png
 auld_kyiv	place	bunker_close	a528162ff097	2026-12-31	notes/phone/auld_kyiv/place-bunker_close.png
+auld_kyiv	place	bunker_close	df3a4552464e	2026-12-31	notes/phone/auld_kyiv/place-bunker_close.png
 auld_moscow	place	square	bae795b3df9d	2026-12-31	notes/phone/auld_moscow/place-square.png
 auld_moscow	place	faces	ba0811cf0822	2026-12-31	notes/phone/auld_moscow/place-faces.png
 auld_musk	place	drones	553eb22c95e9	2026-12-31	notes/phone/auld_musk/place-drones.png
@@ -830,6 +831,12 @@ auld_blessed	place	cell night	8a5775b68f27	2026-12-31	notes/phone/auld_blessed/p
 auld_blessed	place	cell night	8a5775b68f27	2026-12-31	notes/phone/auld_blessed/place-cell-night.png
 auld_binface	place	village	a28e54581b3e	2026-12-31	notes/phone/auld_binface/place-village.png
 auld_binface	place	three	a4ac414b1abf	2026-12-31	notes/phone/auld_binface/place-three.png
+auld_binface	place	above	21448670462b	2026-12-31	notes/phone/auld_binface/place-above.png
+auld_binface	place	village	a95c4c7a86b7	2026-12-31	notes/phone/auld_binface/place-village.png
+auld_binface	place	close	24e635277e2a	2026-12-31	notes/phone/auld_binface/place-close.png
+auld_binface	place	three	0fd246d6b290	2026-12-31	notes/phone/auld_binface/place-three.png
+auld_binface	place	close	9b67b16d2495	2026-12-31	notes/phone/auld_binface/place-close.png
+auld_binface	place	three	beeef8ef122d	2026-12-31	notes/phone/auld_binface/place-three.png
 auld_moscow	place	square	ce847763bbf9	2026-12-31	notes/phone/auld_moscow/place-square.png
 auld_moscow	place	faces	d9515b46356c	2026-12-31	notes/phone/auld_moscow/place-faces.png
 auld_moscow	place	faces	bb4bed46fd34	2026-12-31	notes/phone/auld_moscow/place-faces.png
@@ -841,3 +848,10 @@ auld_boats	place	atsea	1d743549fb07	2026-12-31	notes/phone/auld_boats/place-atse
 auld_boats	place	joy	7c50c1448921	2026-12-31	notes/phone/auld_boats/place-joy.png
 auld_boats	place	near	1d65667657f3	2026-12-31	notes/phone/auld_boats/place-near.png
 auld_boats	place	near	d0a97dbe28bb	2026-12-31	notes/phone/auld_boats/place-near.png
+auld_trump	place	oval wide	0d0c57ef0130	2026-12-31	notes/phone/auld_trump/place-oval-wide.png
+auld_trump	place	oval waist	1910f4b489a8	2026-12-31	notes/phone/auld_trump/place-oval-waist.png
+auld_trump	place	oval party	57d41cbb467a	2026-12-31	notes/phone/auld_trump/place-oval-party.png
+auld_trump	place	oval close	6e4fabe73179	2026-12-31	notes/phone/auld_trump/place-oval-close.png
+auld_trump	place	oval close	6b4f108fdaf6	2026-12-31	notes/phone/auld_trump/place-oval-close.png
+auld_musk	place	pair_musk	2475305cea71	2026-12-31	notes/phone/auld_musk/place-pair_musk.png
+auld_moscow	place	faces	bd6d3bad6b1c	2026-12-31	notes/phone/auld_moscow/place-faces.png
