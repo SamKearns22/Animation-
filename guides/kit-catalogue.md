@@ -100,6 +100,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Two people arm in arm** (31 Dec), standing, facing us, swaying: one arm through the other's elbow, the hand on the forearm | `source/blocks_auld_blessed.py` (`extra`) | `arms: L through` and `arms: R linked`, .52 m apart; the film's `extra(t)` must call it |
 | **Laughing** (31 Dec): shoulders shake in bursts, head goes back, no two in step | `source/blocks_people.py` (`laugh`) | plan words: `A laughs: from TIME by TIME`, with `face: joyful big` |
 | **Champagne glasses that clink** (31 Dec): two people side by side, a flute each, the rims touch on a word | `source/blocks_auld_moscow.py` (`holds: R champagne`) | .81 m apart, `hand R: to -.335 1.41 by "cup"`; `FROM_PLAN.elbows` as in `source/auld_moscow.py` |
+| **Champagne glasses that clink** (31 Dec): two people side by side, a flute each, the rims touch on a word | `source/blocks_auld_moscow.py` (`holds: R champagne`) | .90 m apart, `hand R: to -.29 1.33 by 6.6 \| to -.382 1.42 from 6.88 by "cup"` (nearer, the elbows cross); `FROM_PLAN.elbows` as in `source/auld_moscow.py` |
 | **An arm round somebody** (31 Dec), standing, from the front or from behind: his arm behind her, his hand on her far arm, both swaying | `source/blocks_auld_musk.py` (`round_her`) | `huang hand R: on dancer`, she .15 m nearer to us; the film's `extra(t)` must call it. Written for Jensen's right arm only (`holder`) |
 
 ## Creatures and machines

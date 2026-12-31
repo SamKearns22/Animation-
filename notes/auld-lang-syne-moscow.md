@@ -5,9 +5,9 @@
 **Sam's words:** "Putin and Kim Jong-un clicking champagne glasses over the Red Square from the Kremlin on a balcony"; "showstopper scene of celebrations over red square, troops tanks and mobile missile launchers parading through the square below and fireworks above" (31 Dec).
 
 ## For the film
-- **Two shots, 127 drawings** (`story/auld_moscow-plan.txt`, `source/auld_moscow.py`). 1 (0 to 4.93): over the parade, drawing back to the two backs at the parapet, a glass each. 2 (4.93 to 10.5833): round on their faces, singing; the clink lands on "cup" at 7.53 s (15.37 s of the joined film).
+- **Two shots, 127 drawings** (`story/auld_moscow-plan.txt`, `source/auld_moscow.py`). 1 (0 to 4.93): over the parade, drawing back to the two backs at the parapet, a glass each. 2 (4.93 to 10.5833): round on their faces, singing; the clink lands on "cup" at 7.6 s (15.4 s of the joined film).
 - **What moves in shot 1:** blocks of troops marching to the right, a step to a beat; tanks and missile launchers, wheels turning; more blocks marking time; flags; a crowd waving; fireworks (`source/fireworks.py`); snow.
-- **For the sound, if wanted (none is laid):** the clink at 7.53 s; the fireworks' bangs: `fireworks.bangs(0, 4.93, seed=4, every=.3, x=0, low=62, high=118, across=92, big=30)`.
+- **For the sound, if wanted (none is laid):** the clink at 7.6 s; the fireworks' bangs: `fireworks.bangs(0, 4.93, seed=4, every=.3, x=0, low=62, high=118, across=92, big=30)`.
 - **The singers:** both sing in shot 2; in shot 1 we see only their backs, so the song runs on over it (`voice: over`).
 - **They change sides at the cut** (Putin on the left from behind, on the right from the front): that is where they really are when the camera goes round to the other side. The plan's checker flags it; left so on purpose.
 - **Can do:** `red square parade` works in any view of place `moscow` that looks out over the square; `holds: R champagne` for anybody (a hand held out past the shoulder tips the glass to meet another). `FROM_PLAN.elbows` in `source/auld_moscow.py` keeps the elbow hanging under a raised glass.
