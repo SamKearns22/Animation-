@@ -26,6 +26,12 @@ Sam, 31 Dec: "Usage will soon run out here and I'll need to use my other account
 | protest | the old lady, Met Police, protesters: Trafalgar Square on New Year's night | `claude/auld-protest` |
 | musk | Musk, Cortana, Jensen and his Chinese spy: SpaceX, outdoors, drones | `claude/auld-musk` |
 
+## What was safely saved, 31 Dec, 14:07 (all of it joined to the main line)
+- **With a "Where it stands" on its page:** trump, kyiv, boats, hutt, protest, musk. **No clip exists yet for any scene.**
+- **moscow:** drawings saved at 14:06, no page. Its last word: both likenesses drawn, Putin's jaw and eyes redrawn, the balcony and Red Square next.
+- **binface:** saved at 13:55 only, unless its branch is newer when you read this (fetch it first). That holds Farage's coat, Count Binface, the Middle Eastern man (Yusuf), six villagers and the village at midnight. Later work may be missing: stills for the whole scene, and `source/fireworks.py`, which the protest scene needs too. If it isn't there, binface builds the fireworks FIRST and pushes them, before anything else.
+- `source/places_parts.py` and `references/props.txt` had lines from several scenes and were joined keeping every line; they load without error.
+
 ## 1. Open the scene chats (create_session, Opus, effort xhigh, `source_url` this repository, `source_revision` the main line, `outcome_branch` the scene's branch)
 - First merge into the main line any scene branch that is ahead of it. Then look at each PART page: a scene whose clip is already at `animations/parts/auld-PART.mp4` needs no chat.
 - **On the first account only eight chats could start at once, main chat included in the crowd: the ninth was refused.** If one is refused, leave it (don't make a second); message it when another ends. Don't open "blessed" if Sam says that chat is already running.
