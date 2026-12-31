@@ -3,3 +3,6 @@
 ### 2026-12-31T13:06:14
 Can you find creative common versions of Auld Land Syne we can use as backing track for our new years video?
 
+### 2026-12-31T13:14:18
+What's the most traditional? The one they play in the UK?
+
