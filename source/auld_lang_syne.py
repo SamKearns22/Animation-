@@ -20,7 +20,8 @@ sys.path.insert(0, HERE)
 FPS = 12
 SONG, FROM = 'auld-lang-syne-film', 0.
 TAIL = 0                         # Sam's ending is drawn (ending1, ending2): nothing after the last scene
-MORE = (('glasses clink', 7.70, .5), ('glasses clink', 84.05, .6), ('fireworks', 0., .12), ('fireworks', 36., .10), ('fireworks', 77.4, .12))      # over the song, quietly: (sound in the store, film second, gain)
+MORE = (('glasses clink', 7.70, .5), ('glasses clink', 84.05, .6), ('fireworks', 0., .12), ('fireworks', 36., .10), ('fireworks', 77.4, .12),
+        ('pat on the back', 69.08, .45), ('pat on the back', 69.66, .45), ('pat on the back', 70.24, .45), ('whoosh', 92.4, .35))      # over the song, quietly: (sound in the store, film second, gain)
 NAME = dict(trump='Trump, Epstein and Hegseth', moscow='Putin and Kim', kyiv='Zelensky and his General Staff', boats="The Patriot's gang", binface='Farage and Count Binface', hutt='Prince Andrew', blessed='Russell Brand and Jesus',
             protest='The old lady, Trafalgar Square', musk='Musk, Jensen and Cortana', ending1='Kemi Badenoch and Andy Burnham', ending2='London, the Earth, the beaver')
 
