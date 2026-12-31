@@ -609,7 +609,7 @@ def lane(t, speed, gap, off, lo=-60., hi=60.):
     return [(int(math.floor((off + speed * t) / gap)) - i, lo + x0 + i * gap) for i in range(n)]
 
 
-@piece('red square parade', (90, 130, 6), {'song from': 'n'}, {'song from': 36.1733}, band=True)
+@piece('red square parade', (90, 130, 6), {'song from': 'n'}, {'song from': 36.1733}, band=True, moves=True)
 def parade(p, img, cam, a, t):
     C = City(p, a)
     if C.pc.cam_at[1] > 5:                                        # the lens is turned the other way
@@ -766,7 +766,7 @@ def parapet(p, img, cam, a, t):
     C.quad(P + Q, SNOW)
 
 
-@piece('falling snow', (1, 1, 1), {'near': 'n', 'n': 'n'}, {'near': 0, 'n': 150}, band=True)
+@piece('falling snow', (1, 1, 1), {'near': 'n', 'n': 'n'}, {'near': 0, 'n': 150}, band=True, moves=True)
 def snow(p, img, cam, a, t):
     """Thin dry snow, slowly down and a little to one side. Twelve drawings a second."""
     T = math.floor((t or 0) * 12) / 12
