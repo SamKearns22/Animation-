@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """MAP  blocks_fond: two people who look at each other with love (Sam's Y, 1 Jan, to practising it on a grey head from photos of real people).
 
+  This is the FOREHEAD TO FOREHEAD pose (Sam, 1 Jan: "a nice 'forehead to forehead' loving pose but it isn't quite looking eye to eye"). Two people looking INTO each other's eyes is not built yet: notes/fond-look.md.
   fond(F, a, b, t0, t1=None, both=True, turn=..., bow=..., tip=...) ... `a` stands left of `b` in the picture. From t0 the eyes go, then the heads come right round to each other, then the chests; the heads bow and tip together;
                          the lids come down over smiling eyes. To t1 (None: the end), then back. own={who: dict(smile=1.2)}: more of something for a face that shows little of it (Trump's thin mouth looked flat at .55).
                          both=False: only `a` looks (say swap=True for only `b`).
