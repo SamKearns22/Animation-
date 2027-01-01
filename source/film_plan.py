@@ -999,7 +999,7 @@ class Film:
         """(the key before, the key coming in, how far it has come 0 to 1) of eased keys."""
         a, b, u = None, None, 0.
         for k in K:
-            if t >= k['t1'] - 1e-9:
+            if t >= k['t1'] - 1e-4:                                  # (a cut written 8.4167 is the drawing at 8.41666: its first drawing missed what begins with the shot, one drawing of a head in profile, 1 Jan)
                 a, b, u = k, None, 0.
             elif t > k['t0']:
                 b, u = k, smooth((t - k['t0']) / (k['t1'] - k['t0']))

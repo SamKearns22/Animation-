@@ -1,5 +1,0 @@
-The solid room: auld_moscow 6.25-9.25 s, 13 frames at 12 a second
-  THROUGH: RAN on 13 frames of 13
-  SEEN: RAN on 13 frames of 13
-  OWN: RAN on 13 frames of 13
-  nothing found

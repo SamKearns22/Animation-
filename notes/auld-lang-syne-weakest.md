@@ -6,7 +6,11 @@
 - **Done:** the full-size film joined again (98 s, 1,176 drawings) and looked at scene by scene on sheets, the worst moments drawing by drawing. Nothing in the kit or the film was changed. Picture: notes/auld-lang-syne-pics/weakest-moments.jpg
 - **Sam, word for word, same day:** "Move through them all. Once done, do a before/after video of the affected scenes to prove the improvements". Then: "Once finished, also show me each fixed pose as a test grey man and one with the character art overlaid, in a blank test space. Just so we can see them properly in a test environment. Might be easier to see errors that way."
 - **All six kit pieces and the extras are BUILT** (below, "What was built") and in the six scenes' code. Only small renders were made; the finished film's clips in animations/parts are untouched until Sam says.
-- **Needs Sam:** Y or N to drawing the six mended scenes full size and joining the film again.
+- **Sent to Sam:** animations/auld-before-after.mp4 (38 s, the song under it) and animations/auld-grey-man-test.mp4 (65 s, silent). To make them again: source/before_after.py, source/greyman.py.
+- **Needs Sam:** (1) Y or N to drawing the six mended scenes full size and joining the film again; (2) Y or N to practising fond faces on a grey head first.
+- **NOT solved: the loving faces.** Three blind looks by somebody who was not told the feeling: "smug" and "sly" each time, also for the version now in the film's code (eyes open and meeting, the ghost's brows lifted, his head leaning in). Put side by side, the new ones were named friendlier than the old, "small" difference. What is missing: what a fond closed smile looks like in our flat line, learned from photos of real people looking at somebody they love; a wide closed smile on a turned head is a smirk whatever the eyes do.
+- **Checks of the small clips:** Brand, the village, Trump: clean. The toast: 1 line (snow over the balcony, as before). The boat: the dinghy lines the finished film had too (people stand IN it), 1 new, the hug's crossed arms; its solid-room part ran out of memory and did NOT run on the whole clip. The bunker: 25 lines, all people holding each other (7 before): looked at, nothing passes through anything in the picture.
+- **For the full size run:** the boat's hug start (8.4167 to 8.75) was mended after the small clip was drawn; the code has it. One scene at a time: four at once ran out of memory.
 - **Not heard:** judged by eye only. "Reads as" is one look by the chat, not a stranger's.
 - Branch `claude/children-kit` is not merged: its switch-on waits (notes/children-job.md).
 
@@ -40,7 +44,8 @@ Good, leave alone: Andy and Kemi's scowl melting to a smile, Farage's close-up, 
 | Turning to each other | source/blocks_hold.py: `turns` | Trump and the ghost; the toast; out of the boat's hug |
 | Laugh sized to the shot | `laugh` in source/blocks_people.py (EVERY film drawn from now on: only people seen whole laugh bigger) | the village |
 | Shrug | `_slope_line` in source/blocks_flat.py (the coat goes up at the collar too, past 3 cm), `shrugs` in source/blocks_auld_boats.py, the plan's own `arms: shrug` | The Patriot |
-| Warm faces | `loving` in the two faces' trace.py | Trump, the ghost |
+| Warm faces (NOT solved, see above) | `loving` in the two faces' trace.py | Trump, the ghost |
+| The first drawing after a cut | `now` in source/film_plan.py: a cut written 8.4167 is the drawing at 8.41666, which missed whatever began with the shot | every film |
 | The leap | source/blocks_leap.py: `leaps` | the three men |
 | Raised arms clear of heads | source/blocks_hold.py: `clear_of_heads` | the boat |
 | Words off a head | `LOW` in source/auld_lang_syne.py (a table by line, not found by itself) | the film's first line |

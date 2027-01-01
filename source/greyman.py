@@ -62,7 +62,7 @@ def main():
             G = P.laid(p['who'], p['f'], p['view'])
             X = [p['X'] + G[j + sd][0] / p['m'] for j in ('sh', 'el', 'hand', 'kn', 'an') for sd in 'LR']
             Y = [p['Y'] - G[j + sd][1] / p['m'] for j in ('sh', 'el', 'hand', 'kn', 'an') for sd in 'LR']
-            top = .36 / p['m']
+            top = .50 / p['m']
             box.append((min(X) - .17 / p['m'], min(Y[0], Y[1]) - top, max(X) + .17 / p['m'], max(Y) + .09 / p['m']))
     x0, y0, x1, y1 = (f(b[i] for b in box) for i, f in enumerate((min, min, max, max)))
     z = min((W - 60) / (x1 - x0), (H - 90) / (y1 - y0))

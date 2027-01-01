@@ -58,7 +58,7 @@ AB.lunges(FROM_PLAN, {'patriot': (11.3333, 11.80, .10), 'dina': (11.3333, 11.80,
 AB.no_shadows(FROM_PLAN)          # noqa: F821
 AB.rock(FROM_PLAN, {w: q['t'] + .6 for w, q in JUMP.items()}, .075)      # noqa: F821  she dips under each of them
 extra = AB.round_shoulders(FROM_PLAN)      # noqa: F821  `A hand L: on B`: his arm round B's shoulders
-BH.hug(FROM_PLAN, 'patriot', 'dina', 8.42, 11.2, pats=(10.1, 10.55), late=1.1, bow=26.)      # noqa: F821  chest to chest, every arm whole, both hands on the back they hold
+BH.hug(FROM_PLAN, 'patriot', 'dina', 8.40, 11.2, pats=(10.1, 10.55), late=1.1, bow=26.)      # noqa: F821  chest to chest, every arm whole, both hands on the back they hold
 BH.hug(FROM_PLAN, 'gangshort', 'dinf', 11.3333, 99.)                      # noqa: F821
 BH.hug(FROM_PLAN, 'dini', 'gangtall', 11.3333, 99.)                       # noqa: F821
 BH.turns(FROM_PLAN, dict(patriot=[(-9., 1.), (11.3333, 0.)], dina=[(-9., -1.), (11.3333, 0.)]), lag=0.)      # noqa: F821  out of the hug they come round to us, not all in one drawing
