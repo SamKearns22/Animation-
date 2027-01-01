@@ -111,7 +111,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | **Eye to eye** (1 Jan, waits for Sam's yes): two people look exactly into each other's eyes, heads drawn side on; whatever their heights, and it follows them if they move | `source/blocks_fond.py` (`eye_to_eye`) | says aloud when they stand at different depths, too far or too near; the practice: `story/eye_to_eye-*.txt`, `notes/learn/fond/eyes_scene.py` |
 | **Turning to somebody** (1 Jan): eyes (the plan's `looks`), then head, then shoulders, any share of the way | `source/blocks_hold.py` (`turns`) | examples `source/auld_trump.py`, `source/auld_moscow.py`; + is to the right of the picture |
 | **A raised arm kept clear of a nearer head** (1 Jan): worked out once a shot; that arm stays down, the other still waves | `source/blocks_hold.py` (`clear_of_heads`) | example `source/auld_boats.py`; it says aloud whose arm it kept down |
-| **Doubled over with laughter** (1 Jan): round side on, back level, knees bent, the hand landing on his own knee, the other on his belly | `source/blocks_bend.py` (`doubled`) | example `source/auld_blessed.py`; needs about .5 m clear in front of him |
+| **Doubled over with laughter** (1 Jan): facing us, as in the posted Auld Lang Syne: Sam's choice over a bend seen from the side | `source/blocks_bend.py` (`doubled`) | example `source/auld_blessed.py`; side on only if the shot has the person side on already, never with a beard |
 | **A leap towards us** (1 Jan): crouch, stretch, tuck, land; leading leg or both knees | `source/blocks_leap.py` (`leaps`) | example `source/auld_boats.py` |
 | **The grey test man** (1 Jan, Sam's ask): any move of a film in a blank space, as a plain grey man and as the character | `source/greyman.py`, and `source/before_after.py --grey` for the video | it shows faults clothes and a busy set hide (on its first day: a hug that was a kiss) |
 | **Before and after, side by side** (1 Jan) | `source/before_after.py` | whole picture and close up, the same moments in step, the film's sound |
@@ -183,7 +183,7 @@ Read this whole, once, when planning a film, and match by meaning. Later, for on
 | The shot board and roughs; numbered framings | `source/rough.py`, `source/staging.py` | rule 11 |
 | A photo beside our drawing; a real place beside its photos | `source/compare.py`, `source/benchmark.py` | |
 | **Reference photos of anything but a named person or place** (1 Jan): 167,000 described photos, searched in the project in a second, so no website can refuse | `source/photofind.py` | FIRST choice; sheet and credits made for you |
-| Is every photo of this person really them? Photos from Wikimedia | `source/whophotos.py`, `source/wikifetch.py` | |
+| Is every photo of this person really them? | `source/whophotos.py` | |
 | One note's frame, small then full size at every meeting point | `source/look.py` | |
 | Every frame of a clip looked at, only what changed | `source/seeing.py` | on Sam's yes |
 | Clipping: the nearest thing shows; what goes through what | `source/cover.py`, `source/world.py`, `source/flatsolid.py`, `source/clipstamp.py` | by itself in every render |

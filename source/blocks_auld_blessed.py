@@ -314,33 +314,7 @@ def puff(F, who, times):
     return at
 
 
-def hysterics(F, who, t0, slaps, end):
-    """`who` doubled over with laughter from t0, facing us: he folds at the hips (the trunk really shortens: f['fold']), knees giving, tipped towards the knee he slaps, and heaves up and down with each ha; at each time of `slaps` he goes deepest."""
-    was = F.frame
-
-    def frame(s, w, mk, t, plain_=False):
-        out = was(s, w, mk, t, plain_)
-        if w != who or t < t0:
-            return out
-        f = dict(out[0])
-        on = min(1., (t - t0) / .45)
-        on = on * on * (3 - 2 * on)
-        near = min(abs(t - q) for q in slaps)
-        hit = max(0., 1 - near / .22)
-        ha = .5 - .5 * math.cos(2 * math.pi * (t - t0) * 4)
-        deg = on * (47 + 12 * hit + 5 * ha)
-        tip = on * (5 + 3 * hit)
-        f['R'] = np.array(f['R'])
-        for m, part in (('abdomen', .55), ('chest', 1.), ('neck', .75), ('head', .25)):
-            f['R'][B.B[m]] = B.Rz(tip * part) @ B.Rx(deg * part) @ f['R'][B.B[m]]
-        f['fold'] = .30
-        f['ex'] = dict(f['ex'], jaw=on * (1.5 + .9 * ha), blink=0.)          # his mouth goes wide with every ha, to the very end
-        J = B.joints(who, f)
-        f['root'] = np.asarray(f['root'], float) - [0, on * (.13 + .035 * hit + .015 * ha), 0]      # the hips lower, both feet where they stand
-        for sd in 'LR':
-            B.reach(f, who, 'leg' + sd, J['an' + sd])
-        return (f, *out[1:])
-    F.frame = frame
+from blocks_bend import front as hysterics          # noqa: E402,F401  (a tool for every film now: Sam, 1 Jan, liked this one better than a bend seen from the side)
 
 
 def extra(F, t, a, b):

@@ -25,7 +25,7 @@ brand looks: at jesus
 jesus looks: at brand | us from 2.5 | at brand from 4.7
 brand face: beam | joyful from 2.6 | hysterics from 3.3
 jesus face: beam | calm from 2.35 | pleased from 4.6
-brand turns: 14 | in from 3.5
+brand turns: 14
 jesus turns: -14 | 0 from 2.4 | -10 from 4.7
 brand arms: gunsright | firedright by 0.5 fast | gunsright by .75 | firedright by 1.35 fast | gunsright by 1.6 | hang by 2.6 | R slapup, L belly by 3.8 | R slapdown, L belly by 4.00 fast | R slapup, L belly by 4.30 | R slapdown, L belly by 4.50 fast | R slapup, L belly by 4.88 | R slapdown, L belly by 5.08 fast | R slapup, L belly by 5.47 | R slapdown, L belly by 5.67 fast | R slapup, L belly by 6.05 | R slapdown, L belly by 6.25 fast | R slapup, L belly by 6.63 | R slapdown, L belly by 6.83 fast
 jesus arms: hang | gunsleft by 1.0 | firedleft by 1.2 fast | gunsleft by 1.45 | firedleft by 1.75 fast | gunsleft by 2.0 | L tucked, R wingdown by 2.5 | L tucked, R wingup by 2.83 | L tucked, R wingdown by 3.00 fast | L tucked, R wingup by 3.33 | L tucked, R wingdown by 3.50 fast | L tucked, R wingup by 3.83 | L tucked, R wingdown by 4.00 fast | L tucked, R wingup by 4.33 | L tucked, R wingdown by 4.50 fast | L tucked, R wingup by 4.91 | L tucked, R wingdown by 5.08 fast | L tucked, R wingup by 5.41 | L tucked, R wingdown by 5.58 fast | L tucked, R wingup by 5.91 | L tucked, R wingdown by 6.08 fast | L tucked, R wingup by 6.41 | L tucked, R wingdown by 6.58 fast
