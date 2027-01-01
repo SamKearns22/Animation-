@@ -28,3 +28,7 @@ That's not good.
 I actually think the 'front on' Brand looks better.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2027-01-01T22:05:44
+Don't worry about Wikimedia. If you can't use it, don't
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
