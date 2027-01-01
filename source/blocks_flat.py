@@ -2076,6 +2076,37 @@ def _without(F):
     return _BARE[id(F)]
 
 
+def head_roll(G):
+    """How far the head leans over in the picture, degrees clockwise."""
+    Rh, v = G['J']['R'][B.B['head']], G['view']
+    if G['side']:
+        roll = math.degrees(math.atan2(Rh[0, 1], Rh[1, 1])) * .9
+    else:                                                            # from ear to ear, so that a deep nod is not read as a tilt
+        o = 1 if v == 'front' else -1
+        roll = float(np.clip(-math.degrees(math.atan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3)) * 1.3, -26, 26))
+    return roll + float(G['J']['F'].get('tilt', 0.)) * G['face']
+
+
+def head_pivot(G):
+    """(where the head hangs in the picture, the spine at the collar, the neck)."""
+    s, J = G['s'], G['J']
+    A2 = _on(G, B.COLLAR)
+    neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * J['u'], 7 * J['u']]))
+    return A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]]), A2, neck3
+
+
+def side_eye(G, g, roll=None, look=(0., 0.)):
+    """The middle of the iris of a head drawn from the SIDE (g: +1 faces the right of the picture), metres from the feet's mark as the joints are: worked out from the drawing's own numbers, so an eye line can be aimed at it (blocks_fond.eye_to_eye)."""
+    import blocks_side as SD
+    F = B.face_of(G['s'])
+    if not hasattr(F, '_side'):
+        F._side = SD.Draw(F, 1., 0., {}, 1., 1.)
+    x, y = F._side.iris(look)
+    a = rad(head_roll(G) if roll is None else roll)
+    X, Y = g * (x + 90), y - 130
+    return head_pivot(G)[0] + np.array([X * math.cos(a) - Y * math.sin(a), -(X * math.sin(a) + Y * math.cos(a))]) * G['J']['u']
+
+
 def _head(S, G):
     """The traced head in one of its flat drawings. Returns lay(over): over=False the neck and the head, True only what hangs over the collar."""
     import blocks_face as BF
@@ -2088,12 +2119,7 @@ def _head(S, G):
     loll = 90. if G['side'] and J['F'].get('loll') else 0.           # blocks_falls: a slack head rolled over on its side: the flat face drawing, straight on, laid over. One or the other, nothing turned in between (Statement Three)
     yaw = VIEWS[v] + (p['head'] or 0) - loll * G['face']
     H = B.Ry(-(VIEWS[v] + 0)) @ Rh                                   # the head against a body facing the way it is drawn
-    if G['side']:
-        roll = math.degrees(math.atan2(Rh[0, 1], Rh[1, 1])) * .9
-    else:                                                            # from ear to ear, so that a deep nod is not read as a tilt
-        o = 1 if v == 'front' else -1
-        roll = float(np.clip(-math.degrees(math.atan2(o * Rh[1, 0], abs(Rh[0, 0]) + .3)) * 1.3, -26, 26))
-    roll += float(J['F'].get('tilt', 0.)) * G['face']
+    roll = head_roll(G)
     facing = abs(wrap(yaw)) < 45 or abs(wrap(yaw)) > 135
     tin = G['turned'] or (float(G['face']) if G['side'] and J['F'].get('head_in') and abs(wrap(yaw)) < 45 else 0.) or (float(J['F'].get('head_turn', 0.)) if v == 'front' and facing else 0.)      # `head_turn` 1 | -1: the measured three-quarter head over a body facing us; the head's own turn in: with the body's, or over a body side on (a plan's `turns: in`)
     if tin and J['F'].get('head_part'):                              # his head has its own share of the turn (blocks_hold.turns): all of it, however far his chest has come. It was multiplied by the chest's share, so a head hung back until the chest was round (1 Jan)
@@ -2103,9 +2129,7 @@ def _head(S, G):
         nod *= .5
     if loll:
         nod = 0.
-    A2 = _on(G, B.COLLAR)
-    neck3 = (J['R'][B.B['neck']] @ np.array([0, s.get('neck', 84) * u, 7 * u]))
-    A = A2[0] + np.array([neck3[0], neck3[1] - (0 if G['side'] else TIP * .6) * neck3[2]])
+    A, A2, neck3 = head_pivot(G)
     G['A'] = A
     shake = float(J['F'].get('shake', 0.)) * (1 if abs(wrap(yaw)) < 45 else -1) if facing else 0.      # a head shake: Draw's `shake`, + to the right of the picture
     if HEADS is not None:
@@ -2572,6 +2596,8 @@ def _person(S, G):
             seam = _far_edge(S, G, sd, was) if G.get('turned') and G.get('arm', {}).get(sd, 'hang') == 'hang' else None
             if seam:
                 up_ = seam[0]
+            elif G.get('turned') and G.get('arm', {}).get(sd, 'hang') == 'hang':      # one cloth: lower than the top of the shoulder only the body's own side line is drawn. The sleeve's inner line showed beside it, a second short line that met nothing (1 Jan)
+                up_ = up_ & (S.disc(G['sh' + sd] + [0, -.004 * G['k']], .118 * G['k']) | (G['torso'] == 0))
             S.im[(up_ | out_) == 0] = was[(up_ | out_) == 0]
             if seam and seam[1] is not None:
                 S.stroke(seam[1], 1.)

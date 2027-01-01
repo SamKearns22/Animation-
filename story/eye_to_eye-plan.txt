@@ -1,0 +1,13 @@
+# The practice for the eye to eye look (source/blocks_fond.py, notes/fond-look.md): two people stood side by side at ONE depth, heads apart. Trump and Epstein are only the models (Auld Lang Syne's own film is finished and is not touched).
+pace: 1
+line 1 Trump: Ah. | at 6, takes .3
+
+## shot two: to 7
+view: wall
+people: trump, epstein
+trump: at -0.185 2.95, faces us
+epstein: at 0.185 2.98, faces us
+trump face: calm
+epstein face: calm
+trump looks: at us
+epstein looks: at us

@@ -8,7 +8,7 @@ Only items whose file exists in the project are listed.
    167,000 described photos kept in the project (Sam, 1 Jan: "There is probably a better way"). Listed as CC BY 2.0; credits.txt is made with them.
 1. **Wikimedia refuses us because our tool never says who runs it** (its own page, read 1 Jan: no contact 10 requests a minute, with an email or
    web page 200). Going slower never cured it. Cure: Sam chooses a contact and it is set as PHOTO_CONTACT in the environment's settings
-   (never in a file, never his own email unasked); `source/wikifetch.py` then sends it. NOT yet tried with one: asked 1 Jan. Use
+   (never in a file, never his own email unasked); `source/wikifetch.py` then sends it. CLOSED by Sam, 1 Jan: "Don't worry about Wikimedia. If you can't use it, don't": never ask for a contact again; use `source/photofind.py`. Where Wikimedia is used at all:
    `wikifetch.py sheet "WORDS" OUT_DIR N`: one question for N photos, where it used to be two for each.
 1b. **Openverse** allows 10 searches a day without a free key, and that was used up before we asked. **Unsplash's download catalogue** may only be used to train
    software, not for drawing from (its terms, section 2): do not use it. Read a collection's terms BEFORE downloading: there, downloading is agreeing.

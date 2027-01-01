@@ -211,6 +211,8 @@ class Draw:
         self.ink(self.neck[:24], 1.); self.ink(self.neck[24:49], 1.)      # (up under short hair: it stopped short of it, and left the nape open; Sam's Y, 24 Dec)
         if not bald:                                                  # under the hair the back of the head is not drawn: the neck there is one colour
             sk = np.minimum(sk, 255 - self.mask([(-400, 58), (self.o['corner'][0] - 13, 58), (self.o['corner'][0] - 13, 400), (-400, 400)]))
+        if bald:
+            sk = np.minimum(sk, np.maximum(255 - self.mask([(-400, 112), (self.o['corner'][0] - 26, 112), (self.o['corner'][0] - 26, 400), (-400, 400)]), nk))      # a tipped head: the nape bends with the neck, no step where the skull's own edge ran straight on
         self.paint(sk, c['skin'])
         N[sk > 127] = BF.SKIN
         if bald:                                                      # skull and neck are one skin: only the jaw's own line lies between them
@@ -225,6 +227,7 @@ class Draw:
         z = np.zeros_like(sk); cv2.polylines(z, [np.round(self.dots(jaw) * 16).astype(np.int32)], False, 255, max(1, int(round(self.lw * self.sup))), cv2.LINE_AA, 4)
         N[z > 60] = BF.SKIN                                           # the jaw's own line goes with the face, over a collar
         self.skin = cv2.erode(sk, np.ones((3, 3), np.uint8))
+        self._patches()
         self._beard(sk, N)
         self._marks()
         self._mouth()
@@ -295,6 +298,10 @@ class Draw:
         N[(w > 127) | (self.skin > 127)] = BF.HAIR
         return self._out(N)
 
+    def iris(self, look=(0., 0.)):
+        """The middle of the iris, head units (z, y): the eye line starts here."""
+        return float(self.fz(-4.)) - 24 - abs(look[0]) * 3, float(self.P['eyes']['L']['iris'][1]) + look[1] * 7
+
     def _eye(self):
         P, c, ex = self.P, self.P['col'], self.ex
         e = P['eyes']['L']; up, lo = np.asarray(e['up'], float), np.asarray(e['lo'], float)
@@ -309,9 +316,9 @@ class Draw:
             m = np.minimum(self.mask(np.vstack([U, L[::-1]])), self.skin)
             self.paint(m, rustic.WHITE if rustic.ON[0] else c.get('white', (246, 244, 240)))
             gx, gy = ex.get('look', (0, 0)); r = e['iris'][2] * small; t = np.linspace(0, 2 * np.pi, 30)
-            ahead = -abs(gx) * 3
+            ix, iy = self.iris((gx, gy))
             for k, col in ((1., c['iris']), (.52, (22, 17, 18))):
-                self.paint(np.minimum(self.mask(np.stack([zf - 5 + ahead + .62 * k * r * np.cos(t), ye + gy * 7 + k * r * np.sin(t)], 1)), m), col)
+                self.paint(np.minimum(self.mask(np.stack([ix + .62 * k * r * np.cos(t), iy + k * r * np.sin(t)], 1)), m), col)
             self.ink(L, .6, c.get('line', BF.INK), self.skin)
         self.ink(U, 1.35, BF.INK, self.skin)
         cr = e.get('crease', [])
@@ -381,6 +388,14 @@ class Draw:
         for ln in M.get('corner', [])[:1]:
             d = ln[-1][1] - ln[0][1]
             self.ink([co, co + [-5, d]], .7, c.get('line', BF.INK), self.skin)
+
+    def _patches(self):
+        """Burns, birthmarks, paint: a trace's flat patches with `mark=1` stay on the skin from the side too, those of the cheek we see (1 Jan: a scorched face came clean the moment it turned)."""
+        for sh in self.P.get('shades', []):
+            q = BF.smooth(sh['p'], 60, True) if sh.get('mark') else np.zeros((0, 2))
+            q = q[q[:, 0] * self.g < 0] if len(q) else q                # facing the right of the picture, the cheek we see is the one on the picture's left from the front
+            if len(q) > 5:
+                self.paint(np.minimum(self.mask(self.low(np.stack([self.at(q[:, 0], q[:, 1]), q[:, 1]], 1))), self.skin), sh.get('c', self.P['col']['shade']))
 
     def _marks(self):
         """The lines beside the mouth, and those on the forehead; the rest of the front view's lines would crowd a side view."""

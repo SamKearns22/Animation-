@@ -1,0 +1,12 @@
+# A plain office for the eye to eye practice (the words: source/places.py).
+
+# place: office
+colours: wall 206 216 210 | floor 118 124 134 | wood 206 180 140 | chair 62 88 128
+
+## plan (the office)
+ready: office
+without: the desk; the desk chair; the bin
+
+## view: wall (two people, close, from the hips up)
+camera: at 0 0, facing 0, up 1.55, horizon 860, lens 2680
+people: trump 2.95, epstein 2.98

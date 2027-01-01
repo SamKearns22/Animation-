@@ -1,0 +1,9 @@
+# The practice for the eye to eye look: the models, borrowed from Auld Lang Syne (source/auld_trump.py), which is finished and not touched.
+
+# trump: Donald Trump (references/faces/trump; source/blocks_trump.py)
+head: house trump
+body: 1.90 m, build average, man
+
+# epstein: Jeffrey Epstein's ghost (references/faces/epstein; source/blocks_epstein.py)
+head: house epstein
+body: 1.83 m, build average, man
