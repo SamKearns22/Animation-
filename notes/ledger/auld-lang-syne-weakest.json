@@ -7,81 +7,85 @@
    "chat": "0b9ee4b8",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 4,
    "repeats": [],
    "model": "opus",
-   "cost": 3.92,
+   "cost": 5.28,
    "src": "estimate",
    "sid": "session_01J1JB7YkSZB5UAponhPQhm1",
    "effort": "xhigh",
-   "steps": 126,
-   "hist_k": 346,
+   "steps": 169,
+   "hist_k": 219,
    "kinds": {
-    "tool search": 24.3,
-    "whole-file .py read": 0.9,
+    "tool search": 22.7,
+    "whole-file .py read": 0.7,
     "page.py": 0.2,
-    "renders": 4.8,
-    "pictures": 13.6,
-    "reading notes": 0.4,
-    "reading guides": 0.5,
-    "reading kit code": 0.7,
-    "app tools (chats, files sent)": 0.1,
-    "helper results": 0.3,
-    "Claude's words (thinking and writing)": 36.8,
-    "start-up reading": 15.6,
-    "messages and reminders": 1.8
+    "renders": 5.6,
+    "pictures": 13.3,
+    "reading notes": 0.3,
+    "reading guides": 0.4,
+    "reading kit code": 0.5,
+    "app tools (chats, files sent)": 0.5,
+    "helper results": 0.5,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 35.6,
+    "start-up reading": 17.2,
+    "messages and reminders": 2.0
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 94,
+    "tool search": 127,
     "whole-file .py read": 2,
     "page.py": 1,
     "routine": 0,
-    "renders": 25,
-    "pictures": 76,
-    "other": 18
+    "renders": 39,
+    "pictures": 96,
+    "other": 28
    },
    "split": {
-    "usd": 14.2832,
-    "total": 14.2832,
+    "usd": 18.6576,
+    "total": 18.6576,
     "floor_k": 34,
     "blocks": {
-     "new writes": 33.2,
-     "carried history": 25.8,
-     "Claude's words": 24.0,
-     "start-up floor": 16.9
+     "new writes": 32.0,
+     "Claude's words": 24.4,
+     "carried history": 24.3,
+     "start-up floor": 19.4
     },
     "origins": {
-     "Claude's words": 39.7,
-     "result: tool search": 21.3,
-     "start-up floor": 16.9,
-     "result: pictures": 16.6,
-     "messages and reminders": 1.9,
-     "result: other": 1.5,
-     "result: renders": 1.2,
-     "result: whole-file .py read": 0.7,
-     "result: page.py": 0.3
+     "Claude's words": 40.2,
+     "start-up floor": 19.4,
+     "result: tool search": 19.2,
+     "result: pictures": 15.1,
+     "messages and reminders": 2.3,
+     "result: renders": 1.6,
+     "result: other": 1.6,
+     "result: whole-file .py read": 0.5,
+     "result: page.py": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 16.9,
-     "looking at pictures": 16.6,
-     "writing code": 16.3,
-     "thinking": 15.4,
-     "reading kit code": 8.3,
-     "reading notes": 7.0,
-     "commands": 4.8,
-     "renders": 2.7,
-     "running checks and tools": 2.5,
-     "reading guides": 2.1,
-     "writing notes": 1.8,
-     "reading chat records": 1.5,
-     "the app's notices and reminders": 1.4,
+     "start-up reading (rules, tools, first files)": 19.4,
+     "writing code": 17.4,
+     "looking at pictures": 15.1,
+     "thinking": 14.5,
+     "reading kit code": 7.8,
+     "reading notes": 5.9,
+     "commands": 4.7,
+     "renders": 2.8,
+     "running checks and tools": 2.1,
+     "writing notes": 2.1,
+     "reading guides": 1.6,
+     "the app's notices and reminders": 1.3,
+     "reading chat records": 1.2,
      "messages to Sam": 1.1,
-     "start-up and handover tools": 0.6,
-     "background-job notices": 0.4,
-     "helper and chat prompts": 0.3,
-     "small shell commands (listing, moving, copying)": 0.3,
-     "our hooks (start-up, checks after each step)": 0.2
+     "small shell commands (listing, moving, copying)": 1.0,
+     "background-job notices": 0.7,
+     "start-up and handover tools": 0.5,
+     "helper and chat prompts": 0.5,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "app tools (chats, files sent)": 0.1,
+     "helper results": 0.1
     },
     "leftover": 0.0
    },
@@ -291,7 +295,7 @@
       0.0149
      ]
     ],
-    "base_pct": 6.0
+    "base_pct": 6.1
    },
    "search": {
     "show": 0,
@@ -299,14 +303,14 @@
      "no show": 0
     },
     "other": {
-     "other": 23,
-     "guides": 4,
-     "film notes": 8,
+     "other": 33,
+     "guides": 5,
+     "film notes": 10,
      "shared:auld_lang_syne.py": 3,
      "shared:blocks_auld_boats.py": 3,
-     "shared:blocks_flat.py": 4,
+     "shared:blocks_flat.py": 6,
      "shared:auld_ending1.py": 1,
-     "shared:blocks_face.py": 2,
+     "shared:blocks_face.py": 8,
      "shared:blocks_epstein.py": 1,
      "shared:blocks_poses.py": 1,
      "shared:clipstamp.py": 1,
@@ -319,14 +323,18 @@
      "shared:limits.py": 1,
      "shared:cover.py": 2,
      "shared:actingset.py": 1,
-     "shared:blocks_people.py": 3,
+     "shared:blocks_people.py": 4,
      "shared:blocks_bend.py": 2,
      "shared:subtitles.py": 1,
      "shared:blocks_folk.py": 1,
-     "shared:greyman.py": 3,
-     "shared:handover.py": 1,
-     "shared:auld_trump.py": 1,
-     "shared:before_after.py": 2
+     "shared:greyman.py": 5,
+     "shared:handover.py": 2,
+     "shared:auld_trump.py": 3,
+     "shared:before_after.py": 2,
+     "shared:wikifetch.py": 1,
+     "shared:photofind.py": 3,
+     "shared:preflight.py": 1,
+     "shared:blocks_fond.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -1176,10 +1184,307 @@
       "cd /home/user/Animation-; git branch --show-current; git add -A guides notes sou",
       "",
       519
+     ],
+     [
+      218,
+      "other",
+      "other",
+      "",
+      "fond\\|tender\\|loving\\|affection",
+      "",
+      1346
+     ],
+     [
+      219,
+      "other",
+      "guides",
+      "source/*.py guides/*.md notes/*.md",
+      "commons.wikimedia\\|upload.wikimedia\\|openverse\\|pexels\\|unsplash",
+      "",
+      3149
+     ],
+     [
+      221,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "cd /home/user/Animation-; sed -n 1,110p source/wikifetch.py | cut -c1-190",
+      "",
+      3358
+     ],
+     [
+      222,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/rustic.py",
+      "def head_picture\\|def sheet\\|def render\\|def face_sheet\\|^def ",
+      "",
+      60
+     ],
+     [
+      223,
+      "other",
+      "film notes",
+      "notes/known-fixes.md guides/*.md notes/*.md",
+      "wikimedia\\|429",
+      "",
+      2936
+     ],
+     [
+      227,
+      "other",
+      "film notes",
+      "notes/known-fixes.md",
+      "^[A-Z_]*\\(PEXELS\\|UNSPLASH\\|WIKI\\|FLICKR\\|PIXABAY\\|OPENVERSE\\)[A-Z_]*",
+      "",
+      3032
+     ],
+     [
+      228,
+      "other",
+      "other",
+      "",
+      "cd /tmp/fond; cat > probe.py <<'E' import json,urllib.request,urllib.parse,concu",
+      "",
+      5152
+     ],
+     [
+      229,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/fond/un && cd /tmp/fond/un; U='AnimationReferenceFetcher/1.0 (refe",
+      "",
+      14585
+     ],
+     [
+      230,
+      "other",
+      "other",
+      "",
+      "cd /tmp/fond/un; awk '/^## 2\\. /,/^## 8\\. /' TERMS.md | cut -c1-1400 # all",
+      "",
+      5084
+     ],
+     [
+      232,
+      "other",
+      "other",
+      "",
+      "^HTTP\\|^content-length\\|^x-goog-stored-content-length",
+      "",
+      1320
+     ],
+     [
+      237,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py /home/user/Animation-/source/data/photos/openimages.tsv.xz",
+      "cd /home/user/Animation-; for q in man smil couple wedding bride \"couple smil\" \"",
+      "",
+      1514
+     ],
+     [
+      243,
+      "other",
+      "shared:greyman.py",
+      "source/greyman.py source/blocks_face.py source/*.py",
+      "'loving'\\|FEEL\\b\\|EXPR\\b\\|^MOODS\\|^FEELS",
+      "",
+      7386
+     ],
+     [
+      244,
+      "other",
+      "other",
+      "",
+      ",font_size=20)\n    S.save(",
+      "",
+      22
+     ],
+     [
+      245,
+      "other",
+      "shared:auld_trump.py",
+      "source/auld_trump.py source/*.py",
+      "looks'\\]\\|\\.get('looks')\\|'looks'",
+      "",
+      3718
+     ],
+     [
+      247,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'E' s=open('/tmp/fond/practise.py').read()",
+      "",
+      22
+     ],
+     [
+      250,
+      "other",
+      "other",
+      "",
+      ",font_size=20)\n    S.save(out,quality=90)\ndef sides(y,p,r,e): \n    o=dict(e); o[",
+      "",
+      2
+     ],
+     [
+      251,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py",
+      "cd /home/user/Animation-; python3 source/photofind.py \"wedding|couple|engagement",
+      "",
+      75
+     ],
+     [
+      255,
+      "other",
+      "other",
+      "source/*.py",
+      "head_part",
+      "",
+      1268
+     ],
+     [
+      258,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/*.py",
+      "head_turn",
+      "",
+      3203
+     ],
+     [
+      261,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/*.py source/film_plan.py source/blocks_people.py",
+      "TURNED",
+      "",
+      4890
+     ],
+     [
+      262,
+      "other",
+      "shared:auld_trump.py",
+      "source/auld_trump.py source/greyman.py source/blocks_hold.py story/auld_trump-pl",
+      "cd /home/user/Animation-; sed -n 1,30p source/auld_trump.py | cut -c1-260; echo ",
+      "",
+      8562
+     ],
+     [
+      265,
+      "other",
+      "shared:greyman.py",
+      "source/greyman.py",
+      "cd /home/user/Animation-; export PYTHONPATH=/tmp/fond; r(){ FK=\"$2\" timeout 110 ",
+      "",
+      383
+     ],
+     [
+      266,
+      "other",
+      "other",
+      "",
+      "CANNOT\\|Traceback",
+      "",
+      31
+     ],
+     [
+      269,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py source/blocks_people.py source/block",
+      "_dome",
+      "",
+      5232
+     ],
+     [
+      274,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_face.py",
+      "'bow', 0",
+      "",
+      5099
+     ],
+     [
+      275,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "cd /home/user/Animation-; sed -n 715,775p source/blocks_face.py | cut -c1-420",
+      "",
+      6982
+     ],
+     [
+      276,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_flat.py source/greyman.py",
+      "; assert s.count(a)==1\ns=s.replace(a,",
+      "",
+      376
+     ],
+     [
+      277,
+      "other",
+      "shared:preflight.py",
+      "source/auld_*.py source/test* source/preflight.py",
+      "turns(",
+      "",
+      353
+     ],
+     [
+      279,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "F\\._[a-z]* = \\|hasattr(F, '_\\|getattr(F, '_",
+      "",
+      1033
+     ],
+     [
+      280,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/blocks_fond.py source/greyman.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/blocks_face.py'; s=open(p,en",
+      "",
+      1143
+     ],
+     [
+      281,
+      "other",
+      "shared:handover.py",
+      "guides/pose-kits.md guides/kit-catalogue.md guides/methods.md guides/job-packs.m",
+      "fond or loving\\|lovingly",
+      "",
+      2372
+     ],
+     [
+      289,
+      "other",
+      "shared:blocks_fond.py",
+      "guides/pose-kits.md source/blocks_fond.py source/data/photos/openimages.tsv.xz s",
+      "cd /home/user/Animation-; python3 - <<'E' p='guides/pose-kits.md'; L=open(p,enco",
+      "",
+      1084
+     ],
+     [
+      291,
+      "other",
+      "shared:photofind.py",
+      "notes/auld-lang-syne-weakest.md source/photofind.py notes/known-fixes.md source/",
+      "cd /home/user/Animation-; python3 - <<'E' p='notes/auld-lang-syne-weakest.md'; s",
+      "",
+      330
      ]
     ]
    },
-   "notes_auto": 2
+   "notes_auto": 4
   }
  ],
  "checks": {}
