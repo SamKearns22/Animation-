@@ -13,3 +13,8 @@ Once finished, also show me each fixed pose as a test grey man and one with the 
 ### 2027-01-01T15:40:08
 1. N 2.y
 
+### 2027-01-01T15:44:16
+The film is posted so don't worry about working on it anymore. I had to do it really quickly so I didn't have time to make these fixes. Wanted to make sure they were available in the future.
+
+You often struggle with Wikimedia, saying that it limits you. You need to think about your approach there. There is probably a better way.
+
