@@ -10,3 +10,6 @@ Move through them all. Once done, do a before/after video of the affected scenes
 Once finished, also show me each fixed pose as a test grey man and one with the character art overlaid, in a blank test space. Just so we can see them properly in a test environment. Might be easier to see errors that way.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2027-01-01T15:40:08
+1. N 2.y
+
