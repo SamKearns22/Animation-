@@ -12,7 +12,7 @@
   4. Test on people standing side by side at ONE depth, heads apart (the old test scene has the ghost half behind Trump: no eye line is possible there). Grey man above, characters below, as in the last video; draw the line from eye to eye on one test picture to prove it, never on Sam's.
   5. One blind look asking BOTH things: where is each one looking, and what does he feel.
   6. Send Sam the video, old pose beside new, in one message.
-- **Needs Sam (asked 1 Jan, not answered yet; ask again with the video):** may Wikimedia be given a contact, and which public web page (notes/known-fixes.md, 1).
+- **Wikimedia, closed (Sam, 1 Jan, word for word):** "Don't worry about Wikimedia. If you can't use it, don't". Do not ask about a contact; do not use it.
 - **The film is posted: do not touch it.** Auld Lang Syne's people are only the test models.
 - **Read:** the top of source/blocks_fond.py; guides/satire.md "The look".
 - **For Claude:** notes/learn/fond/: `heads.py` (a grey or traced head at any angle), `pairs.py` (two heads nose to nose, a sheet of versions), `trump_fond.py` (the test scene: `PYTHONPATH=notes/learn/fond python3 source/greyman.py trump_fond trump,epstein 4.4 5.58 OUT [--grey]`; split it in two halves at once, it takes about a minute each). A head's angle is BF.TURNED, shared: see `by_degrees` in blocks_hold.

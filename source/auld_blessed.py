@@ -30,7 +30,7 @@ import blocks_auld_blessed      # noqa: E402
 
 SLAPS = (4.0, 4.5, 5.08, 5.67, 6.25, 6.83)                                  # Brand's knee, as in the plan's `slapdown` times
 import blocks_bend               # noqa: E402
-blocks_bend.doubled(FROM_PLAN, 'brand', 3.42, SLAPS)                        # noqa: F821  (film_plan gave it)  side on, so that the bend is seen (1 Jan)
+blocks_bend.doubled(FROM_PLAN, 'brand', 3.42, SLAPS)                        # noqa: F821  (film_plan gave it)  facing us, as in the posted film: Sam's choice, 1 Jan
 
 PUMPS = (3.0, 3.5, 4.0, 4.5, 5.08, 5.58, 6.08, 6.58)                        # Jesus's elbow, as in the plan's `wingdown` times
 _puff = blocks_auld_blessed.puff(FROM_PLAN, 'jesus', PUMPS)                 # noqa: F821

@@ -6,10 +6,9 @@ Only items whose file exists in the project are listed.
 ## Reference photos and web sites
 0. **Any reference that is not one named person or place: do not ask a website at all.** `python3 source/photofind.py "WORDS" OUT_DIR` searches
    167,000 described photos kept in the project (Sam, 1 Jan: "There is probably a better way"). Listed as CC BY 2.0; credits.txt is made with them.
-1. **Wikimedia refuses us because our tool never says who runs it** (its own page, read 1 Jan: no contact 10 requests a minute, with an email or
-   web page 200). Going slower never cured it. Cure: Sam chooses a contact and it is set as PHOTO_CONTACT in the environment's settings
-   (never in a file, never his own email unasked); `source/wikifetch.py` then sends it. NOT yet tried with one: asked 1 Jan. Use
-   `wikifetch.py sheet "WORDS" OUT_DIR N`: one question for N photos, where it used to be two for each.
+1. **Wikimedia: do not use it, and do not ask Sam about it** (Sam, 1 Jan: "Don't worry about Wikimedia. If you can't use it, don't"). It allows a tool that does
+   not say who runs it only 10 requests a minute, and refused us in film after film. Use photofind above; for a named person or place, news pages
+   and official sites.
 1b. **Openverse** allows 10 searches a day without a free key, and that was used up before we asked. **Unsplash's download catalogue** may only be used to train
    software, not for drawing from (its terms, section 2): do not use it. Read a collection's terms BEFORE downloading: there, downloading is agreeing.
 2. **Wikimedia image links (upload.wikimedia.org) give 429 after about 5 pictures.** Fix: go through wikifetch above, or

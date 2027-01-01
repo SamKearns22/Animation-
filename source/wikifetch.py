@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MAP  wikifetch (Open Wounds chat 39, Sam, 26 Nov: "You have solved the Wikimedia problem before in this project, try
+"""MAP  wikifetch: NOT to be used (Sam, 1 Jan 2027: "Don't worry about Wikimedia. If you can't use it, don't"): source/photofind.py instead. (Open Wounds chat 39, Sam, 26 Nov: "You have solved the Wikimedia problem before in this project, try
 again with that fix implemented"). Wikimedia answers a bare request with an error page and a fast one with 429 (too
 many requests): the fix found in Ad-vanced Notice (notes/archive/ad-vanced-notice-handovers.md) was the API with a
 User-Agent, one request every ~6 s. Kept here so every film gets it instead of finding it again.
