@@ -24,3 +24,7 @@ Well, this a nice 'forehead to forehead' loving pose but it isn't quite looking 
 ### 2027-01-01T22:05:17
 That's not good.
 
+### 2027-01-01T22:05:28
+I actually think the 'front on' Brand looks better.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
