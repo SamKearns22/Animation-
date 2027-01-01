@@ -4,7 +4,9 @@
 
 ## Where it stands
 - **Done:** the full-size film joined again (98 s, 1,176 drawings) and looked at scene by scene on sheets, the worst moments drawing by drawing. Nothing in the kit or the film was changed. Picture: notes/auld-lang-syne-pics/weakest-moments.jpg
-- **Needs Sam:** which kit piece to practise first (asked in this chat; recommended: 1, holding each other).
+- **Sam, word for word, same day:** "Move through them all. Once done, do a before/after video of the affected scenes to prove the improvements". Then: "Once finished, also show me each fixed pose as a test grey man and one with the character art overlaid, in a blank test space. Just so we can see them properly in a test environment. Might be easier to see errors that way."
+- **All six kit pieces and the extras are BUILT** (below, "What was built") and in the six scenes' code. Only small renders were made; the finished film's clips in animations/parts are untouched until Sam says.
+- **Needs Sam:** Y or N to drawing the six mended scenes full size and joining the film again.
 - **Not heard:** judged by eye only. "Reads as" is one look by the chat, not a stranger's.
 - Branch `claude/children-kit` is not merged: its switch-on waits (notes/children-job.md).
 
@@ -14,7 +16,7 @@
 | 1 | 27.5-30.3 the hug | The Patriot is side on, the man faces us: no chests meet. A bare hand sits on the man's shoulder with no arm; another floats at The Patriot's back; two sleeves cross like planks. At 30.42 the hug becomes side by side in ONE drawing | `held` in source/blocks_auld_boats.py pastes a hand alone (`KY._hand`); `faces right` to `faces us` over the shot join |
 | 2 | 30.4-32.6 | The big man's raised fist, patch and all, comes up right behind The Patriot's head: a third arm | gangbig `R raise L raise`, stood at -0.36 behind him at 0; nothing keeps a raised arm clear of a head in front |
 | 3 | 26.2-26.7 the shrug | Hands behind his own sleeves, so the arms are stumps; shoulder seams stick up as points; the head does not sink | `hand R/L: to` with .2/.32 towards us; `shrugs` lifts 6.5 cm; the shrug Sam passed on 4 Dec (source/actingset.py) was not used |
-| 4 | 66.0-67.7 the bunker | Zelensky's sleeves are cut off; from 67.33 loose black pieces of sleeve hang beside him; whole again at 67.75 | `armless` in `_by_degrees`, arms laid back by `extra` (source/blocks_auld_kyiv.py) |
+| 4 | 66.0-67.7 the bunker | Zelensky's sleeves are cut off; from 67.33 loose black pieces of sleeve hang beside him; whole again at 67.75 (the thin black bar by his hip is the radio's aerial on the table, not sleeve: it is still there, rightly) | `armless` in `_by_degrees`, arms laid back by `extra` (source/blocks_auld_kyiv.py) |
 | 5 | 62.6-66.0 Brand laughs | His trunk gets shorter and his head slides down over it; legs straight; the slap lands on his hip. Reads as shrinking | `hysterics`: `f['fold'] = .30`. The front drawing can only get shorter: no front drawing of a bent body |
 | 6 | 68.8-70.3 the pats | From the front the back can't be seen: an arm goes up behind Zelensky's head and vanishes. Nobody sees contact | the brief's view; the jolt (`_jolt`) is too small to tell it |
 | 7 | 15.2-19.0 Trump and the ghost | Heads turn, bodies stay square to us; Trump's eyes are wide, the ghost's slide sideways: sly, not loving | `loving`: lids 1.6, squint .05 (trump/trace.py); `head_turn` turns the head only |
@@ -29,6 +31,22 @@ Good, leave alone: Andy and Kemi's scowl melting to a smile, Farage's close-up, 
 - **Holding was solved once, for the wrong people.** Sam, 5 Dec, Huang-derful: Jensen's hand floated on Barlow's chest. source/touching.py was built for it, on the OLD solid people; no blocks_* file uses it. On this film four scenes each wrote their own: `round_shoulders` and `held` (boats), `round_shoulders` (kyiv), `hold_both` (epstein), `round_her` (musk).
 - **The list of moves not yet learned (guides/pose-kits.md) never spoke up:** it has "wrestling, holding on | no", but not the words hug, embrace, arm round; "doubled over" and "leap" are not on it at all.
 - **The clipping check asks only "does anything pass through anything?"** It passed the cell clean.
+
+## What was built (1 Jan)
+| piece | tool | where used |
+|---|---|---|
+| Holding each other | source/blocks_hold.py: `behind`, `over`, `far_hand`, `hug` | the boat's hug, arms round and the two hugs behind; the bunker's line, its letting go and the pats (now with his near hand, on the near shoulder, where we see it land) |
+| Bent double | source/blocks_bend.py: `doubled` | Brand |
+| Turning to each other | source/blocks_hold.py: `turns` | Trump and the ghost; the toast; out of the boat's hug |
+| Laugh sized to the shot | `laugh` in source/blocks_people.py (EVERY film drawn from now on: only people seen whole laugh bigger) | the village |
+| Shrug | `_slope_line` in source/blocks_flat.py (the coat goes up at the collar too, past 3 cm), `shrugs` in source/blocks_auld_boats.py, the plan's own `arms: shrug` | The Patriot |
+| Warm faces | `loving` in the two faces' trace.py | Trump, the ghost |
+| The leap | source/blocks_leap.py: `leaps` | the three men |
+| Raised arms clear of heads | source/blocks_hold.py: `clear_of_heads` | the boat |
+| Words off a head | `LOW` in source/auld_lang_syne.py (a table by line, not found by itself) | the film's first line |
+- **Side-on hands overshot by 20 cm:** the rule that stretches an arm for a hand on a desk seen from the front (blocks_people.Actor.at, `hangs`) also acts on people seen side on. `hug` steps round it (`elbows`); the rule itself was left alone, as films passed with it.
+- **People holding each other are laid by hand, not by distance** (`_by_hand`): cover.nearest sorts arm by arm and cut the sleeves out again.
+- **Not replaced yet:** `hold_both` (ghost), `round_shoulders` (the boat's sitting crowd), `round_her` (musk): they work, and were not among the ten.
 
 ## The kit pieces proposed (each a practice clip first; flat, house style)
 1. **Holding each other:** touching.py's idea for the flat people, one tool for all: shoulder, sleeve and hand always one piece (a hand can't be drawn alone); both turned in, chests overlapping, a chin over a shoulder; hug, arm round, arm in arm, pat; take hold and let go with the arms whole. Replaces the four above.

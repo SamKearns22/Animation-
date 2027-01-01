@@ -89,6 +89,9 @@ def lines(end):
     return L
 
 
+LOW = {0: -185}              # a line whose words would lie over somebody's head, and how far down (up: -) it goes for its whole length, dots of 1920 (1 Jan: the first line covered Putin's head, seen from behind)
+
+
 def words_on(L, t, size, kept={}):
     """The subtitle at a film second: the line in its place from its first word, each word there from the moment it is sung, over the cuts between scenes. The kit's own subtitle (subtitles.py), drawn whole, then shown
     word by word, so that nothing shifts as it grows."""
@@ -109,6 +112,10 @@ def words_on(L, t, size, kept={}):
                     if here < len(w):                                                   # what is not sung yet: gone, from the middle of the gap before it
                         x = 540 - f.getlength(row) / 2 + (f.getlength(' '.join(w[:here]) + ' ') - f.getlength(' ') / 2 + 4 if here else -40)
                         hide.rectangle((x, y - SUB.ROW / 2, 1080, y + SUB.ROW / 2 + (0 if i + 1 < len(R) else 40)), fill=(0, 0, 0, 0))
+                if LOW.get(n):
+                    low = Image.new('RGBA', lay.size, (0, 0, 0, 0))
+                    low.paste(lay, (0, LOW[n]))
+                    lay = low
                 kept[n, k] = lay if size == (1080, 1920) else lay.resize(size, Image.LANCZOS)
             return kept[n, k]
     return None

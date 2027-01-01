@@ -576,8 +576,11 @@ def _slope_line(G, Sh, turn=0.):
     c, ax, up = _on(G, B.SHY)
     out = ax * (1 if (Sh - c) @ ax > 0 else -1)
     a = body(G, [(math.copysign(_neck_w(G) + .020, out[0]), .4985)])[0]
+    lift = max([0.] + [float((G['J']['F'].get('shrug') or {}).get(sd, 0.)) - .030 for sd in 'LR' if (G['sh' + sd] - c) @ out > 0])      # a shrug: the coat goes up at the collar too, as cloth does (1 Jan: only the sleeve rose, and its top stood up as a spike beside the neck); a breath or a sigh (3 cm and less) as it was
     if (Sh - a) @ out < .02 * k:
         a = Sh - out * .05 * k + up * .045 * k
+    elif lift > 0:
+        a = a + up * (lift * 1.5) * k
     return a, Sh - out * (.030 + .016 * turn) * k + up * .026 * k
 
 

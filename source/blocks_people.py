@@ -414,20 +414,32 @@ def sigh(f, t):
     f['R'][B.B['head']] = B.Rx(-3. * v if v > 0 else -9. * v) @ f['R'][B.B['head']]
 
 
-def laugh(f, t, left, who=0, much=1.):
-    """Laughing, t seconds in, `left` seconds still to go: the shoulders jump three times to a breath, four drawings to a jump, the head goes back and dips with them. who: a number, so that no two shake in step."""
+def laugh(f, t, left, who=0, much=1., dots=999., body=None):
+    """Laughing, t seconds in, `left` seconds still to go: the shoulders jump three times to a breath, four drawings to a jump, the head goes back and dips with them. who: a number, so that no two shake in step.
+    dots: how many dots of a 1080-wide page a metre of him is: the further off he is the bigger he laughs (1 Jan: in a whole village seen at once nobody saw it: 15 dots of shoulder, 5 of body), up to shoulders by the ears, rocking back and dipping forward."""
+    seated = body is None
+    feet = {} if seated else {sd: B.joints(body, f)['an' + sd].copy() for sd in 'LR'}
     on = min(1., t / .25, left / .3) * much
     beat = t * 12 + who * 1.7
     burst = 1. if beat % 17 < 13 else .25
     v = (.5 - .5 * math.cos(2 * math.pi * beat / 4.)) * burst * on
-    f['shrug'] = {sd: .030 * v for sd in 'LR'}
-    f['root'] = np.asarray(f['root'], float) + [0, -.010 * v, 0]
+    far = float(np.clip((700. - dots) / 230., 0., 1.))               # 700 dots a metre and nearer (two thirds of the page tall or more): as it always was; 470 and less, a whole person seen: the full belly laugh
+    f['shrug'] = {sd: (.030 + .030 * far) * v for sd in 'LR'}
+    f['root'] = np.asarray(f['root'], float) + [0, -(.010 + .034 * far) * v, 0]
     f['R'] = np.array(f['R'])
     f['R'][B.B['head']] = B.Rx(-5. * on + 5. * v) @ f['R'][B.B['head']]
+    if far:
+        slow = math.sin(2 * math.pi * (t / 1.1 + who * .37))         # and he rocks: from side to side and back, a little over a second each, no two together
+        for m, a in (('abdomen', .5), ('chest', .8), ('head', .9)):
+            f['R'][B.B[m]] = B.Rz(far * on * 6. * a * slow) @ B.Rx(far * (-9. * on + 14. * v) * a) @ f['R'][B.B[m]]
+        for sd in 'LR':                                              # both feet where they stand, the knees give
+            if seated is False:
+                B.reach(f, body, 'leg' + sd, feet[sd])
 
 
 # ------------------------------------------------------------------------------------------------ into a film's picture
 boxes = {}
+INKED = [False]
 
 
 FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
@@ -517,6 +529,10 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
                 if n_ > 2:
                     win = (np.r_[False, st_[1:, cv2.CC_STAT_AREA] > .02 * st_[1:, cv2.CC_STAT_AREA].max()][c_]).astype(np.uint8)
                 win = (t(a) > 0) & (cv2.morphologyEx(win, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0)
+                if INKED[0]:                                    # a whole arm over somebody (blocks_hold.over): its own line all the way round it, not in dashes where the line has no name
+                    dark = (t(a) > 0) & (t(c).max(-1) < 96)
+                    for _ in range(int(np.ceil(1.5 * ppm / 420.)) + 1):
+                        win = win | dark & (cv2.dilate(win.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
             else:
                 win = cover.apart(name, d, bx, z, t(a) > 0, win)        # two people who do not touch: the nearer whole over the further
             z[win] = t(far)[win]

@@ -41,23 +41,30 @@ BF.load = load
 
 film_plan.film(globals(), 'auld_boats')
 import blocks_auld_boats as AB    # noqa: E402
+import blocks_hold as BH          # noqa: E402
+import blocks_leap as BL          # noqa: E402
 
-JUMP = dict(patriot=(.42, -.10, 2.27, .50), gangbig=(.80, -.58, 1.33, .50), gangfit=(1.05, -.04, 1.33, .50))      # s he springs; how far across, away and up from his mark he stood: on the side of their own rib
+JUMP = dict(patriot=dict(t=.42, dx=-.10, dd=2.27, up=.50, lead='R', turn=.8), gangbig=dict(t=.80, dx=-.58, dd=1.33, up=.50, lead='L', turn=.8),      # when he springs; how far across, away and up from his mark he stood: on the side of their own rib
+            gangfit=dict(t=1.05, dx=-.04, dd=1.33, up=.50, lead='both', turn=-.8))
 AB.sat_sway(FROM_PLAN)            # noqa: F821  whoever is sat sways from the seat up, with everybody else
-AB.jumps(FROM_PLAN, JUMP)         # noqa: F821  across from the rib
+BL.leaps(FROM_PLAN, 'leap', JUMP)         # noqa: F821  across from the rib
 AB.starts(FROM_PLAN, dict(patriot=[(3.0, .06, .4, 0.), (3.45, -.03, .4, .03), (3.95, .10, .5, 0.), (4.70, .12, .7, -.03)],      # noqa: F821  his fight pose: in and out, two blows that stop short; the man ducks; hugged, he is lifted off his feet
                           dina=[(3.99, .04, .6, -.03), (4.73, .06, 1.0, -.09), (9.0, 0., 1.0, .10)], dinf=[(13.4, 0., 1.0, .14), (15.3, 0., 1.0, .14)]))
 AB.shrugs(FROM_PLAN, 'patriot', 7.0, 7.75)      # noqa: F821  "oh, go on then"
 AB.hops(FROM_PLAN, 'joy', dict(gangbig=.13, gangold=.13, gangfit=.13))      # noqa: F821  up and down on the beat
 AB.rocks(FROM_PLAN, [(('patriot', 'dina'), 9.7, 11.33, .045), (('gangshort', 'dinf'), 11.34, 16.95, .06), (('gangtall', 'dini'), 11.34, 16.95, -.06)])      # noqa: F821  rocking in the hug
-AB.lunges(FROM_PLAN, {'patriot': (8.4167, 8.72, -.04), 'dina': (8.4167, 8.72, .17)})      # noqa: F821  he pulls him in
+AB.lunges(FROM_PLAN, {'patriot': (8.4167, 8.72, -.06), 'dina': (8.4167, 8.72, .16)})      # noqa: F821  he pulls him in
 AB.lunges(FROM_PLAN, {'patriot': (11.3333, 11.80, .10), 'dina': (11.3333, 11.80, -.05)})      # noqa: F821  and round to his side
 AB.no_shadows(FROM_PLAN)          # noqa: F821
-AB.rock(FROM_PLAN, {w: q[0] + .6 for w, q in JUMP.items()}, .075)      # noqa: F821  she dips under each of them
+AB.rock(FROM_PLAN, {w: q['t'] + .6 for w, q in JUMP.items()}, .075)      # noqa: F821  she dips under each of them
 extra = AB.round_shoulders(FROM_PLAN)      # noqa: F821  `A hand L: on B`: his arm round B's shoulders
-AB.held(FROM_PLAN, arms=[('dina', 'L', 'patriot', 'hug', 9.70)],      # noqa: F821  his arm comes round The Patriot's back
-        hands=[('patriot', 'dina', .19, -.03, 'hug', 8.70, .2), ('dina', 'patriot', -.09, -.15, 'hug', 9.75, .3), ('dina', 'patriot', -.20, -.03, 'joy', 0, .01),
-               ('gangshort', 'dinf', .19, -.03, 'joy', 0, .01), ('dinf', 'gangshort', -.09, -.15, 'joy', 0, .01), ('gangtall', 'dini', -.18, -.03, 'joy', 0, .01), ('dini', 'gangtall', .09, -.15, 'joy', 0, .01)])
+BH.hug(FROM_PLAN, 'patriot', 'dina', 8.42, 11.2, pats=(10.1, 10.55), late=1.1, bow=26.)      # noqa: F821  chest to chest, every arm whole, both hands on the back they hold
+BH.hug(FROM_PLAN, 'gangshort', 'dinf', 11.3333, 99.)                      # noqa: F821
+BH.hug(FROM_PLAN, 'dini', 'gangtall', 11.3333, 99.)                       # noqa: F821
+BH.turns(FROM_PLAN, dict(patriot=[(-9., 1.), (11.3333, 0.)], dina=[(-9., -1.), (11.3333, 0.)]), lag=0.)      # noqa: F821  out of the hug they come round to us, not all in one drawing
+BH.behind(FROM_PLAN, dict(dina=[('R', ('patriot',), 11.3333, 99.)]), reach=[('patriot', 'L', 11.3333, 99.)])      # noqa: F821  his own arm round The Patriot
+BH.far_hand(FROM_PLAN, [('dina', 'R', 'patriot', 11.6, 99.)])      # noqa: F821
+BH.clear_of_heads(FROM_PLAN, ('gangbig', 'gangfit', 'gangold'), ('face', 'hug', 'joy'))      # noqa: F821  no third arm behind The Patriot's head
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

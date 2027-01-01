@@ -53,11 +53,11 @@ gangold face: furious big
 gangbig looks: down
 gangfit looks: down
 gangold looks: us
-patriot arms: R upheld | R raise from 0.05 over .1 | hang from 0.2 over .18 | R raise L raise from 0.42 over .16 | R upheld L upheld from 1.05 over .15 | R raise L upheld from 1.5 over .15 | R upheld L raise from 1.85 over .15
+patriot arms: R upheld | hang from 0.12 over .18 | R raise L out from 0.42 over .16 | R upheld L out from 0.85 over .15 | R upheld L upheld from 1.25 over .2 | R raise L upheld from 1.5 over .15 | R upheld L raise from 1.85 over .15
 patriot hand R: to 0.02 1.24 .25 from 2.15 by 2.4
 patriot hand L: to 0.15 1.43 .28 from 2.15 by 2.4
-gangbig arms: R upheld | R raise from 0.05 over .12 | R upheld from 0.28 over .12 | R raise from 0.5 over .1 | R raise L raise from 0.76 over .2 | R upheld L upheld from 1.45 over .2 | R raise L upheld from 1.75 over .12 | R upheld L raise from 2.0 over .12 | R raise L upheld from 2.25 over .12
-gangfit arms: L upheld | L raise from 0.15 over .12 | L upheld from 0.4 over .12 | R raise L raise from 1.0 over .15 | L raise R upheld from 1.7 over .12 | L upheld R raise from 1.95 over .12 | L raise R upheld from 2.2 over .12
+gangbig arms: R upheld | R raise from 0.05 over .12 | hang from 0.5 over .2 | L raise R out from 0.8 over .15 | L upheld R out from 1.25 over .15 | R upheld L upheld from 1.5 over .2 | R raise L upheld from 1.75 over .12 | R upheld L raise from 2.0 over .12 | R raise L upheld from 2.25 over .12
+gangfit arms: L upheld | L raise from 0.15 over .12 | L upheld from 0.4 over .12 | hang from 0.75 over .2 | R out L out from 1.05 over .15 | R upheld L raise from 1.6 over .15 | L upheld R raise from 1.95 over .12 | L raise R upheld from 2.2 over .12
 gangold arms: R raise | R upheld from 0.3 over .15 | R raise from 0.6 over .15 | R upheld from 0.9 over .15 | R raise from 1.2 over .15 | R upheld from 1.6 over .15 | R raise from 2.0 over .15
 dina face: calm | startled big from 0.5 over .12
 dinh face: calm | startled big from 0.55 over .12
@@ -80,9 +80,9 @@ people: patriot, dina, gangbig, gangfit, gangold, dinh, dinc, dind
 patriot: at 0.00 7.55, faces right, turned in
 dina: at 0.53 7.60, faces left, turned in
 dina sits: stands
-patriot arms: hang
-patriot hand R: to 0.02 1.28 .25 | to 0.18 1.44 .3 from 4.72 by 4.84 fast | to 0.02 1.28 .25 from 5.0 by 5.25 | to 0.00 1.10 .25 from 5.4 by 5.75 | to 0.04 1.50 .27 from 5.85 by 6.1 | to -0.10 1.12 .25 from 6.7 by 6.95 | to -0.35 1.24 .2 from 7.0 by 7.18 fast | to -0.20 1.08 .2 from 7.62 by 7.85 | to 0.24 1.34 .32 from 7.95 by 8.25
-patriot hand L: to 0.17 1.43 .28 | to 0.29 1.47 .3 from 3.95 by 4.07 fast | to 0.17 1.43 .28 from 4.2 by 4.45 | to 0.24 1.04 .3 from 5.4 by 5.75 | to 0.36 1.26 .32 from 7.0 by 7.18 fast | to 0.28 1.08 .3 from 7.62 by 7.85 | to 0.46 1.38 .32 from 7.95 by 8.25
+patriot arms: hang | shrug from 6.95 by 7.13 | hang from 7.62 by 7.85
+patriot hand R: to 0.02 1.28 .25 | to 0.18 1.44 .3 from 4.72 by 4.84 fast | to 0.02 1.28 .25 from 5.0 by 5.25 | to 0.00 1.10 .25 from 5.4 by 5.75 | to 0.04 1.50 .27 from 5.85 by 6.1 | rest from 6.7 by 6.95 | to 0.24 1.34 .32 from 7.95 by 8.25
+patriot hand L: to 0.17 1.43 .28 | to 0.29 1.47 .3 from 3.95 by 4.07 fast | to 0.17 1.43 .28 from 4.2 by 4.45 | to 0.24 1.04 .3 from 5.4 by 5.75 | rest from 6.7 by 6.95 | to 0.46 1.38 .32 from 7.95 by 8.25
 patriot looks: dina | left from 5.45 over .1 | up right from 6.05 over .1 | dina from 6.55 over .1 | us from 7.0 over .1 | dina from 7.6 over .1
 patriot face: furious big | startled from 5.35 over .12 | concerned from 5.9 over .2 | startled from 6.95 over .12 | joyful big from 7.8 over .2
 patriot shuffles: some from 2.9 by 5.2
@@ -115,17 +115,18 @@ view: closer
 camera travels: hugged on dina from 8.4167 by 9.3 | pair on dina from 10.4 by 12.6
 people: patriot, dina, gangbig, gangfit, gangold, dinh, dinc, dind
 patriot: at 0.04 7.48, faces right
-dina: at 0.36 7.60, faces us
+dina: at 0.20 7.44, faces left
+dina turns: in
 patriot arms: hang
-patriot hand R: to 0.49 1.20 .12 from 8.42 by 8.62 fast | to 0.47 1.33 .16 from 9.95 by 10.08 | to 0.49 1.19 .12 from 10.1 by 10.2 fast | to 0.47 1.33 .16 from 10.35 by 10.48 | to 0.49 1.19 .12 from 10.5 by 10.6 fast | rest from 10.95 by 11.3
-patriot hand L: rest
+patriot hand R: to 0.40 1.25 .16 from 8.42 by 8.62 fast | rest from 11.0 by 11.3
+patriot hand L: to 0.30 1.30 .0 from 8.42 by 8.62 fast | rest from 11.0 by 11.3
 patriot face: joyful big
 patriot looks: right
 patriot leans: 0 | -7 from 8.42 by 8.68 | -7 from 9.2 by 9.3 | 3 from 9.75 by 10.1 | 0 from 11.0 by 11.3
 dina arms: hang
-dina hand L: to -0.36 1.43 .30 from 9.65 by 9.95 fast | rest from 10.9 by 11.25
-dina hand R: rest
-dina looks: us
+dina hand L: rest from 8.4167 by 8.6 | to -0.36 1.43 .16 from 9.55 by 9.85 | rest from 10.95 by 11.25
+dina hand R: rest from 8.4167 by 8.6 | to -0.30 1.40 .0 from 9.55 by 9.85 | rest from 10.95 by 11.25
+dina looks: patriot | us from 8.7 over .1
 dina face: startled big | joyful big from 9.7 over .4
 dina sways: some from 9.7
 gangbig arms: hang | R raise L raise from 9.2 over .2 | R upheld L upheld from 9.75 over .15 | R raise L raise from 10.4 over .15
@@ -206,7 +207,7 @@ gangshort rides: the dinghy
 gangshort arms: hang
 gangshort face: joyful big
 gangshort looks: right
-dinf: at -2.42 7.75, faces us
+dinf: at -2.47 7.64, faces left
 dinf rides: the dinghy
 dinf arms: hang
 dinf face: joyful big
@@ -237,7 +238,7 @@ gangtall rides: the dinghy
 gangtall arms: hang
 gangtall face: joyful big
 gangtall looks: left
-dini: at 2.36 7.75, faces us
+dini: at 2.40 7.56, faces right
 dini rides: the dinghy
 dini arms: hang
 dini face: joyful big
@@ -254,6 +255,10 @@ patriot laughs: from 11.45 by 12.0
 dina laughs: from 11.5 by 12.0
 patriot leans: 0
 patriot hand L: on dina
-dina hand R: rest
+dina hand R: to -0.60 1.36 .04 from 11.4 by 11.75
 gangshort hand R: to 0.49 1.20 .12
+dinf hand L: to -0.4 1.4 .12
+dinf turns: in
+dini hand R: to 0.49 1.2 .12
+gangtall turns: in
 gangtall hand L: to -0.49 1.20 .12

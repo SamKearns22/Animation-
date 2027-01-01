@@ -285,6 +285,10 @@ def shrugs(F, who, a, b, high=.065):
         if w == who and a < t < b:
             u = min(1., (t - a) / .16, (b - t) / .16)
             f['shrug'] = {sd: high * u for sd in 'LR'}
+            f['R'] = np.array(f['R'])
+            f['R'][B.B['head']] = B.Rx(7. * u) @ f['R'][B.B['head']]
+            f['R'][B.B['neck']] = B.Rx(10. * u) @ f['R'][B.B['neck']]      # the head sinks between them and tips to one side (1 Jan: shoulders alone did not read)
+            f['tilt'] = float(f.get('tilt') or 0.) + 7. * u
         return (f, *q)
     F.frame = frame
 

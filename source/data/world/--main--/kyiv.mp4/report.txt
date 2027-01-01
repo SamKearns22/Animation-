@@ -1,0 +1,28 @@
+The solid room: auld_kyiv 0.00-5.50 s, 23 frames at 12 a second
+  THROUGH: RAN on 23 frames of 23
+  SEEN: RAN on 23 frames of 23
+  OWN: RAN on 23 frames of 23
+  0.00-1.50 s  THROUGH  general body into major's forearmL by 18 cm (worst at 1.50 s)  [world-01.jpg]
+  0.00-1.50 s  THROUGH  general body into major's handL by 11 cm (worst at 1.00 s)  [world-02.jpg]
+  0.00-1.75 s  THROUGH  general body into zelensky's body by 20 cm (worst at 0.00 s)  [world-03.jpg]
+  0.00-1.75 s  THROUGH  general body into zelensky's thighL by 12 cm (worst at 1.75 s)  [world-04.jpg]
+  0.00-1.75 s  THROUGH  general body into zelensky's thighR by 12 cm (worst at 0.00 s)  [world-05.jpg]
+  0.00-1.75 s  THROUGH  general head into zelensky's head by 12 cm (worst at 0.00 s)  [world-06.jpg]
+  0.00-1.75 s  THROUGH  general thighL into zelensky's body by 10 cm (worst at 0.75 s)  [world-07.jpg]
+  0.00-1.75 s  THROUGH  general thighR into zelensky's body by 10 cm (worst at 1.75 s)  [world-08.jpg]
+  0.00-1.50 s  THROUGH  major forearmL into zelensky's body by 18 cm (worst at 1.50 s)  [world-09.jpg]
+  0.00-1.50 s  THROUGH  major handL into zelensky's body by 19 cm (worst at 1.50 s)  [world-10.jpg]
+  1.50-1.50 s  THROUGH  brigadier forearmR into colonel's body by 14 cm (worst at 1.50 s)  [world-11.jpg]
+  1.50-1.50 s  THROUGH  colonel forearmR into general's forearmL by 6 cm (worst at 1.50 s)  [world-12.jpg]
+  1.75-1.75 s  THROUGH  colonel handR into general's forearmL by 7 cm (worst at 1.75 s)  [world-13.jpg]
+  2.00-2.50 s  THROUGH  colonel forearmR into zelensky's body by 13 cm (worst at 2.25 s)  [world-14.jpg]
+  2.00-2.50 s  THROUGH  colonel handR into zelensky's body by 11 cm (worst at 2.50 s)  [world-15.jpg]
+  2.00-2.50 s  THROUGH  general forearmL into zelensky's body by 8 cm (worst at 2.00 s)  [world-16.jpg]
+  2.00-2.50 s  THROUGH  general handL into zelensky's body by 8 cm (worst at 2.00 s)  [world-17.jpg]
+  2.75-5.50 s  THROUGH  general body into zelensky's body by 21 cm (worst at 2.75 s)  [world-18.jpg]
+  2.75-2.75 s  THROUGH  general forearmR into zelensky's body by 6 cm (worst at 2.75 s)  [world-19.jpg]
+  2.75-5.50 s  THROUGH  general head into zelensky's head by 12 cm (worst at 2.75 s)  [world-20.jpg]
+  3.00-5.50 s  THROUGH  general armR into zelensky's body by 18 cm (worst at 4.75 s)  [world-21.jpg]
+  3.00-5.50 s  THROUGH  general forearmL into zelensky's armL by 7 cm (worst at 4.00 s)  [world-22.jpg]
+  3.75-3.75 s  THROUGH  general forearmR into zelensky's body by 8 cm (worst at 3.75 s)  [world-23.jpg]
+  4.75-5.50 s  THROUGH  general forearmR into zelensky's body by 7 cm (worst at 5.50 s)  [world-24.jpg]

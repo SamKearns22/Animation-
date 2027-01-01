@@ -30,9 +30,9 @@ import blocks_epstein as _E          # noqa: E402
 extra = _E.hold_both(FROM_PLAN)      # noqa: F821  the ghost's arms round both men: `epstein hand L: on B` goes behind B to the far shoulder
 
 _was, FOND, FOR = FROM_PLAN.frame, 4.6, .45      # noqa: F821
-LOOK = dict(trump=(1., 0.), epstein=(-1., -6.))         # which way each turns (+ is to the right of the picture) and tips. Trump does not tip: tipped, his turned head shows a bigger bump at the jaw
+LOOK = dict(trump=(1., 0.), epstein=(-1., -14.))         # which way each turns (+ is to the right of the picture) and tips. Trump does not tip: tipped, his turned head shows a bigger bump at the jaw
 # Sam, 31 Dec, 16:48: "Their side turn faces look really horrible and out of proportion." The turn had been a head shake pushed to 24, twice its limit, which stretched the near cheek: a turn is `head_turn`, never a big `shake`.
-EYES = dict(trump=(.56, -.08), epstein=(-.58, .22))       # the eyes meet; further than this Trump's narrow eyes lose their blue in the corners
+EYES = dict(trump=(.16, -.14), epstein=(-.16, .14))       # the HEADS have turned, so the eyes look nearly straight ahead: at .56 they slid into the corners, and a stranger called both men sly (1 Jan)
 
 
 def _fond(s, w, mk, t, plain_=False):
@@ -44,7 +44,9 @@ def _fond(s, w, mk, t, plain_=False):
         u = u * u * (3 - 2 * u)
         turn, tip = LOOK[w]
         f = dict(f, tilt=float(f.get('tilt') or 0.) + tip * u)
-        if u < .5:                                              # into the turn: the front head slides a little (never past 9: a head shake's own limit is 12)
+        if f.get('head_part'):                                  # blocks_hold.turns has the head (1 Jan): eyes, then head, then shoulders
+            f['shake'] = 0.
+        elif u < .5:                                            # into the turn: the front head slides a little (never past 9: a head shake's own limit is 12)
             f['shake'] = 18. * turn * u
         else:                                                   # then the kit's measured three-quarter head, easing round to its full turn
             f.update(head_turn=turn, shake=-10. * turn * (1 - u))
@@ -54,6 +56,8 @@ def _fond(s, w, mk, t, plain_=False):
 
 
 FROM_PLAN.frame = _fond              # noqa: F821
+import blocks_hold                   # noqa: E402
+blocks_hold.turns(FROM_PLAN, dict(trump=[(4.6, .8)], epstein=[(4.6, -.8, -.3)]))      # noqa: F821  the body comes round after the head: a look with only the eyes in it reads as sly
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

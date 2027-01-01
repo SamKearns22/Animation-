@@ -1195,7 +1195,7 @@ class Film:
                     P.sigh(f, t - q['t0'])
             for q in K['laughs']:
                 if q['t0'] <= t < q['t1']:
-                    P.laugh(f, t - q['t0'], q['t1'] - t, list(self.cast).index(w), q['by'])
+                    P.laugh(f, t - q['t0'], q['t1'] - t, list(self.cast).index(w), q['by'], dots=self.level(s['view'])[0].ppm(self.seen(s['view'], mk['x'], mk['d'])[1]) * self.camera(s, t)[0], body=w)
         if beside:
             f['rest_on'] = beside
         f['shake'] = self.shake(s, w, mk, t)

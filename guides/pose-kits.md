@@ -13,6 +13,10 @@ lying from above, curled up | no | from above, curled, foetal, coffin, stretcher
 moves seen from the front or behind | no | runs at us, crawls towards, climbs away | kneeling, crouching, climbing and carrying from the front and behind | one chat
 swords, sticks and guns | no | sword, stick, bat, axe, gun, pistol, rifle | a held thing swung or aimed, both hands on it | one or two chats
 pulling a rope | yes | rope, haul, tug, tow | source/blocks_haul.py, passed by Sam 25 Dec | -
+hugging, an arm round somebody, a pat | no | hug, embrace, cuddle, arm round, arms round, arm around, pat, pats, slap on the back, slaps his shoulder | BUILT 1 Jan, waits for Sam's yes: source/blocks_hold.py (hug, behind, over, far_hand); use it, never a hand laid down by itself | -
+doubled over, bent forward | no | doubled over, doubles over, bends forward, bent double, folded over, slaps his knee, hands on his knees | BUILT 1 Jan, waits for Sam's yes: source/blocks_bend.py (he comes round side on; straight at us a bend only looks like shrinking) | -
+a leap or a jump | no | leap, leaps, jump, jumps, springs, hops | BUILT 1 Jan, waits for Sam's yes: source/blocks_leap.py (crouch, stretch, tuck, land; each jumper his own `lead` and `turn`) | -
+turning to look at each other | no | turn to each other, turns to, lovingly, gaze, gazes | BUILT 1 Jan, waits for Sam's yes: source/blocks_hold.py (turns: eyes, then head, then shoulders) | -
 wrestling, holding on | no | wrestle, grapple, drag, headlock, restrain | two bodies gripping each other through a move | two chats
 leaning or climbing out of a vehicle | no | lean out, leans out, leaning out, climbs out, out of the window, hangs out, gets out of the car | the body through the frame, hands on the sill, the car moving under him | two or three chats
 in a moving car | no | passenger seat, back seat, swerve | everyone leaning with the turn, seen through glass | one chat
