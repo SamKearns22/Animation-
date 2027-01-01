@@ -6,3 +6,7 @@ Analyse Auld Lang Syne for the weakest poses, frames, expressions and motions. E
 ### 2027-01-01T13:20:41
 Move through them all. Once done, do a before/after video of the affected scenes to prove the improvements
 
+### 2027-01-01T13:29:19
+Once finished, also show me each fixed pose as a test grey man and one with the character art overlaid, in a blank test space. Just so we can see them properly in a test environment. Might be easier to see errors that way.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
