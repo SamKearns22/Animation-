@@ -4,9 +4,14 @@ Each item: the trouble, the fix, where it is. Add a line here when a fix is foun
 Only items whose file exists in the project are listed.
 
 ## Reference photos and web sites
-1. **Wikimedia refuses bare or fast requests** (429 "too many requests"; seen in at least 10 films, rediscovered in
-   Open Wounds chat 39). Fix: use Wikimedia's own interface (the API) with a plain identity and one request every ~6 s.
-   Where: `source/wikifetch.py` (`search "WORDS"`, then `get "File:NAME" OUT [WIDTH]`; only the widths it lists work).
+0. **Any reference that is not one named person or place: do not ask a website at all.** `python3 source/photofind.py "WORDS" OUT_DIR` searches
+   167,000 described photos kept in the project (Sam, 1 Jan: "There is probably a better way"). Listed as CC BY 2.0; credits.txt is made with them.
+1. **Wikimedia refuses us because our tool never says who runs it** (its own page, read 1 Jan: no contact 10 requests a minute, with an email or
+   web page 200). Going slower never cured it. Cure: Sam chooses a contact and it is set as PHOTO_CONTACT in the environment's settings
+   (never in a file, never his own email unasked); `source/wikifetch.py` then sends it. NOT yet tried with one: asked 1 Jan. Use
+   `wikifetch.py sheet "WORDS" OUT_DIR N`: one question for N photos, where it used to be two for each.
+1b. **Openverse** allows 10 searches a day without a free key, and that was used up before we asked. **Unsplash's download catalogue** may only be used to train
+   software, not for drawing from (its terms, section 2): do not use it. Read a collection's terms BEFORE downloading: there, downloading is agreeing.
 2. **Wikimedia image links (upload.wikimedia.org) give 429 after about 5 pictures.** Fix: go through wikifetch above, or
    read the Commons page with the web page reader (firecrawl_scrape). Where: `source/wikifetch.py`; Blessed notes.
 3. **Photo sites that refuse automated fetches.** Refused (11 Nov): AP, People, NYT, Independent, NPR, SCMP, Unsplash

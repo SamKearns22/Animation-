@@ -627,11 +627,18 @@ class Draw:
         q = [(z, y) for y, z in self.P.get('profile', []) if -5 < y < self.P['mouth_y'] - 12]
         return max(q)[1] if q else .62 * self.P['mouth_y']
 
+    def _at_this_turn(self):
+        """What a face remembers of its turned self is for ONE angle: at another it is measured again. Kept, a face turning by degrees stayed at the first angle it was drawn at while its hair went on round (1 Jan)."""
+        if getattr(self.F, '_angle', TURNED) != TURNED:
+            self.F.__dict__.pop('_turned', None); self.F.__dict__.pop('_dome', None)
+        self.F._angle = TURNED
+
     def _measured(self):
         """Where everything on the front drawing goes when the head is turned in, from this person's own measures: how far out it is (the front drawing) and how far forward (their face points and side
         drawing), all at one angle (Sam, 25 Dec: "It must be a measurement issue": set by eye, the eyes had gone 20 degrees round and the nose and chin 15). A flat slide all the same: along each row
         nothing changes places or goes behind, what would is pressed up to the far edge. (rows, u: share of the half width, x: + the way he faces, head units), kept with the face."""
         F = self.F
+        self._at_this_turn()
         if not hasattr(F, '_turned'):
             from scipy.ndimage import gaussian_filter
             c, s_ = np.cos(np.radians(TURNED)), np.sin(np.radians(TURNED)); ys = np.arange(F.y0, F.y1 + 1, 4.); u = np.linspace(-1, 1, 161); hw = np.maximum(F.hw(ys), 24.)[:, None]; h = float(hw.max())
@@ -730,6 +737,7 @@ class Draw:
     def _crown(self, on):
         """The top of the head as round as this person's own front drawing has it, over what is drawn so far (on): row by row, as wide beside the width at the brow as it is there."""
         F = self.F; C, I = F.C[F.solo], F.I[F.solo]; top = -40.
+        self._at_this_turn()
         if not hasattr(F, '_dome'):
             C = C[np.isin(I, (SKIN, HAIR)) & (C[:, 1] > self._front_crown()) & (C[:, 1] < top + 6)]; ys = np.arange(np.floor(C[:, 1].min()), top + 6, 3.)
             k = np.clip(((C[:, 1] - ys[0]) / 3).astype(int), 0, len(ys) - 1); lo, hi = np.zeros(len(ys)), np.zeros(len(ys)); np.minimum.at(lo, k, C[:, 0]); np.maximum.at(hi, k, C[:, 0])
@@ -743,7 +751,7 @@ class Draw:
         ys, lo, hi, fwd = F._dome; r = RES; fwd = fwd * self.turned * r; row = int((top - self.box[1]) * r); x = np.flatnonzero(on[min(row, len(on) - 1)]); q = np.zeros(on.shape, np.uint8)
         if not len(x):
             return q > 0
-        a, b = x[0], x[-1] + 1; m = (a + b) / 2; t = np.stack([(np.r_[ys, ys[::-1]] - self.box[1]) * r], 1)
+        a, b = x[0], x[-1] + 1; m = (a + b) / 2; t = np.stack([(np.r_[ys, ys[::-1]] + .9 * self.slide - self.box[1]) * r], 1)      # (it goes down in a nod with the rest of the skull, as in _behind: left up there, its top was cut off flat by the edge of the head's own picture, 1 Jan)
         e = np.r_[m + fwd + (a - m) * lo, (m + fwd + (b - m) * hi)[::-1]]; cv2.fillPoly(q, [np.round(np.c_[e, t] * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
         return q > 0
 

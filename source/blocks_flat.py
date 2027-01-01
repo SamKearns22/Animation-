@@ -2096,7 +2096,9 @@ def _head(S, G):
     roll += float(J['F'].get('tilt', 0.)) * G['face']
     facing = abs(wrap(yaw)) < 45 or abs(wrap(yaw)) > 135
     tin = G['turned'] or (float(G['face']) if G['side'] and J['F'].get('head_in') and abs(wrap(yaw)) < 45 else 0.) or (float(J['F'].get('head_turn', 0.)) if v == 'front' and facing else 0.)      # `head_turn` 1 | -1: the measured three-quarter head over a body facing us; the head's own turn in: with the body's, or over a body side on (a plan's `turns: in`)
-    nod = float(np.clip(math.degrees(math.asin(float(np.clip(-H[1, 2], -1, 1)))), -14, 14)) if facing else 0.
+    if tin and J['F'].get('head_part'):                              # his head has its own share of the turn (blocks_hold.turns): all of it, however far his chest has come. It was multiplied by the chest's share, so a head hung back until the chest was round (1 Jan)
+        tin = math.copysign(1., tin)
+    nod = float(np.clip(math.degrees(math.asin(float(np.clip(-H[1, 2], -1, 1)))) + float(J['F'].get('bow', 0.)), -14, 14)) if facing else 0.          # `bow`: the face bowed to somebody held dear (blocks_fond); nobody else has it
     if v == 'back' or abs(wrap(yaw)) > 135:
         nod *= .5
     if loll:
@@ -2137,7 +2139,7 @@ def _head(S, G):
         key = (rustic.ON[0], s['face'], (bool(s.get('masked')), bare), v, p['head'], roll, nod, shake, tin, lean, round(scale, 4), tuple(np.round(np.asarray(neck3) / u / 6).astype(int)), tuple(sorted(ex.items())))
     keep, R_, hang = HEADS, turn(turnR), turn(Rb)
     if key is None and not F.P.get('worn'):                          # a head that has not moved at all since it was last drawn is the same picture (someone standing still, a held drawing, a card drawn on black and on white)
-        keep, key = SAME, (rustic.ON[0], id(F), R_.tobytes(), hang.tobytes(), nod, shake, tin, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
+        keep, key = SAME, (rustic.ON[0], BF.TURNED, id(F), R_.tobytes(), hang.tobytes(), nod, shake, tin, scale, S.lw, tuple(float(q) % 1 for q in px), Q.tobytes(), tuple(sorted((n, np.asarray(q, float).tobytes()) for n, q in ex.items())))
     if key is not None and key in keep:
         d, im = keep[key]
     else:
