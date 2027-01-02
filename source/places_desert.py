@@ -4,6 +4,7 @@ A flat plain, the sun not yet up, scrub and stones; stillness; one flash far off
   START['desert'] .......... when the shot begins on the film's clock; the shot's own seconds count from there
   HIT ...................... when the bomb lands, the shot's own seconds (1.5); plan(hit) moves it, and all that follows moves with it
   light(t) ................. how lit the plain is, 0 to 1, in steps; front(t): how far off the edge of the light is (metres); dust(t): the same for the dust
+  climb(t) ................. how big the cloud is; RINGS: its white rings; BRANDS: the burning wreckage (when, where it lands, the top of its arc); GUST: the blast's front on the ground; halo, rush, grit: the light on the sky, that front, what flies past
   paint(img, t) ............ the whole picture at the shot's own second t; VIEW: the camera (blast.View)
   the places-file word: `moab desert` (one line: everything)
 Photos: Sam's own (2 Jan, "Explosion over desert", a 1950s test: notes/this-again.md, References as checklists); references/this-again/sources.tsv (theprint-011: the real cloud's shape, a cap on a neck over a wide skirt; its camera sees heat, so black is hot).
@@ -87,6 +88,9 @@ def sky(a, t):
     for y, x0, x1, h in ((215, 380, 1180, 16), (480, -120, 560, 15), (760, 610, 1200, 11), (965, -80, 400, 9), (1105, 300, 1180, 7)):      # long thin cloud
         u = np.linspace(0, 1, 25)
         up = np.convolve(r.uniform(.3, 1., 25), np.ones(3) / 3, 'same') * np.sin(np.pi * u) ** .6 * h
+        gone = wave(t) - np.hypot((x0 + x1) / 2 - VIEW.cx, y - HORIZON)          # the blast wave shoves it up and breaks it
+        shove = ease(gone / 260.)
+        y, up, x0, x1 = y - 46 * shove, up * (1 + .9 * shove * np.sin(u * 40 + y) ** 2), x0 + np.sign((x0 + x1) / 2 - VIEW.cx) * 60 * shove, x1 + np.sign((x0 + x1) / 2 - VIEW.cx) * 60 * shove
         i = [j for j, s in enumerate(SKY) if s[0] <= y][-1]
         c0, c1, c2 = SKY[min(i + 1, 6)][1:]
         B.poly(a, np.r_[np.stack([x0 + u * (x1 - x0), y - up], 1), np.stack([x0 + u * (x1 - x0), y + up * .4], 1)[::-1]], mix(mix(c0, mix(c1, c2, w), k), (250, 242, 220), blink), 0)
@@ -189,7 +193,8 @@ def ground(a, t):
         mass, twig, tall = bush(k)
         X, Yy, px = VIEW.at((x, 0, z))
         # the wind of the blast goes over it as the dust comes near
-        lean = .5 * ease((120. * z / 20. - wall) / (90. * z / 20.)) * (1 + .25 * np.sin(t * 23 + k)) * np.sign(x + .01)
+        w_ = hit_by(z, t)
+        lean = w_ * 1.15 * (1 + .16 * np.sin(t * 27 + k)) * np.sign(x + .01)
         put = lambda p, g=1.: np.stack([X + (p[:, 0] * g + lean * np.maximum(p[:, 1], 0) ** 1.4) * s * px, Yy - p[:, 1] * g * (1 - .3 * abs(lean)) * s * px], 1)      # noqa: E731
         mound = lambda g, dy=0.: [(u, X + (mx * g + lean * my ** 1.4) * s * px, Yy - (my * g - dy) * (1 - .3 * abs(lean)) * s * px, rx * g * s * px, ry * g * s * px) for u, mx, my, rx, ry in mass]      # noqa: E731
         if on:
@@ -231,15 +236,15 @@ def shadow(t):
 def climb(t):
     """(how high the cap's middle is, half its width, half its height, half the neck's width), metres."""
     q = max(0., t - HIT[0])
-    return 70 + 1010 * (1 - np.exp(-q / 2.9)) , 95 + 330 * (1 - np.exp(-q / 1.7)), 90 + 205 * (1 - np.exp(-q / 1.9)), 50 + 62 * (1 - np.exp(-q / 1.5))
+    return 70 + 1260 * (1 - np.exp(-q / 2.9)), 105 + 560 * (1 - np.exp(-q / 2.3)), 95 + 330 * (1 - np.exp(-q / 2.3)), 55 + 105 * (1 - np.exp(-q / 1.8))
 
 
 @functools.lru_cache(None)
 def lumps():
     r = np.random.default_rng(64)
-    n = 130
+    n = 190
     th, d = r.uniform(0, 2 * np.pi, n), np.sqrt(r.uniform(.03, 1, n))
-    return dict(n=n, x=np.cos(th) * d, y=np.sin(th) * d, d=d, lobe=np.arange(n) % 9, s=r.uniform(.2, .34, n), sh=r.integers(0, len(B.LUMP), n), rot=r.uniform(0, 6.3, n), off=r.uniform(-1, 1, n), spin=r.uniform(-.2, .2, n))
+    return dict(n=n, x=np.cos(th) * d, y=np.sin(th) * d, d=d, lobe=np.arange(n) % 9, s=r.uniform(.17, .31, n), sh=r.integers(0, len(B.LUMP), n), rot=r.uniform(0, 6.3, n), off=r.uniform(-1, 1, n), spin=r.uniform(-.2, .2, n))
 
 
 LOBES = ((-.5, .1, .56, .92), (.48, .2, .6, 1.02), (0., -.2, .62, .62))        # the cap: a round lobe on the left, a taller one on the right, a saddle between: middle across and up, half its width and height (shares of the cap's)
@@ -256,9 +261,9 @@ def fire(a, t):
     cx, cy = VIEW.cx + X0 * UP, HORIZON
     step = round(q * 6) / 6
     way = lambda *c: tuple(int(round(np.interp(step, [0, .7, 1.8, 3.6, 6.], [k[m] for k in c]))) for m in range(3))      # noqa: E731
-    deep = way(WHITE, (250, 226, 170), (238, 180, 106), (196, 148, 122), (150, 128, 130))
-    fold = way(WHITE, (252, 238, 204), (248, 212, 146), (226, 188, 152), (192, 168, 158))
-    pale = way(WHITE, WHITE, (252, 238, 204), (246, 228, 196), (232, 214, 190))
+    deep = way(WHITE, (255, 214, 124), (236, 128, 56), (178, 72, 50), (112, 58, 62))      # its folds go molten, its crowns stay white
+    fold = way(WHITE, (255, 234, 176), (250, 184, 88), (230, 122, 60), (172, 88, 70))
+    pale = way(WHITE, WHITE, (255, 240, 196), (252, 216, 142), (240, 180, 116))
     turn = .1 * q
 
     def part(take, grow, dx=0., dy=0., size=1.):
@@ -273,6 +278,8 @@ def fire(a, t):
             sz = R * .6 * L['s'][i] * size * (1.12 - .3 * L['d'][i])
             out.append((B._turn(B.LUMP[L['sh'][i]], L['rot'][i] + q * L['spin'][i]), cx + (mx + (x * grow + dx) * w) * R * UP, cy - (H + (my + (y * grow + dy) * h) * V) * UP, sz * UP, sz * .95 * UP))
         return out
+    for k in RINGS:
+        ring(a, q, k, H, V, R, cx, cy, far=True)
     # the streaks: torn strips from the cap's underside, drawing in towards the neck, longer in the middle
     def streaks(n, seed, c, wide, long):
         r = np.random.default_rng([9, seed])
@@ -292,7 +299,7 @@ def fire(a, t):
         w = N * (.62 + .8 * (1 - v) ** 2.2 + .3 * v ** 2)
         neck.append((i, v, w))
     col = lambda take, c, g: cloud(a, [(B._turn(B.LUMP[L['sh'][i]], L['rot'][i] + q * .4), cx + L['off'][i] * w * .5 * UP, cy - ((v + .25 * q / 25) * (H - V * .3)) * UP, w * .62 * g * UP, w * .7 * g * UP) for i, v, w in neck if i % take == 0], c)      # noqa: E731
-    reach = 90 + 330 * (1 - np.exp(-q / 1.2))
+    reach = 90 + 470 * (1 - np.exp(-q / 1.5))
 
     def foot(n, c, wide, tall, seed):
         r = np.random.default_rng([10, seed])
@@ -319,6 +326,178 @@ def fire(a, t):
     for take, c, g, dx, dy, z in (((0, 1, 2), fold, 1., 0, 0, 1.), ((3, 4), pale, .92, -.02, .03, .98), ((5,), deep, .8, 0, -.1, .8), ((6, 7), fold, .84, .05, -.02, .95), ((8, 9), pale, .8, 0, .08, .95), ((10, 2), WHITE, .78, -.06, .2, 1.05), ((4, 7), WHITE, .6, .08, .26, .9), ((1,), pale, .55, .05, -.12, .8)):
         for k in take:                                                          # each a small cloud of its own, with its own line
             cloud(a, part((k,), g, dx, dy, z), c)
+    for k in RINGS:
+        ring(a, q, k, H, V, R, cx, cy, far=False)
+
+
+RINGS = ((1.1, -.52, 1.22, .2), (2.2, -1.25, .74, .15))                       # the white rings a great blast draws round itself: when, how high on the cap, how wide (of the cap), how open
+
+
+def ring(a, q, k, H, V, R, cx, cy, far):
+    """One half of a flat ring of cloud: it opens outwards and thins away."""
+    late = q - k[0]
+    if late <= 0:
+        return
+    grow, thin = 1 - np.exp(-late / .55), float(np.clip(1.1 - late / 2.5, 0, 1))
+    rx = R * k[2] * (.55 + .45 * grow + .03 * late) * UP
+    ry, y = rx * k[3], cy - (H + V * k[1]) * UP
+    th = np.linspace(np.pi, 2 * np.pi, 46) if far else np.linspace(0, np.pi, 46)
+    edge = np.sin(np.linspace(0, np.pi, 46)) ** .35
+    fat = rx * .085 * thin ** .7 * (1 + .3 * np.sin(th * 9 + k[0]) + .2 * np.sin(th * 17 + 2)) * (.45 + .55 * edge) * (.75 if far else 1.1)
+    mid = np.stack([cx + rx * np.cos(th), y + ry * np.sin(th)], 1)
+    if fat.max() > rx * .03:                                                  # it goes before it is a wire
+        B.poly(a, np.r_[mid - np.stack([0 * fat, fat], 1), (mid + np.stack([0 * fat, fat * .8], 1))[::-1]], (232, 214, 196) if far else (254, 248, 232), B.LINE)
+
+
+SHOCK = .12                      # when the blast wave leaves, seconds after the hit
+GUST = (.95, 1.75)               # its front on the ground: when it sets off, and how long it takes to reach our feet
+
+
+def wave(t):
+    """How far up the sky the blast wave has gone, in dots from the fire."""
+    return 0. if t - HIT[0] < SHOCK else 150 + 1120 * (t - HIT[0] - SHOCK) ** .9
+
+
+def halo(a, t):
+    """The fire's light on the air behind it: three flat hard-edged steps, and the blast wave's thin pale ring running out through the sky."""
+    import cv2
+    q = t - HIT[0]
+    if q < .24:
+        return
+    H, R, V, N = climb(t)
+    cx, cy = VIEW.cx + X0 * UP, HORIZON - (H + .1 * V) * UP
+    low = a[:int(HORIZON)]
+    k = .26 * light(t) ** .7
+    th = np.linspace(0, 2 * np.pi, 90, endpoint=False)
+    def lay(rad, squash, y, tint, much, hole=None):
+        m = np.zeros(low.shape[:2], np.uint8)
+        for g, v in ((rad, 255), (hole, 0)):
+            if g:
+                j = g * (1 + .008 * np.sin(5 * th + .7) + .006 * np.sin(11 * th))
+                cv2.fillPoly(m, [B._i(np.stack([cx + j * np.cos(th), y + j * squash * np.sin(th)], 1))], v, cv2.LINE_8, B.SH)
+        on = m > 0
+        low[on] = (low[on] * (1 - much) + np.array(tint) * much).astype(np.uint8)
+    warmth = mix((255, 236, 190), (246, 132, 70), min(1., q / 3.5))
+    for g in (2.15, 1.72, 1.36):
+        lay(R * UP * g, .86, cy, warmth, k)
+    far = wave(t)
+    if far < 2100:
+        fade = float(np.clip(1.25 - far / 1700, .12, 1))
+        lay(far, 1., HORIZON, (255, 250, 234), .6 * fade, far - 26 - far * .02)
+        lay(far - 60 - far * .02, 1., HORIZON, (255, 250, 234), .22 * fade, far - 76 - far * .02)
+
+
+def gust(z):
+    """When the blast's front on the ground passes z metres from us."""
+    return HIT[0] + GUST[0] + GUST[1] * (min(1., EYE * LENS / z / 660.)) ** (1 / 1.5)
+
+
+def hit_by(z, t):
+    """How hard the wind has hold of what stands at z, 0 to 1 and over: a blow as the front passes, then a hard shaking wind that drops."""
+    late = t - gust(z)
+    return 0. if late <= 0 else min(1., late / .1) * (.95 * np.exp(-late / .5) + .5 * np.exp(-late / 3.5))
+
+
+def rush(a, t):
+    """The front itself: a low torn lip of sand thrown up along the ground, racing at us and under us."""
+    f = (t - HIT[0] - GUST[0]) / GUST[1]
+    if not 0 < f < 1.25:
+        return
+    y = HORIZON + 660. * f ** 1.5
+    r = np.random.default_rng(23)
+    tall = 10 + 120 * f ** 1.4
+    for c, up, big in (((214, 190, 154), 1., 1.), ((238, 220, 184), .55, .75)):
+        out = []
+        for i in range(40):
+            x = (i + r.uniform(0, 1)) / 40 * 1240 - 80
+            s = tall * big * r.uniform(.3, .62)
+            out.append((B._turn(B.LUMP[int(r.integers(len(B.LUMP)))], r.uniform(0, 6.3) + t * 3 * r.uniform(-1, 1)), x, y - tall * up * r.uniform(0, .6) + 16 * np.sin(i * .8) * f, s * 1.3, s))
+        B.heap(a, out, mix(c, mix(c, (150, 104, 88), .5), warm(t)), B.LINE)
+
+
+def grit(a, t):
+    """What the wind carries past us: small stones, broken twigs and sand, out of the distance and by."""
+    r = np.random.default_rng(29)
+    cx = VIEW.cx + X0 * UP
+    for i in range(110):
+        born, side, up, fast, size, k, kind_ = HIT[0] + r.uniform(1.7, 5.6), r.uniform(-1, 1), r.uniform(-.32, 1.), r.uniform(.5, .85), r.uniform(4, 13), int(r.integers(len(B.CHUNK))), r.random()
+        v = (t - born) / fast
+        if not 0 < v < 1:
+            continue
+        v = v ** 2.3
+        x, y = cx + side * 760 * v + side * 60, HORIZON + 40 + up * 640 * v - 130 * np.sin(np.pi * v) * r.random()
+        e, g = size * (.35 + 1.9 * v), t * 11 * (1 if i % 2 else -1) + i
+        if kind_ < .35:
+            m = np.array([(-2.6, -.16), (.4, -.2), (2.4, -.9), (2.5, -.6), (.6, .18), (-2.6, .14)]) * e
+            B.poly(a, B._turn(m, g) + (x, y), (74, 60, 54), 1)
+        else:
+            B.poly(a, B._turn(B.CHUNK[k] * e, g) + (x, y), ((104, 86, 78), (150, 124, 100), (196, 168, 130))[i % 3], 1)
+
+
+#          leaves, flies, lands at x, z;  the top of its arc on the page (x, y), metres across
+BRANDS = [(.30, 2.7, 6.5, 25., (985, 430), 1.5), (.18, 2.0, -66., 210., (270, 640), 3.6), (.5, 2.6, -12.2, 46., (120, 470), 1.7), (.14, 1.6, -460., 1100., (210, 930), 10.), (.24, 1.7, 420., 1150., (800, 900), 10.),
+          (.4, 2.2, 95., 330., (900, 700), 4.4), (.62, 1.9, -210., 620., (330, 860), 6.)]
+
+
+def brands(a, t, near):
+    """Burning wreckage flung out of the fire in high arcs, each trailing torn black smoke, landing on the plain with its own burst and burning there. near: the ones that come down this side of the far plain."""
+    q = t - HIT[0]
+    for i, (go, fly, x1, z1, top, size) in enumerate(BRANDS):
+        if (z1 < 700) != near:
+            continue
+        v = (q - go) / fly
+        if v <= 0 or v > 1.5:
+            continue
+        xe, ye, ke = VIEW.at((x1, size * .3, z1))
+        p0, p1 = np.array([VIEW.cx + X0 * UP, HORIZON - 120.]), np.array([xe, ye])
+        c = 2 * np.array(top, float) - (p0 + p1) / 2                          # an arc through its top
+        big = float(np.clip(size * ke * .55, 7, 60))
+
+        def at(v):
+            e = np.asarray(v, float)[..., None] ** .85
+            return (1 - e) ** 2 * p0 + 2 * e * (1 - e) * c + e ** 2 * p1
+
+        def wide(v):
+            return 7 + (big - 7) * np.asarray(v, float) ** 2.2
+        n, r = 120, np.random.default_rng([37, i])                             # the smoke: puffs left behind along the arc, swelling, then gone
+        puffs = []
+        for m in range(n):
+            born = (m + .5) / n
+            age = (v - born) * fly
+            if age <= 0 or age > 1.15:
+                continue
+            x, y = at(born)
+            e = float(wide(born)) * (.95 + 1.1 * age ** .6) * float(np.clip((1.15 - age) / .7, 0, 1)) ** .6 * r.uniform(.8, 1.25)
+            puffs.append((B._turn(B.LUMP[(m * 7 + i) % len(B.LUMP)], m + age * .5), x + r.uniform(-.3, .3) * e, y - 26 * age, max(e, 0.), max(e, 0.), age))
+        for lo, hi, col in ((.28, 9., (78, 66, 74)), (.1, .3, (128, 78, 66)), (0., .13, (236, 128, 56))):
+            B.heap(a, [f[:5] for f in puffs if lo <= f[5] < hi], col, B.LINE)
+        if v < 1:
+            x, y = at(v)
+            e, g = float(wide(v)), q * (5 + i % 3) * (-1) ** i
+            d = at(v) - at(v - .02)
+            g0 = np.arctan2(-d[0], d[1])                                       # its flames stream out behind it
+            for m, (long, fat, col) in enumerate(((5.2, 1.5, (222, 92, 46)), (3.7, 1.15, (246, 158, 66)), (2.3, .75, (255, 226, 150)))):
+                f = B.TONGUE[(i * 3 + m + int(t * 12)) % len(B.TONGUE)] * (fat * e, long * e) + (0, .8 * e)
+                c0, s0 = np.cos(g0), np.sin(g0)
+                B.poly(a, f @ np.array([[c0, s0], [-s0, c0]]) + (x, y), col, B.LINE if m == 0 else 0)
+            B.poly(a, B._turn(B.CHUNK[i % len(B.CHUNK)] * e * 1.1, g) + (x, y), (64, 46, 48), 1)
+
+
+@functools.lru_cache(None)
+def landings(hit):
+    """Where each piece comes down: a burst, sand, flames that stay."""
+    out = []
+    for i, (go, fly, x1, z1, top, size) in enumerate(BRANDS):
+        t, p = hit + go + fly, (x1, size * .3, z1)
+        out += [B.Burst(70 + i, (x1, size * .8, z1), t, size * 2.6, slow=1.1), B.Debris(70 + i, p, t, 12, size * .3, size * 5, quick=1.4), B.Dust(70 + i, p, t + .03, size * 6, size * 1.1, life=3.),
+                B.Fire(70 + i, (x1, 0., z1), size * 2.2, t + .15, size * 1.9), B.Smoke(70 + i, (x1, size, z1), size * 1.2, t + .2, rise=size * 2.2, wind=size * (1.1 if x1 > 0 else -1.1), life=2.6, every=.12, big=size * .7)]
+    return out
+
+
+@functools.lru_cache(None)
+def site_goes(hit):
+    """The installation's own stores going up as the fire reaches them."""
+    return [B.Burst(90 + i, (X0 + x / UP, 34., FAR), hit + w, 62., slow=.9, n=18) for i, (x, w) in enumerate(((-120, .34), (150, .46), (-215, .58), (225, .66)))]
 
 
 PARTS = [   # the installation, in dots round where the bomb lands (x, then up), bigger than life so a phone shows it: [name, its middle, outline, 0 dark or 1 a shade lighter]
@@ -421,7 +600,7 @@ def wall(a, t):
     cx = VIEW.cx + X0 * UP
     for row, (c, up, big) in enumerate((((196, 176, 152), 1., 1.), ((170, 146, 126), .66, .9), ((212, 192, 164), .34, .75))):
         n = 46
-        tall = np.interp(z, [48, 200, FAR], [5., 11., 46.]) * up * px
+        tall = np.interp(z, [48, 200, FAR], [8., 19., 62.]) * up * px
         out = []
         for i in range(n):
             u = (i + r.uniform(0, 1)) / n * 2 - 1
@@ -435,7 +614,9 @@ def wall(a, t):
             g = float(np.clip((wide - abs(x - cx)) / 160., 0, 1))
             s = tall * .3 * r.uniform(.75, 1.2) * g + 7 * (g > 0)
             out.append((B.LUMP[i % len(B.LUMP)], x, Y - s * .55, max(s, 12.5 * g) * 1.1, s * .55))
-        B.heap(a, out, mix(mix(c, (96, 82, 88), .55), c, k), B.LINE)
+        c = mix(mix(mix(c, (96, 82, 88), .5), c, k), (176, 104, 80), .3 * w)
+        B.heap(a, out, mix(c, mix((252, 236, 200), (250, 168, 90), w), .8), B.LINE)      # the fire behind it lights its top edge, hard
+        B.heap(a, [(u, x, y + 5 + 3 * (2 - row), rx, ry) for u, x, y, rx, ry in out], c, 0.)
 
 
 def plan(hit=1.5):
@@ -446,14 +627,25 @@ def paint(img, t, view=None):
     from PIL import Image
     a = np.zeros((1920, 1080, 3), np.uint8)
     sky(a, t)
-    if t - HIT[0] < 0 or t - HIT[0] >= .24:
+    q = t - HIT[0]
+    halo(a, t)
+    if q < 0 or q >= .24:
         installation(a, t)                                                   # the fire swallows it
+    brands(a, t, False)
     fire(a, t)
+    for th in site_goes(HIT[0]):
+        for _, go in th.items(VIEW, t):
+            go(a)
     flash(a, t)
-    if 0 <= t - HIT[0] < .24:
+    if 0 <= q < .24:
         installation(a, t)                                                   # for the flash itself it is a black cut-out
     ground(a, t)
     wall(a, t)
+    for _, go in sorted([it for th in landings(HIT[0]) for it in th.items(VIEW, t)], key=lambda v: -v[0]):
+        go(a)
+    rush(a, t)
+    brands(a, t, True)
+    grit(a, t)
     im = Image.fromarray(a)
     img.paste(im if img.size == im.size else im.resize(img.size, Image.LANCZOS))
     return img

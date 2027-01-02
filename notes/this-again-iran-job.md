@@ -9,13 +9,22 @@ Done. Both are drawn from Sam's own photos ("References as checklists" in notes/
 - **Shot 3's times** (source/places_desert.py): the bomb lands at 1.5 (`places_desert.plan(1.5)`); the light is at our feet 1 s later; the dust sets off .7 s after the hit and is still short of us at 7.5.
 - **The bushes** (a stranger saw nests, 2 Jan): lit, each has a bright top edge only, a dark side down to the sand, twigs that start in the sand, and its shadow falling towards us.
 - **Sounds to lay, if wanted:** each bomb's landing, tyres at 2.5; the desert is silent until the flash.
-- **Cost of a drawing:** about 0.3 s for Tehran, 0.2 s for the desert, before the paper.
+- **Cost of a drawing:** about 0.3 s for Tehran, 0.5 s for the desert, before the paper.
 - **Traffic for any film:** source/traffic.py (its first lines say how).
 - **Pictures and clips:** notes/this-again-pics/tehran.jpg, desert.jpg (full size); tehran-small.mp4, desert-small.mp4 (7.5 s each, small, silent).
 
 ## Sam's notes on the animatic (2 Jan), both done
 - **"Shot 3: please add a shadowy installation in the distance that is consumed by the explosion."** `installation()` in source/places_desert.py: a big dome and a small one, halls, a stack with a red lamp, a watchtower, a radar mast, a fence, a few lit windows, all near-black on the first light, about 500 dots wide. Black against the flash, then the fire runs out through it from the middle and it is gone by .95 s after the hit. Our own design, bigger than life. I found no usable ground photo of a real site (only views from space), so it is drawn from what such sites are described as having, not from one photo.
 - **"The buildings in Tehran have a lot of rudimentary cuboids on top of them: they should become something more tangible."** `class Roof` in source/places_tehran.py, from eight photos of real Tehran roofs: louvred coolers on legs with a curved duct, standing and lying water tanks, stair huts with a door and a tin roof, dishes, flue pipes, T-shaped cowls, fan units, washing lines, aerials, railings. Any film can use it.
+
+## Round 2, Sam in this chat (2 Jan, 11:25): "Can you make the desert explosion scene more of a showstopper scene?"
+Done inside the locked camera, length and hit time (1.5). All times below are after the hit, so they move with it:
+- the cloud is about half as big again and nearly fills the width; its crowns and foot stay white (his brief), its folds go gold, orange, dark red
+- .12 s: a pale shock ring crosses the sky and shoves the thin clouds; from .24 s three flat steps of firelight stand behind the cloud
+- .3 to .7 s: the site's own stores burst as it goes; 1.1 and 2.2 s: two white rings open round the cap and the neck
+- .1 to 3.1 s: seven burning pieces fly out on arcs with black smoke; the nearest lands on the right at 3.0 s (a good place for a thud) and burns on
+- .95 to 2.7 s: the blast's front races over the sand and passes under us (a good place for a boom); bushes are flattened as it passes; grit and twigs fly by until the end
+- the dust wall is higher, its top edge lit by the fire
 
 ## Choices made
 - The towers fall away from the avenue, so nothing comes down on the cars. No people anywhere, and nobody seen in the cars.
