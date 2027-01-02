@@ -4,6 +4,7 @@
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Newest work: branch `claude/trump-desk-arm`** (the new final, the arm, the new line, splice.py): the push to the main line was refused here. Merge it into the main line first
 - **FINISHED AGAIN, 2 Jan, at Sam's ask** ("New line for Trump at the end. Once implemented (the version with the place names) render new final."): `animations/this-again-vertical.mp4` (1080x1920, 58.7 s, loudness -14.5): his new last line "Let's just stick with the plan and blow stuff up." (he typed "to", the recording says "with"), Trump's forearm at full length on the desk in shots 1 and 8, place names as they were. The six war shots are dot for dot the last final's (`source/splice.py`)
+- **Smaller copy, at Sam's ask (2 Jan, "Can I have a version beneath 20mb"):** `animations/this-again-vertical-under-20mb.mp4`, 18.6 MB, the same film at the same size, packed tighter (two passes, 2380k)
 - **Caption credit (song licence):** 'Nightfall' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 - "Democrats take Congress tomorrow" is true only if posted on 2 January, Washington time. No Hook Text (Sam's choice)
 - **Not checked by tool:** solid-room check ran out of memory both times; clipping check cannot read the Dubai or air base people
