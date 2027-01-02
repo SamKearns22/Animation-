@@ -6,7 +6,7 @@ A flat plain, the sun not yet up, scrub and stones; stillness; one flash far off
   light(t) ................. how lit the plain is, 0 to 1, in steps; front(t): how far off the edge of the light is (metres); dust(t): the same for the dust
   paint(img, t) ............ the whole picture at the shot's own second t; VIEW: the camera (blast.View)
   the places-file word: `moab desert` (one line: everything)
-Photos: references/this-again/sources.tsv (theprint-011: the real cloud's shape, a cap on a neck over a wide skirt; its camera sees heat, so black is hot).
+Photos: Sam's own (2 Jan, "Explosion over desert", a 1950s test: notes/this-again.md, References as checklists); references/this-again/sources.tsv (theprint-011: the real cloud's shape, a cap on a neck over a wide skirt; its camera sees heat, so black is hot).
 """
 import functools
 import os
@@ -78,6 +78,11 @@ def sky(a, t):
     blink = (.62, .5, .36, .2)[min(3, int((t - HIT[0]) * 12 + .01))] if 0 <= t - HIT[0] < .33 else 0.      # the flash itself: the whole sky a step paler for four drawings
     for y, c0, c1, c2 in SKY:
         a[y:] = mix(mix(c0, mix(c1, c2, w), k), (250, 242, 220), blink)
+    for x0, x1, h, sd in ((-60, 420, 34, 1), (700, 1160, 30, 2), (250, 820, 14, 3)):                                                                  # low far hills either side, barely there
+        r = np.random.default_rng([6, sd])
+        u = np.linspace(0, 1, 30)
+        up = (np.sin(np.pi * u) ** .7) * h * (.8 + .2 * np.convolve(r.uniform(-1, 1, 30), np.ones(4) / 2, 'same'))
+        B.poly(a, np.r_[np.stack([x0 + u * (x1 - x0), HORIZON - up], 1), [(x1, HORIZON + 5), (x0, HORIZON + 5)]], mix(mix((176, 134, 122), mix((212, 202, 192), (190, 148, 130), w), k), (250, 242, 220), blink), 0)
     r = np.random.default_rng(5)
     for y, x0, x1, h in ((215, 380, 1180, 16), (480, -120, 560, 15), (760, 610, 1200, 11), (965, -80, 400, 9), (1105, 300, 1180, 7)):      # long thin cloud
         u = np.linspace(0, 1, 25)
@@ -102,15 +107,15 @@ def plain():
     scrub = []
     for z, x, s in ((8.4, -2.05, 1.05), (10.5, 1.75, .8), (13.8, -.75, .62), (17., 3.9, 1.2), (19.5, -4.6, 1.1)):
         scrub.append([z, x, s])
-    for i in range(150):
-        z = 15 * (34 ** r.uniform(0, 1) ** .8)
-        x = r.uniform(-.5, .5) * (2 + z * .8)
+    for i in range(300):
+        z = 12 * (42 ** r.uniform(0, 1) ** .8)
+        x = r.uniform(-.5, .5) * (1.5 + z * .8)
         if all(abs(x - q[1]) > .5 * (s0 := q[2]) + .5 or abs(z - q[0]) > 1.6 for q in scrub):
-            scrub.append([z, x, r.uniform(.45, 1.15)])
+            scrub.append([z, x, r.uniform(.3, 1.1) ** 1.3])
     stones = []
-    for i in range(130):
-        z = 6 * (22 ** r.uniform(0, 1))
-        stones.append((z, r.uniform(-.48, .48) * (1 + z * .8), r.uniform(.05, .15) * (1 + z * .012), int(r.integers(len(B.CHUNK)))))
+    for i in range(300):
+        z = 5 * (22 ** r.uniform(0, 1))
+        stones.append((z, r.uniform(-.48, .48) * (1 + z * .8), r.uniform(.035, .12) ** 1.15 * 1.3 * (1 + z * .012), int(r.integers(len(B.CHUNK)))))
     return patch, sorted([(z, x, s, int(1e6 * r.random())) for z, x, s in scrub], reverse=True), sorted(stones, reverse=True)
 
 
@@ -174,7 +179,7 @@ def ground(a, t):
             v = v / np.hypot(*v) * s * min(9., 900. / max(up, 60.))
             p = np.array([(x - s, 0, z), (x + s, 0, z), (x + s * .7 + v[0], 0, max(z + v[1], 2.)), (x - s * .7 + v[0], 0, max(z + v[1], 2.))])
             B.poly(a, VIEW.xy(p), shadow(t), 0)
-        c = tone((120, 104, 102), t) if on else (78, 66, 74)
+        c = mix(tone((120, 104, 102), t), (104, 86, 80), .42) if on else (78, 66, 74)
         B.poly(a, B.CHUNK[k] * (s * px, s * .62 * px) + (X, Yy - s * .3 * px), c, 1 if px * s > 4 else 0)
     for z, x, s, k in scrub:
         if z > wall:
@@ -221,68 +226,88 @@ def climb(t):
 @functools.lru_cache(None)
 def lumps():
     r = np.random.default_rng(64)
-    n = 46
-    return dict(n=n, ph=(np.arange(n) + r.uniform(-.3, .3, n)) / n, rad=r.uniform(.8, 1.2, n), sh=r.integers(0, len(B.LUMP), n), rot=r.uniform(0, 6.3, n), off=r.uniform(-1, 1, n))
+    n = 130
+    th, d = r.uniform(0, 2 * np.pi, n), np.sqrt(r.uniform(.03, 1, n))
+    return dict(n=n, x=np.cos(th) * d, y=np.sin(th) * d, d=d, lobe=np.arange(n) % 9, s=r.uniform(.2, .34, n), sh=r.integers(0, len(B.LUMP), n), rot=r.uniform(0, 6.3, n), off=r.uniform(-1, 1, n), spin=r.uniform(-.2, .2, n))
+
+
+LOBES = ((-.5, .1, .56, .92), (.48, .2, .6, 1.02), (0., -.2, .62, .62))        # the cap: a round lobe on the left, a taller one on the right, a saddle between: middle across and up, half its width and height (shares of the cap's)
 
 
 def fire(a, t):
-    """A cap that rolls over on itself, a neck that feeds it, a skirt along the ground. Each colour is one flat cloud inside the last: ash, orange, yellow, cream, white. It is white longest in the middle."""
+    """Sam's own photo (2 Jan): a cauliflower cap in two lobes, ragged streaks hanging under it that draw in to a neck, a white-hot fire at its foot, low dust either side. White all through at first; then its folds
+    warm to amber and cool to a soft grey, while the crowns and the foot stay white."""
     q = t - HIT[0]
     if q < 0:
         return
     H, R, V, N = climb(t)
     L = lumps()
     cx, cy = VIEW.cx + X0 * UP, HORIZON
-    heat = lambda a0, a1, lo=0.: float(np.interp(q, [a0, a1], [1., lo]))      # noqa: E731
-    # how much of the cloud each colour fills: all of it white at first
-    skins = [(ASH[0], 1.1 * ease((q - 1.6) / 2.2)), (ASH[1], 1.03 * ease((q - 2.4) / 2.4)), (ORANGE, 1.02 * ease((q - .5) / 1.)), (YELLOW, .93 * ease((q - .25) / .7) * heat(4., 7., .86)), (CREAM, heat(1.2, 6., .76)), (WHITE, heat(.3, 6., .58))]
-    roll = .17 * q + .25 * (1 - np.exp(-q))
-    wide = R * 1.0
-    for c, k in skins:
-        if k <= .05:
-            continue
+    step = round(q * 6) / 6
+    way = lambda *c: tuple(int(round(np.interp(step, [0, .7, 1.8, 3.6, 6.], [k[m] for k in c]))) for m in range(3))      # noqa: E731
+    deep = way(WHITE, (250, 226, 170), (238, 180, 106), (196, 148, 122), (150, 128, 130))
+    fold = way(WHITE, (252, 238, 204), (248, 212, 146), (226, 188, 152), (192, 168, 158))
+    pale = way(WHITE, WHITE, (252, 238, 204), (246, 228, 196), (232, 214, 190))
+    turn = .1 * q
+
+    def part(take, grow, dx=0., dy=0., size=1.):
         out = []
-        lives = np.random.default_rng([8, int(c[1]), int(c[2])])
-        last = {WHITE: (2.6, 9.5), CREAM: (3.6, 11.), YELLOW: (5., 13.)}.get(c, (90., 99.))      # where the fire cools it cools in patches, not in rings
-        stay = np.clip((lives.uniform(*last, 90) - q) / 1.1, 0, 1) ** .6 * lives.uniform(.9, 1.1, 90)
-        kk = .45 + .55 * k                                                     # the inner colours fill the cloud; they don't shrink to its middle
-        foot = 1. if c in (WHITE, CREAM) else 1.15
-        # the skirt: low lumps running out along the ground
-        reach = (120 + 520 * (1 - np.exp(-q / 1.1))) * (k if c not in (WHITE, CREAM) else k * heat(.6, 3.5, .3))
-        for i in range(24):
-            u = (i + .5) / 24 * 2 - 1
-            s = (46 + 24 * L['rad'][i]) * (1 - .55 * abs(u)) * min(1., .35 + q) * foot * k
-            out.append((B._turn(B.LUMP[L['sh'][i]], L['rot'][i] + np.sign(u) * q * .5), cx + u * reach * UP, cy - s * .35 * UP, s * 1.25 * UP * stay[i], s * .8 * UP * stay[i]))
-        # the neck: lumps that climb it
-        n = 20
+        for i in range(L['n']):
+            if take is not None and i % 11 not in take:
+                continue
+            k = 0 if L['lobe'][i] < 4 else 1 if L['lobe'][i] < 8 else 2
+            mx, my, w, h = LOBES[k]
+            g = (turn, -turn, 0.)[k]
+            x, y = L['x'][i] * np.cos(g) - L['y'][i] * np.sin(g), L['x'][i] * np.sin(g) + L['y'][i] * np.cos(g)
+            sz = R * .6 * L['s'][i] * size * (1.12 - .3 * L['d'][i])
+            out.append((B._turn(B.LUMP[L['sh'][i]], L['rot'][i] + q * L['spin'][i]), cx + (mx + (x * grow + dx) * w) * R * UP, cy - (H + (my + (y * grow + dy) * h) * V) * UP, sz * UP, sz * .95 * UP))
+        return out
+    # the streaks: torn strips from the cap's underside, drawing in towards the neck, longer in the middle
+    def streaks(n, seed, c, wide, long):
+        r = np.random.default_rng([9, seed])
         for i in range(n):
-            v = (i / n + q * .22 + L['off'][i] * .02) % 1.
-            w = N * (1.15 - .7 * np.sin(np.pi * min(1, v * 1.15)) * .6) * k ** 1.3
-            s = w * .78 * L['rad'][i]
-            out.append((B._turn(B.LUMP[L['sh'][i + 8]], L['rot'][i] + q * .6), cx + (L['off'][i + 5] * w * .6) * UP, cy - v * H * UP, s * UP * stay[i + 24] ** .5, s * 1.15 * UP * stay[i + 24] ** .5))
-        # the cap: a ring seen from the side, turning over: up the middle, out at the top, down the sides, in underneath
-        for sg in (-1, 1):
-            for i in range(L['n'] // 2):
-                j = i * 2 + (sg > 0)
-                g = 2 * np.pi * ((L['ph'][j] + roll) % 1.)
-                px, pz = wide * (.5 + .44 * np.sin(g) * 1.), V * .55 * np.cos(g) * (1. if np.cos(g) > 0 else .8)
-                s = (.36 * V + 22) * L['rad'][j] * (1.12 if np.cos(g) > 0 else .9)
-                out.append((B._turn(B.LUMP[L['sh'][j]], L['rot'][j] + sg * g), cx + sg * px * kk * UP, cy - (H + pz * kk) * UP, s * k * UP * stay[j + 32], s * k * UP * stay[j + 32]))
-        for i in range(9):                                                     # its crown and its middle
-            u = (i - 4) / 4.
-            s = V * (.62 - .22 * abs(u)) * L['rad'][i + 30] ** .5
-            out.append((B._turn(B.LUMP[L['sh'][i + 30]], L['rot'][i + 30] + q * .15), cx + u * wide * .6 * kk * UP, cy - (H + V * (.42 - .3 * u * u) * kk) * UP, s * k * UP * stay[i + 79], s * k * UP * stay[i + 79]))
+            u = (i + r.uniform(.1, .9)) / n * 2 - 1
+            x0, x1 = u * R * wide, u * R * wide * r.uniform(.36, .56) + r.uniform(-8, 8)
+            top, low = H - V * .3, H - V * .3 - (H * long) * r.uniform(.6, 1.) * (1 - .45 * abs(u)) * min(1., q / 1.5)
+            w = R * wide / n * r.uniform(1.1, 2.)
+            v = np.linspace(0, 1, 7)
+            mid = x0 + (x1 - x0) * v ** .8
+            half = w * (1 - v) ** .7 * (1 + r.uniform(-.25, .25, 7))
+            z = top + (low - top) * v
+            B.poly(a, np.r_[np.stack([cx + (mid - half) * UP, cy - z * UP], 1), np.stack([cx + (mid + half) * UP, cy - z * UP], 1)[::-1]], c, 1)
+    neck = []
+    for i in range(26):
+        v = i / 25.
+        w = N * (.62 + .8 * (1 - v) ** 2.2 + .3 * v ** 2)
+        neck.append((i, v, w))
+    col = lambda take, c, g: cloud(a, [(B._turn(B.LUMP[L['sh'][i]], L['rot'][i] + q * .4), cx + L['off'][i] * w * .5 * UP, cy - ((v + .25 * q / 25) * (H - V * .3)) * UP, w * .62 * g * UP, w * .7 * g * UP) for i, v, w in neck if i % take == 0], c)      # noqa: E731
+    reach = 90 + 330 * (1 - np.exp(-q / 1.2))
+
+    def foot(n, c, wide, tall, seed):
+        r = np.random.default_rng([10, seed])
+        out = []
+        for i in range(n):
+            u = (i + .5) / n * 2 - 1
+            z = tall * (1 - abs(u) ** 1.3) * r.uniform(.3, 1.)
+            e = tall * r.uniform(.3, .5) * (1.15 - .6 * abs(u)) * min(1., .5 + q)
+            out.append((B._turn(B.LUMP[int(r.integers(len(B.LUMP)))], r.uniform(0, 6.3) + q * .3 * np.sign(u)), cx + u * wide * UP, cy - z * .7 * UP, e * 1.15 * UP, e * UP))
         cloud(a, out, c)
-        if c == WHITE and q > .5:                                              # its folds, turning with it: flat cream crescents
-            for i in range(11):
-                sg, j = (-1, 1)[i % 2], i * 4 % L['n']
-                g = 2 * np.pi * ((L['ph'][j] + roll) % 1.)
-                s = (.3 * V + 10) * L['rad'][j] * .8 * stay[j + 32] * min(1., q - .5)
-                x, y = cx + sg * wide * (.36 + .3 * np.sin(g)) * kk * UP, cy - (H + V * (.1 + .34 * np.cos(g)) * kk) * UP
-                u = B._turn(B.LUMP[L['sh'][j]], L['rot'][j] + sg * g)
-                if s * UP > 9:
-                    B.poly(a, u * s * UP + (x, y), CREAM, 0)
-                    B.poly(a, u * s * .96 * UP + (x - s * .13 * UP, y - s * .2 * UP), WHITE, 0)
+    if q > .5:
+        streaks(15, 1, deep, .84, .62)
+        streaks(12, 2, fold, .68, .7)
+    col(1, fold, 1.15)
+    col(1, pale, .9)
+    if q > .5:
+        streaks(13, 4, fold, .8, .46)
+        streaks(9, 3, pale, .62, .6)
+    foot(26, deep, reach, 78, 1)
+    foot(18, pale, reach * .62, 120, 2)
+    foot(12, WHITE, reach * .44, 165, 3)                                         # the fire at its foot stays white
+    col(2, WHITE, .62)
+    cloud(a, part(None, 1.) , deep)                                             # the cap, its folds one over another
+    for take, c, g, dx, dy, z in (((0, 1, 2), fold, 1., 0, 0, 1.), ((3, 4), pale, .92, -.02, .03, .98), ((5,), deep, .8, 0, -.1, .8), ((6, 7), fold, .84, .05, -.02, .95), ((8, 9), pale, .8, 0, .08, .95), ((10, 2), WHITE, .78, -.06, .2, 1.05), ((4, 7), WHITE, .6, .08, .26, .9), ((1,), pale, .55, .05, -.12, .8)):
+        for k in take:                                                          # each a small cloud of its own, with its own line
+            cloud(a, part((k,), g, dx, dy, z), c)
 
 
 def cloud(a, shapes, c):
@@ -331,7 +356,7 @@ def wall(a, t):
     cx = VIEW.cx + X0 * UP
     for row, (c, up, big) in enumerate((((196, 176, 152), 1., 1.), ((170, 146, 126), .66, .9), ((212, 192, 164), .34, .75))):
         n = 46
-        tall = np.interp(z, [48, 200, FAR], [6.5, 17., 70.]) * up * px
+        tall = np.interp(z, [48, 200, FAR], [5., 11., 46.]) * up * px
         out = []
         for i in range(n):
             u = (i + r.uniform(0, 1)) / n * 2 - 1
@@ -344,7 +369,7 @@ def wall(a, t):
             x = 540 + ((i + .5) / 60 * 2 - 1) * 680
             g = float(np.clip((wide - abs(x - cx)) / 160., 0, 1))
             s = tall * .3 * r.uniform(.75, 1.2) * g + 7 * (g > 0)
-            out.append((B.LUMP[i % len(B.LUMP)], x, Y - s * .55, max(s, 17. * g) * 1.1, s * .8))
+            out.append((B.LUMP[i % len(B.LUMP)], x, Y - s * .55, max(s, 12.5 * g) * 1.1, s * .55))
         B.heap(a, out, mix(mix(c, (96, 82, 88), .55), c, k), B.LINE)
 
 
@@ -369,10 +394,10 @@ def paint(img, t, view=None):
 from places_parts import kind    # noqa: E402
 
 
-@kind('moab desert', params={}, defaults={}, band=True)
+@kind('moab desert', params={'start': 'f'}, defaults={'start': None}, band=True)
 def moab(p, img, cam, a, t):
     """The desert and the bomb in one line: the whole picture at the shot's own second."""
-    paint(img, t - START['desert'])
+    paint(img, t - (START['desert'] if a['start'] is None else a['start']))
 
 
 if __name__ == '__main__':
