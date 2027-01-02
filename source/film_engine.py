@@ -356,22 +356,59 @@ def stamp(im, t, shot):
     return im
 
 
+def _memory():
+    """Bytes this machine (or its container) may use."""
+    with open('/proc/meminfo') as f:
+        m = int(f.readline().split()[1]) * 1024
+    try:
+        with open('/sys/fs/cgroup/memory.max') as f:
+            m = min(m, int(f.read()))
+    except (OSError, ValueError):
+        pass
+    return m
+
+
 class Helpers:
     """The render's helpers (one process a core). map(work, todo): every answer, in order. When one is killed (the machine out of memory, 25 Dec: the Commons render waited for ever, a Pool never notices)
-    it stops at once and says so; whatever ends the block early, no helper is left running."""
+    it stops at once and says so; whatever ends the block early, no helper is left running.
+    A helper keeps every set it has drawn, so a film of many places fills the machine (This Again, 2 Jan: eight shots, 3.6 GB each, killed half way): after every dozen pictures each, helpers that
+    together hold more than FULL of the memory are let go and fresh ones carry on."""
+    EACH, FULL = 12, .45
+
     def __init__(self, n=None):
         self.n = n or os.cpu_count()
 
-    def __enter__(self):
+    def _start(self):
         import multiprocessing as mp
         from concurrent.futures import ProcessPoolExecutor
         self.ex = ProcessPoolExecutor(self.n, mp_context=mp.get_context('fork'))
+
+    def __enter__(self):
+        self._start()
         return self
+
+    def held(self):
+        """Bytes the helpers hold together; what they share with the render counts once."""
+        b = 0
+        for pid in list(self.ex._processes or {}):
+            try:
+                with open(f'/proc/{pid}/smaps_rollup') as f:
+                    b += next(int(ln.split()[1]) for ln in f if ln.startswith('Pss:')) * 1024
+            except (OSError, StopIteration):
+                pass
+        return b
 
     def map(self, work, todo, chunksize=1):
         from concurrent.futures.process import BrokenProcessPool
+        todo, step = list(todo), self.EACH * self.n
         try:
-            yield from self.ex.map(work, todo, chunksize=chunksize)
+            for k in range(0, len(todo), step):
+                yield from self.ex.map(work, todo[k:k + step], chunksize=chunksize)
+                b = self.held()
+                if k + step < len(todo) and b > self.FULL * _memory():
+                    self.ex.shutdown()
+                    self._start()
+                    print(f'helpers held {b / 2 ** 30:.1f} GB: fresh ones from picture {k + step}', flush=True)
         except BrokenProcessPool:
             raise RuntimeError('STOPPED: one of the helpers was killed (most often the machine ran out of memory). The pictures already drawn are kept: '
                                'start the same render again and it carries on from them') from None

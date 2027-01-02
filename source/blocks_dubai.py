@@ -398,7 +398,7 @@ def _victim(t):
     if t >= PD.T['crush'] - 1e-6:
         return None
     F, X = _run('du_shirt', 'left')
-    fast, mid = 1.1, int(len(F) * .70)
+    fast, mid = 1.0, int(len(F) * .70)
     j = mid + (t - PD.T['crush']) * FPS * fast
     if j < 0:
         return None
@@ -411,7 +411,7 @@ def _victim(t):
 
 # ------------------------------------------------------------------------------------------------ the man with the phone, and the two who come for it
 AWAY = 4.7                              # how far off all three of them are
-HIM = -.66                              # where he stands
+HIM = -.46                              # where he stands
 AIM = [(0, 1.60, 24), (1.2, 1.62, 30), (2.4, 1.60, 20), (3.6, 1.63, 34), (4.4, 1.62, 36), (4.62, 1.52, 8), (5.1, 1.50, 2), (6.4, 1.49, 0), (8.2, 1.50, 2)]      # the phone: when, how high, leaning back how far
 GAPE = dict(open=1.4, brow=1.15, brow_in=.75, mo=1., mw=.16, teeth=.3)
 UPSET = dict(open=1.15, brow=.7, brow_in=.7, mo=.35, mw=.15)
@@ -458,10 +458,10 @@ def fight():
     d = A.ready()
     sh = d['hL'] - d['oL']
     A.X += p[0] - (A.X - (sh[0] + A.q.arm * .95 + A.q.r * 1.6 + .30 * A.q.k))
-    run1 = _arrive('du_cop1', A, T['punch'] - .30, 1.35)
+    run1 = _arrive('du_cop1', A, T['punch'] - .34, 1.0)
     A.keys = []
     A.add(0, run1['key'])
-    A.add(T['punch'] - .30, run1['key'])
+    A.add(T['punch'] - .34, run1['key'])
     A.strike(T['punch'], E, 'cross', 'face', wind=.20, hold=.10, back=.30)
     E.hurt(T['punch'], 'head', 1., then=False)
     E.add(T['punch'] + .48, E.ready(hL=(60, 138), hR=(44, 132)))                            # his hands go to his face
@@ -470,9 +470,10 @@ def fight():
     E.hurt(T['body'], 'belly', .9, then=False)
     E.mood(T['body'] + .05, dict(BO.FRIGHT, mo=.8)).mood(T['kick'] - .1, BO.PAIN)
     # the second runs on round behind him, turns, and kicks him in the back: down he goes on his face
-    f = BF.fall('shoved_on', 'du_expat')
-    i0 = BF.FALLS['shoved_on']('du_expat', 1.)['i']
-    fl = f['F'][i0:]
+    fl = _fallen()
+    z0 = float(fl[0]['root'][2])
+    for g in fl:                                                                             # a kick, not a shove off a cliff: he goes down nearer where he stood, and stays in the picture
+        g['root'] = np.array([g['root'][0], g['root'][1], z0 + .74 * (g['root'][2] - z0)], float)
     k0 = AC.read(E.q, fl[0])
     sz = E.mid() - k0['hip'][0]
     E.rest(T['kick'])
@@ -482,7 +483,7 @@ def fight():
     w = FL.body(G, [(-(FL._w(G, .06)[2] - .012), .06)])[0]
     C.add(0, C.ready())
     C.X = float(w[0]) - .80 * C.q.k
-    turn = T['punch'] + .30
+    turn = T['punch'] + .70
     run2 = _arrive('du_cop2', dict(X=C.X + .1, view='left'), turn - .10, 1.45)
     C.keys = []
     C.add(0, C.easy())
@@ -494,7 +495,7 @@ def fight():
     A.guard(T['body'] + .6)
     A.f = [A.f[0] - .34, A.f[1] - .34]                                                      # out of the way as he falls
     A.add(T['kick'] + .25, A.ready())
-    for z, t, kx in ((C, T['down1'], .30), (A, T['down2'], .55)):                             # he is down, and they go on
+    for z, t, kx in ((C, T['down1'], .30), (A, T['down2'], .66)):                             # he is down, and they go on
         rest = [q['root'][2] for q in fl][-1] + sz + HIM
         p = np.array([rest + kx - .30, .21])
         m = (p[0] - z.X) * z.g - .80 * z.q.k
@@ -502,6 +503,9 @@ def fight():
         z.add(t - .42, z.ready())
         z._kick(t, (p - [z.X, 0]) * [z.g, 1], .26, .12, .40)
         z.guard(t + .60)
+        if z is C:                                                                           # and steps back to let the other in
+            z.f = [m + .21 - .42, m - .21 - .42]
+            z.add(t + .95, z.ready())
     for z, hit in ((A, (T['punch'], T['body'], T['down2'])), (C, (T['kick'], T['down1']))):
         z.mood(0, GRIM)
         for t in hit:
@@ -513,7 +517,7 @@ def fight():
     lie = []
     go = []                                                                                  # from bent over his belly into the fall, over the first few pictures of it
     for j in range(8):
-        d, u = _shift(AC.read(E.q, fl[j]), sz), (j / 7.) ** 1.3
+        d, u = _shift(AC.read(E.q, fl[j]), sz), min(1., j / 5.)
         go.append((j / FPS, {m: np.asarray(hunch[m], float) * (1 - u) + np.asarray(d[m], float) * u for m in d}, 'line'))
     go = AC.play(E.q, go)
     fl = [dict(g, root=np.asarray(g['root'], float) - [0, 0, sz]) for g in go[:7]] + list(fl[7:])
@@ -537,6 +541,23 @@ def fight():
         G['s'] = bare
     _F.update(out)
     return _F
+
+
+KEPT = os.path.join(HERE, 'blocks_dubai_fall.json')
+
+
+def _fallen():
+    """His fall on to his face, from the push on. Kept in a file of its own: working it out takes 15 seconds, and a render's four helpers would each do it. Delete the file to work it out again."""
+    import json
+    new = lambda o: o.tolist() if hasattr(o, 'tolist') else float(o)                          # noqa: E731
+    if not os.path.exists(KEPT):
+        F = BF.fall('shoved_on', 'du_expat')['F'][BF.FALLS['shoved_on']('du_expat', 1.)['i']:]
+        json.dump(F, open(KEPT, 'w'), default=new)
+        return [dict(g) for g in F]
+    F = json.load(open(KEPT))
+    for g in F:
+        g['root'], g['R'] = np.array(g['root']), np.array(g['R'])
+    return F
 
 
 def _arrive(who, z, t, fast):
@@ -648,7 +669,7 @@ def items(t):
         put(FL.track('du_shirt', [dict(f, root=np.array([0., f['root'][1], f['root'][2]]))], view='left')[0], x, d)
     S = fight()
     i = int(round(t * FPS))
-    for who, z in (('du_cop1', AWAY - .01 if PD.T['punch'] - .3 < t < PD.T['body'] + .3 else AWAY + .05), ('du_cop2', AWAY + .04), ('du_expat', AWAY)):
+    for who, z in (('du_cop1', AWAY - .01 if PD.T['punch'] - .34 < t < PD.T['body'] + .3 else AWAY + .05), ('du_cop2', AWAY + .04), ('du_expat', AWAY)):
         G = S[who][min(i, len(S[who]) - 1)]
         if G is not None:
             d = AWAY

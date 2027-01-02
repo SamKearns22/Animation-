@@ -16,6 +16,8 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     song: auld-lang-syne | from 28.34, fade 2.5       one piece of music all through, from there in the track, faded out at the end (source/audio/NAME.m4a, its words' times in NAME.words.json, its beats in NAME.beats.json: songs.py)
     line 1 A+B+C: The words. | at 0, takes 7.8, sung  a line of the song, sung by all of them together: their mouths go by the track's own words; a held note is a held vowel. The track itself is laid once, whole (`song:`), so nothing is cut in it
     sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
+    music: FILE | from TIME, to TIME, gain .8         a piece of music (source/audio) under a stretch of the film: its very first instant on the first TIME (`sound:` lines a file up by its
+                                                      first LOUD moment, which starts a quiet opening many seconds early), stopped dead on the second
     effects: under the voices                         a bang still hits at full force, then drops well under whoever is speaking (audiokit.give_way): in the template, so every new film has it
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
@@ -144,7 +146,7 @@ def keys(s):
 
 def parse(text):
     """The plan as written: dict(hook, lines [dict], sounds, shots [dict(name, to, view, people, camera, marks, acts)]). Every part keeps its line number."""
-    D = dict(look=None, pace=None, hook=None, song=None, lines=[], sounds=[], shots=[])
+    D = dict(look=None, pace=None, hook=None, song=None, lines=[], sounds=[], music=[], shots=[])
     shot = None
     for n, raw in enumerate(text.splitlines(), 1):
         s = re.sub(r'(^|\s)#(?!#).*$', '', raw).strip() if not raw.startswith('##') else raw.strip()
@@ -206,8 +208,14 @@ def parse(text):
             if 'at' not in o:
                 raise bad('a sound needs its time (| at TIME)')
             D['sounds'].append(dict(file=words, at=o['at'], gain=float(o.get('gain', 1.)), n=n))
+        elif head == 'music':
+            words, *opt = split(val, r'\s\|\s')
+            o = dict(x.split(' ', 1) for x in split(opt[0], ',')) if opt else {}
+            if not {'from', 'to'} <= set(o) or set(o) - {'from', 'to', 'gain'}:
+                raise bad('`music: FILE | from TIME, to TIME, gain .8`')
+            D['music'].append(dict(file=words, frm=o['from'], to=o['to'], gain=float(o.get('gain', 1.)), n=n))
         elif shot is None:
-            raise bad('before the first shot only look, pace, hook, line and sound')
+            raise bad('before the first shot only look, pace, hook, line, sound and music')
         elif head == 'view':
             shot['view'] = val
         elif head == 'join':
@@ -542,6 +550,10 @@ class Film:
                 s['view'] = next((q['view'] for q in reversed(self.D['shots'][:self.D['shots'].index(s)]) if q['view']), None)
             if s['view'] not in self.sets['views']:
                 raise Bad(f'line {s["n"]}: shot {s["name"]}: no view "{s["view"]}" in the places file ({", ".join(self.sets["views"])})')
+            for it in self.sets['views'][s['view']]['items']:                                     # a scene with a clock of its own (`start`: This Again's raids) is told when its shot begins: a moved cut moves it
+                if 'start' in it['raw'] and not any(q['view'] == s['view'] for q in self.D['shots'][:self.D['shots'].index(s)]):
+                    it['raw']['start'] = f'{s["t0"]:.4f}'
+                    self.pieces.cache_clear()
             if s['people'] is None:
                 raise Bad(f'line {s["n"]}: shot {s["name"]} does not say who is in it (people: A, B; or people: nobody)')
             s['people'] = [w for w in s['people'] if w != 'nobody']
@@ -2124,6 +2136,13 @@ def film(g, name):
         for q in F.D['sounds']:
             f = _sound(q)
             filmkit.place(rest, MA.load(f), at=F.when(q['at'], q['n']), sr=F.sr, gain=q['gain'])
+        for q in F.D['music']:
+            a, b = (int(F.when(q[k], q['n']) * F.sr) for k in ('frm', 'to'))
+            y = MA.load(_sound(q))[:max(0, min(b, n) - a)] * q['gain']
+            if (b - a) / F.sr > len(y) / F.sr + .05 and b <= n:
+                print(f"  MUSIC SHORT: {q['file']} runs out {(b - a - len(y)) / F.sr:.1f} s before its end in the plan (line {q['n']})")
+            y[-int(.03 * F.sr):] *= np.linspace(1, 0, len(y[-int(.03 * F.sr):]))                  # dead on the cut, without a click
+            rest[a:a + len(y)] += y
         for w in F.cast:                                                                          # the thud of a fall, on the drawing he lands on (blocks_falls; `quiet` after the fall leaves it out)
             for k in F.moves[w]:
                 if k['kind'] == 'does' and F.shot(k['t0'] + 1e-6) is not None:
