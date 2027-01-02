@@ -364,3 +364,22 @@ def readable_faults(caption_at, end, fps, speed=SPEED):
         if dur < 0.8 or words / max(dur, 0.01) * 60 > 220:
             out.append(f'caption "{c}": {dur:.2f} s on screen at {speed:g}x for {words} words (too fast to read)')
     return out
+
+
+def place_name(text, y=.75, x=70, size=58, gap=10):
+    """A place's name as films show it: white spaced capitals low on the left, a soft shadow so it reads on pale ground. 1080x1920 layer."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    f = ImageFont.truetype(FONT, size)
+
+    def word(fill):
+        lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+        d, at = ImageDraw.Draw(lay), x
+        for c in text.upper():
+            d.text((at, int(1920 * y)), c, font=f, fill=fill)
+            at += f.getlength(c) + gap
+        return lay
+
+    out = word((0, 0, 0, 230)).filter(ImageFilter.GaussianBlur(6))
+    out.alpha_composite(word((0, 0, 0, 150)), (2, 3))
+    out.alpha_composite(word((255, 255, 255, 255)))
+    return out

@@ -133,6 +133,10 @@ def burn_subtitles(film, src, dst):
     for a, b, c in subs:
         for i in range(a, b):
             at[i] = c
+    names = []                                   # film place names (a film's PLACE_NAMES): lower left, 75% down, fading in and out
+    for t0, t1, text in getattr(film, 'PLACE_NAMES', ()):
+        names.append((t0, t1, SUB.place_name(text)))
+        print(f'  place name {t0:6.2f}-{t1:6.2f} s  {text}')
     dec = subprocess.Popen([FF, '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                            stdout=subprocess.PIPE)
     enc = subprocess.Popen([FF, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}',
@@ -148,6 +152,16 @@ def burn_subtitles(film, src, dst):
             im = Image.frombuffer('RGB', (w, h), raw, 'raw', 'RGB', 0, 1).convert('RGBA')
             im.alpha_composite(layer(at[i]))
             raw = np.asarray(im.convert('RGB')).tobytes()
+        for t0, t1, lay in names:
+            if t0 <= i / fps < t1:
+                k = max(0., min(1., (i / fps - t0) / .4, (t1 - i / fps) / .4))
+                part = lay.copy()
+                part.putalpha(part.getchannel('A').point(lambda v: int(v * k)))
+                if (w, h) != (1080, 1920):
+                    part = part.resize((w, h), Image.LANCZOS)
+                im = Image.frombuffer('RGB', (w, h), raw, 'raw', 'RGB', 0, 1).convert('RGBA')
+                im.alpha_composite(part)
+                raw = np.asarray(im.convert('RGB')).tobytes()
         enc.stdin.write(raw)
         i += 1
     enc.stdin.close()
