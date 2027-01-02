@@ -2,13 +2,13 @@
 """MAP  places_dubai: a Dubai street just after sunrise, the ramp of an underground car park marked SHELTER, and the debris that comes down on it (This Again shot 6, 2 Jan 2027). Flat shapes, one thin line, a still camera.
 Photos: natl3-050, dubai-uniform-* in references/this-again/sources.tsv. The people: blocks_dubai.py. Page: notes/this-again-dubai-job.md.
 
-  paint(img, t) ........ the whole shot on a page 1080 x 1920, t = seconds of the shot (0 to 12). people=False: the street and the debris alone
+  paint(img, t) ........ the whole shot on a page 1080 x 1920, t = seconds of the shot (0 to 9). people=False: the street and the debris alone
   START ................ [seconds on the film's clock when the shot begins]; or the word `start` in the places file: `dubai: ... start 35.5`
   T .................... every event's second: change them here (they sit on beats of .375 s)
   VIEW ................. the camera: eye 2 m up, horizon 860, lens 1300. xy(x, y, d): metres across, up and away to dots
   street(a) ............ sky, towers, road, palms (drawn once and kept);  ramp_back(a), ramp_front(a): the car park ramp, its far inside and its near wall, people between the two
   big(a, t) ............ the heavy jagged piece: falls by weight, lands at T['crush'] and stays;  effects(t): blast's things
-    python3 source/places_dubai.py OUT.jpg T [T ...]      stills in the house look, side by side;  OUT.mp4: the whole 12 seconds
+    python3 source/places_dubai.py OUT.jpg T [T ...]      stills in the house look, side by side;  OUT.mp4: the whole 9 seconds
 """
 import math
 import os
@@ -29,7 +29,8 @@ W, H = 1080, 1920
 EYE, HZ, F = 2.0, 860., 1300.
 VIEW = BL.View(eye=(0., EYE, 0.), f=F, horizon=HZ, near=1.)
 # seconds of the shot. hits: the burning bits (when, across, away, how big)
-T = dict(crush=4.5, punch=8.25, body=9.0, kick=9.75, down1=10.875, down2=11.625, hits=((.75, -1.75, 12.6, .55), (2.25, 1.0, 12.9, .5), (3.375, -2.6, 9.9, .6), (6.0, -1.9, 12.2, .5), (10.125, 2.3, 12.8, .5)))
+T = dict(crush=1.5, punch=5.25, body=6.0, kick=6.75, boots=((7.875, 'du_cop2'), (8.25, 'du_cop1'), (8.625, 'du_cop2')),
+         hits=((-1.7, -1.75, 12.6, .55), (-.45, 1.0, 12.9, .5), (.375, -2.6, 9.9, .6), (3.0, -1.9, 12.2, .5), (7.125, 2.3, 12.8, .5)))      # boots: once he is down, who and when
 CRUSH_AT = (.84, 5.95)                       # where the big piece lands: across, away
 RAMP_X, RAMP_D0, RAMP_D1 = .78, 6.5, 9.2     # the ramp's mouth; its near wall and its far one
 SLOPE = .30
@@ -489,7 +490,7 @@ if __name__ == '__main__':
     if out.endswith('.mp4'):                 # the practice clip, whole
         import blocks_dubai
         blocks_dubai.fight()
-        practice.clip(out, paint, 12.)
+        practice.clip(out, paint, 9.)
         sys.exit()
     bare = '--bare' in ts
     practice.strip(out, lambda im, t: paint(im, t, not bare), [float(t) for t in ts if t[0] != '-'], tall=1150)
