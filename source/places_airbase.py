@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.modules.setdefault('places_airbase', sys.modules[__name__])
 import blast as B                                                                # noqa: E402
+import places_cram as CRAM                                                       # noqa: E402
 import drone as DR                                                               # noqa: E402
 import rustic                                                                    # noqa: E402
 from ink import INK                                                              # noqa: E402
@@ -253,46 +254,35 @@ def patriot(P, x, z, fired=0):
         B2([(5.8, v + .06), (6.02, v + .06), (6.02, v + .96), (5.8, v + .96)], DARK if i < fired else WHITE, .7)
 
 
-GUN = (5.6, 23.)                                                         # the near tracer gun
-PIVOT = 3.15
+GUN = (2.1, 23.)                                                         # the near tracer gun's trailer: its near left corner (source/places_cram.py draws it)
+GUNS_TAKE = ((2, 8, 9, 12, 15, 17), (0, 4, 6, 10, 13, 16), (1, 3, 5, 7, 11, 14))     # which of the drones shot down, in order of time, each gun goes after
 
 
-def muzzle(ang):
-    return GUN[0] + .1 + 2.5 * math.cos(ang), PIVOT + 2.5 * math.sin(ang), GUN[1]
+def lean_of(T, V, t):
+    """Which way the near gun's barrels point on the page, degrees up from level. It follows in small quick steps, six a second, with a shake while it fires."""
+    q = math.floor(t * 6 + 1e-6) / 6
+    p = T.p
+    (x0, y0), (x1, y1) = V.xy(p), V.xy(p + T.aim(q) * 90)
+    up = min(1., max(0., (q - T.t0 + 1.5) / 1.17))                                                            # at rest it points low; it swings up in the second before it opens fire
+    g = max(30., min(84., math.degrees(math.atan2(y0 - y1, x0 - x1))))
+    return 30. + (g - 30.) * up * up * (3 - 2 * up) + (.5 * (-1) ** int(t * 12 + .5) if T.firing(t) else 0.)
 
 
-def cannon(P, ang, firing, t):
-    """A radar-aimed tracer gun on its trailer (no maker's mark): the white dome, the sand-coloured housing, six thin barrels. ang: which way the barrels point, on the page."""
-    x, z = GUN
-    shadow(P, x - 3.2, x + 3.6, z, 4.6)
-    for u in (-2.3, -1.2, 2.5):
-        P.ring(x + u, .52, z, .52, TYRE), P.ring(x + u, .52, z, .24, TAN2, .6, 10)
-    P.up(x - 3.2, x + 3.5, .95, 1.35, z, TAN2)
-    P.up(x - 3.1, x - 1.1, 1.35, 2.55, z, TAN)                                                                  # the generator box
-    for u in (-2.8, -2.45, -2.1, -1.75):
-        P.line([(x + u, 1.6, z), (x + u, 2.3, z)], INK, .6)
-    P.up(x + 2.0, x + 3.4, 1.35, 2.2, z, TAN)
-    P.q([(x - .75, 1.35, z), (x + 1.25, 1.35, z), (x + 1.0, 2.0, z), (x - .5, 2.0, z)], TAN2)
-    lean = (ang - math.pi / 2) * .35
-    c, s = math.cos(lean), math.sin(lean)
-    T = lambda q, col, w=1.: P.q([(x + .35 + u * c - v * s, 2.0 + u * s + v * c, z) for u, v in q], col, w)                 # noqa: E731
-    T([(-.62, 2.3), (.62, 2.3)] + [(.62 * math.cos(g), 2.9 + .62 * math.sin(g)) for g in np.linspace(0, math.pi, 12)], WHITE)     # the dome
-    T([(-.62, 2.3), (.62, 2.3), (.62, 2.45), (-.62, 2.45)], STEEL, .6)
-    T([(-.72, 0), (.72, 0), (.66, 2.3), (-.66, 2.3)], TAN)
-    T([(.1, 1.25), (.62, 1.25), (.62, 1.95), (.1, 1.95)], TAN2, .7)
-    a, b = math.cos(ang), math.sin(ang)
-    G = lambda q, col, w=.9: P.q([(x + .1 + u * a - v * b, PIVOT + u * b + v * a, z) for u, v in q], col, w)                  # noqa: E731
-    G([(-.5, -.3), (.75, -.3), (.75, .3), (-.5, .3)], STEEL)
-    G([(.7, -.16), (2.5, -.13), (2.5, .13), (.7, .16)], DARK)
-    roll = (t * 24) % 3 / 3 if firing else 0.
-    for v in (-.5, 0., .5):
-        G([(.8, (v + roll * .4 - .2) * .22), (2.5, (v + roll * .4 - .2) * .2), (2.5, (v + roll * .4 - .2) * .2 + .02), (.8, (v + roll * .4 - .2) * .22 + .02)], STEEL, 0)
-    G([(2.3, -.2), (2.5, -.2), (2.5, .2), (2.3, .2)], STEEL, .7)
-    if firing:                                                                                               # the flash: a fresh torn tongue each drawing
-        r = random.Random(int(t * 12 + .5) * 7)
-        L = r.uniform(.8, 1.35)
-        G([(2.5, -.12), (2.7, -.3 * r.uniform(.6, 1.2)), (2.5 + L * .6, -.2), (2.5 + L, r.uniform(-.1, .1)), (2.5 + L * .55, .24), (2.7, .3 * r.uniform(.6, 1.2)), (2.5, .12)], (240, 150, 56), .7)
-        G([(2.5, -.07), (2.5 + L * .55, 0), (2.5, .07)], TRACE2, 0)
+def gun_smoke(a, V, T, t):
+    """A thin grey drift off the barrels, left where it was made, blown to the left."""
+    L = [[], []]
+    for n in range(int(max(0, t - 1.5) * 9), int(t * 9) + 1):
+        b = n / 9
+        age = t - b
+        if age <= .04 or age > 1.4 or not T.firing(b):
+            continue
+        r = np.random.default_rng([46, n])
+        p = CRAM.muzzle(GUN, lean_of(T, V, b)) + np.array([-.35 - 1.5 * age ** .8, .25 + .9 * age ** .8, .3]) + r.normal(0, .1, 3)
+        x, y, s = (float(v) for v in V.at(p))
+        rad = (.13 + .26 * age ** .6) * r.uniform(.7, 1.25) * s * min(1., (1.4 - age) / .7)
+        L[n % 2].append((B._turn(B.LUMP[int(r.integers(0, len(B.LUMP)))], r.uniform(0, 6)), x, y, rad, rad))
+    for c, q in zip(((150, 142, 138), (172, 163, 156)), L):
+        B.heap(a, q, c, LINE * .6)
 
 
 # ------------------------------------------------------------------------------------------------ the warehouse
@@ -477,10 +467,10 @@ class Tracer:
     """One gun's stream: every round flies straight from where the barrels pointed when it left, so a swinging gun draws a bent whip."""
     V0, EVERY, LIFE = 430., 1 / 40., .9
 
-    def __init__(self, S, at, t0, t1, seed, which, rest=.3):
+    def __init__(self, S, at, t0, t1, seed, take, rest=.3):
         self.S, self.p, self.t0, self.t1, self.seed, self.rest = S, np.asarray(at, float), t0, t1, seed, rest
         k = sorted((v, i) for i, v in S.killed.items())
-        self.todo = k[which::3] or k                                                                                 # the ones this gun gets
+        self.todo = [k[i] for i in take if i < len(k)] or k                                                                                 # the ones this gun gets
 
     def target(self, t):
         for i, (k, j) in enumerate(self.todo):
@@ -638,7 +628,7 @@ def _cast(guns, launch, strike, blast):
     S = swarm(guns, strike)
     box = _tube(6.1, 1.2, TUBES[0] + 2.4)
     R = [Rocket(S, (*box, TUBES[1]), q, i) for i, q in enumerate(launch)]
-    T = [Tracer(S, (GUN[0], PIVOT, GUN[1]), guns, 99., 1, 0, .25), Tracer(S, (-9., 5., 78.), guns + .375, 99., 2, 1, .35), Tracer(S, (30., 3., 118.), guns + .75, 99., 3, 2, .4)]
+    T = [Tracer(S, CRAM.muzzle(GUN, 55.), guns, 99., 1, GUNS_TAKE[0], .25), Tracer(S, (-9., 5., 78.), guns + .375, 99., 2, GUNS_TAKE[1], .35), Tracer(S, (30., 3., 118.), guns + .75, 99., 3, GUNS_TAKE[2], .4)]
     F = []
     for i, (j, k) in enumerate(S.killed.items()):
         p = S.at(j, k)
@@ -689,14 +679,12 @@ def scene(img, t, guns=None, launch=None, strike=None, blast=None, people=True):
     todo.append((WZ1, lambda: warehouse(P, t, t - strike, t - b)))
 
     def near_gun():
-        d = T[0].aim(t)
-        x0, y0, _ = V.at(T[0].p)
-        x1, y1, _ = V.at(T[0].p + d * 60)
-        g = math.atan2(-(y1 - y0), x1 - x0)
-        cannon(P, g, T[0].firing(t), t)
-        T[0].draw(a, V, t, lambda q: muzzle(g))
+        shadow(P, GUN[0], GUN[0] + CRAM.LONG, GUN[1], 4.6)
+        CRAM.gun(P, V, GUN, lean_of(T[0], V, t), T[0].firing(t), t, t * 7.3 if T[0].firing(t) or T[0].firing(t - .25) else 0.)
+        T[0].draw(a, V, t, lambda q: CRAM.muzzle(GUN, lean_of(T[0], V, q)))
+        gun_smoke(a, V, T[0], t)
     todo.append((GUN[1], near_gun))
-    todo.append((118., lambda: T[2].draw(a, V, t))), todo.append((78., lambda: T[1].draw(a, V, t)))
+    todo.append((118., lambda: (CRAM.gun(P, V, (27., 118.), 62., T[2].firing(t), t), T[2].draw(a, V, t)))), todo.append((78., lambda: T[1].draw(a, V, t)))
     for r in R:
         todo.append((TUBES[1] + .5, lambda r=r: r.draw(a, V, t)))
     for f in F + sum((r.things() for r in R), []):
