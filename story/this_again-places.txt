@@ -41,3 +41,19 @@ camera: up 15, horizon 760, lens 1150
 airbase: x -200 to 200, z 0 to 200, depth 400, start 20.5, guns 3, strike 6 (the air base, its crew and the swarm)
 
 # ---------------------------------------------------------------- shot 4, the air base chat: to here
+# ---------------------------------------------------------------- shots 2 and 3, the Iran chat: from here
+# `start`: the second on the film's clock when the shot begins. Everything in the shot is timed from it: move it with the cut.
+
+# place: tehran
+colours: sky 238 224 186
+## view: tehran (central Tehran from a roof, in the morning)
+camera: up 25, horizon 900, lens 1750
+tehran: x -300 to 300, z 0 to 200, depth 900, start 5.5 (Tehran, its traffic and the strikes)
+
+# place: desert
+colours: sky 168 130 122
+## view: desert (the desert at first light)
+camera: up 2.3, horizon 1290, lens 1500
+moab desert: x -600 to 600, z 0 to 900, depth 2200, start 13 (the desert and the bomb)
+
+# ---------------------------------------------------------------- shots 2 and 3, the Iran chat: to here

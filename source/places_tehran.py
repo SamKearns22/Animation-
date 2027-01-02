@@ -26,18 +26,21 @@ STRIKES = [1.5, 3., 4.5, 5.25, 6., 6.75]
 BRAKE = [2.5]
 SECS = [9.]
 #            x     z    up  size  kind
-TARGETS = [(-20., 430., 30., 25., 'tower'), (-92., 520., 20., 27., 'roof'), (72., 420., 19., 22., 'roof'), (-34., 760., 24., 30., 'tower'), (146., 640., 20., 30., 'roof'), (-62., 275., 15., 16., 'roof')]
+TARGETS = [(66., 480., 32., 27., 'tower'), (-34., 900., 26., 42., 'roof'), (146., 700., 24., 31., 'roof'), (-84., 760., 26., 34., 'tower'), (14., 1050., 26., 46., 'roof'), (-38., 285., 15., 16., 'roof')]
 EYE, LENS, HORIZON = 25., 1750., 900.
 VIEW = B.View((0., EYE, 0.), LENS, HORIZON)
 ROAD = traffic.Road((-7.2, 0., 0.), 4.2)
 HALF = 11.2                      # from the road's middle to its kerb; the pavement is 5 m more
 
-SKY = [(0, (150, 172, 188)), (250, (172, 184, 188)), (430, (198, 192, 180)), (575, (222, 200, 168)), (700, (236, 206, 158))]
-HAZE = (226, 200, 166)
-WALLS = [(224, 208, 178), (212, 192, 160), (198, 186, 168), (232, 222, 200), (186, 160, 128), (160, 112, 90), (204, 200, 190), (218, 198, 158), (176, 168, 156)]
+# the light of Sam's first photo (2 Jan): a pale cream-yellow sky, everything under it cool blue-grey, the far town lost in haze
+SKY = [(0, (222, 214, 188)), (300, (230, 220, 188)), (520, (238, 224, 186)), (690, (243, 226, 180))]
+HAZE = (196, 200, 206)
+COOL = (132, 146, 168)
+WALLS = [(224, 212, 188), (208, 194, 168), (196, 190, 178), (232, 226, 210), (182, 162, 136), (158, 118, 100), (204, 204, 198), (214, 200, 168), (172, 168, 160)]
 GLASSES = [(92, 108, 120), (106, 120, 128), (78, 92, 106)]
-B.PAL['tehran'] = dict(fire=[(158, 56, 36), (222, 100, 42), (246, 176, 74)], smoke=[(70, 66, 80), (96, 89, 100), (128, 116, 120)], dust=[(178, 154, 128), (200, 178, 148), (220, 200, 168)],
-                       chunk=[(160, 146, 126), (200, 184, 158), (112, 104, 100)], water=B.PAL['day']['water'])
+_F, _D, _C = [(158, 56, 36), (222, 100, 42), (246, 176, 74)], [(172, 156, 138), (194, 178, 156), (212, 200, 180)], [(150, 142, 132), (190, 182, 168), (108, 106, 110)]
+B.PAL['tehran'] = dict(fire=_F, smoke=[(70, 79, 98), (92, 101, 120), (120, 128, 144)], dust=_D, chunk=_C, water=B.PAL['day']['water'])      # the slate-blue bank of his first photo
+BROWN = [(88, 82, 82), (116, 107, 103), (146, 136, 128)]                                                                                      # the mushroom of his second
 
 
 def mix(a, b, q):
@@ -50,11 +53,11 @@ def shade(c, k):
 
 def far(c, z):
     """Paler and golder the further off it stands."""
-    return mix(c, HAZE, float(np.clip((z - 110) / 1500, 0, .74)))
+    return mix(mix(c, COOL, .2), HAZE, float(np.clip((z - 110) / 1250, 0, .8)))
 
 
 def ink(z):
-    return mix(B.INK, far((96, 84, 80), z), float(np.clip((z - 150) / 900, 0, .9)))
+    return mix(B.INK, far((84, 84, 92), z), float(np.clip((z - 150) / 900, 0, .9)))
 
 
 # ------------------------------------------------------------------------------------------------ boxes, on the road's own grid
@@ -83,7 +86,7 @@ class Box:
         s0, s1, o0, o1 = self.s - self.l / 2, self.s + self.l / 2, self.o - self.w / 2, self.o + self.w / 2
         long = self.w if side == 0 else self.l
         at = (lambda u, v: (np.full(np.shape(u), s0), o0 + np.asarray(u) * long, v)) if side == 0 else (lambda u, v: (s0 + np.asarray(u) * long, np.full(np.shape(u), o1 if side > 0 else o0), v))
-        lit = {0: .93, 1: 1.1, -1: .76}[side]
+        lit = {0: .92, 1: 1.14, -1: .76}[side]
         if hit:
             c = mix(c, (88, 78, 76), .5)
         c = shade(c, lit)
@@ -95,6 +98,29 @@ class Box:
         else:
             quad(a, *at(np.array([0, 1, 1, 0]), np.array([0, 0, h, h])), c, B.LINE, z)
         px = LENS / z
+        if self.style == 'slab':                                                                 # pale and windowless, a few tall dark slots
+            for u in ((.3, .36), (.47, .53), (.64, .7)) if side == 0 else ():
+                quad(a, *at(np.array([u[0], u[1], u[1], u[0]]), np.array([h * .3, h * .3, h * .86, h * .86])), shade(c, .5), 1, z)
+            return
+        if self.style == 'stripes':                                                              # a pale tower, its windows in dark upright stripes
+            n = max(4, int(long / 3.2))
+            for i in range(n):
+                quad(a, *at(np.array([(i + .3) / n, (i + .72) / n, (i + .72) / n, (i + .3) / n]), np.array([4, 4, h - 3, h - 3])), mix(far((74, 84, 100), z), c, .15), 0, z)
+            for v in np.arange(7, h - 3, 3.3):
+                quad(a, *at(np.array([0, 1]), np.array([v, v])), None, 1, z)
+            return
+        if self.style == 'dark glass':                                                           # blue-black glass: floor lines, a few paler panes, a blank sign band at the top
+            n = max(5, int(long / 3.4))
+            for v in np.arange(3.6, h - 8, 3.6):
+                for i in range(n):
+                    if r.random() < .2:
+                        quad(a, *at(np.array([i, i + 1, i + 1, i]) / n, np.array([v, v, v + 3.6, v + 3.6])), shade(c, (1.2, 1.32, .84)[r.integers(3)]), 0, z)
+            for v in np.arange(3.6, h - 6, 3.6):
+                B.poly(a, VIEW.xy(ROAD.at(*[np.asarray(q, float) for q in at(np.array([0, 1]), np.array([v, v]))])), None, 1, shade(c, .66), False)
+            for i in range(1, n):
+                B.poly(a, VIEW.xy(ROAD.at(*[np.asarray(q, float) for q in at(np.array([i / n, i / n]), np.array([0, h - 7]))])), None, 1, shade(c, .66), False)
+            quad(a, *at(np.array([0, 1, 1, 0]), np.array([h - 6.5, h - 6.5, h - 1.2, h - 1.2])), shade(c, .6), 1, z)
+            return
         floors, bays = max(1, int((self.h - 1.) / 3.1)), max(1, int(long / (3.4 if self.style != 'bands' else long)))
         if px * 1.2 < 2.2 or (side and abs(float(VIEW.xy(ROAD.at(s0, o0 if side < 0 else o1))[0] - VIEW.xy(ROAD.at(s1, o0 if side < 0 else o1))[0])) < 7):
             return
@@ -145,7 +171,11 @@ class Box:
         if eye < o0:
             self.face(a, -1, h, hit)
         self.face(a, 0, h, hit)
-        if not hit and z < 700:
+        if self.style in ('dark glass', 'stripes'):                                             # masts: three on the glass tower, one thin one on the pale one
+            for u, tall in ((-.3, 17), (-.05, 24), (.25, 14)) if self.style == 'dark glass' else ((.1, 30),):
+                o = self.o + u * self.w
+                B.poly(a, VIEW.xy(ROAD.at([self.s] * 4, [o - .35, o + .35, o + .1, o - .1], [h, h, h + tall, h + tall])), far((80, 82, 92), z), 1, ink(z))
+        elif not hit and z < 700:
             self.top(a, h)
 
     def top(self, a, h):
@@ -177,6 +207,12 @@ class Box:
                 B.poly(a, VIEW.xy(ROAD.at([s, s], [q[0] for q in p], [q[1] for q in p])), None, 1, k, False)
 
 
+#             x     z    wide long high  wall             style
+LANDMARKS = [(-77., 330., 37., 30., 74., (56, 68, 88), 'dark glass'), (112., 400., 24., 24., 72., (226, 222, 210), 'stripes'),
+             (66., 250., 17., 18., 31., (214, 214, 210), 'slab'), (88., 262., 19., 18., 34., (206, 207, 206), 'slab'),
+             (150., 880., 24., 18., 66., (198, 190, 174), 'flats'), (186., 890., 24., 18., 66., (198, 190, 174), 'flats'), (222., 900., 24., 18., 66., (198, 190, 174), 'flats'), (-190., 840., 24., 18., 62., (198, 190, 174), 'flats')]
+
+
 @functools.lru_cache(None)
 def city():
     """Everything that stands, the same every time."""
@@ -206,12 +242,12 @@ def city():
             row += 1
             o += r.uniform(25, 33) * (1 + o / 420)
     # room round what is going to fall; a tower that is hit is towers.py's own, so its foot is kept clear
-    keep = []
+    keep, marks = [], []
     for b in out:
         x, _, z = ROAD.at(b.s, b.o)
         d = np.hypot(hits[:, 0] - x, (hits[:, 1] - z) * .6)
         k = int(d.argmin())
-        if TARGETS[k][4] == 'tower' and (d[k] < 24 or (-46 < x - TARGETS[k][0] < 0 and abs(z - TARGETS[k][1]) < 18)):
+        if TARGETS[k][4] == 'tower' and (d[k] < 24 or (-46 < (x - TARGETS[k][0]) * (-1 if k == 0 else 1) < 0 and abs(z - TARGETS[k][1]) < 18)):
             continue
         keep.append(b)
     for b in keep:                                                           # nothing tall stands between us and a place that is hit
@@ -219,6 +255,16 @@ def city():
         for tx, tz, up, size, kind in TARGETS:
             if z < tz and abs(x / z - tx / tz) < (b.w / 2 + 11) / z + size * .5 / tz:
                 b.h = min(b.h, 9. + b.h % 7)
+    for x, z, w, l, h, wall, style in LANDMARKS:                            # the buildings of the centre, from his photos
+        v = np.array([x, 0, z]) - ROAD.foot
+        b = Box(r, float(v @ ROAD.ahead) + l / 2, float(v @ ROAD.side), l, w, h, wall, style)
+        keep = [q for q in keep if abs(q.s - b.s) > (q.l + b.l) / 2 or abs(q.o - b.o) > (q.w + b.w) / 2]
+        for q in keep:                                                      # and what stands before them is low
+            zq, xq = q.z, float(ROAD.at(q.s, q.o)[0])
+            if zq < z and abs(xq / zq - x / z) < (q.w / 2) / zq + w / 2 / z:
+                q.h = min(q.h, 11. + q.h % 8)
+        marks.append(b)
+    keep += marks
     for k, (x, z, up, size, kind) in enumerate(TARGETS):
         if kind == 'roof':                                                   # the block it lands on
             v = np.array([x, 0, z]) - ROAD.foot
@@ -250,30 +296,30 @@ def sky(a):
         u = np.linspace(0, 1, 23)
         r = np.random.default_rng([41, k])
         up = np.convolve(r.uniform(.3, 1., 23), np.ones(3) / 3, 'same') * np.sin(np.pi * u) ** .5 * h
-        B.poly(a, np.r_[np.stack([x0 + u * (x1 - x0), y - up], 1), np.stack([x0 + u * (x1 - x0), y + up * .35], 1)[::-1]], (240, 214, 180), 0)
-    line = (136, 132, 140)
-    B.poly(a, np.r_[BACK, [(1110, 960), (-30, 960)]], (162, 162, 172), B.LINE, line)
+        B.poly(a, np.r_[np.stack([x0 + u * (x1 - x0), y - up], 1), np.stack([x0 + u * (x1 - x0), y + up * .35], 1)[::-1]], (248, 236, 204), 0)
+    line = (158, 162, 172)
+    B.poly(a, np.r_[BACK, [(1110, 960), (-30, 960)]], (190, 196, 206), B.LINE, line)
     r = np.random.default_rng(8)                                                                                                        # its snow: down from the crest to a broken edge, with bare ribs and a blue side to each fold
     x, y = BACK.T
     deep = np.clip((650 - y) * .62, 6, 96) * r.uniform(.45, 1.25, len(x))
     deep[1::2] *= .5
-    B.poly(a, np.r_[BACK, np.stack([x, y + deep], 1)[::-1]], (240, 232, 222), 1, line)
+    B.poly(a, np.r_[BACK, np.stack([x, y + deep], 1)[::-1]], (238, 234, 224), 1, line)
     for i in range(2, len(x) - 3, 3):
         w = r.uniform(12, 24)
-        B.poly(a, [(x[i], y[i] + 2), (x[i] - w * .25, y[i] + deep[i] * .55), (x[i] - w, y[i] + deep[i] * r.uniform(.8, 1.)), (x[i] - w * 1.3, y[i] + deep[i] * .45)], (190, 192, 204), 0)
-    B.poly(a, np.r_[FRONT, [(1110, 960), (-30, 960)]], (184, 172, 166), B.LINE, (152, 140, 138))
+        B.poly(a, [(x[i], y[i] + 2), (x[i] - w * .25, y[i] + deep[i] * .55), (x[i] - w, y[i] + deep[i] * r.uniform(.8, 1.)), (x[i] - w * 1.3, y[i] + deep[i] * .45)], (206, 210, 218), 0)
+    B.poly(a, np.r_[FRONT, [(1110, 960), (-30, 960)]], (178, 186, 198), B.LINE, (150, 156, 168))
     for i in range(3, len(FRONT) - 3, 4):
         x0, y0 = FRONT[i]
         w = r.uniform(16, 34)
-        B.poly(a, [(x0, y0 + 3), (x0 - w * .3, y0 + 30), (x0 - w * 1.5, y0 + r.uniform(50, 90)), (x0 - w * 1.2, y0 + 26)], (168, 158, 158), 0)
-    B.poly(a, [(-30, 838), (200, 826), (420, 842), (700, 824), (900, 838), (1110, 828), (1110, 980), (-30, 980)], (222, 198, 168), 0)     # the town's own haze along their feet
+        B.poly(a, [(x0, y0 + 3), (x0 - w * .3, y0 + 30), (x0 - w * 1.5, y0 + r.uniform(50, 90)), (x0 - w * 1.2, y0 + 26)], (167, 175, 188), 0)
+    B.poly(a, [(-30, 838), (200, 826), (420, 842), (700, 824), (900, 838), (1110, 828), (1110, 980), (-30, 980)], (200, 204, 210), 0)     # the town's own haze along their feet
     milad(a)
 
 
 def milad(a):
     """The Milad Tower, 435 m, far off on the left: a thin shaft, the round pod near its top, the mast."""
-    x, y0, k = 236., 905., LENS / 2500.
-    c, d, ln = (204, 184, 162), (184, 164, 148), (134, 120, 116)
+    x, y0, k = 322., 905., LENS / 2500.
+    c, d, ln = (186, 190, 198), (166, 172, 184), (130, 136, 150)
     Y = lambda u: y0 - u * k                                               # noqa: E731
     X = lambda m: x + m * k                                                # noqa: E731
     B.poly(a, [(X(-13), Y(0)), (X(13), Y(0)), (X(7.5), Y(260)), (X(-7.5), Y(260))], c, B.LINE, ln)
@@ -287,16 +333,16 @@ def milad(a):
 def ground(a):
     def lay(s0, s1, o0, o1, c, line=0, z=0, u=0.):
         quad(a, [s0, s0, s1, s1], [o0, o1, o1, o0], [u] * 4, c, line, z)
-    a[int(HORIZON) + 4:] = (196, 180, 156)
-    lay(24, 2500, -HALF - 5.5, HALF + 5.5, (204, 194, 176), 1, 200)                     # the pavements
+    a[int(HORIZON) + 4:] = (178, 178, 176)
+    lay(24, 2500, -HALF - 5.5, HALF + 5.5, (188, 188, 184), 1, 200)                     # the pavements
     for i in range(70):                                                                 # their joints
         s = 30 + i * 4.5
         for sg in (-1, 1):
             quad(a, [s, s], [sg * HALF, sg * (HALF + 5.5)], [0, 0], None, 1, 300 + s)
-    lay(24, 2500, -HALF, HALF, (134, 128, 128), B.LINE, 120)
+    lay(24, 2500, -HALF, HALF, (122, 124, 132), B.LINE, 120)
     for s0, s1 in ((62, 74), (118, 121.5), (186, 205)):                                 # old mends in the tarmac
-        lay(s0, s1, 4.6, 7.6, (122, 117, 119), 0)
-        lay(s0 + 31, s1 + 31, -10.4, -7.6, (142, 136, 134), 0)
+        lay(s0, s1, 4.6, 7.6, (112, 114, 122), 0)
+        lay(s0 + 31, s1 + 31, -10.4, -7.6, (130, 132, 139), 0)
     for o in (-7.8, -4.5, 4.5, 7.8):                                                    # lane lines, and the yellow edge beside the middle
         for i in range(90):
             s = 30 + i * 7.5
@@ -313,8 +359,8 @@ def ground(a):
         q += n
     edge = np.array(edge + [(900, HALF + 5.5), (24, HALF + 5.5)])
     kerb = np.maximum(edge[:, 1], HALF)
-    B.poly(a, VIEW.xy(ROAD.at(edge[:, 0], np.minimum(edge[:, 1], HALF))), (112, 107, 114), 0)
-    B.poly(a, VIEW.xy(ROAD.at(edge[:, 0], kerb)), (164, 154, 146), 0)
+    B.poly(a, VIEW.xy(ROAD.at(edge[:, 0], np.minimum(edge[:, 1], HALF))), (100, 103, 113), 0)
+    B.poly(a, VIEW.xy(ROAD.at(edge[:, 0], kerb)), (150, 152, 156), 0)
 
 
 class Tree:
@@ -382,24 +428,101 @@ def street():
 
 
 # ------------------------------------------------------------------------------------------------ the strikes
-class Bomb:
-    """It is seen for a third of a second, steep and dark, and lands on the drawing its time names."""
+FALL = .8                        # seconds each missile is seen coming down, from the top of the page
+STAY = .9                        # and how long its trail hangs after it has landed
 
-    def __init__(self, p, t, lean=.16):
+
+class Bomb:
+    """A missile seen coming down out of the sky at a slant, dark on the pale sky and bigger than life so a phone shows it, its thin trail behind it. Its nose is on the target on the drawing its time names."""
+
+    def __init__(self, p, t, lean=.34):
         self.p, self.t, self.lean = np.asarray(p, float), t, lean
 
     def items(self, view, t):
         q = self.t - t
-        return [(view.far(self.p[2]) - 30, lambda a: self.paint(a, view, q))] if 0 < q < .42 else []
+        return [(view.far(self.p[2]) - 30, lambda a: self.paint(a, view, q))] if -STAY < q < FALL else []
 
     def paint(self, a, view, q):
-        v = np.array([self.lean, -1.]) / np.hypot(self.lean, 1)
+        v = np.array([self.lean, 1.]) / np.hypot(self.lean, 1)
         x, y, k = view.at(self.p)
-        c = np.array([x, y]) - v * q * 1500.
+        end = np.array([x, y])
+        whole = (y + 70) / v[1]                                            # dots from above the page to where it lands
+        L, W = float(np.clip(13 * k, 52, 66)), float(np.clip(2.2 * k, 9, 11)) / 2
+        nose = end - v * whole * max(q, 0.) / FALL
         n = np.array([-v[1], v[0]])
-        L, W = max(17., 6. * k), max(3.2, .9 * k)
-        B.poly(a, [c + v * L, c + v * L * .6 + n * W, c - v * L * .5 + n * W, c - v * L * .5 - n * W, c + v * L * .6 - n * W], (62, 60, 68), B.LINE)
-        B.poly(a, [c - v * L * .35 + n * W * 2.3, c - v * L * .8 + n * W * 2.3, c - v * L * .8 - n * W * 2.3, c - v * L * .35 - n * W * 2.3], (62, 60, 68), 1)
+        gone = max(0., -q) / STAY                                          # the trail thins and goes from its top
+        u = np.linspace(min(1., gone * 1.15), 1, 14)
+        top = end - v * whole
+        line = top + (nose - v * L * .9 - top) * u[:, None] + n * (np.sin(u * 9) * 5 * gone)[:, None]
+        half = (1.2 + 2.1 * u) * (1 - gone) ** .6
+        if gone < .97:
+            B.poly(a, np.r_[line + n * half[:, None], (line - n * half[:, None])[::-1]], (150, 148, 152), 0)
+        if q <= 0:
+            return
+        P = lambda f, w: nose - v * L * f + n * W * w                      # noqa: E731
+        dark = (54, 56, 66)
+        for sg in (1, -1):                                                 # fins, then the body, then a pale band round it
+            B.poly(a, [P(.72, sg), P(1., sg * 2.7), P(1.04, sg * 2.7), P(1., sg * .6)], dark, 1)
+        B.poly(a, [P(0, 0), P(.1, .75), P(.24, 1), P(1, 1), P(1, -1), P(.24, -1), P(.1, -.75)], dark, B.LINE)
+        B.poly(a, [P(.3, 1), P(.38, 1), P(.38, -1), P(.3, -1)], (214, 208, 190), 0)
+
+
+class Mushroom:
+    """The cloud of Sam's second photo: hard lumpy brown-grey balls in two lobes, the left one higher, on a narrower neck, with a paler tan cloud at its foot (the dust does that)."""
+
+    def __init__(self, seed, p, t, tall=118., wide=31., near=0.):
+        r = np.random.default_rng([61, seed])
+        self.p, self.t, self.tall, self.wide, self.near = np.asarray(p, float), t, tall, wide, near
+        n = self.n = 44
+        th, d = r.uniform(0, 2 * np.pi, n), np.sqrt(r.uniform(.05, 1, n))
+        self.lobe = np.where(np.arange(n) % 5 < 3, 0, 1)
+        self.x, self.y, self.s, self.sh, self.rot = np.cos(th) * d, np.sin(th) * d, r.uniform(.34, .52, n), r.integers(0, len(B.LUMP), n), r.uniform(0, 6.3, n)
+        self.spin, self.q = r.uniform(-.25, .25, n), r.uniform(-1, 1, n)
+
+    def items(self, view, t):
+        return [(view.far(self.p[2]) - self.near, lambda a: self.paint(a, view, t - self.t))] if t > self.t + .1 else []
+
+    def paint(self, a, view, q):
+        X, Y, k = view.at(self.p)
+        H, W = self.tall * (1 - np.exp(-q / 2.1)), self.wide * (.3 + .7 * (1 - np.exp(-q / 1.5)))
+        lean = -2.2 * q
+        for c, (take, grow, dx, dy) in enumerate(((1, 1.12, 0, 0), (2, .98, .1, .1), (3, .74, .24, .26))):      # dark behind, paler in front and towards the sun
+            out = []
+            for i in range(0, 20):                                                                            # the neck
+                v = i / 19.
+                w = W * (.5 - .2 * np.sin(np.pi * v)) * (1.15 if c == 0 else 1.)
+                if i % take == 0:
+                    out.append((B._turn(B.LUMP[self.sh[i]], self.rot[i] + q * self.spin[i] * 2), X + (lean * v + self.q[i] * w * .55 + dx * w) * k, Y - v * H * .92 * k, w * .62 * grow * k, w * .7 * grow * k))
+            for i in range(self.n):
+                if (i // 5 + i) % take:
+                    continue
+                L = self.lobe[i]
+                rad = W * (1., .8)[L]
+                cx, cy = (-.5 * W, W * .58)[L] + lean, H + (.34 * W, -.2 * W)[L]
+                s = rad * self.s[i] * grow
+                out.append((B._turn(B.LUMP[self.sh[i]], self.rot[i] + q * self.spin[i]), X + (cx + (self.x[i] * .8 + dx) * rad) * k, Y - (cy + (self.y[i] * .72 + dy) * rad) * k, s * k, s * .95 * k))
+            hot = max(0., 1 - q / (.55 + .2 * c))
+            B.heap(a, out, mix(BROWN[c], ((120, 50, 40), (200, 88, 42), (240, 160, 70))[c], hot), B.LINE)
+
+
+class Crane:
+    """A red and white builder's crane, far right."""
+    def items(self, view, t):
+        return [(560., self.paint)]
+
+    def paint(self, a):
+        k, x, y = LENS / 560., 985., 905.
+        def bar(p, q, w, n):
+            p, q = np.asarray(p, float), np.asarray(q, float)
+            u = (q - p) / np.hypot(*(q - p))
+            v = np.array([-u[1], u[0]]) * w
+            for i in range(n):
+                a0, a1 = p + (q - p) * i / n, p + (q - p) * (i + 1) / n
+                B.poly(a, [a0 + v, a1 + v, a1 - v, a0 - v], far(((176, 74, 60), (232, 228, 216))[i % 2], 560), 1, ink(560))
+        bar((x, y), (x, y - 88 * k), 3.2, 15)
+        bar((x + 15 * k, y - 84 * k), (x - 44 * k, y - 96 * k), 2.6, 11)
+        for e in (x - 30 * k, x + 13 * k):
+            B.poly(a, [(x, y - 97 * k), (e, y - (92.5 if e < x else 84.5) * k)], None, 1, ink(560), False)
 
 
 def smoke(seed, p, wide, t, rise, wind, big, near):
@@ -417,19 +540,20 @@ def raid(strikes, secs):
         top = np.array([x, up, z])
         if kind == 'tower':
             h = 62. if k == 0 else 74.
-            T = towers.Tower(50 + k, x, z, 25, 17, h, 'flats' if k == 0 else 'bands', far((222, 206, 178), z), -9)
-            T.hit(t, .45, 'tip', -1, 1.5)              # away from the avenue: nothing comes down on the cars
+            T = towers.Tower(50 + k, x, z, 25, 17, h, 'flats' if k == 0 else 'bands', far((222, 212, 192), z), 7 if k == 0 else -9)
+            T.hit(t, .45, 'tip', 1 if k == 0 else -1, 1.5)              # away from the avenue: nothing comes down on the cars
             out.append(T)
             top = np.asarray(T.point(.5, .45), float)
         near = 14.
-        out += [Bomb(top, t, (.16, -.2)[k % 2]),
+        out += [Bomb(top, t, (.34, .3, -.2, .28, .36, .33)[k % 6]),
                 B.Burst(900 + k, top + (0, size * .3, 0), t, size, look='tehran', slow=1.25, near=near + 2),
                 B.Burst(930 + k, top + (size * .5, size * .1, 0), t + .1, size * .6, look='tehran', slow=1.2, near=near + 3),
                 B.Burst(960 + k, top + (-size * .6, 0, 0), t + .16, size * .55, look='tehran', slow=1.2, near=near + 3),
                 B.Debris(900 + k, top, t, 26, size * .085, size * 1.5, ground=6., look='tehran', quick=1.5, near=near + 1),
                 B.Dust(900 + k, (x, 5., z), t + .08, size * 2.3, size * .36, look='tehran', life=6.5, near=near),
                 B.Fire(900 + k, (x, up * .5, z), size * .9, t + .25, size * .62, look='tehran', near=near + .5),
-                smoke(900 + k, (x, up * .7, z), size * .66, t + .06, z * .066, z * .011, size * .56, near - .5)]
+                Mushroom(900, (x, up, z), t, near=near - .5) if k == 0 else
+                smoke(900 + k, (x, up * .7, z), size * (1.15 if z > 750 else .7), t + .06, z * .05, -z * .0125, size * (.66 if z > 750 else .56), near - .5)]
     return out
 
 
@@ -459,7 +583,7 @@ def things(t):
     for q in b:
         k = getattr(q, 'target', None)
         q.gone = STRIKES[k] if k is not None and k < len(STRIKES) else None
-    return b + street() + raid(tuple(STRIKES), SECS[0]) + [cars(BRAKE[0], SECS[0])]
+    return b + street() + raid(tuple(STRIKES), SECS[0]) + [cars(BRAKE[0], SECS[0]), Crane()]
 
 
 def paint(img, t, view=None):
@@ -474,10 +598,12 @@ def paint(img, t, view=None):
 from places_parts import kind    # noqa: E402
 
 
-@kind('tehran', params={}, defaults={}, band=True)
+@kind('tehran', params={'start': 'n'}, defaults={'start': None}, band=True)
 def tehran(p, img, cam, a, t):
     """Tehran in one line: the whole picture at the shot's own second."""
-    paint(img, t - START['tehran'])
+    from places_telaviv import zoomed
+    cam = getattr(cam, 'cam', cam)
+    zoomed(img, t - (START['tehran'] if a['start'] is None else a['start']), (cam.z, cam.cx, cam.cy), paint)
 
 
 if __name__ == '__main__':
