@@ -27,3 +27,6 @@ Shadows: none jumps in either clip. Line 1.4 to 1.7 dots, our films 1.1 to 1.7. 
 
 ## For Claude
 No open questions. Charts of Sam's photos: references/this-again/tehran-positions.png, desert-positions.png.
+
+## My mistake (2 Jan)
+My first save (4bc2419, 09:08) put five press photos on GitHub from source/data/this-again-refs: git did not ignore that folder, though the shared page said it did, and I added everything without looking. The main chat took them out at 09:12 (a0046cd) and the folder is ignored now (fcbb02c). They can still be reached in the project's history. Taking them out of that means rewriting the main line, which would break the other chats while they work: Sam's decision, best after the film is posted.
