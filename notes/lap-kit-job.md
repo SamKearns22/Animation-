@@ -3,19 +3,13 @@
 **Sam, 2 Jan:** "The lap doesn't look great. I will pass the lap fix as a whole kit improvement job to my other account. It needs to be fully referenced and able to handle laps at different angles." And: "For animatic 2 use what you have here and I'll inform you when the lap job is done."
 
 ## Where things stand (the ONE handover)
-- **The job:** anyone sat down, in the house's flat drawing, has a lap a stranger believes at once, from every angle. Built on branch claude/magical-thompson-api6wc; NOTHING on the main line until Sam passes the sheet.
-- **Done:** one-piece trouser legs, socks, knees apart, skirts, robes, from behind, side on, turned in, legs and ankles crossed, sitting down and getting up with the feet still, a kit chair from every side (notes/lap-kit.md: measurements, words, what it cannot do yet). Proof film: source/lap_proof.py.
-- **Sam, 2 Jan, on This Again's scene one:** not passed. He asked for my honest opinion of all of Hegseth's outfit, then sent two close-ups (the flag handkerchief; the coat's opening): "These are weak spots too. Update your plan."
-- **The plan (waiting for his go):**
-  1. The jacket sits down with him (blocks_sat.hem, coat_edge; every suit): creased at the waist, shorter, spread over both thighs, a nearly flat hem with small corners, pockets tilted with the thighs, the undone lower button on its open edge.
-  2. Its opening: a wide upside-down V to a point at the button, not a round arch (coat_edge, hem).
-  3. The loose line in the opening (blocks_sat._creases: the trouser seam slides off the middle when he is turned and ends in the air): from the button to where the legs meet, or not at all.
-  4. The gap between the legs: its outline breaks at the top (legs(): `hide` rubs out too much of the join). One unbroken line.
-  5. Slimmer legs, tapering to the ankle; the near thigh comes towards us so that its top shows (_leg, LAP).
-  6. The flag handkerchief (blocks_hegseth._square): it starts at .098 and his lapel reaches about .108, so the lapel's line runs through the pocket; its stars are wider than the space between them, so they run together; the pocket's far end goes under the sleeve, so it is never closed. Clear of the lapel, smaller, as in references/first-strike/sam-6; three separate stars; the pocket closed all round.
-  7. The check (blocks_hegseth): on the trousers too, even over the chest, following the sleeve at a bent elbow.
-- **Then:** look at every part at the size Sam crops to, beside the photos, before sending; scene one again close up; the sheet; the clip; older films before and after (the old-lap pictures are made by source of the main line in a second copy).
-- **Needs Sam:** his go on the plan; later his Y on the sheet.
+- **The job:** anyone sat down, in the house's flat drawing, has a lap a stranger believes at once, from every angle.
+- **PASSED and ON THE MAIN LINE (2 Jan):** Sam, of This Again's scene one: "That looks so, so much better"; then "Send it to the main film line please, I'll tell that account it's coming". He tells This Again's main chat himself.
+- **Done:** the lap from every angle and the coat that sits down with him (source/blocks_sat.py; measurements, words and what it cannot do yet: notes/lap-kit.md; the kit catalogue's "A lap" row). Hegseth: handkerchief, slimmer lapels, one check on the whole suit. 
+- **Older films, before and after (only if drawn again):** The Patriots 2, Auld Lang Syne's boats, House of Commons: nothing worse. In the Commons the Speaker stood up is now in front of the chair, not in it, so a little lower in the picture.
+- **Kit tests:** knee_one_shape fails, and fails word for word the same on the main line without this job (the old solid sitting body).
+- **Still owed to Sam:** the sheet (each angle and seat beside its photo; notes/lap-kit-pics/rig.py draws ours) and the short clip of sitting down, turning, getting up (`python3 source/lap_proof.py final OUT.mp4 --small`).
+- **Not yet in the kit:** an ankle laid on the other knee; a suit worn undone. A tiny nick where Hegseth's collar meets his neck (there before).
 - **Named, not merged:** claude/children-kit (9 files: kidfaces, kidline), another chat's work.
 
 ## What is wrong now, seen against the photo (references/sitting/legs-dangling-from-desk-edge.jpg: a man in a suit on the edge of the Resolute desk, from the front)
