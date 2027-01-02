@@ -10,78 +10,79 @@
    "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 1.33,
+   "cost": 1.59,
    "src": "estimate",
    "sid": "session_01GznaAS9V1vJnciTz5Ut9M1",
    "effort": "xhigh",
-   "steps": 47,
-   "hist_k": 269,
+   "steps": 61,
+   "hist_k": 286,
    "kinds": {
-    "tool search": 28.8,
-    "whole-file .py read": 2.4,
-    "page.py": 0.5,
-    "renders": 3.2,
-    "pictures": 10.8,
+    "tool search": 27.0,
+    "whole-file .py read": 2.3,
+    "page.py": 0.4,
+    "renders": 3.0,
+    "pictures": 10.9,
     "small shell commands (listing, moving, copying)": 0.2,
-    "app tools (chats, files sent)": 0.8,
+    "app tools (chats, files sent)": 0.6,
     "reading notes": 0.1,
-    "reading chat records": 1.0,
+    "reading chat records": 0.9,
     "tool lookups": 0.1,
-    "Claude's words (thinking and writing)": 37.0,
-    "start-up reading": 13.2,
-    "messages and reminders": 1.9
+    "Claude's words (thinking and writing)": 37.6,
+    "start-up reading": 14.2,
+    "messages and reminders": 2.6
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 55,
+    "tool search": 59,
     "whole-file .py read": 3,
     "page.py": 1,
     "routine": 0,
-    "renders": 5,
-    "pictures": 22,
+    "renders": 6,
+    "pictures": 24,
     "other": 11
    },
    "split": {
-    "usd": 4.8675,
-    "total": 4.8675,
+    "usd": 5.835,
+    "total": 5.835,
     "floor_k": 46,
     "blocks": {
-     "new writes": 36.6,
-     "carried history": 27.4,
-     "Claude's words": 22.7,
+     "carried history": 33.9,
+     "new writes": 32.7,
+     "Claude's words": 20.1,
      "start-up floor": 13.3
     },
     "origins": {
-     "Claude's words": 37.2,
-     "result: tool search": 27.3,
+     "Claude's words": 35.3,
+     "result: tool search": 27.2,
+     "result: pictures": 14.4,
      "start-up floor": 13.3,
-     "result: pictures": 13.1,
-     "result: whole-file .py read": 4.3,
-     "messages and reminders": 1.9,
-     "result: renders": 1.5,
-     "result: other": 0.8,
+     "result: whole-file .py read": 4.2,
+     "messages and reminders": 2.4,
+     "result: renders": 1.6,
+     "result: other": 0.9,
      "result: page.py": 0.6
     },
     "named": {
-     "reading kit code": 16.1,
-     "writing code": 15.0,
+     "reading kit code": 16.0,
+     "writing code": 14.5,
+     "looking at pictures": 14.4,
      "start-up reading (rules, tools, first files)": 13.3,
-     "looking at pictures": 13.1,
-     "thinking": 12.6,
-     "reading notes": 9.1,
-     "commands": 5.8,
+     "thinking": 11.7,
+     "reading notes": 9.0,
+     "commands": 5.5,
+     "renders": 2.3,
      "reading guides": 2.2,
-     "writing notes": 2.2,
-     "renders": 2.2,
-     "small shell commands (listing, moving, copying)": 1.9,
+     "writing notes": 2.0,
+     "small shell commands (listing, moving, copying)": 2.0,
+     "messages to Sam": 1.6,
      "running checks and tools": 1.5,
-     "messages to Sam": 1.5,
      "the app's notices and reminders": 1.2,
+     "our hooks (start-up, checks after each step)": 0.9,
      "reading chat records": 0.7,
      "start-up and handover tools": 0.6,
-     "our hooks (start-up, checks after each step)": 0.5,
-     "background-job notices": 0.2,
-     "git and saving": 0.1
+     "background-job notices": 0.3,
+     "git and saving": 0.1,
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
@@ -93,180 +94,195 @@
      [
       "source/blocks_face.py",
       16.3,
-      0.2448
+      0.2904
      ],
      [
       "notes/this-again.md",
       4.9,
-      0.0763
+      0.0899
      ],
      [
       "notes/auld-lang-syne-trump.md",
       2.5,
-      0.042
+      0.0491
      ],
      [
       "source/blocks_trump.py",
       2.2,
-      0.0374
+      0.0436
      ],
      [
       "source/blocks_hegseth.py",
       2.1,
-      0.0351
+      0.0409
      ],
      [
       "guides/satire.md",
       1.9,
-      0.0313
+      0.0366
      ],
      [
       "source/blocks_flat.py",
       2.0,
-      0.0307
+      0.0362
      ],
      [
       "guides/film-quality-rules.md",
       2.0,
-      0.0268
+      0.0324
      ],
      [
       "/tmp/f/s4.5.png",
       1.6,
-      0.0262
-     ],
-     [
-      "/tmp/f/refh.jpg",
-      1.6,
-      0.0256
+      0.0307
      ],
      [
       "/tmp/f/w/g2.jpg",
       1.7,
-      0.0256
+      0.0304
+     ],
+     [
+      "/tmp/f/refh.jpg",
+      1.6,
+      0.0301
      ],
      [
       "/tmp/f/sheet1.jpg",
       1.6,
-      0.0253
-     ],
-     [
-      "/tmp/f/w/gs.png",
-      1.6,
-      0.0243
+      0.0298
      ],
      [
       "/tmp/f/w/o2.png",
       1.7,
-      0.0242
+      0.029
      ],
      [
-      "/tmp/f/w/o1.png",
+      "/tmp/f/w/gs.png",
       1.6,
-      0.023
+      0.0288
      ],
      [
       "/tmp/f/w/sc.jpg",
       1.7,
-      0.0228
+      0.0277
+     ],
+     [
+      "/tmp/f/w/o1.png",
+      1.6,
+      0.0275
      ],
      [
       "/tmp/f/w/last.jpg",
       1.7,
-      0.0221
+      0.027
      ],
      [
       "/tmp/f/w/o3s.png",
       1.6,
-      0.0221
+      0.0266
      ],
      [
       "/tmp/f/w/eh.jpg",
       1.7,
-      0.0214
+      0.0263
      ],
      [
       "notes/this-again-pics/trump-head-trial.jpg",
       1.7,
-      0.0196
+      0.0245
      ],
      [
       "/tmp/f/w/eh2.jpg",
       1.6,
-      0.0192
+      0.0237
      ],
      [
       "/tmp/f/w/trump-now-and-trial.jpg",
       1.6,
-      0.0186
+      0.023
      ],
      [
       "/tmp/f/w/o7.png",
       1.6,
-      0.016
+      0.0205
      ],
      [
       "source/framestore.py",
       1.5,
-      0.0138
+      0.0179
+     ],
+     [
+      "/tmp/f/r/s1.jpg",
+      1.6,
+      0.016
+     ],
+     [
+      "/tmp/f/r/s8b.jpg",
+      1.6,
+      0.0128
      ],
      [
       "source/this_again_oval.py",
       0.7,
-      0.0108
+      0.0127
      ],
      [
       "source/this_again.py",
       0.7,
-      0.0108
+      0.0127
      ],
      [
       "story/this_again-people.txt",
       0.5,
-      0.0074
+      0.0087
      ],
      [
       "source/nametest.py",
       0.5,
-      0.0066
+      0.0079
      ],
      [
       "source/splice.py",
       0.4,
-      0.0034
+      0.0045
      ],
      [
       "notes/this-again-oval-job.md",
       0.2,
-      0.0029
+      0.0036
      ],
      [
       "guides/kit-catalogue.md",
       0.2,
-      0.0029
+      0.0036
      ],
      [
       "notes/phone/this_again_oval/place-dubai.log",
       0.2,
-      0.0029
+      0.0035
      ],
      [
       "notes/_template.md",
       0.2,
-      0.0029
+      0.0035
      ],
      [
       "story/status.md",
       0.2,
-      0.0027
+      0.0033
      ],
      [
       "/tmp/f/reft.jpg",
       0.1,
-      0.002
+      0.0024
+     ],
+     [
+      "source/data/world/--main--/oval1.mp4/report.txt",
+      0.1,
+      0.0012
      ]
     ],
-    "base_pct": 8.9
+    "base_pct": 9.6
    },
    "search": {
     "show": 0,
@@ -274,7 +290,7 @@
      "no show": 0
     },
     "other": {
-     "other": 19,
+     "other": 23,
      "shared:blocks_hegseth.py": 1,
      "film notes": 14,
      "shared:blocks_trump.py": 1,
@@ -787,6 +803,42 @@
       "[t]his_again.py",
       "",
       998
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "tail -5 /tmp/f/r/a.log | cut -c1-260; tail -2 /tmp/f/r/b.log 2>/dev/null | cut -",
+      "",
+      469
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "sed -n '/SHADOWS/,$p' /tmp/f/r/a.log | cut -c1-330; echo ---; tail -3 /tmp/f/r/b",
+      "",
+      828
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "git status --short; for f in $(git ls-files --others --exclude-standard); do ech",
+      "",
+      254
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "source/data/world/--main--/oval1.mp4/report.txt source/data/world",
+      "cat \"source/data/world/--main--/oval1.mp4/report.txt\"; git ls-files source/data/",
+      "",
+      520
      ]
     ]
    },
