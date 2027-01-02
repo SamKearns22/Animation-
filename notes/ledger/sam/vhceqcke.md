@@ -56,3 +56,18 @@ RULES:
 WHEN SAM PASSES IT: push to the main line, update the kit catalogue, and tell
 Sam it is done. He tells This Again's main chat himself.
 
+### 2027-01-02T11:36:01
+Show me what this looks like in scene one, current film.
+
+### 2027-01-02T11:38:00
+What's your opinion of what you see?
+
+### 2027-01-02T11:38:43
+Look at the entirely of H's outfit and update your opinion.
+
+### 2027-01-02T11:40:39
+These are weak spots too. Update your plan.
+
+### 2027-01-02T11:41:40
+Y
+

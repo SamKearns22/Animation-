@@ -7,3 +7,9 @@ Explosion over desert
 ### 2027-01-02T11:25:22
 Can you make the desert explosion scene more of a showstopper scene?
 
+### 2027-01-02T11:34:12
+The black buildings need to disappear behind the explosion graphic rather than vanishing when it touches them, or alternatively visibly break apart and disintegrate
+
+### 2027-01-02T11:42:26
+Y, send it for animatic 3
+
