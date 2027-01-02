@@ -159,6 +159,8 @@ def cloth(S, G):
     long_, flare, col = c.get('long', .5), c.get('flare', .04), c.get('col', s['top'])
     lk = .35 + .65 * s['limb']
     side, g = G['side'], G['face']
+    lap = FL.v_front(G) and not G.get('act') and G.get('sat', 0) or 0.     # sat facing us the cloth rides up a little, so a skirt to the knee ends on the knee and both knees show under it (references/sitting)
+    long_ = long_ - lap * float(np.interp(long_, [.20, .40, .58, .70], [.02, .075, .085, 0.]))
     lift = FL._lift(G)
     along = 0.                                                         # blocks_falls: tipped right over, the cloth keeps to his legs (hung straight down it was a sheet to the floor, and snapped from one to the other)
     if side and G['J']['F'].get('fall'):
@@ -257,9 +259,11 @@ def cloth(S, G):
     across = b - a
     dn = np.array([across[1], -across[0]]) / (np.linalg.norm(across) + 1e-9)
     dn = dn if dn[1] < 0 or side and lift > .5 else -dn
+    if lap:                                                            # its edge turns in under each thigh at the sides: no square corners
+        dip = dip * (1 + .8 * lap); a, b = a + across * .05 * lap, b - across * .05 * lap; across = b - a
     kind = c.get('kind', 'plain')
     wav = lambda x: 0. if kind == 'plain' else .006 * k * math.sin(x * math.pi * 9) * (1 - lift)
-    hem = np.array([a + across * x + dn * (dip * 4 * x * (1 - x) + wav(x)) for x in u])
+    hem = np.array([a + across * x + dn * (dip * (4 * x * (1 - x) * (1 - lap) + (.5 - .5 * math.cos(4 * math.pi * x)) * .9 * lap) + wav(x)) for x in u])      # sat: the edge goes over each knee
     out_ = np.vstack([ya, A_, hem, B_[::-1], yb[::-1]])
     m = S.poly(out_)
     for i in range(n - 1):                                             # swept, so a fold over the knee never turns inside out
@@ -297,7 +301,7 @@ def cloth(S, G):
     edge = None
     if not c.get('tuck', True):
         edge = None
-    S.shape(m, col, hide=edge)
+    S.shape(m, col, hide=edge, soft=.014 * k * S.px if lap > .5 else None)
     if c.get('print'):                                                 # a printed cloth: its pattern, then the edge again
         c['print'](S, G, m, A_, B_)
         for e in S.edge(m):
@@ -312,6 +316,9 @@ def cloth(S, G):
     elif flare >= .05 and lift < .5:                                    # two soft folds rising from the hem
         for x, i0 in ((.30, n // 2 + 2), (.68, n // 2 + 5)):
             S.line([A_[i] + (B_[i] - A_[i]) * (x + .02 * (n - 1 - i) / n) for i in range(i0, n)], .7, clip=m)
+    if lap > .3:                                                       # the dip of the cloth between the two thighs
+        q, e_ = (a + b) / 2, (G['hipL'] + G['hipR']) / 2
+        S.line([q + (e_ - q) * x * .62 + [.006 * k * math.sin(3 * x), 0] for x in np.linspace(.0, 1, 9)], .7, clip=m)
     if c.get('tuck', True):
         b_ = c.get('belt')
         if b_:

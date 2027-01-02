@@ -53,11 +53,13 @@ def seat_h(who):
     return (s['ankle'] + s.get('heel', 0) + s['shin'] - FL._under(s) + .030) * s['size']
 
 
-def sit(who, h=None, lean=0., slump=0., knees=.02, feet=.05, tuck=(0., 0.), head=0.):
-    """Sat facing +z. lean: how far the body tips forward (degrees; less than 0: against the back), slump: a rounder back, knees: how far apart (metres further than the hips),
+def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0.):
+    """Sat facing +z. lean: how far the body tips forward (degrees; less than 0: against the back), slump: a rounder back, knees: how far apart (metres further than the hips; not said: as that person sits, blocks_sat.knees),
     feet: how far in front of the knees the ankles are (metres), tuck: each foot further back (left, right)."""
     s = B.CAST[who] if isinstance(who, str) else who
     k = s['size']
+    import blocks_sat
+    knees, tuck = blocks_sat.knees(s) if knees is None else knees, blocks_sat.tuck(who) if tuck is None else tuck
     h = seat_h(who) if h is None else h
     f = M.pose(root=(0, h + (FL._under(s) - .012) * k, 0), spine=(lean * .55 - slump * .8, lean * .8 + slump * .2, lean + slump), head=head, armL=(24, 62), armR=(24, 62), out=(10, 10))
     J = B.joints(who, f)

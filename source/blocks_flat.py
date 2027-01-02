@@ -192,6 +192,9 @@ def flat(who, f, p):
     if v == 'front':
         fw = np.mean([np.clip(((J['kn' + sd] - J['hip' + sd]) / (s['thigh'] * k))[2], 0, 1) for sd in 'LR'])
         G['sat'] = float(np.clip((fw - .55) / .30, 0, 1))              # 0 standing, 1 sat facing us
+    if v == 'back' and not G['act']:
+        fw = np.mean([np.clip(((J['hip' + sd] - J['kn' + sd]) / (s['thigh'] * k))[2], 0, 1) for sd in 'LR'])
+        G['satb'] = float(np.clip((fw - .55) / .30, 0, 1))             # the same, sat with his back to us
     return G
 
 
@@ -673,10 +676,16 @@ LEG_SIDE = [.090, .090, .082, .071, .068, .066, .062, .060, .061]    # half a le
 
 def _legs(S, G, sides):
     s, k = G['s'], G['k']
-    if s.get('bare'):                                              # bare legs, for a skirt or dress (blocks_skirts)
+    if s.get('bare') and not (G.get('satb', 0) > 0 and not G['act']):                                              # bare legs, for a skirt or dress (blocks_skirts)
         import blocks_skirts
         blocks_skirts.legs(S, G, sides)
         return _skirted(S, G, False)
+    if v_front(G) and G.get('sat', 0) > 0 and not G['act']:          # sat facing us, or on the way down or up: the lap kit
+        import blocks_sat
+        return blocks_sat.legs(S, G, sides)
+    if G.get('satb', 0) > 0 and not G['act']:                         # sat with his back to us
+        import blocks_sat
+        return blocks_sat.behind(S, G, sides)
     lk = .35 + .65 * s['limb']
     th, sn = s.get('thighs', 1.), s.get('shins', 1.)                 # a build's own legs: thighs and shins thicker or thinner than its arms say
     for sd in sides:
@@ -726,6 +735,8 @@ def _legs(S, G, sides):
         if G['side'] and sd == G['near'] and _high(G):
             m = m | _seat_side(S, G)
             m = m | _close(m, .26 * k * S.px) & S.disc(H + [0, .02 * k], .19 * k)      # the crease of the hip in one easy curve, whatever the stride
+        if G['side'] and sd != G['near'] and not G['act'] and _lift(G) > .6 and np.linalg.norm(K - G['kn' + G['near']]) < .05 * k:      # sat side on, the far thigh lies behind the near one: only its shin shows, never a second line along the thigh
+            m[:max(0, int(S.pt((0., min(K[1], G['kn' + G['near']][1]) - .074 * k * lk * th))[1]))] = 0
         S.shape(m, dk(s['legs'], f))
         if lap_:
             S.shape(_thigh(S, H, K, k, lk * th), dk(s['legs'], f))
@@ -1114,13 +1125,11 @@ def _torso(S, G):
     if G['side']:
         Q = _seated_skirt(G, P, Q)
     elif G.get('sat'):                                                # sat facing us the jacket ends in the lap, and the thighs show under it
-        P2 = P.copy()
-        P2[:, 1] = np.where(P[:, 1] < .03, .03 - (.03 - P[:, 1]) * (1 - .78 * G['sat']), P[:, 1])
-        if v == 'front' and G['tip'] > TIP and G['sat'] > .5 and s['wear'] == 'two_piece' and not _high(G):      # his lap shows: the coat falls forward over both thighs and parts below its button
-            i_ = len(c); w_ = P2[i_ - 1, 0]; x_ = np.linspace(.97, -.97, 41); far_ = np.abs(x_)
-            drop = .074 * np.clip(1 - ((far_ - .56) / .50) ** 2, 0, 1) ** .6 * np.clip((far_ - .03) / .14, 0, 1)
-            P2 = np.vstack([P2[:i_], np.c_[x_ * w_, P2[i_ - 1, 1] - drop + .022 * np.clip(1 - far_ / .15, 0, 1)], P2[i_:]])
-        Q = body(G, P2)
+        import blocks_sat
+        Q = blocks_sat.hem(G, P, len(c))
+    elif G.get('satb'):
+        import blocks_sat
+        Q = blocks_sat.back_hem(G, P, len(c))
     m = S.poly(Q)
     if G.get('turned'):                                               # turned in, the points slide across him: the coat is filled up to the shoulder's own line, so that a lapel runs right up to the collar
         for sd in 'LR':
@@ -1455,6 +1464,9 @@ def _lining(S, G):
     col = s.get('cape') or (s.get('robe') if s['wear'] == 'robe' else None)
     if not col or G['view'] == 'back' or G['side'] and s.get('cape'):
         return
+    if G.get('sat', 0) > 0 and not s.get('cape') and v_front(G) and not G['act']:      # sat facing us, a long coat's skirts fall beside the thighs, behind the legs (blocks_sat)
+        import blocks_sat
+        return blocks_sat.panels(S, G)
     P = _skirt(G)
     p = P['far']
     if p is None:
@@ -1508,9 +1520,12 @@ def _robe(S, G, m):
         return
     for sg, sd in ((1, 'a'), (-1, 'b')):
         inn, outr = P[sd]
+        if G.get('sat', 0) > 0 and v_front(G) and not G['act']:
+            import blocks_sat
+            inn, outr = blocks_sat.front_of(G, sg, inn, outr)
         top = m & S.poly(np.vstack([inn[inn[:, 1] > _on(G, .06)[0][1]], body(G, [(sg * .40, .06), (sg * .40, .56)])]))
         low = S.poly(np.vstack([inn[inn[:, 1] < _on(G, .09)[0][1]], [(inn[-1] + outr[-1]) / 2 - [0, .006 * k]], outr[::-1]]))
-        S.shape(_close(top | low, .12 * k * S.px), r)
+        S.shape(_close(top | low, .12 * k * S.px), r, soft=.016 * k * S.px if G.get('sat', 0) > .5 else None)
     if _kit(s, 'paint'):
         return
     x, y = .105 * s['wide'], .372
