@@ -542,3 +542,5 @@ import fireworks  # noqa: E402,F401  (registers fireworks over any place, moving
 import places_auld_ending1  # noqa: E402,F401  (registers the South Bank under the London Eye on New Year's Eve; Auld Lang Syne, 31 Dec)
 import places_auld_binface  # noqa: E402,F401  (registers an English village on New Year's Eve: its night sky, church, cottages and green; Auld Lang Syne, 31 Dec)
 import places_auld_moscow   # noqa: E402,F401  (registers a stone balcony over Red Square on a winter night: St Basil's, clock tower, arcade, snow; Auld Lang Syne, 31 Dec)
+import places_telaviv  # noqa: E402,F401  (registers Tel Aviv before dawn, interceptors twirling up to falling missiles; This Again, 2 Jan)
+import places_mideast  # noqa: E402,F401  (registers the Middle East from very high up, missiles crossing both ways; This Again, 2 Jan)
