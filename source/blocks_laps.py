@@ -52,6 +52,17 @@ class Lap:
         self.k = max(k, .80)
         self.X, self.F, self.N = (self.two(v) * self.k for v in (X, F, N))
         self.o = H + (K - H) * t + self.two(N) * r * (.96 if floor != 'floor' else .55)
+        four = J['F'].get('four')
+        if four and on is None:                                         # an ankle on the other knee: it leans on the shin laid across, from his belly up over the top of it
+            s3 = J['kn' + four] * .5 + J['an' + four] * .5
+            f = B.unit((s3 - h3) * [1, 0, 1])
+            lo, hi = h3 + f * .13 * k + [0, r * 1.05, 0], s3 + [0, .064 * k, 0]
+            F = B.unit(hi - lo)
+            N = np.cross(F, X)
+            N = B.unit(N if N[1] > 0 else -N)
+            self.F3, self.N3 = F, N
+            self.F, self.N = self.two(F) * self.k, self.two(N) * self.k
+            self.o = (G['hip' + G['near']] if G['side'] else H) + self.two(hi - h3) - self.F * .035
         self.eye = np.array([0., tip, 1.]) / math.hypot(tip, 1.)
         self.G = G
 

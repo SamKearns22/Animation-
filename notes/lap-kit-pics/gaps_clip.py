@@ -30,6 +30,8 @@ if __name__ == '__main__':
     first = {}
     same = [first.setdefault(F.key(i / 12.), i) for i in range(n)]              # a drawing that stays the same is painted once
     todo = sorted(first.values())
+    only = [tuple(float(v) for v in q.split('-')) for q in sys.argv[2:]]          # `14-16 29-34`: only the shots that changed, over the drawings already there
+    todo = [i for i in todo if not only or i == 0 or any(a - 1e-6 <= i / 12. < b for a, b in only)]
     one(0)
     print('FIRST', DIR + '/0000.jpg', len(todo), 'of', n, 'drawings to paint', flush=True)
     with Pool(4) as p:

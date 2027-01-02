@@ -1227,6 +1227,8 @@ class Film:
         arms, reach, gesture, beside = self.arms(w, t, rest_), {}, {}, {}
         if 'armrest' in str(arms) and not SI.armed(self.sits_as(w, h, t)):                     # `arms: armrests` carried on into a place where there are none
             arms = {sd: [(rest_ if n == 'armrest' else n, v) for n, v in q] for sd, q in arms.items()}
+        if h is None and any(q is a and p['h'] is not None and p['t0'] >= s['t0'] - 1e-6 for p, q in zip(K['sits'], K['sits'][1:])):      # got up in this shot: `arms: lap` has no lap to lie on any more (his hands went back to where it had been)
+            arms = {sd: [('hang' if n == 'lap' else n, v) for n, v in q] for sd, q in arms.items()}
         for sd in 'LR':
             c = K['hand ' + sd]
             a, b, u = self.now(c, t)
@@ -1765,7 +1767,7 @@ class Film:
         cam, _ = self.level(s['view'])
         out, taken, sat_on = [], *([self.mark(p['who'], t) for p in people if p['behind'] and p['behind'][0] == kind] for kind in ('chair', 'sofa'))
         for c in self.seats_at:
-            if c['place'] is not self.place(s) or not c['run'][0] - 1e-6 <= t < c['run'][1] + 1e-6 or any(math.hypot(c['x'] - m['x'], c['d'] - m['d']) < .06 for m in taken):
+            if c['place'] is not self.place(s) or not c['run'][0] - 1e-4 <= t < c['run'][1] - 1e-4 or any(math.hypot(c['x'] - m['x'], c['d'] - m['d']) < .06 for m in taken):
                 continue
             x, d = self.seen(s['view'], c['x'], c['d'])
             if d > .4:

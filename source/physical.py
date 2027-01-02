@@ -433,8 +433,8 @@ def chairs(F):
 
 
 def chair_at(F, s, w, mk, t):
-    """The chair w is at now (his feet where they are when he sits on it), or None."""
-    return next((c for c0 in F.seats_at for c in (c0, *c0.get('also', ())) if c['place'] is F.place(s) and c['run'][0] - 1e-6 <= t < c['run'][1] + 1e-6 and mk and math.hypot(c['x'] - mk['x'], c['d'] - mk['d']) < .06
+    """The chair w is at now (his feet where they are when he sits on it), or None. (A chair belongs to its own stretch of film up to the cut and not on it: on the first drawing of the next one the last one's chair was still there, 2 Jan.)"""
+    return next((c for c0 in F.seats_at for c in (c0, *c0.get('also', ())) if c['place'] is F.place(s) and c['run'][0] - 1e-4 <= t < c['run'][1] - 1e-4 and mk and math.hypot(c['x'] - mk['x'], c['d'] - mk['d']) < .06
                  and not (mk['move'] and mk['move']['kind'] in ('walks', 'runs') and mk['move']['t0'] <= t < mk['move']['t1'])), None)
 
 

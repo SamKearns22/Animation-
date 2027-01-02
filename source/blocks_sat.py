@@ -262,6 +262,9 @@ def four_side(S, G, far):
     s, k, g = G['s'], G['k'], G['face']
     lk, th, sn = _sizes(G)
     H, K = G['hip' + G['near']], G['kn' + G['near']]
+    if (G['J']['F'].get('on_lap') or {}).get('kind') != 'person':      # what lies on his lap is behind the shoe that is turned to us
+        import blocks_laps
+        blocks_laps.draw(S, G)
     A = G['an' + far]
     toe = B.unit(np.array([g, .30]))
     up = np.array([-toe[1], toe[0]]) * g

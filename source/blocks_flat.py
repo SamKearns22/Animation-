@@ -2677,7 +2677,7 @@ def _person(S, G):
         S.did('body')
         lay(True)
         S.did('head')
-        if G['J']['F'].get('on_lap'):                                  # a book, a mug, a cat, a child (blocks_laps)
+        if G['J']['F'].get('on_lap') and (not G['J']['F'].get('four') or G['J']['F']['on_lap']['kind'] == 'person'):      # a book, a mug, a cat, a child (blocks_laps); an ankle on the other knee: under that shoe (blocks_sat.four_side)
             import blocks_laps
             blocks_laps.draw(S, G)
             S.did('before')
