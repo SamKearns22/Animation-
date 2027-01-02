@@ -89,11 +89,14 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 
 **Sam's answers, 2 Jan:** 1 "Y" (my pick: Hegseth sits on the CORNER OF THE DESK, higher than Trump) · 2 "Make it UAE" (Dubai stays; the place, signs, uniforms and the ban are the UAE's; nothing says Saudi Arabia) · 3 "1" (debris and dust hide the crushed man, no blood, no legs) · 4 "Y" (piano alone, no explosion sounds) · 5 "Y" (the beats, and security running past the crushed man)
 
+**Slip, 2 Jan:** five press photos (euro-059, tehran-march, tehran-today, tehran-today2, theprint-011) went into the public project in commit 4bc2419eb, because this chat's page wrongly said git ignored source/data. Taken out of the current version and the folder ignored the same hour; they are still in the history (commit 4bc2419eb), and clearing that rewrites the main line: Sam's decision, asked 2 Jan. None of his own photos went in.
+
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - **What we draw (decided at the start, 2 Jan):** satire of two public figures starting a war out of spite over an election. Trump and Hegseth are our own flat drawings; everybody else is invented. The dead are never the joke: the joke is the two men's boredom.
 - **All five places at one moment, which is true:** about sunrise in Iran it is just after sunrise in the UAE and still dark in Tel Aviv.
 - **The song is cut:** source/audio/this-again-nightfall.m4a, 51.0 s, 1:28.03 to 2:19.03 of the mix without solo strings; its first instant is shot 2's first drawing, 42.0 s in is shot 7's; the last 6 s rise by 2 dB; it stops dead on shot 8.
 - **Side chats, 2 Jan:** A session_01J1JB7Zk2XMiMSnR9nBmnGp · B session_01J1JB7Voy3UEujua8vCoC2F · C session_01J1JB7WMg3AF8Z6qtHWcZzN · D session_01J1JB7XqbLpq7eKs6KZNTjA · E session_01J1JB7WbJ5YnbXdrQNiR3u5
+- **Part D in, 2 Jan 09:11** (shots 5 and 7; notes/this-again-skies-job.md): looked at on one sheet, good; clips with the music sent to Sam.
 - **The cut (first guess, seconds):** 1 Oval 5.5 · 2 Tehran 7.5 · 3 desert 7.5 · 4 air base 9 · 5 Tel Aviv 6 · 6 Dubai 12 (the five = 42.0, the song's build from 1:28.03) · 7 Middle East 9 (lands on the bass, 2:10.03) · 8 Oval 4.5, silence. About 61 s. Every cut in the montage is on a bar (1.5 s).
 - 
 

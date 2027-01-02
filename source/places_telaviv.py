@@ -358,7 +358,7 @@ class Flight:
             r = np.random.default_rng([51, seed])
             th = 2 * np.pi * turns * (v + .05 * np.sin(2 * np.pi * v + r.uniform(0, 6)))
             size = amp * env * (1 + .25 * np.sin(v * 7 + r.uniform(0, 6)))
-            round_ = 1.25 if curls else .4                                          # seen nearly end on it draws little loops; from the side, a leaning wave. Near 1 it draws cusps: never
+            round_ = 1.75 if curls else .4                                          # seen nearly end on it draws little loops; from the side, a leaning wave. Near 1 it draws cusps: never
             w = w + np.stack([-d[:, 1], d[:, 0]], 1) * (size * np.sin(th))[:, None] + d * (size * round_ * (np.cos(th) - 1))[:, None]
         self.way = w
 
@@ -439,7 +439,7 @@ def falling(p, f, t):
     p.poly(turned([(22, -11), (50, 0), (22, 11)], x, y, th, 1.), (132, 62, 48))
 
 
-VIEW = B.View((0, 0, 0), 10000., 0., 0.)          # ten dots to a metre, 1000 m off: a page place is (x / 10, -y / 10, 1000)
+
 
 
 def sparks(p, x, y, t, size, seed):
@@ -518,7 +518,7 @@ def paint(img, t):
 
 @functools.lru_cache(4)
 def VIEW_K(k):
-    return B.View((0, 0, 0), 10000., 0., 0., w=1080)
+    return B.View((0, 0, 0), 10000., 0., 0., w=W * k)          # k: the film paints its pages twice the size
 
 
 # ------------------------------------------------------------------------------------------------ the word for places.py
@@ -538,7 +538,7 @@ def zoomed(img, t, zoom, paint=paint):
 from places_parts import kind    # noqa: E402
 
 
-@kind('telaviv', params={'start': 'f'}, defaults={'start': None}, band=True)
+@kind('telaviv', params={'start': 'n'}, defaults={'start': None}, band=True)
 def telaviv(p, img, cam, a, t):
     """All of shot 5 in one line. `start`: the second on the film's clock when it begins."""
     cam = getattr(cam, 'cam', cam)

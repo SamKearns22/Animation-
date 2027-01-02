@@ -16,7 +16,7 @@ Each part puts its own block in story/this_again-places.txt and touches no other
 ## True for every part
 - **The newest kits** (Sam, 2 Jan: "Ensure you use the newest kits that contain yesterday's fixes"): start from today's main line, `claude/create-claude-md-oe8z4g`, and use the 1 January pieces where they fit (catalogue rows dated 1 and 2 Jan; `python3 source/catalogue.py find "..."`). Reuse what is built before drawing new: your rows say what is nearest.
 - **House style first:** flat 2D, one flat colour a shape, one thin even line; settings and props straight, people with the gentle ripple; no gradient, glow or 3D. Light is hard-edged flat shapes. Blasts, fire, smoke: source/blast.py. Copy First Strike as finished (animations/first-strike-vertical.mp4).
-- **From real photos:** links in references/this-again/sources.tsv (its first line fetches them into source/data, which git ignores). **Never save a press photo in the project: it is public on GitHub;** add links to that list. News pages first, then source/photofind.py "WORDS" OUT_DIR; not Wikimedia. Real sizes in source/sizes.py after looking them up.
+- **From real photos:** links in references/this-again/sources.tsv (its first line fetches them into source/data/this-again-refs, the ONE folder git ignores for them; the rest of source/data is NOT ignored). **Never save a press photo in the project: it is public on GitHub;** add links to that list. News pages first, then source/photofind.py "WORDS" OUT_DIR; not Wikimedia. Real sizes in source/sizes.py after looking them up.
 - **The page is tall,** 1080 x 1920. Faces and action inside x 60 to 900, y 310 to 1500. Cameras still unless the beats say otherwise. Look at phone size, then full size.
 - **Drawings are functions of time from a seed;** every event's time is a number that can be passed in, because the cuts may shift by a beat. Write the seconds a drawing takes.
 - **No blood. No real person but Trump and Hegseth. No logo, airline, shop or brand name. No joke that isn't in the brief.** War is drawn straight, never funny: the joke is the two men.
@@ -41,3 +41,5 @@ The song: bars of 1.5 s, beats every .375 s, from each montage shot's first draw
 | 8 | 56.5 to 61 | A | exactly shot 1's picture: same pose, toys, light. Trump: one small shrug on "Eh" |
 
 Part B: shot 2's light, smoke and buildings come from Sam's own two photos of 2 Jan: the first two rows of "References as checklists" in notes/this-again.md.
+
+Part C: shot 4's wall, wire, control tower, hangars and smoke come from Sam's own photo of 2 Jan: the "SAM'S OWN for shot 4" row of the same table.

@@ -13,3 +13,20 @@ desk: at 0.95 0, depth 3.95, things papers mug phone tray pens, colour wood, see
 ## view: office (straight on, the whole of two people)
 camera: up 1.3, horizon 860, lens 1250, at 0 0, facing 0
 people: A 3.6, B 4.7
+
+# ---------------------------------------------------------------- shots 5 and 7, the skies chat: from here
+# `start`: the second on the film's clock when the shot begins. Everything in the shot is timed from it: move it with the cut.
+
+# place: telaviv
+colours: sky 27 33 48
+## view: telaviv (Tel Aviv from a distance, before dawn)
+camera: up 45, horizon 1530, lens 2600
+telaviv: x -200 to 200, z 0 to 200, depth 900, start 29.5 (Tel Aviv and everything in its sky)
+
+# place: mideast
+colours: sea 86 128 146
+## view: mideast (the Middle East from very high up, at dawn)
+camera: up 1, horizon 960, lens 1000
+mideast: x -2 to 2, z 0 to 3, depth 3, start 47.5 (the whole map and every missile)
+
+# ---------------------------------------------------------------- shots 5 and 7, the skies chat: to here
