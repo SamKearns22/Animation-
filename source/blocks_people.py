@@ -414,6 +414,18 @@ def sigh(f, t):
     f['R'][B.B['head']] = B.Rx(-3. * v if v > 0 else -9. * v) @ f['R'][B.B['head']]
 
 
+def shrug(f, who, t, much=1., keep=()):
+    """A shrug t seconds in: the shoulders up in three drawings, held, dropped; the head goes over to one side and back. keep: the hands that lie on something and stay there."""
+    v = float(np.interp(t, [0, .10, .22, .46, .62, .80], [0, .55, 1, 1, .25, 0])) * much
+    J = B.joints(who, f)
+    f['shrug'] = {sd: float((f.get('shrug') or {}).get(sd, 0.)) + .052 * v for sd in 'LR'}
+    f['tilt'] = float(f.get('tilt') or 0.) + 7. * v
+    if keep:
+        f['R'] = np.array(f['R'])
+        for sd in keep:
+            B.reach(f, who, 'arm' + sd, J['wr' + sd], pole=J['el' + sd] - (J['sh' + sd] + J['wr' + sd]) / 2)      # the elbow where it was: pointed anywhere else it flew out to the side
+
+
 def laugh(f, t, left, who=0, much=1., dots=999., body=None):
     """Laughing, t seconds in, `left` seconds still to go: the shoulders jump three times to a breath, four drawings to a jump, the head goes back and dips with them. who: a number, so that no two shake in step.
     dots: how many dots of a 1080-wide page a metre of him is: the further off he is the bigger he laughs (1 Jan: in a whole village seen at once nobody saw it: 15 dots of shoulder, 5 of body), up to shoulders by the ears, rocking back and dipping forward."""
@@ -530,8 +542,11 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
                     win = (np.r_[False, st_[1:, cv2.CC_STAT_AREA] > .02 * st_[1:, cv2.CC_STAT_AREA].max()][c_]).astype(np.uint8)
                 win = (t(a) > 0) & (cv2.morphologyEx(win, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0)
                 if INKED[0]:                                    # a whole arm over somebody (blocks_hold.over): its own line all the way round it, not in dashes where the line has no name
-                    dark = (t(a) > 0) & (t(c).max(-1) < 96)
-                    for _ in range(int(np.ceil(1.5 * ppm / 420.)) + 1):
+                    r_ = int(np.ceil(ppm * .0045))
+                    e_ = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1,) * 2)      # noqa: E731
+                    win = win & (cv2.dilate(cv2.morphologyEx(win.astype(np.uint8), cv2.MORPH_OPEN, e_(r_)), e_(r_)) > 0)      # a thread of the coat's own line that the arm repainted hangs off the sleeve: not arm
+                    dark = (t(a) > 0) & (np.abs(t(c).astype(int) - np.array(B.INK)).max(-1) < 34)      # the pen's own colour, not any dark cloth: a navy coat came along as a fringe under his hand (This Again, 2 Jan)
+                    for _ in range(int(np.ceil(ppm / 420.))):
                         win = win | dark & (cv2.dilate(win.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
             else:
                 win = cover.apart(name, d, bx, z, t(a) > 0, win)        # two people who do not touch: the nearer whole over the further
