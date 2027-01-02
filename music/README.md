@@ -46,3 +46,17 @@ Plan if bought: lay a free band track (no. 1 or 2 above) under the voices, once 
 Do not use: Les Deux Love Orchestra's big band version (its owner's Wikimedia page says CC BY-SA, so the film would have to be given away under the
 same licence, though the Internet Archive copy says public domain); Bobby Cole, Jazzaria, Kara Square and the Rare Tunes versions (non-commercial, and
 most also no-changes); the UCD Choral Scholars upload (marked public domain by an uploader, not shown to be the choir's own release).
+
+## Dark building piano for missile strikes and war (2 Jan; three sent to Sam, waiting for his pick; film not yet named)
+
+Sam asked for building, rhythmic, apocalyptic piano: "a quiet, dark urgency, a building crisis". Chosen by measurement (steady pulse, quiet start,
+loudness rise) and the makers' own descriptions, not by ear. All three are CC BY 4.0: free in any film, cutting allowed, credit required in the post's
+caption. When Sam picks, download it, add it to the table above and use its credit line.
+
+| No. | Piece | Length and shape | Credit | Download |
+|---|---|---|---|---|
+| 1 | Nightfall, the mix without solo strings, Scott Buckley (piano with electronic pulse) | 4:23; pulse from 0:08, dips at 1:28, steps up at 2:08, loudest about 2:56 to 4:08 | 'Nightfall' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au | https://www.scottbuckley.com.au/library/wp-content/uploads/2019/05/sb_nightfall_nosolostrings.mp3 (with strings: `sb_nightfall.mp3`, same folder) |
+| 2 | Red Mystery, Alexander Nakarada (CreatorChords) | 2:30; sparse and quiet, then fast steady notes and full loudness from 1:12 | Red Mystery by Alexander Nakarada (CreatorChords), https://creatorchords.com, Royalty Free Music by https://www.free-stock-music.com, Creative Commons / Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ | https://www.free-stock-music.com/music/alexander-nakarada/mp3/alexander-nakarada-red-mystery.mp3 (needs that site as referer) |
+| 3 | Eighty-eight, Savfk (piano-led) | 4:49; one long climb, loudest about 2:48 to 4:00, then falls away | Eighty-eight by Savfk, https://www.youtube.com/savfkmusic, Royalty Free Music by https://www.free-stock-music.com, Creative Commons / Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ | https://www.free-stock-music.com/music/savfk/mp3/savfk-eighty-eight.mp3 (needs that site as referer) |
+
+Do not use (non-commercial, and some no-changes): Serge Quadrado's and David Hilowitz's pieces on the Free Music Archive, and Soularflair's "Nervous-Tense-Building-Piano".
