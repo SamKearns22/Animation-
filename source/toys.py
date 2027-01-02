@@ -7,6 +7,8 @@ Our own designs, no brand. Real toy sizes: the missile 25 cm long, the drone 30 
     A plays: aeroplane | dive from "action"            one arm up, the missile in slow, coaxing up-and-down swoops towards us; on the word it dives. His other hand is the plan's own (`hand L: on the lectern`)
     A plays: toys big | hit from "neutralised"         on his toes, a missile in his right hand chasing an F-16 in his left in quick loops; on the word it hits it; then he holds still, out of breath and happy
     A plays: toys near | hit from "dear"           the same chase in front of his own chest, elbows down, for a close shot of several people
+    A plays: toys sat                              SAT on something, facing us or turned a little in (This Again, 2 Jan): a missile creeping about in front of him, which his eyes never leave, and the F-16 zooming round it in
+                                                       one wide sweeping arc after another, turning over at each end. It may talk all through; the same from the start of every shot
     A plays: press | serious from "luckily" -.2 | dive from "action" | play from "action" +.9          the official and the boy (Sam, 28 Dec): between sentences he plays, eyes on the toy; while he speaks he faces us, chin
                                                        up, and the toys act out what he says with nobody at home in his face. `press` starts playing with the missile; `press big` with both toys, and has two more:
                                                        `show from "terrorists"` (he holds the F-16 up) and `hit from "neutralised"` (the missile gets it, it drops its nose and hangs there; he glances, and goes on)
@@ -27,9 +29,10 @@ import blocks_body as B                 # noqa: E402
 import blocks_flat as FL                # noqa: E402
 
 RED, WHITE, YELLOW, BLUE, DARK, CREAM = (206, 52, 44), (240, 236, 224), (240, 190, 56), (58, 104, 168), (56, 54, 58), (236, 220, 184)
-MOVES = {'aeroplane': 'dive', 'toys big': 'hit', 'toys near': 'hit'}        # each move and the thing that happens in it on a word
+MOVES = {'aeroplane': 'dive', 'toys big': 'hit', 'toys near': 'hit', 'toys sat': 'hit'}        # each move and the thing that happens in it on a word
 PRESS = ('press', 'press big')                          # the official and the boy: any of CUES, in any order, each on its word
 CUES = ('serious', 'play', 'dive', 'show', 'hit')
+SAT = ('toys sat',)                                     # the moves for somebody sat down: their heights are metres over the SEAT, and film_plan adds the seat's own height
 OWN = {}                                                # a move that belongs to one person's own file (blocks_trump's medal): name -> fn(u, beat); its name and its word go in MOVES
 
 
@@ -274,10 +277,33 @@ def toys_near(u, beat=None):
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d)}, eyes=(.12 * down, .10 - .75 * down), nod=-2. + 7. * down - 1. * hop, turn=2. * math.cos(f) * down, lean=1., bounce=.012 * hop, shrug=.010 * hop)
 
 
+SWEEP = 1.55                                               # seconds from one end of the plane's arc round and back to it
+
+
+def toys_sat(u, beat=None):
+    """Two toys in the hands of somebody sat down, metres over his seat. The plane (his left hand) goes round a long leaning loop: down past his lap, under the missile, up and back behind; quick through the bottom, slow as it turns
+    over at the top. The missile (his right) noses after it in a small loop of its own, and his eyes and head are on the missile all the time."""
+    f = 2 * math.pi * u / SWEEP
+    f = f + .42 * math.sin(f - 1.1)                          # the zoom: fast down and through, slow over the top
+    k = 1 + .10 * math.sin(2 * math.pi * u / 4.1)            # no two sweeps the same size
+    c, s, tilt = math.cos(f), math.sin(f), math.radians(33)
+    a, b = .280 * k, .090 * k
+    x, y = .180 + a * c * math.cos(tilt) + b * s * math.sin(tilt), .452 + a * c * math.sin(tilt) - b * s * math.cos(tilt)
+    dx, dy = -a * s * math.cos(tilt) + b * c * math.sin(tilt), -a * s * math.sin(tilt) - b * c * math.cos(tilt)
+    way = float(np.clip(dx / .16, -1, 1))                   # which way it flies: it comes round at each end, seen for a drawing or two a little nose on
+    way = way if abs(way) > .45 else math.copysign(.45, way)
+    d = _one(x, y, float(np.clip(math.degrees(math.atan2(dy, abs(dx) + .05)), -42, 42)), 1.0 + .06 * s, .26 + .05 * s)
+    g = f - 1.0
+    m = _one(-.335 + .050 * math.cos(g), .610 + .060 * math.sin(g), 24 * math.cos(g) + 6, 1.0, .25)
+    toy = lambda kind, q, **h: dict(kind=kind, ang=round(float(q['ang']), 1), big=round(float(q['big']), 3), **h)      # noqa: E731
+    return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d, way=round(way, 2))},
+                eyes=(-.62 + (m['p'][0] + .335) * 2.0, -.80 + (m['p'][1] - .610) * 4.0), nod=10. - (m['p'][1] - .610) * 40., turn=0., lean=0., bounce=0., shrug=.006 + .006 * s)
+
+
 def flight(name, u, beat=None):
     if name in PRESS:
         return press(u, beat or [], name == 'press big')
-    return {'aeroplane': aeroplane, 'toys big': toys_big, 'toys near': toys_near, **OWN}[name](u, beat)
+    return {'aeroplane': aeroplane, 'toys big': toys_big, 'toys near': toys_near, 'toys sat': toys_sat, **OWN}[name](u, beat)
 
 
 # ------------------------------------------------------------------------------------------------ the rule, measured
@@ -308,6 +334,15 @@ def check(top=1.15, mouth=(0., 1.60), half=.70):
                     near[name, k] = min(near.get((name, k), 9.), float(x))
                     if x < 0:
                         out.append((name, round(i / 12, 2), f'{sd} {k} {x:.3f}'))
+    for i in range(160):                                                                    # sat: over his lap, never near his mouth (.79 m over the seat), inside the picture's side
+        q = flight('toys sat', i / 12)
+        for sd, h in q['hands'].items():
+            P = outline(q['toys'][sd], h)
+            v = dict(hand=float(h[1]) - .25, mouth=np.hypot(P[:, 0], P[:, 1] - .79).min() - .15, side=.56 - np.abs(P[:, 0]).max())
+            for k, x in v.items():
+                near['toys sat', k] = min(near.get(('toys sat', k), 9.), float(x))
+                if x < 0:
+                    out.append(('toys sat', round(i / 12, 2), f'{sd} {k} {x:.3f}'))
     print('\n'.join(f'{a}: {k} clear by {v * 100:.0f} cm more than the rule asks' for (a, k), v in near.items()))
     return out
 

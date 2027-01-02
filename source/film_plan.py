@@ -34,6 +34,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A points: R at the notice from TIME               the finger on a thing beside him, the arm at its real length, laid over the thing; `nothing from TIME`: down again
     A shuffles: some from TIME by TIME                restless: his weight goes from foot to foot at his own uneven pace (no two people in step), feet planted; `big`, `slight`
     A sways: some from TIME by TIME                   side to side with the song (`song:`), two beats each way, everybody the same way at the same time; feet planted; `big`, `slight`; `other way`: he starts to the other side
+    A shrugs: at TIME | slight at TIME                the shoulders up, held a moment and dropped (.8 s), the head over to one side with them; stood or sat; a hand on a desk stays where it is
     A laughs: from TIME by TIME                       his shoulders shake and his head goes back, in bursts with a breath between, everybody at their own pace; give him the face as well (`face: joyful big`). `slight`: a chuckle
     A sighs: at TIME                                  a breath in, the shoulders up; out, and they stay dropped
     A lit: .5 from TIME by TIME                       in a place gone dark (`changes: ... dark`), a light of the scene falls on him: 0 as dark as everybody, 1 as by day
@@ -42,8 +43,8 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
                                                       `R card tidebell` | `R slab goldhorn shown` (shown: turned to us) | `L binder` | `both binder open` (`open shown`: its pages to us): cards.py
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
-    A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `press | serious from "luckily" | play from TIME`: the official while he speaks, a boy between sentences (toys.py); `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
-    A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none)
+    A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `press | serious from "luckily" | play from TIME`: the official while he speaks, a boy between sentences (toys.py); `toys sat` (sat down); `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
+    A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none); `sits: 0.46, slumped`: his back rounded, his head down between his shoulders
     A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
     crowd: looks at B | opposition jeers from TIME    a place with a crowd of its own (house of commons): left out, they look at whoever speaks. `government`, `opposition` or nobody named: everybody; `jeers .45`: that share of them joins in,
                                                       arms and papers up; `some rise`: a few get to their feet; `calm from TIME`. Whoever is in `people:` has left their seat in the crowd
@@ -99,7 +100,7 @@ SHAKE = 2.2
 LEAD = .25                       # s: a walk's first foot comes up off the floor before the walk's own time (blended while already going, that foot slid half a metre: 24 Dec)
 NUM = r'-?\d*\.?\d+'
 SIDES = dict(us='front', away='back', left='left', right='right')
-CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sways', 'sighs', 'laughs', 'plays')
+CHAN = ('looks', 'face', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'holds', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'lit', 'points', 'shuffles', 'sways', 'sighs', 'shrugs', 'laughs', 'plays')
 
 
 class Bad(ValueError):
@@ -388,6 +389,9 @@ def _act(who, name, view):
     return AC.act(name, who, 'left' if view == 'left' else 'right')
 
 
+SLUMP = dict(slump=13., lean=3., head=-9.)                 # `sits: H, slumped`: degrees (blocks_poses.sit); the head lifted again, or he would look at his knees
+
+
 def feel(words, own=None):
     """'smug big' -> the traced head's own values (actingset's passed feelings; the turning into them is Dumbsday's, looked at there on eleven people).
     own: this person's own looks by name (P['looks'] in their trace), read before the shared feelings. `voice`: how far the words open his jaw in it: a third through shut teeth, a third more in a shout."""
@@ -597,6 +601,8 @@ class Film:
             self.actor[w] = {}
             for h in {None, *(k['h'] for k in self.K[w]['sits'] if k['h'])}:
                 self.actor[w][h] = P.Actor(w, self._says(w), seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
+                if h and any(k['h'] == h and k.get('slump') for k in self.K[w]['sits']):
+                    self.actor[w][h].f0 = PO.sit(w, h=h, **SLUMP)
 
     def _says(self, w):
         """What w says, a line at a time; what w sings is one line from the first word to the last, so the end of one line of a song never shuts the mouth on the next."""
@@ -681,6 +687,12 @@ class Film:
             elif ch == 'sighs':
                 t = self.when(re.sub(r'^at\s+', '', what), n, s)
                 k.update(t0=t, t1=max(s['t1'], t + 2.))
+            elif ch == 'shrugs':
+                m = re.match(r'(slight\s+)?at\s+(.+)$', what)
+                if not m:
+                    raise Bad('`shrugs: at TIME` or `shrugs: slight at TIME`')
+                t = self.when(m.group(2), n, s)
+                k.update(t0=t, t1=t + .9, by=.6 if m.group(1) else 1.)
             elif ch == 'lit':
                 k['by'] = float(what)
                 if not 0 <= k['by'] <= 1:
@@ -719,10 +731,10 @@ class Film:
                     more = dict(words=tuple(m.group(3).split()))
                 k['held'] = {} if not m else {sd: dict(kind=m.group(2), two=1, **more) for sd in 'LR'} if m.group(1) == 'both' else {m.group(1): dict(kind=m.group(2), **more)}
             elif ch == 'sits':
-                m = re.match(rf'({NUM})(\s+on a chair)?$', what)
+                m = re.match(rf'({NUM})(\s+on a chair)?(,\s*slumped)?$', what)
                 if not m and what != 'stands':
-                    raise Bad('`sits: 0.46`, `sits: 0.46 on a chair` or `stands from TIME`')
-                k.update(h=float(m.group(1)) if m else None, chair=bool(m and m.group(2)))
+                    raise Bad('`sits: 0.46`, `sits: 0.46 on a chair` (and `, slumped`) or `stands from TIME`')
+                k.update(h=float(m.group(1)) if m else None, chair=bool(m and m.group(2)), slump=bool(m and m.group(3)))
                 if k['given'] != (None, None):
                     k['t0'] = k['given'][0] if k['given'][0] is not None else k['given'][1] - 1.1
                     k['t1'] = k['t0'] + (k['over'] or 1.1)
@@ -1102,7 +1114,9 @@ class Film:
             if o is None:
                 return 0, 0, 0
             ox, od = self.seen(s['view'], o['x'], o['d'])
-            dy = (o['up'] + P.tall(to)) - (mk['up'] + P.tall(w))
+            sat = {q: (self.now(self.K[q]['sits'], t)[0] or {}).get('h') for q in (w, to)}
+            high = {q: P.tall(q) if h is None else self._crown(q, h) for q, h in sat.items()}      # somebody sat is as high as he sits: Trump in his chair looks UP at a man sat on his desk (they were both measured stood)
+            dy = (o['up'] + high[to]) - (mk['up'] + high[w])
         else:
             p = self.thing(s['view'], to)
             if p is None:
@@ -1150,12 +1164,12 @@ class Film:
                 continue
             reach[sd] = (np.array(v, float), far)
         eyes, nod, turn = self.eyes(s, w, mk, t, view)
-        toy = self.toying(s, w, t) if view == 'front' and h is None and not plain_ else None
+        toy = self.toying(s, w, t, h) if view == 'front' and not plain_ else None
         if toy:                                                                              # a toy flown (toys.py): the hands that hold one, the eyes and the head are the move's own
             size = P.tall(w) / 1.83
             for sd, v in toy['hands'].items():
                 arms.pop(sd, None), gesture.pop(sd, None), beside.pop(sd, None)
-                reach[sd] = (np.array(v, float) * size, 1.)
+                reach[sd] = (np.array(v, float) * size + [0, h or 0., 0], 1.)                # (sat: the move's heights are over his seat)
             for sd in {*reach} - {*toy['hands']}:                                            # his other hand, resting on something near him: no further out than the drawing can put it (it hung 8 cm above the lectern)
                 reach[sd][0][2] = min(reach[sd][0][2], .28)
             eyes, nod, turn, lean_ = toy['eyes'], toy['nod'], toy['turn'], toy['lean']
@@ -1196,6 +1210,9 @@ class Film:
             for q in K['laughs']:
                 if q['t0'] <= t < q['t1']:
                     P.laugh(f, t - q['t0'], q['t1'] - t, list(self.cast).index(w), q['by'], dots=self.level(s['view'])[0].ppm(self.seen(s['view'], mk['x'], mk['d'])[1]) * self.camera(s, t)[0], body=w)
+        for q in K['shrugs']:
+            if q['t0'] <= t < q['t1'] and not plain_:
+                P.shrug(f, w, t - q['t0'], q['by'], [sd for sd, (_, far) in reach.items() if far > .5])
         if beside:
             f['rest_on'] = beside
         f['shake'] = self.shake(s, w, mk, t)
@@ -1307,12 +1324,12 @@ class Film:
             behind = ('chair', q)
         return (PO.turn(f, view) if view != 'front' else f), view, behind
 
-    def toying(self, s, w, t):
+    def toying(self, s, w, t, h=None):
         """What `plays:` has him do at t (toys.flight), or None."""
         import toys
         K = [k for k in self.K[w]['plays'] if s['t0'] - 1e-6 <= k['t0'] < s['t1']]
         go = next((k for k in reversed(K) if k['t0'] <= t + 1e-6 and k['what'] in (*toys.MOVES, *toys.PRESS, 'nothing')), None)
-        if go is None or go['what'] == 'nothing':
+        if go is None or go['what'] == 'nothing' or (go['what'] in toys.SAT) != (h is not None):      # a move for somebody stood is not played sat, nor the other way round
             return None
         if go['what'] in toys.PRESS:
             return toys.flight(go['what'], t - go['t0'], [(k['what'], k['t0'] - go['t0']) for k in K if k['t0'] >= go['t0'] and k['what'] in toys.CUES])
@@ -1442,7 +1459,7 @@ class Film:
     def eyes(self, s, w, mk, t, view):
         a, b, u = self.now(self.K[w]['looks'], t)
         way = self.way_of(w, mk, s, t); inn = self.turned_in(w, mk, way, t)
-        rest = mk['faces'] if mk['faces'] in self.cast else way if inn else 'us'            # (turned in, with nobody to look at, he looks the way he faces)
+        rest = mk['faces'] if mk['faces'] in self.cast else way if inn and way != 'front' else 'us'            # (turned in, with nobody to look at, he looks the way he faces)
 
         def own():                                                                          # nothing written: whom he speaks to, or whoever speaks (playing.minds)
             p, q, r = self.now(self.minds[w], t)
@@ -1709,7 +1726,11 @@ class Film:
             def go(im):
                 n = cover.mark()
                 with cover.person(im, p['who'], p['d'], touch=p['touch']):
-                    self.draw_one(im, cam, p, only=tuple('arm' + sd for sd in sds))
+                    P.INKED[0] = True                                                     # the whole arm with its own line all round it: without, the sleeve ended on the desk in a jagged, unlined edge with a scrap of ink beside it (This Again, 2 Jan)
+                    try:
+                        self.draw_one(im, cam, p, only=tuple('arm' + sd for sd in sds))
+                    finally:
+                        P.INKED[0] = False
                 for q in (cover.REC[0].items[n:] if cover.REC[0] is not None else ()):          # lying on it, and on what it stands on: a hand on a keyboard on a desk is no fault
                     q['on'] = under
             return go
