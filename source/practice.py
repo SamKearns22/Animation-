@@ -13,6 +13,7 @@ A practice with places, words or acting in it is quicker as a short plan (python
     python3 source/practice.py test OUT.jpg|OUT.mp4    three people of the kit in it, to look at
 """
 import os
+import shutil
 import subprocess
 import sys
 
@@ -71,6 +72,8 @@ def clip(out, draw, secs, size=(1080, 1920), bg=None, sound=None):
 
     import body
     import film_engine as E
+    # the kept pictures do not know which draw() made them: a map clip came out with six seconds of Tel Aviv in it, or died with KeyError (This Again, 2 Jan). So each clip starts with none kept
+    shutil.rmtree(os.path.join(os.environ.get('FILM_CACHE', os.path.expanduser('~/.cache/filmcache')), f'practice-{size[0]}x{size[1]}-ss1'), ignore_errors=True)
     was = cv2.getNumThreads()
     cv2.setNumThreads(1)            # before the helpers start: set inside one it waited for ever (27 Dec)
     try:
