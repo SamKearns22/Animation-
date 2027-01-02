@@ -1,0 +1,23 @@
+# The lap kit's proof: two plain rooms, as the kit has them.
+
+# place: office
+colours: wall 206 216 210
+
+## plan (an ordinary office)
+ready: office
+without: the desk; the desk chair; the bin
+
+## view: office (straight on, close enough to see all of him)
+camera: up 1.45, horizon 640, lens 2600, at 0 0, facing 0
+people: A 4.1
+
+# place: waiting room
+colours: wall 222 206 186
+
+## plan (an ordinary office, its walls another colour)
+ready: office
+without: the desk; the desk chair; the bin
+
+## view: waiting room (straight on, close enough to see all of her)
+camera: up 1.45, horizon 640, lens 2600, at 0 0, facing 0
+people: A 4.1

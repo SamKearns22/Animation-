@@ -3,13 +3,20 @@
 **Sam, 2 Jan:** "The lap doesn't look great. I will pass the lap fix as a whole kit improvement job to my other account. It needs to be fully referenced and able to handle laps at different angles." And: "For animatic 2 use what you have here and I'll inform you when the lap job is done."
 
 ## Where things stand (the ONE handover)
-- **The job:** anyone sat down, in the house's flat drawing, has a lap a stranger believes at once, from every angle we use. In the kit, so every film gets it with nothing new to write in a plan.
-- **Look first:** notes/lap-kit-pics/where-it-stands.jpg (today's lap at five angles, over a real photo and the film's shot).
-- **Done:** only a quick try (2 Jan, a few hours, guessed, no photo beside it). Nothing in it has to be kept.
-- **Next:** references, then one sheet of all the angles beside them, then Sam. Opus, high.
-- **Needs Sam:** his Y on the sheet before it reaches the main line.
-- **Read:** this page; guides/satire.md "The look"; in guides/film-quality-rules.md rules 76, 86 and 104 only.
-- **For Claude:** the table "Where the code is", below.
+- **The job:** anyone sat down, in the house's flat drawing, has a lap a stranger believes at once, from every angle. Built on branch claude/magical-thompson-api6wc; NOTHING on the main line until Sam passes the sheet.
+- **Done:** one-piece trouser legs, socks, knees apart, skirts, robes, from behind, side on, turned in, legs and ankles crossed, sitting down and getting up with the feet still, a kit chair from every side (notes/lap-kit.md: measurements, words, what it cannot do yet). Proof film: source/lap_proof.py.
+- **Sam, 2 Jan, on This Again's scene one:** not passed. He asked for my honest opinion of all of Hegseth's outfit, then sent two close-ups (the flag handkerchief; the coat's opening): "These are weak spots too. Update your plan."
+- **The plan (waiting for his go):**
+  1. The jacket sits down with him (blocks_sat.hem, coat_edge; every suit): creased at the waist, shorter, spread over both thighs, a nearly flat hem with small corners, pockets tilted with the thighs, the undone lower button on its open edge.
+  2. Its opening: a wide upside-down V to a point at the button, not a round arch (coat_edge, hem).
+  3. The loose line in the opening (blocks_sat._creases: the trouser seam slides off the middle when he is turned and ends in the air): from the button to where the legs meet, or not at all.
+  4. The gap between the legs: its outline breaks at the top (legs(): `hide` rubs out too much of the join). One unbroken line.
+  5. Slimmer legs, tapering to the ankle; the near thigh comes towards us so that its top shows (_leg, LAP).
+  6. The flag handkerchief (blocks_hegseth._square): it starts at .098 and his lapel reaches about .108, so the lapel's line runs through the pocket; its stars are wider than the space between them, so they run together; the pocket's far end goes under the sleeve, so it is never closed. Clear of the lapel, smaller, as in references/first-strike/sam-6; three separate stars; the pocket closed all round.
+  7. The check (blocks_hegseth): on the trousers too, even over the chest, following the sleeve at a bent elbow.
+- **Then:** look at every part at the size Sam crops to, beside the photos, before sending; scene one again close up; the sheet; the clip; older films before and after (the old-lap pictures are made by source of the main line in a second copy).
+- **Needs Sam:** his go on the plan; later his Y on the sheet.
+- **Named, not merged:** claude/children-kit (9 files: kidfaces, kidline), another chat's work.
 
 ## What is wrong now, seen against the photo (references/sitting/legs-dangling-from-desk-edge.jpg: a man in a suit on the edge of the Resolute desk, from the front)
 1. **Shorts on stumps.** Each thigh is a separate outlined flap with a line right across its end, over a narrower shin. In the photo each leg is ONE piece of cloth: it comes over the knee and hangs with no line across. At most a short fold at the side of the knee.

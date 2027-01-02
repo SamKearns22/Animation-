@@ -1,0 +1,13 @@
+# The lap kit's proof (notes/lap-kit-job.md, 2 Jan 2027): two invented people, nobody real.
+
+# Clive: a man in a suit
+body: 1.78 m, build average, man
+skin: pale | hair: side, 120 116 112
+eyes: 90 110 130
+outfit: suit 60 70 90, shirt white, tie 150 40 44, trousers 60 70 90, shoes 40 34 34
+
+# Priya: a woman in a skirt
+body: 1.66 m, build slim, woman
+skin: 176 120 84 | hair: long, 34 26 24
+eyes: 60 44 34 | lips: 160 80 80
+outfit: dress 156 62 70, shoes 60 44 40

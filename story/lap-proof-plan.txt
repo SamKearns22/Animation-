@@ -1,0 +1,18 @@
+# The lap kit's proof: somebody walks up, sits down, turns one way and the other, and gets up again. No recording: stand-in times.
+line 1 Clive: I think I will sit down for a minute. | at 3.6, takes 2.2
+line 2 Priya: And so will I. | at 10.8, takes 1.4
+
+## shot man: to 8.6
+view: office
+people: Clive
+Clive: at 0.05 4.1, faces us
+Clive face: calm
+Clive walks: from -1.35 4.1 to 0.05 4.1, from .0 by 1.6
+Clive sits: 0.46 on a chair from 1.9 over 1.1 | stands from 7.0 over 1.1
+
+## shot woman: to end +3.1
+view: waiting room
+people: Priya
+Priya: at 0.05 4.1, faces us
+Priya face: calm
+Priya sits: 0.46 on a chair from 9.1 over 1.1 | stands from 13.6 over 1.1
