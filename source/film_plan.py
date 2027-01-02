@@ -1227,7 +1227,7 @@ class Film:
             if inn:
                 f['turned'] = inn
             if fore and view in ('front', 'back'):
-                f.update(root=np.asarray(f['root'], float) + [0, 0, fore], ahead=np.array([0., 0., fore]), sat_tip=seen_)
+                f.update(root=np.asarray(f['root'], float) + [0, 0, fore], ahead=np.array([0., 0., fore]), sat_tip=seen_, fore=fore if view == 'front' else -fore)
             if h is not None and view == 'front' and self.lap_shows(w, t):
                 f['tip'] = P.FL.LAP                                                          # sat facing us, his lap shows (not behind a desk, where it is out of sight)
             if reach:
@@ -1329,7 +1329,7 @@ class Film:
                 out = smooth((t - k['t1']) / k['still'])
                 g = between(rest, g, smooth(1 + (t - k['t0']) / LEAD)) if i < 0 else between(g, rest, out)
                 was = B_.joints(w, f) if reach else None
-                f = dict(f, R=np.array(g['R']), root=np.asarray(g['root'], float) + ([0, 0, fore] if view in ('front', 'back') else [0, -seen_ * fore, 0]), **({} if view in ('front', 'back') else dict(down=seen_ * fore)))      # (side on, along the line in front of the chair, lower in the picture)
+                f = dict(f, R=np.array(g['R']), root=np.asarray(g['root'], float) + ([0, 0, fore] if view in ('front', 'back') else [0, -seen_ * fore, 0]), **({} if view in ('front', 'back') else dict(down=seen_ * fore, fore=fore)))      # (side on, along the line in front of the chair, lower in the picture)
                 f['R'][B_.B['head']] = rest['R'][B_.B['head']] if view != 'front' else g['R'][B_.B['head']]
                 for sd, (_, far) in reach.items():                                            # a hand on a rail that goes along with him stays on it as he walks (it swung free: nobody pushed the trolley, 25 Dec)
                     B_.reach(f, w, 'arm' + sd, was['wr' + sd], w=far)
@@ -1749,7 +1749,7 @@ class Film:
         if p['behind'] and p['behind'][0] == 'chair':
             first = (lambda S, G: P.FL.seat_behind(S, G, p['behind'][1])) if p['view'] == 'back' and p['behind'][1].get('yaw') == 180. else lambda S, G: P.FL.chair(S, **p['behind'][1])      # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
-        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, shade=self.shade(p['set'], p['f'].get('lit', 0.)))
+        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, depth=p['d'] - p['f']['fore'] if p['f'].get('fore') else None, shade=self.shade(p['set'], p['f'].get('lit', 0.)))
         if only:
             return G
         dot = lambda q: cam.P(p['X'] + q[0] / p['m'], p['Y'] - q[1] / p['m'])                 # noqa: E731
@@ -1820,6 +1820,8 @@ class Film:
         carried = {w for b in st.get('beds', ()) for w in b[-1]}
         for p in sorted((p for p in st['people'] if self.on_screen(p, st['cam']) and p['who'] not in carried), key=lambda p: -p['d']):
             q = dict(p, mark=self.mark(p['who'], t), G=P.laid(p['who'], p['f'], p['view']))
+            if p['f'].get('fore'):                                                            # in front of the chair he has got up from or is walking up to: nearer us than its line
+                q['mark'] = dict(q['mark'], d=q['mark']['d'] - p['f']['fore'])
             if p['f'].get('tipped'):                                                          # going over with his chair: where he sat, whatever his arms do on the way (the desk stays in front of him)
                 m = q['mark']
                 actors.append((p['d'], one(p), *([(m['x'] - .15, m['x'] + .15, m['up'] + .1, m['up'] + 1.2, m['d'] - .2, m['d'] + .2)] if turned else [])))
@@ -1833,7 +1835,8 @@ class Film:
         for c in st['things']:
             fn = (lambda im, c=c: PH.draw_chair(im, cam, c)) if c['kind'] == 'chair' else (lambda im, c=c: rustic.whole(im, lambda im: PH.draw_act(im, cam, c, _act(c['who'], c['what'], c['view'])))) if c['kind'] == 'act' else (lambda im, c=c: PH.draw_lying(im, cam, c))
             m = c['mark']
-            actors.append((c['d'], fn, *([PH.box(self, s, c) if c['kind'] in ('chair', 'act') else (m['x'] - .05, m['x'] + .05, m['up'] + .01, m['up'] + .2, m['d'] - .05, m['d'] + .05)] if turned else [])))
+            # (an empty chair goes before the people: whoever passes close in front of it is laid over it, and the distances still put anybody behind it behind)
+            actors.insert(0 if c['kind'] == 'chair' else len(actors), (c['d'], fn, *([PH.box(self, s, c) if c['kind'] in ('chair', 'act') else (m['x'] - .05, m['x'] + .05, m['up'] + .01, m['up'] + .2, m['d'] - .05, m['d'] + .05)] if turned else [])))
         if rustic.ON[0]:
             rustic.page(img)
             import setparts
