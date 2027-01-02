@@ -32,3 +32,7 @@ Trump: Eh. Let’s just have a normal day.
 Open as many chats as you need.
 Research the references extensively for these scenes from today's images of the Iran-US conflict and from the initial 2026 conflict.
 
+### 2027-01-02T08:30:16
+Ensure you use the newest kits that contain yesterday's fixes
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
