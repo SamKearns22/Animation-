@@ -6,7 +6,7 @@
 - **Caption credit (song licence):** 'Nightfall' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 - "Democrats take Congress tomorrow" is true only if posted on 2 January, Washington time. No Hook Text (Sam's choice)
 - **Not checked by tool:** solid-room check ran out of memory both times; clipping check cannot read the Dubai or air base people
-- **Next:** nothing, unless Sam gives a note
+- **Added, 2 Jan:** film place names (PLACE_NAMES in source/this_again.py; finish.py puts them on). Trump's resting arm is with session_01J1JB7XVSdHPFxNyHe28dj8; re-finish keeps the names
 
 ## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
 KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
