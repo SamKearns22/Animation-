@@ -1004,12 +1004,16 @@ def _boot(S, G, sd, col, top, r):
     S.line([a + u * .028 * k + n * x * .10 * k * lk for x in (-1, 1)], .7, clip=leg)
 
 
+SOLE_PALE = (226, 222, 212)
+
+
 def _shoe(S, G, sd, col, sole=None, leg=None):
     """A shoe with a drawn sole and instep, its ankle well up inside the trouser end so that leg and foot are joined however it bends; front, side and back.
     leg: a boot's shaft (mask), drawn as one with the foot."""
     k, s = G['k'], G['s']
     join = lambda m: m if leg is None else _close(m | leg, .05 * k * S.px)
-    sole = sole or _sole_col(col)
+    tr = s.get('trainers') and leg is None                          # a child's trainers: a thick pale sole, a toe cap and laces (the plain slip-on made an elf of them: Sam, 29 Dec)
+    sole = sole or (SOLE_PALE if tr else _sole_col(col))
     at = _foot(G, sd)
     hl = s.get('heel', 0)
     if G['side']:
@@ -1028,8 +1032,13 @@ def _shoe(S, G, sd, col, sole=None, leg=None):
             low = [(-.10, .020), (.02, .019), (.110, .015), (.160, .016), (.21, .020), (.21, -.03), (-.10, -.03)]
         m = S.poly(_curve([q(*p) for p in P]))
         S.shape(join(m), col)
-        S.shape(S.poly([q(*p) for p in low]), sole, clip=m)
-        if not hl and leg is None:
+        S.shape(S.poly([q(x, y + (.012 if tr and y > 0 else 0)) for x, y in low]), sole, clip=m)
+        if tr:
+            S.line(B.bend(np.r_[q(.138, .066), 0], np.r_[q(.128, .046), 0], np.r_[q(.136, .026), 0], .01 * k)[:, :2], .7, clip=m)                 # the toe cap
+            for x, y in ((.070, .088), (.090, .077), (.110, .069)):
+                S.line([q(x, y + .004), q(x - .020, y - .018)], 1.3, clip=m, **({'col': sole} if 'col' in S.line.__code__.co_varnames else {}))      # the laces
+            S.line(B.bend(np.r_[q(-.050, .034), 0], np.r_[q(-.040, .070), 0], np.r_[q(-.050, .110), 0], .01 * k)[:, :2], .7, clip=m)              # the heel piece
+        elif not hl and leg is None:
             S.line(B.bend(np.r_[q(.102, .074), 0], np.r_[q(.072, .052), 0], np.r_[q(.020, .044), 0], .02 * k)[:, :2], .7, clip=m)      # where the laced part sits on the toe part
         return
     ring = lambda y, f=(1, 1, 1), z=(-1, 1): np.array([at(x * f[0], y, float(np.clip(u, *z)) * f[2]) for x, u in _curve(SOLE)[::3]])

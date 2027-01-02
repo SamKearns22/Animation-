@@ -325,7 +325,7 @@ def people():
     C['du_boy'] = FO.someone(17, 'm', age=11)
     for k, t in (('du_girl', (222, 176, 84)), ('du_boy', (88, 138, 160))):
         C[k] = dict(C[k], top=t)
-        C[k]['face'] = FO.head('girl' if k == 'du_girl' else 'boy', 'parted', 'plain', 'plain', None, None, 3, 'black')
+        C[k]['face'] = FO.head('girl-8' if k == 'du_girl' else 'boy-11', 'tied' if k == 'du_girl' else 'quiff', 'plain', 'plain', None, None, 3, 'black')      # by age: the face must belong to the age of the body (blocks_young)
     C['du_old'] = dict(_man(15, 'older', 'parted', 'long', 'big', 'tache', 3, 'grey', 2, wear='jumper'), top=(128, 144, 120), legs=(104, 94, 80))
     C['du_nurse'] = dict(_woman(16, 'slim', 'bun', 'plain', 'small', 2, wear='tee'), top=(104, 158, 168), legs=(104, 158, 168), shoe=(232, 230, 224))
     C['du_x1'] = dict(_man(41, 'average', 'curls', 'plain', 'broad', None, 5, wear='tee'), top=(196, 152, 78), legs=(84, 88, 100))
