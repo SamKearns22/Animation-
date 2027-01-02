@@ -166,6 +166,8 @@ class Box:
             if z < 420:
                 i = min(.5, self.w * .05)
                 quad(a, [s0 + i, s0 + i, s1 - i, s1 - i], [o0 + i, o1 - i, o1 - i, o0 + i], [h] * 4, shade(roof, .9), 1, z)
+        if EYE <= h and not hit and z < 700 and self.style not in ('dark glass', 'stripes'):
+            self.top(a, h)                                       # a roof over our eye: its walls hide the feet of what stands there
         if eye > o1:
             self.face(a, 1, h, hit)
         if eye < o0:
@@ -175,36 +177,222 @@ class Box:
             for u, tall in ((-.3, 17), (-.05, 24), (.25, 14)) if self.style == 'dark glass' else ((.1, 30),):
                 o = self.o + u * self.w
                 B.poly(a, VIEW.xy(ROAD.at([self.s] * 4, [o - .35, o + .35, o + .1, o - .1], [h, h, h + tall, h + tall])), far((80, 82, 92), z), 1, ink(z))
-        elif not hit and z < 700:
+        elif not hit and z < 700 and EYE > h:
             self.top(a, h)
 
     def top(self, a, h):
-        """What stands on the roof: the stair's hut, water coolers, a tank, an aerial."""
+        """What stands on the roof: real things from photos of Tehran's own roofs, each on its own patch, far to near."""
         r, z = np.random.default_rng([self.seed, 77]), self.z
-        eye = np.dot(VIEW.eye - ROAD.foot, ROAD.side)
-        todo = [(r.uniform(-.2, .25), r.uniform(-.25, .25), 4., 3.4, 2.7, shade(self.wall, .97))]
-        if z < 380:
-            for i in range(int(r.integers(1, 4))):
-                todo.append((r.uniform(-.4, .2), r.uniform(-.42, .42), 1.3, 1.3, 1.1, [(214, 214, 206), (120, 158, 172), (206, 206, 196)][r.integers(3)]))
-            if r.random() < .5:
-                todo.append((r.uniform(-.4, .3), r.uniform(-.4, .4), 1.6, 1.6, 1.7, [(212, 172, 76), (120, 150, 168), (222, 220, 210)][r.integers(3)]))
-        for ds, do, l, w, u, c in sorted(todo, key=lambda q: -q[0]):
-            l, w = min(l, self.l * .5), min(w, self.w * .5)
-            s, o = self.s + ds * (self.l - l), self.o + do * (self.w - w)
-            c = far(c, z)
-            S, O = (s - l / 2, s + l / 2), (o - w / 2, o + w / 2)
-            if EYE > h + u:
-                quad(a, [S[0], S[0], S[1], S[1]], [O[0], O[1], O[1], O[0]], [h + u] * 4, shade(c, 1.06), 1, z)
-            if eye > O[1]:
-                quad(a, [S[0], S[1], S[1], S[0]], [O[1]] * 4, [h, h, h + u, h + u], shade(c, 1.1), 1, z)
-            if eye < O[0]:
-                quad(a, [S[0], S[1], S[1], S[0]], [O[0]] * 4, [h, h, h + u, h + u], shade(c, .78), 1, z)
-            quad(a, [S[0]] * 4, [O[0], O[1], O[1], O[0]], [h, h, h + u, h + u], shade(c, .93), 1, z)
-        if r.random() < .55 and z < 520:
-            s, o, u = self.s, self.o + r.uniform(-.3, .3) * self.w, r.uniform(3.5, 7)
-            k = far((92, 84, 84), z)
-            for p in ([(o, h), (o, h + u)], [(o - .9, h + u * .8), (o + .9, h + u * .8)], [(o - .6, h + u * .62), (o + .6, h + u * .62)]):
-                B.poly(a, VIEW.xy(ROAD.at([s, s], [q[0] for q in p], [q[1] for q in p])), None, 1, k, False)
+        R = Roof(a, h, z)
+        m, n = max(1, int((self.l - 2) / 4.6)), max(1, int((self.w - 2) / 4.6))
+        spots = [(self.s - self.l / 2 + 1 + (i + .5) * (self.l - 2) / m, self.o - self.w / 2 + 1 + (k + .5) * (self.w - 2) / n) for i in range(m) for k in range(n)]
+        back = [q for q in spots if q[0] > self.s - .1] or spots
+        hut = back[int(r.integers(len(back)))]
+        rest = [spots[i] for i in r.permutation(len(spots)) if spots[i] != hut]
+        many = int(r.integers(3, 6)) if z < 170 else int(r.integers(2, 4)) if z < 330 else int(r.integers(1, 3))
+        kinds = ['cooler', 'cooler', 'dish', 'tank', 'pipes', 'lying', 'fans', 'washing', 'cowl', 'dishes'] if z < 330 else ['cooler', 'dish', 'tank', 'pipes', 'lying']
+        pick = [kinds[i] for i in r.permutation(len(kinds))][:many]
+        todo = [(q, k) for q, k in zip(rest, pick)] + ([(hut, 'hut')] if r.random() < (.8 if z < 330 else .55) else [(hut, 'cooler')])
+        if r.random() < .5 and z < 520:
+            todo.append(((self.s + .3, self.o + r.uniform(-.3, .3) * self.w), 'aerial'))
+        for (s, o), k in sorted(todo, key=lambda q: -q[0][0]):
+            getattr(R, k)(s + r.uniform(-.4, .4), o + r.uniform(-.4, .4), np.random.default_rng([self.seed, int(s * 7), int(abs(o) * 7)]), self.wall)
+        if z < 200 and self.seed % 3 == 0:                                                       # a railing along the front edge
+            s, o0, o1 = self.s - self.l / 2 + .2, self.o - self.w / 2 + .2, self.o + self.w / 2 - .2
+            for u in (.55, 1.05):
+                R.rod([(s, o0, u), (s, o1, u)], .03)
+            for o in np.linspace(o0, o1, max(3, int((o1 - o0) / 1.6))):
+                R.rod([(s, o, 0), (s, o, 1.05)], .03)
+
+
+class Roof:
+    """Everything a Tehran roof carries (photos: tehran-roofs in references/this-again/sources.tsv). s, o: where on the road's grid; heights from the roof up; near ones with their detail, far ones plain but still the thing itself."""
+    METAL, BLUE, STEEL = (176, 182, 184), [(142, 184, 192), (158, 190, 190), (214, 212, 198)], (118, 120, 126)
+
+    def __init__(self, a, h, z):
+        self.a, self.h, self.z, self.px = a, h, z, LENS / z
+        self.eye = float(np.dot(VIEW.eye - ROAD.foot, ROAD.side))
+        self.fine, self.ln = self.px > 9, B.LINE if self.px > 13 else 1
+
+    def c(self, c, k=1.):
+        return shade(far(c, self.z), k)
+
+    def Q(self, pts, c, line=1, k=1.):
+        s, o, u = np.asarray(pts, float).T
+        B.poly(self.a, VIEW.xy(ROAD.at(s, o, u + self.h)), self.c(c, k), line, ink(self.z))
+
+    def rod(self, pts, half, c=(96, 98, 104)):
+        """A pipe or a post, its width never under a line's."""
+        q = VIEW.xy(ROAD.at(*(np.asarray(v, float) for v in zip(*[(s, o, u + self.h) for s, o, u in pts]))))
+        d = np.gradient(q, axis=0)
+        n = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.hypot(*d.T), 1e-6)[:, None] * max(half * self.px, .6)
+        B.poly(self.a, np.r_[q + n, (q - n)[::-1]], self.c(c), 1 if half * self.px > 2.2 else 0, ink(self.z))
+
+    def block(self, s, o, u, l, w, d, c, line=None):
+        line = self.ln if line is None else line
+        s0, s1, o0, o1 = s - l / 2, s + l / 2, o - w / 2, o + w / 2
+        if EYE > self.h + u + d:
+            self.Q([(s0, o0, u + d), (s0, o1, u + d), (s1, o1, u + d), (s1, o0, u + d)], c, line, 1.07)
+        for oo, seen, k in ((o1, self.eye > o1, 1.1), (o0, self.eye < o0, .8)):
+            if seen:
+                self.Q([(s0, oo, u), (s1, oo, u), (s1, oo, u + d), (s0, oo, u + d)], c, line, k)
+        self.Q([(s0, o0, u), (s0, o1, u), (s0, o1, u + d), (s0, o0, u + d)], c, line, .94)
+
+    def disc(self, s, o, u, rad, c, line=1, tilt=.25, k=1., turn=0., n=20):
+        """A round thing facing us, leaning back by tilt, turned a little."""
+        th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+        self.Q(np.stack([s + rad * np.sin(th) * tilt + rad * np.cos(th) * turn, o + rad * np.cos(th) * np.sqrt(1 - turn ** 2), u + rad * np.sin(th) * np.sqrt(1 - tilt ** 2)], 1), c, line, k)
+
+    def drum(self, s, o, u, rad, d, c, line=None):
+        """An upright cylinder."""
+        th = np.linspace(0, 2 * np.pi, 20, endpoint=False)
+        line = self.ln if line is None else line
+        self.Q([(s, o - rad, u), (s, o + rad, u), (s, o + rad, u + d), (s, o - rad, u + d)], c, line)
+        if EYE > self.h + u + d:
+            self.Q(np.stack([s + rad * np.sin(th), o + rad * np.cos(th), 0 * th + u + d], 1), c, line, 1.08)
+
+    # ---- the things
+    def hut(self, s, o, r, wall):
+        """The stair's head: a door, and a little sloping tin roof that overhangs."""
+        l, w, d = 3., r.uniform(2.8, 3.6), 2.3
+        self.block(s, o, 0, l, w, d, mix(wall, (226, 220, 206), .35))
+        f = s - l / 2
+        self.Q([(f, o - .5, 0), (f, o + .45, 0), (f, o + .45, 1.85), (f, o - .5, 1.85)], [(92, 112, 120), (126, 84, 66), (104, 110, 104)][r.integers(3)], 1)
+        if self.fine:
+            self.Q([(f, o - .36, 1.15), (f, o + .3, 1.15), (f, o + .3, 1.65), (f, o - .36, 1.65)], (62, 72, 84), 1)
+        e, tin = .38, (168, 160, 150) if r.random() < .6 else (150, 92, 72)
+        hi, lo = d + .75, d + .1                                             # it falls towards us
+        for oo, seen in ((o + w / 2, self.eye > o + w / 2), (o - w / 2, self.eye < o - w / 2)):
+            if seen:
+                self.Q([(f, oo, d), (s + l / 2, oo, d), (s + l / 2, oo, hi)], mix(wall, (226, 220, 206), .35), 1, .9)
+        self.Q([(f - e, o - w / 2 - e, lo - .1), (f - e, o + w / 2 + e, lo - .1), (s + l / 2 + e, o + w / 2 + e, hi), (s + l / 2 + e, o - w / 2 - e, hi)], tin, self.ln)
+        if self.fine:
+            for q in np.linspace(-1, 1, 9)[1:-1]:
+                oo = o + q * (w / 2 + e)
+                B.poly(self.a, VIEW.xy(ROAD.at([f - e, s + l / 2 + e], [oo, oo], [self.h + lo - .1, self.h + hi])), None, 1, self.c(tin, .74), False)
+
+    def cooler(self, s, o, r, wall):
+        """An evaporative cooler: a louvred tin box on four legs, its fat duct bending over and down into the roof."""
+        c, w, d, leg = self.BLUE[r.integers(3)], 1.55, 1.5, .5
+        way = 1 if r.random() < .5 else -1
+        n = 9                                                                # the duct: out of its side, over, and down
+        th = np.linspace(np.pi / 2, 0, n)
+        x0, big, small, mid = o + way * w / 2, 1.5, .55, .25
+        out = [(s + mid, x0 - way * .1, leg + d * .93)] + [(s + mid, x0 + way * (.35 + (big - .2) * np.cos(q)), leg + d * .93 - big + .05 + (big - .05) * np.sin(q)) for q in th] + [(s + mid, x0 + way * (.35 + big - .2), 0)]
+        inn = [(s + mid, x0 + way * (.35 + small - .2), 0)] + [(s + mid, x0 + way * (.35 + (small - .2) * np.cos(q)), leg + d * .93 - big + .05 + (small - .05) * np.sin(q)) for q in th[::-1]] + [(s + mid, x0 - way * .1, leg + d * .93 - big + small)]
+        self.Q(out + inn, self.METAL, self.ln, .92)
+        if self.fine:
+            for i in (2, 5, 8):
+                p, q = out[i], inn[len(inn) - 1 - i]
+                B.poly(self.a, VIEW.xy(ROAD.at([p[0], q[0]], [p[1], q[1]], [self.h + p[2], self.h + q[2]])), None, 1, ink(self.z), False)
+        for ds in (w / 2 - .1, -w / 2 + .05):
+            for do in (-w / 2 + .1, w / 2 - .1):
+                self.rod([(s + ds, o + do, 0), (s + ds, o + do, leg + .1)], .05, self.STEEL)
+        self.block(s, o, leg, w, w, d, c)
+        f, e, slat = s - w / 2, .2, (70, 74, 78)
+        self.Q([(f, o - w / 2 + e, leg + .2), (f, o + w / 2 - e, leg + .2), (f, o + w / 2 - e, leg + d - .25), (f, o - w / 2 + e, leg + d - .25)], slat, 1)
+        side = o + w / 2 if self.eye > o + w / 2 else o - w / 2 if self.eye < o - w / 2 else None
+        if side is not None and self.px > 5:
+            self.Q([(f + e, side, leg + .2), (f + w - e, side, leg + .2), (f + w - e, side, leg + d - .25), (f + e, side, leg + d - .25)], slat, 1)
+        if self.fine:
+            for u in np.linspace(leg + .2, leg + d - .25, 7)[1:-1]:
+                B.poly(self.a, VIEW.xy(ROAD.at([f, f], [o - w / 2 + e, o + w / 2 - e], [self.h + u] * 2)), None, 1, self.c(c, .85), False)
+
+    def tank(self, s, o, r, wall):
+        """An upright water tank with a lid, on a low stand, a pipe down its side."""
+        c, rad, d = [(214, 172, 74), (226, 224, 214), (104, 146, 172), (226, 224, 214)][r.integers(4)], r.uniform(.8, 1.), r.uniform(1.8, 2.3)
+        for do in (-.6, .6):
+            self.rod([(s, o + do * rad, 0), (s, o + do * rad, .4)], .09, self.STEEL)
+        self.drum(s, o, .35, rad, d, c)
+        if self.px > 6:
+            for v in (.33, .66):
+                self.Q([(s, o - rad, .35 + d * v), (s, o + rad, .35 + d * v), (s, o + rad, .42 + d * v), (s, o - rad, .42 + d * v)], c, 0, .8)
+        self.drum(s, o, .35 + d, rad * .42, .22, c, 1)
+        self.rod([(s - .1, o + rad * .7, 0), (s - .1, o + rad * .7, .35 + d * .5)], .05, self.STEEL)
+
+    def lying(self, s, o, r, wall):
+        """A water tank lying on its side on four legs."""
+        c, rad, half = [(196, 200, 200), (224, 222, 212), (120, 154, 174)][r.integers(3)], .72, 1.35
+        for do in (-half * .7, half * .7):
+            self.rod([(s, o + do - .25, 0), (s, o + do, .7)], .06, self.STEEL)
+            self.rod([(s, o + do + .25, 0), (s, o + do, .7)], .06, self.STEEL)
+        th = np.linspace(-np.pi / 2, np.pi / 2, 9)
+        u = .6 + rad
+        self.Q([(s, o + half + .3 * np.cos(q), u + rad * np.sin(q)) for q in th] + [(s, o - half - .3 * np.cos(q), u + rad * np.sin(q)) for q in th[::-1]], c, self.ln)
+        if self.px > 6:
+            for q in (-half, 0, half):
+                self.Q([(s, o + q - .04, u - rad), (s, o + q + .04, u - rad), (s, o + q + .04, u + rad), (s, o + q - .04, u + rad)], c, 0, .74)
+        self.rod([(s, o + .5, u + rad), (s, o + .5, u + rad + .3)], .12, self.STEEL)
+
+    def dish(self, s, o, r, wall, rad=None):
+        """A satellite dish on its foot, looking south and up."""
+        rad, turn = rad or r.uniform(.95, 1.25), r.uniform(-.45, .45)
+        self.rod([(s + .1, o - .35, 0), (s + .1, o, .8)], .05, self.STEEL)
+        self.rod([(s + .1, o + .35, 0), (s + .1, o, .8)], .05, self.STEEL)
+        c = [(216, 216, 208), (190, 200, 200), (206, 186, 164)][r.integers(3)]
+        u = .45 + rad
+        self.disc(s, o, u, rad, c, self.ln, .45, 1., turn)
+        if self.px > 5:
+            self.disc(s + .03, o, u, rad * .72, c, 0, .45, .93, turn)
+        arm = (s - .75, o + .1, u + .05)
+        self.rod([(s - .1, o - .1, u - rad * .8), arm], .03, (84, 84, 90))
+        if self.px > 5:
+            self.disc(*arm, .13, (238, 234, 222), 1, 0)
+
+    def dishes(self, s, o, r, wall):
+        self.dish(s + .5, o - 1.1, r, wall, .95)
+        self.dish(s - .3, o + 1.1, r, wall, .8)
+
+    def pipes(self, s, o, r, wall):
+        """Flue pipes in a row, each with its cap, and a gooseneck."""
+        for i, q in enumerate((-.75, -.2, .35)):
+            d, c = r.uniform(1.2, 2.), [(160, 166, 170), (142, 146, 152), (164, 126, 102)][i]
+            self.drum(s, o + q, 0, .17, d, c, 1)
+            self.Q([(s, o + q - .33, d + .08), (s, o + q + .33, d + .08), (s, o + q, d + .42)], c, 1, .8)
+        x, d = o + 1.05, 1.7
+        th = np.linspace(np.pi, 0, 7)
+        self.rod([(s, x, 0), (s, x, d)] + [(s, x + .32 + .32 * np.cos(q), d + .34 * np.sin(q)) for q in th[1:]] + [(s, x + .64, d - .25)], .13, (112, 116, 124))
+
+    def cowl(self, s, o, r, wall):
+        """A square flue with the tin T-shaped cowl Tehran puts on it."""
+        c = (134, 142, 150)
+        self.block(s, o, 0, .9, .9, 1.1, mix(wall, c, .5))
+        f = s - .3
+        self.Q([(f, o - .36, 1.1), (f, o + .36, 1.1), (f, o + .36, 1.7), (f, o + .95, 1.45), (f, o + .95, 2.45), (f, o + .6, 2.5), (f, o, 2.15), (f, o - .6, 2.5), (f, o - .95, 2.45), (f, o - .95, 1.45), (f, o - .36, 1.7)], c, self.ln)
+
+    def fans(self, s, o, r, wall):
+        """Two air-conditioning units with round fans, in a rusty frame under a strip of wavy tin. No maker's name."""
+        f = s - .4
+        for do, w in ((-.95, 1.7), (.95, 1.5)):
+            self.block(s, o + do, .25, .8, w, 1.3, (226, 222, 208))
+            self.disc(f - .02, o + do - .15, .9, .5, (96, 100, 104), 1, 0)
+            if self.fine:
+                self.disc(f - .03, o + do - .15, .9, .33, (126, 130, 132), 0, 0)
+            self.disc(f - .04, o + do - .15, .9, .13, (214, 210, 198), 1 if self.fine else 0, 0)
+        for do in (-1.95, 0, 1.85):
+            self.rod([(f - .1, o + do, 0), (f - .1, o + do, 1.75)], .05, (142, 76, 60))
+        u = np.linspace(-2.2, 2.1, 19)
+        wave = .07 * np.where(np.arange(19) % 2, 1, -1)
+        self.Q([(f - .35, o + q, 1.78 + v) for q, v in zip(u, wave)] + [(s + .6, o + q, 1.95 + v) for q, v in zip(u[::-1], wave[::-1])], (206, 206, 200), 1)
+
+    def washing(self, s, o, r, wall):
+        """A washing line between two posts: a few plain cloths."""
+        for q in (-1.9, 1.9):
+            self.rod([(s, o + q, 0), (s, o + q, 2.)], .05, self.STEEL)
+        u = np.linspace(-1.9, 1.9, 9)
+        sag = 1.9 - .18 * (1 - (u / 1.9) ** 2)
+        x = -1.6
+        while x < 1.3:
+            w, d = r.uniform(.5, .9), r.uniform(.8, 1.25)
+            v = 1.9 - .18 * (1 - (x / 1.9) ** 2)
+            self.Q([(s, o + x, v), (s, o + x + w, v), (s, o + x + w - .04, v - d), (s, o + x + .05, v - d * .97)], [(232, 228, 216), (176, 96, 84), (112, 138, 164), (222, 200, 150), (232, 228, 216), (132, 150, 128)][r.integers(6)], 1)
+            x += w + r.uniform(.1, .25)
+        B.poly(self.a, VIEW.xy(ROAD.at([s] * 9, o + u, self.h + sag)), None, 1, ink(self.z), False)
+
+    def aerial(self, s, o, r, wall):
+        u, k = r.uniform(3.5, 6.), self.c((84, 84, 90))
+        for p in ([(o, 0), (o, u)], [(o - 1., u * .9), (o + 1., u * .9)], [(o - .7, u * .78), (o + .7, u * .78)], [(o - .45, u * .66), (o + .45, u * .66)]):
+            B.poly(self.a, VIEW.xy(ROAD.at([s, s], [q[0] for q in p], [self.h + q[1] for q in p])), None, 1, k, False)
 
 
 #             x     z    wide long high  wall             style

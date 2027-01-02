@@ -7,8 +7,9 @@ Our own designs, no brand. Real toy sizes: the missile 25 cm long, the drone 30 
     A plays: aeroplane | dive from "action"            one arm up, the missile in slow, coaxing up-and-down swoops towards us; on the word it dives. His other hand is the plan's own (`hand L: on the lectern`)
     A plays: toys big | hit from "neutralised"         on his toes, a missile in his right hand chasing an F-16 in his left in quick loops; on the word it hits it; then he holds still, out of breath and happy
     A plays: toys near | hit from "dear"           the same chase in front of his own chest, elbows down, for a close shot of several people
-    A plays: toys sat                              SAT on something, facing us or turned a little in (This Again, 2 Jan): a missile creeping about in front of him, which his eyes never leave, and the F-16 zooming round it in
-                                                       one wide sweeping arc after another, turning over at each end. It may talk all through; the same from the start of every shot
+    A plays: toys sat                              SAT on something, facing us or turned a little in (This Again, 2 Jan): the F-16 zooming in one wide sweeping arc after another, turning over at each end, his eyes on it all the way
+                                                       and his head a beat behind them (Sam, 2 Jan: "following the plane around with his eyes"); a missile noses after it. He may talk all through; the same from the start of every shot
+    A plays: toys held                             SAT, both toys held still in front of him, hardly breathing: his eyes and head are the plan's (`looks: at trump`)
     A plays: press | serious from "luckily" -.2 | dive from "action" | play from "action" +.9          the official and the boy (Sam, 28 Dec): between sentences he plays, eyes on the toy; while he speaks he faces us, chin
                                                        up, and the toys act out what he says with nobody at home in his face. `press` starts playing with the missile; `press big` with both toys, and has two more:
                                                        `show from "terrorists"` (he holds the F-16 up) and `hit from "neutralised"` (the missile gets it, it drops its nose and hangs there; he glances, and goes on)
@@ -29,10 +30,10 @@ import blocks_body as B                 # noqa: E402
 import blocks_flat as FL                # noqa: E402
 
 RED, WHITE, YELLOW, BLUE, DARK, CREAM = (206, 52, 44), (240, 236, 224), (240, 190, 56), (58, 104, 168), (56, 54, 58), (236, 220, 184)
-MOVES = {'aeroplane': 'dive', 'toys big': 'hit', 'toys near': 'hit', 'toys sat': 'hit'}        # each move and the thing that happens in it on a word
+MOVES = {'aeroplane': 'dive', 'toys big': 'hit', 'toys near': 'hit', 'toys sat': 'hit', 'toys held': 'hit'}        # each move and the thing that happens in it on a word
 PRESS = ('press', 'press big')                          # the official and the boy: any of CUES, in any order, each on its word
 CUES = ('serious', 'play', 'dive', 'show', 'hit')
-SAT = ('toys sat',)                                     # the moves for somebody sat down: their heights are metres over the SEAT, and film_plan adds the seat's own height
+SAT = ('toys sat', 'toys held')                                     # the moves for somebody sat down: their heights are metres over the SEAT, and film_plan adds the seat's own height
 OWN = {}                                                # a move that belongs to one person's own file (blocks_trump's medal): name -> fn(u, beat); its name and its word go in MOVES
 
 
@@ -282,7 +283,8 @@ SWEEP = 1.55                                               # seconds from one en
 
 def toys_sat(u, beat=None):
     """Two toys in the hands of somebody sat down, metres over his seat. The plane (his left hand) goes round a long leaning loop: down past his lap, under the missile, up and back behind; quick through the bottom, slow as it turns
-    over at the top. The missile (his right) noses after it in a small loop of its own, and his eyes and head are on the missile all the time."""
+    over at the top. The missile (his right) noses after it in a small loop of its own. His eyes are on the plane, his head follows a beat behind (until 2 Jan they were on the missile: Sam's note)."""
+    at = lambda v: (lambda f: (.180 + .28 * math.cos(f) * .839 + .09 * math.sin(f) * .545, .452 + .28 * math.cos(f) * .545 - .09 * math.sin(f) * .839))((lambda q: q + .42 * math.sin(q - 1.1))(2 * math.pi * v / SWEEP))      # noqa: E731  where the plane is at v
     f = 2 * math.pi * u / SWEEP
     f = f + .42 * math.sin(f - 1.1)                          # the zoom: fast down and through, slow over the top
     k = 1 + .10 * math.sin(2 * math.pi * u / 4.1)            # no two sweeps the same size
@@ -295,15 +297,25 @@ def toys_sat(u, beat=None):
     d = _one(x, y, float(np.clip(math.degrees(math.atan2(dy, abs(dx) + .05)), -42, 42)), 1.0 + .06 * s, .26 + .05 * s)
     g = f - 1.0
     m = _one(-.335 + .050 * math.cos(g), .610 + .060 * math.sin(g), 24 * math.cos(g) + 6, 1.0, .25)
+    late, gaze = np.mean([at(u - v) for v in (.03, .08, .14)], 0), lambda q: float(np.interp(q, [-.08, .43], [-34., 50.]))      # late: where the plane was a moment ago, his head goes by that. gaze: how far round a thing is, degrees
+    turned = float(np.interp(late[0], [-.08, .43], [-.66, .74]))                             # share of the turned-in head, + to the right of the picture
     toy = lambda kind, q, **h: dict(kind=kind, ang=round(float(q['ang']), 1), big=round(float(q['big']), 3), **h)      # noqa: E731
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d, way=round(way, 2))},
-                eyes=(-.62 + (m['p'][0] + .335) * 2.0, -.80 + (m['p'][1] - .610) * 4.0), nod=10. - (m['p'][1] - .610) * 40., turn=0., lean=0., bounce=0., shrug=.006 + .006 * s)
+                eyes=(float(np.clip((gaze(x) - 27. * turned) / 22., -1, 1)), float(np.interp(y, [.28, .62], [-.95, -.35]))), nod=float(np.interp(late[1], [.28, .62], [12., 2.])), turn=0., head=turned, lean=0., bounce=0., shrug=.006 + .006 * s)
+
+
+def toys_held(u, beat=None):
+    """Both toys forgotten in mid-air while he waits for somebody's answer."""
+    b = .006 * math.sin(2 * math.pi * u / 3.4)
+    m, d = _one(-.315, .440 + b, 12, 1.0, .25), _one(.300, .470 + b, 10, 1.0, .26)
+    toy = lambda kind, q: dict(kind=kind, ang=round(float(q['ang']), 1), big=1.0)      # noqa: E731
+    return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d)}, eyes=None, nod=7., turn=0., lean=0., bounce=0., shrug=.006)
 
 
 def flight(name, u, beat=None):
     if name in PRESS:
         return press(u, beat or [], name == 'press big')
-    return {'aeroplane': aeroplane, 'toys big': toys_big, 'toys near': toys_near, 'toys sat': toys_sat, **OWN}[name](u, beat)
+    return {'aeroplane': aeroplane, 'toys big': toys_big, 'toys near': toys_near, 'toys sat': toys_sat, 'toys held': toys_held, **OWN}[name](u, beat)
 
 
 # ------------------------------------------------------------------------------------------------ the rule, measured

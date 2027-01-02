@@ -322,7 +322,7 @@ def turns(F, G, head=.30, body=.45, lag=.12):
         f, *q = frame(s, w, mk, t, plain_)
         if w in G and q[0] == 'front':
             h, b = share(w, t, 0., head), float(f.get('turned') or 0.)
-            if abs(h) > .04:
+            if abs(h) > .04 and not f.get('head_own'):              # (a head that follows a toy has its own share: toys.py)
                 f = dict(f, head_part=round(abs(h), 3))
                 if not b:
                     f['head_turn'] = math.copysign(1., h)
