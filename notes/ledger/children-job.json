@@ -1,0 +1,256 @@
+{
+ "film": "children-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2027-01-02",
+   "chat": "08e91893",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.32,
+   "src": "estimate",
+   "sid": "session_01J1JB7Z2m5WwYHMCyND5Lht",
+   "effort": "medium",
+   "steps": 15,
+   "hist_k": 96,
+   "kinds": {
+    "tool search": 18.7,
+    "renders": 5.9,
+    "pictures": 8.9,
+    "reading chat records": 2.3,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "app tools (chats, files sent)": 1.0,
+    "start-up reading": 33.6,
+    "Claude's words (thinking and writing)": 26.2,
+    "messages and reminders": 3.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 15,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 6,
+    "other": 6
+   },
+   "split": {
+    "usd": 1.1812,
+    "total": 1.1812,
+    "floor_k": 36,
+    "blocks": {
+     "new writes": 41.0,
+     "start-up floor": 33.0,
+     "Claude's words": 17.8,
+     "carried history": 8.2
+    },
+    "origins": {
+     "start-up floor": 33.0,
+     "Claude's words": 25.7,
+     "result: tool search": 21.6,
+     "result: pictures": 10.6,
+     "result: renders": 3.8,
+     "messages and reminders": 3.0,
+     "result: other": 2.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 33.0,
+     "reading notes": 11.0,
+     "writing code": 11.0,
+     "looking at pictures": 10.6,
+     "commands": 7.6,
+     "renders": 5.0,
+     "start-up and handover tools": 4.5,
+     "thinking": 3.9,
+     "reading kit code": 3.0,
+     "reading chat records": 2.3,
+     "writing notes": 2.2,
+     "the app's notices and reminders": 2.2,
+     "running checks and tools": 1.4,
+     "messages to Sam": 1.0,
+     "our hooks (start-up, checks after each step)": 0.8,
+     "git and saving": 0.3,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 36,
+    "work_step": 5,
+    "work_pct": 0.16,
+    "reads": [
+     [
+      "source/film_plan.py",
+      0.9,
+      0.0093
+     ],
+     [
+      "notes/learn/body-kit/kidline.py",
+      0.9,
+      0.0093
+     ]
+    ],
+    "base_pct": 8.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "other": 4,
+     "shared:film_plan.py": 2,
+     "film notes": 2,
+     "shared:blocks_folk.py": 1,
+     "shared:kittests.py": 2,
+     "shared:status.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/children-job.md",
+      "SWITCH-ON",
+      "",
+      8173
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch --shallow-since=\"9 days ago\" origin claude/c",
+      "",
+      968
+     ],
+     [
+      2,
+      "other",
+      "shared:film_plan.py",
+      "story/this_again*people* story/patriots-2*people* story/this-again* source/film_",
+      "child|boy|girl",
+      "",
+      3735
+     ],
+     [
+      5,
+      "other",
+      "shared:film_plan.py",
+      "story/this*again* story/patriots-2-new* source/film_plan.py notes/learn/body-kit",
+      "def paint\\|def state\\|self.total\\|self.length\\|self.secs\\|self.shots *=",
+      "",
+      7291
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "notes/logs/handover-end.log notes/logs",
+      "^[AM] ",
+      "",
+      8898
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "source/blocks_*.py",
+      "cd /home/user/Animation-; sed -n '181,272p' /tmp/claude-limits/print-13577-840.t",
+      "",
+      7140
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/learn/body-kit/kidline.py",
+      "cd /home/user/Animation-; (time python3 notes/learn/body-kit/kidline.py /tmp/a.p",
+      "",
+      682
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "story/*-people.txt source/*.py",
+      "child [0-9]+|head: *(child|teen)",
+      "",
+      1466
+     ],
+     [
+      17,
+      "other",
+      "shared:blocks_folk.py",
+      "source/blocks_folk.py source/blocks_dubai.py story/this_again-plan.txt",
+      "dubai",
+      "",
+      2469
+     ],
+     [
+      18,
+      "other",
+      "shared:handover.py",
+      "guides/../source/handover.py",
+      "test",
+      "",
+      984
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^this|Error",
+      "",
+      1211
+     ],
+     [
+      21,
+      "other",
+      "film notes",
+      "notes/next-jobs.md story/status.md notes/children-job.md",
+      "children\\|hildren",
+      "",
+      6079
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/*.py story/status.md guides/kit-catalogue.md source/ca",
+      "children-job",
+      "",
+      1700
+     ],
+     [
+      25,
+      "other",
+      "shared:status.py",
+      "story/status.md source/status.py",
+      "The children",
+      "",
+      1444
+     ],
+     [
+      27,
+      "other",
+      "shared:status.py",
+      "source/status.py story/status.md",
+      "The children",
+      "",
+      989
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
