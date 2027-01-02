@@ -519,6 +519,7 @@ class Draw:
     def __init__(self, F, yaw, pitch, roll, ex, scale, box, body, bg, R=None, hang=None, line=None, snap=(0., 0.), neck=None, slide=0., shake=0., turned=0.):
         self.F, self.P, self.box, self.bg = F, F.P, box, bg
         self.turned = float(np.sign(turned)) if R is not None else 0.      # turned a little towards us: +1 the face goes to the right of the picture, -1 to the left (_inward; Sam, 25 Dec, the shop queue)
+        self.three = F.P.get('three') if self.turned and TURNED >= 12. and not F.knit else None      # his own three-quarter drawing, measured from a photo (_own_three); less than half way round the front drawing still does
         self.tin = self.turned                                 # the same, kept while _ln works back from the picture
         self.shake = shake                                     # a flat head shake: the drawn face slides sideways, the outline, hair and ears a little the same way (Sam, 24 Dec)
         self.slide = slide                                     # a flat nod: the drawn face slides down (or up) between the hair and the neck, nothing is tipped (Sam, 24 Dec)
@@ -555,7 +556,10 @@ class Draw:
             a, b = np.meshgrid(np.linspace(0, v.shape[1] - 1, nc, dtype=np.float32), np.linspace(0, len(v) - 1, nr, dtype=np.float32))
             self.nk = cv2.remap(v, a, b, cv2.INTER_LINEAR).reshape(-1, 3); self.rings = neck
         if self.solo:                                            # just big enough for this head at this turn
-            q = self.turn(F.C[F.solo][::23]); q = q if self.nk is None else np.vstack([q, self.nk[::9]]); m = 14 + 3 / scale; lo, hi = q[:, :2].min(0) - m, q[:, :2].max(0) + m; self.rear = self._behind() if self.turned else []
+            q = self.turn(F.C[F.solo][::23]); q = q if self.nk is None else np.vstack([q, self.nk[::9]]); m = 14 + 3 / scale; lo, hi = q[:, :2].min(0) - m, q[:, :2].max(0) + m; self.rear = self._behind() if self.turned and not self.three else []
+            if self.three:                                       # room for all of his own drawing (cut at the box's edge, its outline was missing there)
+                z = np.vstack([np.asarray(v, float) for v in (self.three['face'], *self.three['hair'], *self.three.get('rear', ()))]) * [self.turned, 1.]; z = (np.c_[z, np.zeros(len(z))] - PIVOT) @ self.R.T + PIVOT
+                lo, hi = np.minimum(lo, z[:, :2].min(0) - m), np.maximum(hi, z[:, :2].max(0) + m)
             if self.rear:
                 z = np.vstack([T[:, :2] for T, _ in self.rear]); lo, hi = np.minimum(lo, z.min(0) - m), np.maximum(hi, [z[:, 0].max() + m, hi[1]])
             hi[1] += 95 if F.P.get('beard', {}).get('kind') == 'long' else 0; j = self.ex.get('jaw', 0) * F.P.get('jaw_drop', 30)
@@ -601,8 +605,12 @@ class Draw:
         """A nod on a flat drawing: most in the middle of the face, less at its edge, the crown and the chin; the neck stays. A head shake is the same sideways, and its edge, hair and ears come along a little."""
         if not self.slide and not self.shake and not self.turned:
             return X
+        if getattr(self, 'raw', False):                          # a point of his own three-quarter drawing is where it is
+            return X
         X = np.array(X, float)
-        if self.turned:                                          # the face slides; what stands behind it (the hair over the ears, the back of the skull) goes where its own depth puts it at the same turn. Until 29 Dec it was slid like the face,
+        if self.three:
+            X[:, 0] = self._inward(X[:, 0], X[:, 1])
+        elif self.turned:                                          # the face slides; what stands behind it (the hair over the ears, the back of the skull) goes where its own depth puts it at the same turn. Until 29 Dec it was slid like the face,
             t, g = np.radians(TURNED), np.maximum(ss(-X[:, 2], 78, 112), ss(-X[:, 1], 70, 130)) * (not self.F.knit)     # (and the crown, whose hair stands further forward than the brow) and the back of the head came out up to a tenth of its width short, with hair hanging down beside the far eye (Sam: "It's also the shape of the skull that seems slightly off")
             X[:, 0] = self._inward(X[:, 0], X[:, 1]) * (1 - g) + (X[:, 0] * np.cos(t) + self.turned * (X[:, 2] - PIVOT[2]) * np.sin(t)) * g
         x, y = X[:, 0].copy(), X[:, 1].copy()
@@ -660,6 +668,10 @@ class Draw:
 
     def _inward(self, x, y):
         """A head turned a little towards us is the front drawing slid the way he faces, each part as far as it is measured to go (_measured). Hair and ears beyond the face follow its edge."""
+        if self.three and self.turned:                           # measured on a photo of this person: where each place across the front drawing is at each height (`at`)
+            d = self.turned; x, y = np.broadcast_arrays(np.asarray(x, float) * d, np.asarray(y, float)); k = self.three['at']; X_ = np.asarray(k['x'], float); rows = sorted(v for v in k if v != 'x')
+            V = np.stack([np.interp(x, X_, k[v]) + np.minimum(x - X_[0], 0) * .5 + np.maximum(x - X_[-1], 0) * .5 for v in rows]); i = np.interp(y, rows, np.arange(len(rows))); a = np.minimum(i.astype(int), len(rows) - 2); f = i - a
+            return d * (np.take_along_axis(V, a[None], 0)[0] * (1 - f) + np.take_along_axis(V, a[None] + 1, 0)[0] * f)
         ys, u, w, q = self._measured(); d = self.turned; x, y = np.broadcast_arrays(np.asarray(x, float) * d, np.asarray(y, float))
         i = np.clip((y - ys[0]) / 4., 0, len(ys) - 1.001); a = i.astype(int); f = i - a; hw = w[a] * (1 - f) + w[a + 1] * f
         v = np.clip(x / hw, -1, 1); k = (v + 1) * (len(u) - 1) / 2; b = np.minimum(k.astype(int), len(u) - 2); g = k - b
@@ -689,9 +701,47 @@ class Draw:
         seen a little from the front, standing EAR_IN inside the edge of the head, so that the hair shows behind it. (Its points used to be slid with the cheek, which pulled them into a pointed leaf stuck on the
         edge of the face: Sam, 29 Dec, "looks very weird".)"""
         e = self.P['ear']; sg, al, t = -self.turned, np.radians(e.get('flare', 32)), np.radians(TURNED); a, b = np.broadcast_arrays(np.asarray(a, float), np.asarray(b, float))
+        if self.three:
+            x0, y0, kx, ky = self.three['ear']; return (np.stack([self.turned * (x0 - a * kx - .10 * b), y0 + b * ky, np.full(a.shape, -40.)], -1) - PIVOT) @ self.R.T + PIVOT
         o = self._slid(np.array([[sg * float(self.F.hw(e['y'])), float(e['y']), -60.]]))[0]
         x = o[0] + sg * (a * .88 * np.sin(min(al + t, np.pi / 2)) - EAR_IN - .10 * b)
         return (np.stack([x, o[1] + b, np.full(x.shape, -40.)], -1) - PIVOT) @ self.R.T + PIVOT
+
+    def _own_three(self):
+        """A head turned towards us as THIS person is, not as anybody would be (Sam, 2 Jan, Trump: "our current 3/4 kit doesn't adapt to the individual"). Until then every turned head was the front drawing slid by one rule,
+        so what changes shape as a head turns (hair that leans out over the brow, the temple it bares, the far side going out of sight, a heavy jaw) could not. `three` in a person's trace, drawn facing the right, head units,
+        measured on a three-quarter photo: face, hair [outlines], ear (front edge x, middle y, how wide, how tall), at (where the front drawing's places go, by height: the eyes, brows, nose and mouths all act on it), and its own
+        patches, strands and lines. Laid on in the same colours, line and paper."""
+        W, h, r = self.three, self.N.shape, RES; N = np.zeros(h, np.uint8)
+        dots = lambda q: [np.round((((np.c_[np.asarray(q, float)[:, 0] * self.turned, np.asarray(q, float)[:, 1], np.zeros(len(q))] - PIVOT) @ self.R.T + PIVOT)[:, :2] - [self.box[0], self.box[1]]) * r * 16).astype(np.int32)]      # noqa: E731
+
+        def lay(q, i, smoothed=True):
+            m = np.zeros(h, np.uint8); cv2.fillPoly(m, dots(smooth(q, 260, True) if smoothed else q), 1, cv2.LINE_8, 4); N[m > 0] = i
+        if self.nk is not None:
+            q = np.round((self.nk[:, :2] - [self.box[0], self.box[1]]) * r).astype(int); q = q[(q >= 0).all(1) & (q[:, 0] < h[1]) & (q[:, 1] < h[0])]; m = np.zeros(h, np.uint8); m[q[:, 1], q[:, 0]] = 1
+            N[cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0] = NECK
+        if W.get('neck'):                                        # the back of his neck, from the nape down into the collar
+            lay(W['neck'], NECK, False)
+        for q in W.get('rear', ()):
+            lay(q, HAIR)
+        lay(W['face'], SKIN)
+        for q in W['hair']:
+            lay(q, HAIR)
+        e = smooth(self.P['ear']['shape'], 160, True); m = np.zeros(h, np.uint8); T = self._near_ear(e[:, 0], e[:, 1])
+        cv2.fillPoly(m, [np.round((T[:, :2] - [self.box[0], self.box[1]]) * r * 16).astype(np.int32)], 1, cv2.LINE_8, 4); N[m > 0] = EARL if self.turned > 0 else EARR
+        self.N = N; self.D = np.full(h, -9999., np.float32); self.midface = np.zeros(h, bool)
+
+    def _own_hair(self, hair, face):
+        """The patches, strands and lines of his own three-quarter drawing."""
+        self.raw = True
+        put = lambda q, n, shut=False: (lambda v: np.c_[v * [self.turned, 1.], np.zeros(len(v))])(smooth(q, n, shut))      # noqa: E731
+        for s in self.three.get('patches', ()):
+            self.poly(put(s['p'], 120, True), s['c'], hair)
+        for s in self.three.get('strands', ()):
+            self.stroke(put(s['p'], 60), s.get('w', 1.7), s.get('c', self.P['col']['strand']), clip=hair, a=s.get('a', 1), seen=False)
+        for s in self.three.get('lines', ()):
+            self.stroke(put(s['p'], 40), s.get('w', 1.6), s.get('c', self.P['col'].get('line', INK)), s.get('ends', (.2, .2)), clip=face, seen=False)
+        self.raw = False
 
     def _ear_on(self):
         """Turned in: the near ear laid on the side of the head, and the jaw run up to its lobe (behind the lobe is hair and neck, never cheek)."""
@@ -1081,7 +1131,7 @@ class Draw:
         self.im[..., :3] = INK
         if self.bg is not None:
             self.im[...] = (*self.bg, 255)
-        self.solids(); rustic.ON[0] and not self.F.knit and rustic.snip(self); BD.front_shape(self); self.turned and (self._ear_on(), self._backhead(), self._ear_over())                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
+        self.solids(); self.three and self._own_three(); rustic.ON[0] and not self.F.knit and rustic.snip(self); BD.front_shape(self); self.turned and not self.three and (self._ear_on(), self._backhead(), self._ear_over())                        # a full beard is hair (blocks_beard; Sam's Y, 24 Dec)
         P = self.P; c = P['col']
         lw = P.get('lw', 2.6)
         # flat fills with ink, back to front; each lies under those after it, so no gap shows
@@ -1125,13 +1175,15 @@ class Draw:
                         self.stroke(self._near_ear(*q.T), 1.7, c.get('line', INK), clip=cl, flat=True)
                         continue
                     self.stroke(pushed(f(q[:, 0], q[:, 1]) + [sg * 1.0, 0, .5], P.get('push', [])), 1.7, c.get('line', INK), clip=cl, tol=14)
-        for sh in P.get('patches', []):                            # a flat patch of another colour in the hair (dark roots)
+        if self.three:
+            self._own_hair(hair, face)
+        for sh in P.get('patches', []) if not self.three else ():                            # a flat patch of another colour in the hair (dark roots)
             self.poly(self.F.on_hair(smooth(sh['p'], 120, True), 0, 0, 4), sh['c'], hair)
         for sh in P.get('shine', []):
             self.poly(self.F.on_hair(smooth(sh['p'], 80, True), 0, 0, 8), sh['c'], hair, a=sh.get('a', .5), soft=sh.get('soft', 4))
         self.hairlines = {}
         self.hairline = np.True_ if self.solo and hang_long(self.F) else None
-        for n, st in enumerate(list(P.get('strands', [])) + (rustic.pencil(self.F) if rustic.ON[0] else [])):
+        for n, st in enumerate(list(P.get('strands', [])) + (rustic.pencil(self.F) if rustic.ON[0] else []) if not self.three else ()):
             sides = (-1, 1) if st.get('side') else (2,) if st.get('back') else (0,)
             for sd in sides:
                 if st.get('only') and sd != st['only']:
@@ -1272,6 +1324,8 @@ class Draw:
             self.poly(F.on_skin(np.c_[b[0] + b[2] * np.cos(t), b[1] + b[3] * np.sin(t)]), c['blush'], skin, a=b[4], soft=7)
         for ln in P.get('lines', []):
             q = smooth(ln['p'], 40)
+            if self.three and q[:, 0].mean() * self.turned > 25:
+                continue                                          # (his own three-quarter drawing has the far cheek in its outline)
             if self.turned and q[:, 0].mean() * self.turned > .70 * float(self.F.hw(np.array([q[:, 1].mean()]))[0]):
                 continue                                          # a line on the far side of the cheek is round the edge
             if ln.get('smile'):

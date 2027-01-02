@@ -78,7 +78,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
-| 1 |      |      |      |      |                    |                  | open   |
+| 1 | 1, 8 | all | "Trump 3/4 face doesn't look right in terms of proportions. I think our current 3/4 kit doesn't adapt to the individual" (2 Jan, with a photo, to the Oval Office chat) | likeness, turned head | blocks_face: one rule slid everybody's front drawing; a person can now have their own three-quarter drawing, measured on their photo | no critique | done for Trump, new kind; Hegseth asked |
 
 ## Facts checked, 2 Jan 2027 (look again on the day it is posted)
 - US and Israel struck Iran again on the evening of 1 Jan (early 2 Jan in Tehran): PBS/AP, NBC. AP calls the timing "no coincidence": Democrats take over Congress the next day, 3 Jan. So line 1's "tomorrow" is true only if posted on 2 Jan.

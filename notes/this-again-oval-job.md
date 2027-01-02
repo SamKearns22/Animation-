@@ -47,3 +47,4 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - Subtitles fall on the desk and Hegseth's legs, clear of both faces.
 - After joining the main line (2 Jan, 09:20 UTC) the shared places file could not be read: nobody had registered `tehran` and `moab desert`. The main chat added the import lines at the same time as I did, and those are kept; the oval picture is the same dot for dot after the join.
 - Each place's block in story/this_again-places.txt reads; the template's `office` view was taken out of it.
+- **Sam, 2 Jan: "Trump 3/4 face doesn't look right in terms of proportions ... doesn't adapt to the individual".** He was right: every turned head was the front drawing slid by one rule. Trump now has his own (`three` in references/faces/trump/trace.py), measured on the photo Sam sent; nothing in the plan changes. Hegseth still has the general one.
