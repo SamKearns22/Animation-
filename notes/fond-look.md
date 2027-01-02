@@ -1,7 +1,7 @@
 # The loving look: a kit for any film (not a film of its own)
 
-## Where things stand (1 Jan, 22:45)
-- **Both poses are built, on the main line, in `source/blocks_fond.py`.** FOREHEAD TO FOREHEAD (`fond`): Sam, 1 Jan, 22:02: "Well, this a nice 'forehead to forehead' loving pose but it isn't quite looking eye to eye." He likes it: kept as it was. EYE TO EYE (`eye_to_eye`): new, **waits for Sam's yes** on animations/eye-to-eye-test.mp4 (sent 1 Jan).
+## Where things stand (2 Jan): FINISHED, both poses passed by Sam, nothing left to do
+- **Both poses are built, on the main line, in `source/blocks_fond.py`.** FOREHEAD TO FOREHEAD (`fond`): Sam, 1 Jan, 22:02: "Well, this a nice 'forehead to forehead' loving pose but it isn't quite looking eye to eye." He likes it: kept as it was. EYE TO EYE (`eye_to_eye`): **passed by Sam, 2 Jan: "Y"** (animations/eye-to-eye-test.mp4).
 - **Why the first one missed (rule 30):** heads stopped half way round with the eyes straight ahead look past each other, and the testers were asked what the two feel, never where they look. Now the tool finds both irises as drawn and aims each head and eye along the line between them, on every drawing; nobody writes the aim. His small idle sway is taken off the aim (it put the look 1 cm off the eye).
 - **Tried side by side:** bodies facing us with heads side on (picked: like the wedding photo, 2) and both bodies side on (works too, same tool; reads nearer a stare-down).
 - **Blind look 1** (bodies .42 m apart, lids low, smile .9): both "straight at the other's face"; feeling "warm, perhaps smug; romance possible, not obvious". So: inner brows well up, nearer (.37 m).

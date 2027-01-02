@@ -2,7 +2,7 @@
 """MAP  blocks_fond: two people who love each other, two poses for any film.
 
   fond(F, a, b, t0, t1=None, ...) ......... FOREHEAD TO FOREHEAD (Sam, 1 Jan: "a nice 'forehead to forehead' loving pose"): heads come round, bow and tip together, lids nearly shut. They do NOT look at each other: nobody could, with the eyes shut.
-  eye_to_eye(F, a, b, t0, t1=None, ...) ... EYE TO EYE: both heads right round, drawn side on, eyes open, each looking exactly into the other's eye.
+  eye_to_eye(F, a, b, t0, t1=None, ...) ... EYE TO EYE (passed by Sam, 2 Jan): both heads right round, drawn side on, eyes open, each looking exactly into the other's eye.
 In both `a` stands left of `b` in the picture, and the plan puts them near each other (`at`).
 
 EYE TO EYE
