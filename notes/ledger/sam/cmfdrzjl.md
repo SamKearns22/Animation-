@@ -59,3 +59,17 @@ Which photo question?
 ### 2027-01-02T09:30:26
 N. It's public record now.
 
+### 2027-01-02T10:28:55
+@"/root/.claude/uploads/88cb4a5e-e962-55be-b6d5-2fe50d8589aa/6f78188f-Hegseth.m4a" @"/root/.claude/uploads/88cb4a5e-e962-55be-b6d5-2fe50d8589aa/306379ff-Trump.m4a" Changed the words slightly.
+
+Shot 1: Hesgeth needs a lap. Currently his torso just meets his legs in a flat way. I think our sitting kits know how to do this? Have Hesgeth more focussed on his toys in this scene, following the plane around with his eyes, and he can be looking at Trump in the final scene.
+
+Shot 3: please add a shadowy installation in the distance that is consumed by the explosion.
+
+Shot 4: the air defence vehicle that is firing hard rounds need more work. Currently just made of rudimentary shapes. Look for reference? Everything else here is good.
+
+Shot 6: Shave a few seconds off the front as people are running in. Have the person with the phone step back urgently before it lands, give him a real shocked expression. Have him lower the phone slightly a second before he is hit by security. Security's sequence is really good but there are jumps in the frames so it needs smoothening out. Once he is on the ground, he is hovering slightly off it. Security shouldn't do little jumps backwards once he's on the ground, they should go straight to kicking him. Give him a black eye from the first punch. Ensure the kicks are well aimed and don't clip behind him.
+
+### 2027-01-02T10:29:50
+One more thing. The buildings in Tehran have a lot of rudimentary cuboids on top of them: they should become something more tangible.
+
