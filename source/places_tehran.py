@@ -579,7 +579,7 @@ def paint(img, t, view=None):
 from places_parts import kind    # noqa: E402
 
 
-@kind('tehran', params={'start': 'f'}, defaults={'start': None}, band=True)
+@kind('tehran', params={'start': 'n'}, defaults={'start': None}, band=True)
 def tehran(p, img, cam, a, t):
     """Tehran in one line: the whole picture at the shot's own second."""
     from places_telaviv import zoomed

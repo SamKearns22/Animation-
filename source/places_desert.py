@@ -394,7 +394,7 @@ def paint(img, t, view=None):
 from places_parts import kind    # noqa: E402
 
 
-@kind('moab desert', params={'start': 'f'}, defaults={'start': None}, band=True)
+@kind('moab desert', params={'start': 'n'}, defaults={'start': None}, band=True)
 def moab(p, img, cam, a, t):
     """The desert and the bomb in one line: the whole picture at the shot's own second."""
     from places_telaviv import zoomed
