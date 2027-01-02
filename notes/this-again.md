@@ -101,7 +101,9 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 - **Side chats, 2 Jan:** A session_01J1JB7Zk2XMiMSnR9nBmnGp · B session_01J1JB7Voy3UEujua8vCoC2F · C session_01J1JB7WMg3AF8Z6qtHWcZzN · D session_01J1JB7XqbLpq7eKs6KZNTjA · E session_01J1JB7WbJ5YnbXdrQNiR3u5
 - **Part D in, 2 Jan 09:11** (shots 5 and 7; notes/this-again-skies-job.md): looked at on one sheet, good; clips with the music sent to Sam.
 - **Part B in, 2 Jan 09:15** (shots 2 and 3; notes/this-again-iran-job.md): desert good, clip with music sent to Sam; Tehran mended 09:18 (its missiles are seen falling), clip sent to Sam.
-- **Part C in, 2 Jan 09:20** (shot 4; notes/this-again-airbase-job.md): looked at frame by frame, good; sent back once for the tower, masts and wall of Sam's own photo. Not yet sent to Sam.
+- **Part C in, 2 Jan 09:20** (shot 4; notes/this-again-airbase-job.md): looked at frame by frame, good; the tower, masts and wall of Sam's own photo are in (09:25); clip with music sent to Sam.
+- **Part A in, 2 Jan 09:23** (shots 1 and 8; notes/this-again-oval-job.md): good; silent practice clip sent to Sam.
+- **The film is joined** (story/this_again-plan.txt): all but shot 6; `faults` clean. Every time hangs on the end of line 1, so the recording moves the cuts, the song (`music:`) and each scene's `start` by itself: nobody moves a `start` by hand now. **When Dubai comes:** split shot mideast in two: `## shot dubai: to line 1 end +42.6`, then `## shot mideast: to line 1 end +51.6`. `pace: 1`, as the cuts are on the music: tell Sam with the animatic.
 - **The cut (first guess, seconds):** 1 Oval 5.5 · 2 Tehran 7.5 · 3 desert 7.5 · 4 air base 9 · 5 Tel Aviv 6 · 6 Dubai 12 (the five = 42.0, the song's build from 1:28.03) · 7 Middle East 9 (lands on the bass, 2:10.03) · 8 Oval 4.5, silence. About 61 s. Every cut in the montage is on a bar (1.5 s).
 - 
 
