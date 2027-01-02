@@ -19,7 +19,9 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| press flag, 2 of them | set piece, drawn in places_pressroom.press_flag | press flag; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
+| the tall chair | set piece, drawn in places_auld_trump.oval_chair | oval chair; 1x | photo references/midterminal/oval-1-desk-gold.jpg; put in by film_plan | drawn |
+| the desk | set piece, drawn in places_auld_trump.oval_desk | oval desk; 1x | photo references/midterminal/oval-1-desk-gold.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
