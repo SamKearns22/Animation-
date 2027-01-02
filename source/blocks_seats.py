@@ -4,6 +4,9 @@
   draw(S, who, sc, others=()) ................ the lot in the right order: what is behind, the person, what is in front of them, the hands on top
   bench, desk, car ........................... the pieces themselves, in metres; a car has its near side (the driver's, on the right as in Britain: view 'right') and its front
 
+  seat(S, x, h, kind, ...) ................... a sofa, an armchair, an office chair, a bar stool, a throne, from any side (Sam, 2 Jan): `sits: 0.44 on a sofa`. SEATS: each one's measures; KINDS: the words
+  rest(G, sd, o) ............................. where a forearm lies on such a seat's arm ('armrest', blocks_poses)
+
 A bench or car is one real size, so a child's feet hang off a bench. A chair or desk fits the person (h= to fix one size for everybody in a room).
 """
 import math
@@ -288,3 +291,180 @@ def draw(S, sc, G=None, col=None):
     if kind == 'car':
         car_front(S, x, g, front, roll=sc.get('roll', 0.), **c)
     return G
+
+
+# ------------------------------------------------------------------------------------------------ seats to sit back in (Sam, 2 Jan 2027, notes/laps-left-over-job.md part 10)
+# Measured from references/sitting/seat-*.jpg. Metres from the middle of the seat: wide (half the seat between its arms), arm (how thick an arm is), up (the arm's top over the seat), deep (its front edge), back (how high the back stands over the seat)
+SEATS = {
+    'sofa': dict(wide=.80, arm=.17, up=.20, deep=.34, back=.42, thick=.17, pad=.15, h=.43, col=(126, 138, 122)),
+    'armchair': dict(wide=.285, arm=.135, up=.20, deep=.34, back=.50, thick=.16, pad=.15, h=.43, col=(150, 96, 74)),
+    'office chair': dict(wide=.25, arm=.045, up=.20, deep=.24, back=.58, thick=.05, pad=.07, h=.47, col=(74, 78, 86)),
+    'bar stool': dict(wide=.18, arm=0., up=0., deep=.18, back=0., thick=0., pad=.05, h=.74, col=(150, 104, 66)),
+    'throne': dict(wide=.30, arm=.075, up=.24, deep=.30, back=.88, thick=.07, pad=.09, h=.50, col=(140, 46, 50)),
+}
+GOLD, FEET = (196, 158, 78), (84, 60, 44)
+KINDS = {'sofa': 'sofa', 'couch': 'sofa', 'armchair': 'armchair', 'office chair': 'office chair', 'bar stool': 'bar stool', 'stool': 'bar stool', 'throne': 'throne'}
+FRONT, BACK = .345, -.195                                        # where a hand lies along an arm; the front of every back, which his shoulder blades meet (blocks_poses.sit)
+
+
+def _at(x, face, front, yaw, tip):
+    """(a across, up, d ahead) -> the picture; and how near us a place is."""
+    if not front:
+        return (lambda a, u, d: np.array([x + face * d, u])), lambda a, d: -a * face
+    c, s_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    return (lambda a, u, d: np.array([x + a * c + d * s_, u - tip * (d * c - a * s_)])), lambda a, d: d * c - a * s_
+
+
+def rest(G, sd, o):
+    """(elbow, hand) on the arm of the seat he is in, before the thickness of his own arm: o, which side of the picture."""
+    kind = G['J']['F'].get('seat_kind') or 'armchair'
+    c = SEATS[kind]
+    q = FL.seat_of(G)
+    at, _ = _at(q['x'], q['face'], q['front'], q.get('yaw', 0.), q.get('tip', FL.LAP if q['front'] else 0.))
+    a = (c['wide'] + c['arm'] * .42) * (1. if q['front'] and G['view'] == 'front' else -1.) * o
+    f = c['deep'] - .045
+    return at(a, q['h'] + c['up'], f - .30), at(a, q['h'] + c['up'], f)
+
+
+def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col=None, empty=False):
+    """One seat, flat, seen as its sitter is. part: 'all'; 'far', all that is behind him, and 'near', the arm between him and us (side on or turned in); from behind, 'seat', all but its back, and 'back'.
+    empty: nobody in it (the cushion is not pressed down)."""
+    c = SEATS[kind]
+    col = tuple(col or c['col'])
+    at, near = _at(x, face, front, yaw, tip)
+    lo, hi = dk(col, .84), dk(col, 1.10)
+    W, A, F_, T = c['wide'], c['arm'], c['deep'], c['thick']
+    soft = {'sofa': .030, 'armchair': .030, 'office chair': .022}.get(kind, .006) * S.px
+    P = lambda q, w, r=soft, n=1.: S.shape(S.poly([at(*p) for p in q]), w, n, soft=r)      # noqa: E731
+    cos_ = math.cos(math.radians(yaw)) if front else 0.
+
+    def box(a0, a1, u0, u1, d0, d1, w, top=None, r=soft):
+        """A block of it: its top, then whichever of its sides are towards us."""
+        if not front:
+            return P([(0, u0, d0), (0, u0, d1), (0, u1, d1), (0, u1, d0)], w, r)
+        side = [((a0, d1), (a1, d1)), ((a1, d1), (a1, d0)), ((a1, d0), (a0, d0)), ((a0, d0), (a0, d1))]
+        mid = near((a0 + a1) / 2, (d0 + d1) / 2)
+        P([(a0, u1, d0), (a1, u1, d0), (a1, u1, d1), (a0, u1, d1)], top or w, min(r, .012 * S.px))
+        for (p, q) in sorted(side, key=lambda e: near((e[0][0] + e[1][0]) / 2, (e[0][1] + e[1][1]) / 2)):
+            if near((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) - mid > .004 and abs((at(p[0], 0, p[1]) - at(q[0], 0, q[1]))[0]) > .008:
+                P([(p[0], u0, p[1]), (q[0], u0, q[1]), (q[0], u1, q[1]), (p[0], u1, p[1])], w, r)
+    if kind == 'bar stool':
+        if part in ('back', 'near'):
+            return
+        legs = [(a, d) for a in (-1, 1) for d in (-1, 1)] if front else [(0, -1), (0, 1)]
+        for a, d in sorted(legs, key=lambda q: near(*q) if front else 0):
+            P([(a * .125 - .016, h - .03, d * .125), (a * .125 + .016, h - .03, d * .125), (a * .170 + .016, 0, d * .170), (a * .170 - .016, 0, d * .170)] if front else [(0, h - .03, d * .125 - .016), (0, h - .03, d * .125 + .016), (0, 0, d * .170 + .016), (0, 0, d * .170 - .016)], lo if front and near(a, d) < 0 else col, .004 * S.px)
+        y = h * .36
+        for e in ((-.158, .158),):                                       # the rung his feet rest on
+            P([(e[0], y - .014, .155), (e[1], y - .014, .155), (e[1], y + .014, .155), (e[0], y + .014, .155)] if front else [(0, y - .014, e[0]), (0, y - .014, e[1]), (0, y + .014, e[1]), (0, y + .014, e[0])], col, .004 * S.px)
+        if front:
+            t = np.linspace(0, 2 * np.pi, 60)
+            disc = lambda u: np.stack([x + .185 * np.cos(t), u + tip * .185 * np.sin(t)], 1)      # noqa: E731
+            S.shape(S.poly(cv2.convexHull(np.vstack([disc(h), disc(h - .045)]).astype(np.float32))[:, 0]), col)
+            S.shape(S.poly(disc(h)), hi)
+        else:
+            P([(0, h - .045, -.185), (0, h - .045, .185), (0, h, .185), (0, h, -.185)], col, .014 * S.px)
+        return
+    metal, frame = (112, 116, 122), GOLD if kind == 'throne' else col
+    B0, B1 = BACK - T, BACK                                             # the back's far and near face
+
+    def back():
+        if kind == 'office chair':
+            box(-.030, .030, h - .05, h + .22, B0 - .02, B0 + .01, metal, r=.004 * S.px)
+            box(-.225, .225, h + .11, h + c['back'], B0, B1, col, hi)
+            return
+        if kind == 'throne':
+            u1 = h + c['back']
+            if front:
+                d_ = B1 if cos_ > 0 else B0
+                arch = [(a, u1 + .10 * (1 - (a / (W + .03)) ** 2) ** .5, d_) for a in np.linspace(-W - .03, W + .03, 21)]
+                S.shape(S.poly([at(-W - .03, .0 if cos_ < 0 else h - .1, d_), *[at(*p) for p in arch], at(W + .03, .0 if cos_ < 0 else h - .1, d_)]), GOLD)
+                S.shape(S.poly([at(-W + .035, h + (.02 if cos_ > 0 else .05), d_), *[at(a * (W - .035) / (W + .03), u - .060, d) for a, u, d in arch], at(W - .035, h + (.02 if cos_ > 0 else .05), d_)]), col, .9)
+                for a in (-W - .03, W + .03):
+                    S.shape(S.disc(at(a, u1 + .035, d_), .035), GOLD, .9)
+                S.shape(S.disc(at(0, u1 + .125, d_), .045), GOLD, .9)
+            else:
+                P([(0, 0, B0), (0, 0, B0 + .05), (0, h - .1, B1), (0, u1 + .05, B1 - .01), (0, u1 + .05, B0 - .01)], GOLD, .006 * S.px)
+                S.shape(S.disc(at(0, u1 + .075, (B0 + B1) / 2 - .01), .040), GOLD, .9)
+            return
+        if front:
+            full = cos_ < 0                                             # from behind it goes down to the floor
+            if kind == 'sofa' and not full:
+                box(-W - .02, W + .02, .07, h + c['back'] - .05, B0 - .03, B0, lo)
+                for a in (-1, 1):                                      # two back cushions
+                    box(min(0, a * W) + .004, max(0, a * W) - .004, h - .02, h + c['back'], B0, B1, col, hi)
+            else:
+                box(-W - (A * .6 if full else .0), W + (A * .6 if full else .0), .07 if full else h - .04, h + c['back'], B0, B1, col, hi)
+        else:
+            P([(0, .07, B0 + .02), (0, .07, B1), (0, h + .03, B1), (0, h + c['back'] - .01, B1 - .004), (0, h + c['back'], B0 + .02), (0, h + c['back'] - .03, B0 - .035)], col)
+
+    def arm(a_):
+        u = h + c['up']
+        if kind == 'office chair':
+            m = a_ * (W + A / 2)
+            box(m - .012, m + .012, h - .03, u - .02, .00, .03, metal, r=.003 * S.px)
+            box(m - A / 2, m + A / 2, u - .035, u, -.14, FRONT - .07, (58, 60, 66), (70, 72, 78), r=.010 * S.px)
+        elif kind == 'throne':
+            m = a_ * (W + A / 2)
+            box(m - .022, m + .022, h - .1, u - .03, F_ - .09, F_ - .04, GOLD, r=.004 * S.px)
+            box(m - A / 2, m + A / 2, u - .05, u, B1, F_, GOLD, dk(GOLD, 1.08), r=.012 * S.px)
+            S.shape(S.disc(at(m, u - .03, F_), .042), GOLD, .9)
+        else:
+            i, o_ = a_ * W, a_ * (W + A)
+            box(min(i, o_), max(i, o_), .07, u, B1 - .05, F_ + .01, dk(col, .93), hi)
+
+    def base():
+        if kind == 'office chair':
+            for i in sorted(range(5), key=lambda i: near(*(np.array([math.cos(math.radians(72 * i + 18)), math.sin(math.radians(72 * i + 18))]) * .27)) if front else 0):      # five feet on castors: they stay where they are on the floor, whichever way the seat swivels
+                q = math.radians(72 * i + 18)
+                e = (np.array([x + .27 * math.cos(q), .045 - tip * .27 * math.sin(q)]) if front else np.array([x + .27 * math.cos(q), .045]))
+                m = np.array([x, .105])
+                n = B.unit(np.array([-(e - m)[1], (e - m)[0]]))
+                S.shape(S.disc(e - [0, .020], .026), (52, 52, 56), .9)
+                S.shape(S.poly([m + n * .024, m - n * .024, e - n * .015, e + n * .015]), metal, .9)
+            S.shape(S.poly([(x - .026, .09), (x + .026, .09), (x + .026, h - c['pad']), (x - .026, h - c['pad'])]), metal)
+            return
+        if kind == 'throne':
+            for a, d in sorted([(a, d) for a in (-1, 1) for d in (B1, F_ - .04)], key=lambda q: near(q[0] * W, q[1])):
+                box(a * W - .035, a * W + .035, 0., h - .08, d - .02, d + .04, GOLD, r=.004 * S.px)
+            box(-W - .02, W + .02, h - .20, h - c['pad'], B1, F_ - .01, GOLD, r=.006 * S.px)
+            return
+        for a, d in sorted([(a, d) for a in (-1, 1) for d in (B1 - .04, F_ - .07)], key=lambda q: near(q[0] * W, q[1])):
+            box(a * (W + A * .4) - .022, a * (W + A * .4) + .022, 0., .09, d, d + .045, FEET, r=.003 * S.px)
+        box(-W, W, .07, h - c['pad'], B1 - .05, F_ - .015, lo)
+
+    def cushion():
+        n = 2 if kind == 'sofa' and front else 1
+        give = 0. if empty or kind in ('throne',) else .016 if kind != 'office chair' else .008      # it gives a little under him: its edge dips where he sits
+        for i in range(n):
+            a0, a1 = -W + 2 * W * i / n, -W + 2 * W * (i + 1) / n
+            box(a0 + .003, a1 - .003, h - c['pad'], h + (0 if front else give), B1, F_, col, hi)
+        if give and front and cos_ > 0:
+            e = [(a, h - give * math.exp(-(a / .20) ** 2) + .002, F_) for a in np.linspace(-.34, .34, 31)]
+            e = [p for p in e if abs(p[0]) < W - .02]
+            S.fill(S.poly([at(*p) for p in e] + [at(e[-1][0], h + .010, F_), at(e[0][0], h + .010, F_)]), hi)
+            S.line([at(*p) for p in e], .9)
+    arms_ = [a for a in (-1, 1)] if A else []
+    if front:
+        arms_.sort(key=lambda a: near(a * W, 0.))
+        if abs(near(W, 0.) - near(-W, 0.)) < .02:
+            split = (arms_, [])
+        else:
+            split = (arms_[:1], arms_[1:])
+    else:
+        split = ([-face] if A else [], [face] if A else [])              # the one beyond him, the one on our side
+    if part == 'near':
+        return [arm(a) for a in split[1]] and None
+    if part == 'back':
+        return back()
+    if cos_ < 0 and front:
+        base(); cushion(); [arm(a) for a in arms_]
+        return back() if part == 'all' else None
+    if front:
+        base(); back(); [arm(a) for a in split[0]] if split[1] else None; cushion()
+        [arm(a) for a in split[0]] if not split[1] else None
+        base_front = None                                                # noqa: F841
+    else:
+        [arm(a) for a in split[0]]; back(); base(); cushion()
+    if part == 'all':
+        [arm(a) for a in split[1]]

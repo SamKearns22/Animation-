@@ -149,6 +149,9 @@ def legs(S, G, sides):
     lk, th, _ = _sizes(G)
     boot = FL.BOOTS.get(s.get('kit') or s['wear'])
     far, near = nearer(G)
+    four = G['J']['F'].get('four')
+    if four:                                                            # the leg laid across is drawn over the coat (four_front); here only what it grows from
+        far, near = four, 'L' if four == 'R' else 'R'
     col, M = s['legs'], {}
     C = crotch(G)
     M = {sd: _leg(S, G, sd, w) for sd in (far, near)}
@@ -165,9 +168,10 @@ def legs(S, G, sides):
     a_ = np.nonzero(arch[max(0, y_):max(1, y_ + int(.12 * k * S.px))].any(1))[0] if r_ > 1 else ()
     low[max(0, y_ + (int(a_[-1]) if len(a_) else 0)):] = 255              # where there is daylight between the thighs, nothing above it is a line: one cloth
     top = top | arch
-    for sd in (far, near):
+    for sd in (near,) if four else (far, near):
+        out_ = G['J']['F'].get('floor_sat') == 'out'                     # legs straight out at us: the shoe's sole is what is nearest, it is drawn last
         if not boot:
-            FL._shoe(S, G, sd, s['shoe'])
+            FL._shoe(S, G, sd, s['shoe']) if not out_ else None
             if w > .15:                                                 # the sock, from the shoe up inside the trouser end
                 A, d = G['an' + sd], B.unit(G['an' + sd] - G['kn' + sd])
                 S.shape(S.tube(np.linspace(A + d * .016 * k, A - d * (.030 + SOCK * w) * k, 6), np.linspace(.040, .044, 6) * k * lk, start=False, end=True), sock_col(s))
@@ -178,21 +182,99 @@ def legs(S, G, sides):
         near_ = cv2.dilate(arch, np.ones((2 * int(.016 * k * S.px) + 1,) * 2, np.uint8)) if arch.any() else S.mask()
         for e in S.edge(mf | top, SOFT * k * S.px):
             S.stroke(e, 1., clip=near_, closed=True)
-    for sd in (far, near):                                              # boots, a kit's own pockets: over the cloth
+    for sd in (near,) if four else (far, near):                         # boots, a kit's own pockets: over the cloth
         m, path, rr = M[sd]
         if boot:
             FL._boot(S, G, sd, s['shoe'], *boot)
         if FL._kit(s, 'leg'):
             FL._kit(s, 'leg')(S, G, sd, path, rr, m if sd == near else m & ~mn)
+        if not boot and G['J']['F'].get('floor_sat') == 'out':
+            FL._shoe(S, G, sd, s['shoe'])
     if w > .3:
         _creases(S, G, far, near, M, C, w)
+
+
+def sole(S, G, A, toe, across, col):
+    """A shoe's sole turned to us: its edge, the sole, the front of the heel. A: the middle of the heel; toe, across: unit ways in the picture."""
+    k = G['k']
+    at = lambda q, n=1.: A + (toe * ((q[:, 1:] + .055) * n) + across * (q[:, :1] * n)) * k      # noqa: E731
+    S.shape(S.poly(at(FL._curve(FL.SOLE), 1.05) - toe * .005 * k), col)
+    m = S.poly(at(FL._curve(FL.SOLE)))
+    c = np.array(FL._sole_col(col), float)
+    S.shape(m, tuple(int(v) for v in c + (np.array([150, 138, 124]) - c) * (.35 if c.mean() < 110 else 0.)), .8)
+    S.line(at(np.array([(x, -.012 - .006 * (1 - (x / .05) ** 2)) for x in np.linspace(-.05, .05, 9)])), .7, clip=m)
+
+
+def four_front(S, G):
+    """Facing us or turned in: the leg whose ankle lies on the other knee, over the coat's hem: the thigh out to his side, a soft knee, the shin across his lap, the trouser end, the sock and the foot past the other knee."""
+    s, k = G['s'], G['k']
+    lk, th, sn = _sizes(G)
+    sd = G['J']['F']['four']
+    H, K, A = G['hip' + sd], G['kn' + sd], G['an' + sd]
+    boot = FL.BOOTS.get(s.get('kit') or s['wear'])
+    d = B.unit(A - K)
+    if not boot:
+        FL._shoe(S, G, sd, s['shoe'])
+        S.shape(S.tube(np.linspace(A + d * .020 * k, A - d * .085 * k, 6), np.linspace(.041, .046, 6) * k * lk, start=False, end=True), sock_col(s))
+    end = A - d * (.012 if boot else .052) * k
+    t = np.linspace(0, 1, 24)
+    shin = S.tube(K + (end - K) * t[:, None], np.interp(t, [0, .25, .6, 1], [.082, .080, .072, .066]) * k * lk * sn, start=True)
+    a = np.linspace(0, 2 * np.pi, 40)
+    ring = lambda c, r: c + r * k * lk * th * np.stack([np.cos(a), np.sin(a)], 1)      # noqa: E731
+    thigh_ = S.poly(cv2.convexHull(np.vstack([ring(H + [0, -.004 * k], .080), ring(K, .084)]).astype(np.float32))[:, 0].astype(float))
+    m = FL._close(shin | thigh_, .05 * k * S.px)
+    out = 1. if K[0] > H[0] else -1.
+    cut = S.poly(np.array([H + [-out * .005 * k, .2 * k], H + [-out * .005 * k, -.2 * k], H + [-out * .6 * k, -.2 * k], H + [-out * .6 * k, .2 * k]])) & ~cv2.dilate(shin, np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))      # the thigh comes out from under the coat: no line where it does
+    S.shape(m & ~cut, s['legs'], hide=(cv2.dilate(cut, np.ones((2 * int(2 * S.lw) + 1,) * 2, np.uint8)) & G['torso']) if G.get('torso') is not None else None, soft=SOFT * k * S.px)
+    n = np.array([-d[1], d[0]])
+    n = n if n[1] > 0 else -n                                            # up across the shin
+    S.line([K + d * (.070 + .050 * q) * k + n * (.066 - .046 * q) * k * lk for q in np.linspace(0, 1, 7)], .8, clip=m)      # a fold in the crook of the knee
+    S.line([K + d * (-.030 + .060 * q) * k - n * (.030 + .018 * q) * k * lk for q in np.linspace(0, 1, 7)], .7, clip=m)
+    if boot:
+        FL._boot(S, G, sd, s['shoe'], *boot)
+
+
+def floor_side(S, G, sides):
+    """Cross-legged on the floor, side on: the near thigh lies out towards us, its shin folded under it, the toe of the other shoe showing in front."""
+    s, k, g = G['s'], G['k'], G['face']
+    lk, th, sn = _sizes(G)
+    near = sides[-1]
+    H, fl = G['hip' + near], G['J']['F'].get('floor', 0.)
+    col = (s.get('tights') or B.face_of(s).P['col']['skin']) if s.get('bare') else s['legs']
+    P = lambda x, y: np.array([H[0] + g * x * k, fl + y * k])            # noqa: E731
+    toe = [(.20, .004), (.20, .004), (.44, .002), (.470, .018), (.455, .046), (.38, .070), (.30, .085), (.20, .085)]
+    m = S.poly(FL._curve(np.array([P(*q) for q in toe])))
+    S.shape(m, s['shoe'])
+    S.shape(S.poly([P(*q) for q in ((.18, .018), (.50, .018), (.50, -.02), (.18, -.02))]), FL._sole_col(s['shoe']), .8, clip=m)
+    a = np.linspace(0, 2 * np.pi, 48)
+    ring = lambda c, r: np.asarray(c) + r * k * np.stack([np.cos(a), np.sin(a)], 1)      # noqa: E731
+    r0, r1, r2 = .094 * lk * th, .078 * lk * th, .058 * lk * sn
+    m = S.poly(cv2.convexHull(np.vstack([ring(P(-.02, r0), r0), ring(P(.255, .070 + r1 * .9), r1), ring(P(.235, r2), r2), ring(P(.0, r2), r2)]).astype(np.float32))[:, 0].astype(float))
+    S.shape(m, col, soft=SOFT * k * S.px)
+    S.line(_walk(FL._curve(np.array([P(.310, .060), P(.24, .062), P(.15, .052), P(.06, .046)]), False), 16), .8, clip=m) if not s.get('bare') else None      # where the thigh lies on the shin
+    G['near_leg'] = m
+
+
+def four_side(S, G, far):
+    """Side on, the far ankle lies on the near knee: its trouser end and the sole of its shoe, turned to us, over the near thigh."""
+    s, k, g = G['s'], G['k'], G['face']
+    lk, th, sn = _sizes(G)
+    H, K = G['hip' + G['near']], G['kn' + G['near']]
+    A = G['an' + far]
+    toe = B.unit(np.array([g, .30]))
+    up = np.array([-toe[1], toe[0]]) * g
+    c = A + up * .004 * k
+    if not FL.BOOTS.get(s.get('kit') or s['wear']):
+        S.shape(S.disc(c - toe * .012 * k, .072 * k * lk * sn), s['legs'])      # the trouser end, end on
+        S.shape(S.disc(c - toe * .010 * k, .050 * k * lk), sock_col(s), .8)
+    sole(S, G, c - toe * .030 * k, toe, up, s['shoe'])      # (drawn a little lighter than a standing shoe's edge, or it is one dark shape)
 
 
 def _creases(S, G, far, near, M, C, w):
     """The few lines a seated trouser has: a short fold in from each side of the knee's bend (never across), one seam down to the crotch."""
     k = G['k']
     lk, th, _ = _sizes(G)
-    for sd in (far, near):
+    for sd in (near,) if G['J']['F'].get('four') else (far, near):
         H, K, u, L, n = thigh(G, sd)
         d = B.unit(G['an' + sd] - K)
         c = M[sd][0] if sd == near else M[sd][0] & ~M[near][0]
@@ -202,6 +284,8 @@ def _creases(S, G, far, near, M, C, w):
         for o, ln, at in ((-1, .050, .066), (1, .034, .086)):             # longer on the inside, where the cloth is pinched
             a = K + x * o * r + d * at * k
             S.line([a - x * o * q * ln * k * w + d * (-.020 * q * (2 - q)) * k for q in np.linspace(0, 1, 8)], .8, clip=c)
+    if G['J']['F'].get('four'):
+        return
     a, b = FL.body(G, [(.003, APEX - .01)])[0], top_of_gap(S, G, M[far][0] | M[near][0], C)      # the front seam: from the coat's button to the very top of the gap, never loose in the cloth (Sam, 2 Jan)
     S.line(_walk([a, a * .45 + b * .55 + [0, .004 * k], b], 12), .8)
 
@@ -376,7 +460,7 @@ def behind(S, G, sides):
     col = (s.get('tights') or B.face_of(s).P['col']['skin']) if bare else s['legs']
     for sd in sides:
         H, K, A = G['hip' + sd], G['kn' + sd], G['an' + sd]
-        if not boot and not bare:
+        if not boot and not bare and not G['J']['F'].get('floor_sat'):      # (on the floor his feet are in front of him)
             FL._shoe(S, G, sd, s['shoe'])
         d = B.unit(A - K)
         K = K + np.array([(H - K)[0] * .20, -.030 * k]) * w                   # further off, so a little smaller and nearer the middle

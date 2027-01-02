@@ -36,7 +36,7 @@ def cast():
     P.CAST.update({k: v for k, v in C.items() if k not in P.CAST}) if hasattr(P, 'CAST') and P.CAST is not C else None
 
 
-H = dict(desk=.81, chair=.46, sofa=.36, bench=.44, stool=.76, throne=.50, none=.46)
+H = dict({k: v['h'] for k, v in __import__('blocks_seats').SEATS.items()}, desk=.81, chair=.46, bench=.44, stool=.76, none=.46)
 
 
 def seat(S, G, kind, h, front, tip, x=0., over=False):
@@ -90,10 +90,12 @@ def one(who='hegseth', kind='chair', view='front', turned=0., h=None, w=420, tal
     cast() if 'hegseth' not in B.CAST or 's_slim' not in B.CAST else None
     h = H[kind] if h is None else h
     f = PO.sit(who, h=h, faces=turned, **k) if f is None else f
+    if seated == 'kit' and kind not in ('chair', 'none'):
+        f['seat_kind'] = kind
     if arms:
         f['arms'] = dict(L=arms, R=arms) if isinstance(arms, str) else arms
     if view in ('front', 'back'):
-        f['tip'] = tip or FL.LAP
+        f['tip'] = tip or (FL.LAP if seated != 'kit' or view == 'front' else FL.TIP)
     f = PO.turn(f, view) if view != 'front' else f
     was = FL.INWARD, FL.SHOULDERS, FL.HIPS, BF.TURNED
     if turned:
@@ -103,7 +105,10 @@ def one(who='hegseth', kind='chair', view='front', turned=0., h=None, w=420, tal
         G = FL.track(who, [f], view=view)[0]
         side = view in ('left', 'right')
         kd = {'front': 1, 'back': -1}.get(view, 0)
-        if seated and kind != 'none':
+        if seated == 'kit':                                                         # the kit's own seat (blocks_seats), as a film draws it
+            q = FL.seat_of(G); q.update(dict(kind=kind) if kind != 'chair' else {})
+            FL.seat_under(S, G, q)
+        elif seated and kind != 'none':
             if kd < 0:
                 G['on_seat'] = lambda S_, G_: rustic.straight(S_, lambda: seat(S_, G_, kind, h, kd, G_['tip'], over=True))
             else:
