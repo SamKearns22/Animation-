@@ -321,6 +321,60 @@ def fire(a, t):
             cloud(a, part((k,), g, dx, dy, z), c)
 
 
+PARTS = [   # the installation, in dots round where the bomb lands (x, then up), bigger than life so a phone shows it: [name, its middle, outline, 0 dark or 1 a shade lighter]
+    ('tower', -236, [(-246, 0), (-240, 44), (-250, 44), (-250, 62), (-254, 62), (-236, 72), (-218, 62), (-222, 62), (-222, 44), (-232, 44), (-226, 0)], 0),
+    ('hall', -168, [(-210, 0), (-210, 27), (-196, 35), (-182, 27), (-168, 35), (-154, 27), (-140, 35), (-126, 27), (-126, 0)], 1),
+    ('block', -98, [(-122, 0), (-122, 48), (-106, 48), (-106, 56), (-84, 56), (-84, 48), (-76, 48), (-76, 0)], 0),
+    ('dome', -18, [(-74, 0), (-74, 50)] + [(-18 + 54 * np.cos(q), 50 + 50 * np.sin(q)) for q in np.linspace(np.pi, 0, 19)] + [(38, 50), (38, 0)], 0),
+    ('stack', 58, [(50, 0), (53, 148), (51, 148), (51, 154), (65, 154), (65, 148), (63, 148), (66, 0)], 1),
+    ('annex', 96, [(40, 0), (40, 34), (72, 34), (72, 42), (140, 42), (140, 0)], 1),
+    ('small dome', 172, [(140, 0), (140, 26)] + [(168 + 27 * np.cos(q), 26 + 26 * np.sin(q)) for q in np.linspace(np.pi, 0, 15)] + [(196, 26), (196, 0)], 0),
+    ('radar', 228, [(221, 0), (225, 66), (203, 66), (197, 77), (203, 90), (253, 90), (259, 77), (253, 66), (231, 66), (235, 0)], 0)]
+DARK, DARK2 = (40, 36, 48), (62, 54, 66)
+LAMPS = ((-236, 53, 4), (-98, 30, 4), (58, 145, 4), (110, 24, 3), (122, 24, 3))
+
+
+def installation(a, t):
+    """A shadowy site on the horizon, our own design: a big dome and a small one, halls, a stack, a watchtower, a radar mast, a fence. Before the flash: near-silhouette on the first light, a few small lamps. At the flash:
+    a black cut-out. Then the fire runs out through it from the middle: each part is thrown outwards, breaks and is gone; nothing of it is seen whole again."""
+    q = t - HIT[0]
+    cx, cy = VIEW.cx + X0 * UP, HORIZON + 1
+    if q > .95:
+        return
+    black = q >= 0
+    gone = lambda x: .2 + .42 * abs(x) / 240.                                  # when the fire reaches it   # noqa: E731
+    fence = [x for x in range(-330, 331, 15) if q < gone(x)]
+    for x in fence:
+        B.poly(a, [(cx + x, cy), (cx + x, cy - 13)], None, 1, (20, 18, 24) if black else DARK2, False)
+    for u in (6, 12):
+        for sg in (-1, 1):
+            near = [x for x in fence if x * sg >= 0]
+            if near:
+                B.poly(a, [(cx + min(near), cy - u), (cx + max(near), cy - u)], None, 1, (20, 18, 24) if black else DARK2, False)
+    for name, mid, pts, tone_ in PARTS:
+        p, late = np.array(pts, float), q - gone(mid)
+        c = (22, 20, 26) if black else (DARK, DARK2)[tone_]
+        if late <= 0:
+            B.poly(a, np.stack([cx + p[:, 0], cy - p[:, 1]], 1), c, 0 if black else 1, (26, 24, 32))
+            if name == 'dome' and not black:                                     # its seam and its door, so it is a building and not a hill
+                B.poly(a, [(cx - 74, cy - 50), (cx + 38, cy - 50)], None, 1, (84, 72, 82), False)
+                B.poly(a, [(cx - 26, cy), (cx - 26, cy - 20), (cx - 10, cy - 20), (cx - 10, cy)], (26, 24, 32), 0)
+            continue
+        if late < .32:                                                          # blown out and broken: its two halves turn and shrink
+            sg, k = np.sign(mid) or 1, 1 - late / .32
+            for half in (-1, 1):
+                w = p[(p[:, 0] - mid) * half >= -2]
+                if len(w) < 3:
+                    continue
+                o = w.mean(0)
+                g = sg * late * (3.2 + half)
+                m = (w - o) @ np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]]) * k ** .6 * .9
+                B.poly(a, np.stack([cx + o[0] + sg * late * 190 + m[:, 0], cy - o[1] - late * (90 + 60 * half) - m[:, 1]], 1), c, 0)
+    if not black:
+        for x, u, w in LAMPS:
+            B.poly(a, [(cx + x - w, cy - u - w), (cx + x + w, cy - u - w), (cx + x + w, cy - u + w), (cx + x - w, cy - u + w)], (246, 206, 118) if x != 58 else (214, 84, 62), 0)
+
+
 def cloud(a, shapes, c):
     """Lumps as one shape with one line; pinholes between them filled, crumbs left out."""
     import cv2
@@ -392,8 +446,12 @@ def paint(img, t, view=None):
     from PIL import Image
     a = np.zeros((1920, 1080, 3), np.uint8)
     sky(a, t)
+    if t - HIT[0] < 0 or t - HIT[0] >= .24:
+        installation(a, t)                                                   # the fire swallows it
     fire(a, t)
     flash(a, t)
+    if 0 <= t - HIT[0] < .24:
+        installation(a, t)                                                   # for the flash itself it is a black cut-out
     ground(a, t)
     wall(a, t)
     im = Image.fromarray(a)
