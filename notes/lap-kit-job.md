@@ -9,6 +9,7 @@
 - **Older films, before and after (only if drawn again):** The Patriots 2, Auld Lang Syne's boats, House of Commons: nothing worse. In the Commons the Speaker stood up is now in front of the chair, not in it, so a little lower in the picture.
 - **Kit tests:** knee_one_shape fails, and fails word for word the same on the main line without this job (the old solid sitting body).
 - **Sent to Sam:** the sheet (notes/lap-kit-pics/sheet.jpg; make it again with sheet.py) and the clip (`python3 source/lap_proof.py final OUT.mp4 --small`).
+- **"Add the missing sections of this work into a reserve job"** (Sam, 2 Jan): done, notes/laps-left-over-job.md, listed in notes/next-jobs.md.
 - **Not yet in the kit:** an ankle laid on the other knee; a suit worn undone. A tiny nick where Hegseth's collar meets his neck (there before).
 - **Named, not merged:** claude/children-kit (9 files: kidfaces, kidline), another chat's work.
 
