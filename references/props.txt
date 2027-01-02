@@ -223,3 +223,6 @@ bank ground: references/auld-ending1/eye-thames-night.jpg
 # This Again (2 Jan 2027). Sam's own photo for shot 5 is a press photo and the project is public, so what is kept is a plain chart of where everything in it stands (from notes/this-again.md); the second view is a link in references/this-again/sources.tsv
 telaviv: references/this-again/telaviv-positions.png
 mideast: references/this-again/mideast-plain-map.png   # drawn straight from Natural Earth's public domain data, no camera
+# This Again, shots 2 and 3: charts of Sam's own photos (press photos, so not kept here); the rest are links in references/this-again/sources.tsv
+tehran: references/this-again/tehran-positions.png
+moab desert: references/this-again/desert-positions.png
