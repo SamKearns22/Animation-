@@ -470,9 +470,7 @@ def fight():
     E.hurt(T['body'], 'belly', .9, then=False)
     E.mood(T['body'] + .05, dict(BO.FRIGHT, mo=.8)).mood(T['kick'] - .1, BO.PAIN)
     # the second runs on round behind him, turns, and kicks him in the back: down he goes on his face
-    f = BF.fall('shoved_on', 'du_expat')
-    i0 = BF.FALLS['shoved_on']('du_expat', 1.)['i']
-    fl = [dict(g) for g in f['F'][i0:]]
+    fl = _fallen()
     z0 = float(fl[0]['root'][2])
     for g in fl:                                                                             # a kick, not a shove off a cliff: he goes down nearer where he stood, and stays in the picture
         g['root'] = np.array([g['root'][0], g['root'][1], z0 + .74 * (g['root'][2] - z0)], float)
@@ -543,6 +541,23 @@ def fight():
         G['s'] = bare
     _F.update(out)
     return _F
+
+
+KEPT = os.path.join(HERE, 'blocks_dubai_fall.json')
+
+
+def _fallen():
+    """His fall on to his face, from the push on. Kept in a file of its own: working it out takes 15 seconds, and a render's four helpers would each do it. Delete the file to work it out again."""
+    import json
+    new = lambda o: o.tolist() if hasattr(o, 'tolist') else float(o)                          # noqa: E731
+    if not os.path.exists(KEPT):
+        F = BF.fall('shoved_on', 'du_expat')['F'][BF.FALLS['shoved_on']('du_expat', 1.)['i']:]
+        json.dump(F, open(KEPT, 'w'), default=new)
+        return [dict(g) for g in F]
+    F = json.load(open(KEPT))
+    for g in F:
+        g['root'], g['R'] = np.array(g['root']), np.array(g['R'])
+    return F
 
 
 def _arrive(who, z, t, fast):
