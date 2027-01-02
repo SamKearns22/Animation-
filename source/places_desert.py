@@ -177,7 +177,7 @@ def ground(a, t):
         if on:
             v = np.array([x, z]) - foot
             v = v / np.hypot(*v) * s * min(9., 900. / max(up, 60.))
-            p = np.array([(x - s, 0, z), (x + s, 0, z), (x + s * .7 + v[0], 0, max(z + v[1], 2.)), (x - s * .7 + v[0], 0, max(z + v[1], 2.))])
+            p = np.array([(x - s, 0, z), (x + s, 0, z), (x + s * .7 + v[0], 0, max(z + v[1], min(edge, z), 2.)), (x - s * .7 + v[0], 0, max(z + v[1], min(edge, z), 2.))])
             B.poly(a, VIEW.xy(p), shadow(t), 0)
         c = mix(tone((120, 104, 102), t), (104, 86, 80), .42) if on else (78, 66, 74)
         B.poly(a, B.CHUNK[k] * (s * px, s * .62 * px) + (X, Yy - s * .3 * px), c, 1 if px * s > 4 else 0)
@@ -195,7 +195,7 @@ def ground(a, t):
             v = np.array([x, z]) - foot
             v = v / np.hypot(*v) * s * tall * min(7., 1300. / max(up, 60.))
             m = np.array([(-.46, 0), (-.4, .5), (-.24, .78), (-.08, .92), (.06, 1.), (.2, .8), (.36, .6), (.46, 0)]) * (1, 1 if k % 2 else .9)
-            q = np.stack([x + m[:, 0] * s + v[0] * m[:, 1], 0 * m[:, 0], np.maximum(z + v[1] * m[:, 1], 2.)], 1)
+            q = np.stack([x + m[:, 0] * s + v[0] * m[:, 1], 0 * m[:, 0], np.maximum(z + v[1] * m[:, 1], max(min(edge, z), 2.))], 1)
             B.poly(a, VIEW.xy(q), shadow(t), 0)
         fine = px * s > 26
         ln = B.INK if on else (40, 36, 44)
