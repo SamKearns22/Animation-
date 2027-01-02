@@ -358,7 +358,7 @@ class Flight:
             r = np.random.default_rng([51, seed])
             th = 2 * np.pi * turns * (v + .05 * np.sin(2 * np.pi * v + r.uniform(0, 6)))
             size = amp * env * (1 + .25 * np.sin(v * 7 + r.uniform(0, 6)))
-            round_ = 1.25 if curls else .4                                          # seen nearly end on it draws little loops; from the side, a leaning wave. Near 1 it draws cusps: never
+            round_ = 1.75 if curls else .4                                          # seen nearly end on it draws little loops; from the side, a leaning wave. Near 1 it draws cusps: never
             w = w + np.stack([-d[:, 1], d[:, 0]], 1) * (size * np.sin(th))[:, None] + d * (size * round_ * (np.cos(th) - 1))[:, None]
         self.way = w
 
