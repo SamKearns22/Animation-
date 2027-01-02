@@ -8,7 +8,7 @@ Photos: natl3-050, dubai-uniform-* in references/this-again/sources.tsv. The peo
   VIEW ................. the camera: eye 2 m up, horizon 860, lens 1300. xy(x, y, d): metres across, up and away to dots
   street(a) ............ sky, towers, road, palms (drawn once and kept);  ramp_back(a), ramp_front(a): the car park ramp, its far inside and its near wall, people between the two
   big(a, t) ............ the heavy jagged piece: falls by weight, lands at T['crush'] and stays;  effects(t): blast's things
-    python3 source/places_dubai.py OUT.jpg T [T ...]      stills in the house look, side by side
+    python3 source/places_dubai.py OUT.jpg T [T ...]      stills in the house look, side by side;  OUT.mp4: the whole 12 seconds
 """
 import math
 import os
@@ -29,8 +29,8 @@ W, H = 1080, 1920
 EYE, HZ, F = 2.0, 860., 1300.
 VIEW = BL.View(eye=(0., EYE, 0.), f=F, horizon=HZ, near=1.)
 # seconds of the shot. hits: the burning bits (when, across, away, how big)
-T = dict(crush=4.5, punch=8.25, body=9.0, kick=9.75, down1=10.875, down2=11.625, cops=6.95, hits=((.75, -1.75, 12.6, .55), (2.25, 1.0, 12.9, .5), (3.375, -2.6, 9.9, .6), (6.0, -1.9, 12.2, .5), (10.125, 2.3, 12.8, .5)))
-CRUSH_AT = (.36, 5.95)                       # where the big piece lands: across, away
+T = dict(crush=4.5, punch=8.25, body=9.0, kick=9.75, down1=10.875, down2=11.625, hits=((.75, -1.75, 12.6, .55), (2.25, 1.0, 12.9, .5), (3.375, -2.6, 9.9, .6), (6.0, -1.9, 12.2, .5), (10.125, 2.3, 12.8, .5)))
+CRUSH_AT = (.84, 5.95)                       # where the big piece lands: across, away
 RAMP_X, RAMP_D0, RAMP_D1 = .78, 6.5, 9.2     # the ramp's mouth; its near wall and its far one
 SLOPE = .30
 
@@ -442,7 +442,7 @@ def effects():
     TH = []
     for i, (t1, hx, hd, s) in enumerate(T['hits']):
         TH += [Bit(i, t1, hx, hd, s), BL.Burst(40 + i, (hx, .35, hd), t1, s * 2.0), BL.Debris(50 + i, (hx, .1, hd), t1, 7, .10, 5.), BL.Fire(60 + i, (hx, 0, hd), s * 1.3, t1 + .15, s * 1.25, grow=lambda t, t1=t1: max(.45, min(1., 1 - (t - t1 - 2.) / 5.))), BL.Smoke(70 + i, (hx, .5, hd), s * .9, t1 + .2, rise=1.7, wind=-.35, life=2.3, every=.26, until=t1 + 3.4)]
-    TH += [BL.Dust(3, (x, 0, d - .35), tc - .10, reach=3.0, size=1.0, life=2.6, tall=1.1), BL.Dust(4, (x, 0, d + .5), tc - .10, reach=2.6, size=1.25, life=3.2, tall=1.5),
+    TH += [BL.Dust(3, (x, 0, d - .35), tc - .06, reach=3.0, size=1.0, life=2.6, tall=1.1), BL.Dust(4, (x, 0, d + .5), tc - .06, reach=2.6, size=1.25, life=3.2, tall=1.5),
            BL.Debris(6, (x, .2, d - .3), tc, 20, .17, 6.5, colours=[CHAR, CONC, dk(PAVE, .8), CHAR_L]), BL.Smoke(8, (x - .05, 1.8, d + .25), .42, tc + .6, rise=1.5, wind=-.35, life=2.6, every=.3)]
     return TH
 
@@ -456,7 +456,8 @@ def paint(img, t, people=True):
         _FX.append(effects())
     a = np.array(img.convert('RGB'))
     street(a)
-    fx = [it for th in _FX[0] for it in th.items(VIEW, t)]                         # (how far, paint(array))
+    view = VIEW if a.shape[1] == W else BL.View(eye=(0., EYE, 0.), f=F, horizon=HZ, near=1., w=a.shape[1])
+    fx = [it for th in _FX[0] for it in th.items(view, t)]                         # (how far, paint(array))
     todo = [(z + .001 * i, 0, fn) for i, (z, fn) in enumerate(fx)]
     todo += [(RAMP_D1 + .01, 0, ramp_back), (RAMP_D0 - .01, 0, ramp_front), (10.7, 0, lambda b: shadow(b, t)), (RAMP_D0 - .02, 0, lambda b: cracks(b, t)), (CRUSH_AT[1] - .1, 0, lambda b: big(b, t))]
     if people:
@@ -475,14 +476,21 @@ def paint(img, t, people=True):
 def _kind():
     from places_parts import kind
 
-    @kind('dubai', params={'start': 'f'}, defaults={'start': None}, band=True)
+    @kind('dubai', params={'start': 'n'}, defaults={'start': None}, band=True)
     def dubai(p, img, cam, a, t):
-        paint(img, t - (START[0] if a['start'] is None else a['start']))
+        from places_telaviv import zoomed
+        cam = getattr(cam, 'cam', cam)
+        zoomed(img, t - (START[0] if a['start'] is None else a['start']), (cam.z, cam.cx, cam.cy), paint)
 
 
 if __name__ == '__main__':
     import practice
     out, *ts = sys.argv[1:]
+    if out.endswith('.mp4'):                 # the practice clip, whole
+        import blocks_dubai
+        blocks_dubai.fight()
+        practice.clip(out, paint, 12.)
+        sys.exit()
     bare = '--bare' in ts
     practice.strip(out, lambda im, t: paint(im, t, not bare), [float(t) for t in ts if t[0] != '-'], tall=1150)
 else:
