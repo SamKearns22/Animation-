@@ -3,6 +3,14 @@
 **Done, 2 Jan 2027.** Pictures: `notes/this-again-pics/oval-shot-1.jpg`, `oval-shot-8.jpg` (1080 x 1920, paper look). Moving: `notes/this-again-pics/oval-practice.mp4` (small, silent, 10 s: shot 1 is 0 to 5.5, shot 8 is 5.5 to 10; made-up timing).
 Drawn by its own small film, so nothing of the main plan is touched: `python3 source/this_again_oval.py stills DIR 1.5 6.85` (20 s a picture).
 
+## Trump's arm on the desk, and his new last line (2 Jan, a side chat)
+- **Sam:** "Trump's resting arm on the desk... looks like a stump here and the lower pencil lines are dancing around." Then, on the first try: "Does that look proportional to you?" (it did not).
+- **Why the first fix failed (rule 30):** it mended the cut-out, and the cut-out was the fault. The arm is drawn a second time over the desk, and that drawing was always whole; the piece cut from it was worked out from "which dots changed colour" and a map of his parts at half size, so its edge broke differently in every drawing. Now it is cut by the arm's own exact shape (`Sheet.whole`, blocks_flat.person; blocks_people.draw `only`), and the drawing under it tells his parts the same way (`twice`), or the line shows double. Other films gain too: the Prime Minister's hand at the box, the hug in Auld Lang Syne (old and new looked at side by side; nothing worse).
+- **Why a stump:** his elbow hung behind the desk, so the forearm pointed at us: 11 of its 28 cm showed, then 17 in the first try. `blocks_people.lie_along` puts the elbow of anybody sat at a desk facing us on the desk, and the whole forearm lies along the edge: 28 of 28. `faults` names any that shows under four fifths; no number in the plan (`on the desk`) is now safe by itself.
+- **Plan:** `trump hand R: on the desk -.04 .05` in both scenes (his elbow as far from the picture's edge as it was).
+- **New last line, Sam's recording 4:** typed "Let's just stick to the plan and blow stuff up."; he says "stick with the plan" (four listens, certain), so the subtitle says "with". The shrug is on "Let's". The old one, "Eh, I don't know. Let's just have a normal day.", is source/audio/this-again-trump-as-sent.m4a; the new as sent: this-again-trump-2-as-sent.m4a.
+- **How the final was made:** the store held 6 drawings only, so the two scenes were drawn and joined to the other six exactly as they were (`source/splice.py`).
+
 ## For the film: what the main chat copies
 **1. Into `source/this_again.py`, straight after the `film_plan.film(...)` line** (both men turned a little in, all through; without it they face us square on and his eyes no longer meet the missile):
 
@@ -35,7 +43,7 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - **`plays: toys sat`** (source/toys.py): one sweep of the plane every 1.55 s, fast through the bottom, slow as it turns over; the missile noses after it; eyes and head on the missile always. Both hands 25 cm or more above his seat, no toy within 15 cm of his mouth (`toys.py check` measures it).
 - **`sits: H, slumped`**, **`shrugs: slight at TIME`** (source/film_plan.py, blocks_people.shrug): .8 s, a hand on a desk stays put.
 - **Looking at somebody while either is sat** now goes by how high they sit (Trump looked level at a man 30 cm above him: both were measured standing).
-- **An arm laid on a desk** has its own line all the way round (it ended in a jagged edge with a scrap of ink beside it). Every film gets this.
+- **An arm laid on a desk** has its own line all the way round (it ended in a jagged edge with a scrap of ink beside it). Every film gets this. (It did not hold: see "Trump's arm" below.)
 - Looks: trump `listless`, hegseth `intent`. The desk: `top bare` (no telephone: Hegseth would be sitting on it). The flags stand a little to the sides of where Auld Lang Syne had them, so the plane flies against plain curtain most of the way.
 
 ## What it cannot do, and what to know

@@ -5,7 +5,7 @@ pace: 1                                                    # the cuts are on the
 music: this-again-nightfall.m4a | from line 1 end +.6, to line 1 end +48.6, skip 3, gain 1.35
 
 line 1 hegseth: Hey, Democrats take Congress tomorrow. Anything you want to do today? | at 0.9
-line 2 trump: Eh, I don't know. Let's just have a normal day. | at line 1 end +49.5
+line 2 trump: Let's just stick with the plan and blow stuff up. | at line 1 end +49.5
 
 ## shot oval 1: to line 1 end +.6
 view: oval desk
@@ -57,4 +57,4 @@ trump face: listless
 hegseth plays: toys held
 hegseth looks: at trump
 hegseth face: intent
-trump shrugs: slight at "Eh"
+trump shrugs: slight at "Let's"
