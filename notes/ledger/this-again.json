@@ -7,86 +7,88 @@
    "chat": "88cb4a5e",
    "stage": "auto",
    "round": null,
-   "notes": 11,
+   "notes": 13,
    "repeats": [],
    "model": "opus",
-   "cost": 3.4,
+   "cost": 3.86,
    "src": "estimate",
    "sid": "session_01J1JB7XhMjKwYrmCmFDrZJL",
    "effort": "xhigh",
-   "steps": 134,
-   "hist_k": 198,
+   "steps": 156,
+   "hist_k": 238,
    "kinds": {
-    "film-file search": 1.6,
-    "tool search": 18.2,
+    "film-file search": 1.8,
+    "tool search": 17.6,
     "whole-file .py read": 0.3,
-    "page.py": 0.3,
-    "routine": 0.3,
-    "renders": 4.8,
+    "page.py": 0.2,
+    "routine": 0.4,
+    "renders": 5.1,
     "pictures": 4.2,
     "tool lookups": 0.1,
     "app tools (chats, files sent)": 8.2,
-    "small shell commands (listing, moving, copying)": 3.1,
+    "small shell commands (listing, moving, copying)": 2.7,
     "reading guides": 0.7,
-    "helper results": 0.2,
+    "helper results": 0.1,
     "reading chat records": 0.4,
-    "Claude's words (thinking and writing)": 35.0,
+    "Claude's words (thinking and writing)": 35.5,
     "start-up reading": 19.1,
-    "messages and reminders": 3.5
+    "messages and reminders": 3.6
    },
    "calls": {
-    "film-file search": 8,
-    "tool search": 74,
+    "film-file search": 9,
+    "tool search": 83,
     "whole-file .py read": 1,
     "page.py": 2,
-    "routine": 2,
-    "renders": 20,
-    "pictures": 23,
-    "other": 64
+    "routine": 3,
+    "renders": 25,
+    "pictures": 24,
+    "other": 71
    },
    "split": {
-    "usd": 12.1233,
-    "total": 12.1233,
+    "usd": 13.7987,
+    "total": 13.7987,
     "floor_k": 34,
     "blocks": {
-     "carried history": 32.2,
-     "new writes": 28.8,
-     "Claude's words": 19.8,
-     "start-up floor": 19.2
+     "carried history": 32.4,
+     "new writes": 27.6,
+     "Claude's words": 20.4,
+     "start-up floor": 19.6
     },
     "origins": {
-     "Claude's words": 35.2,
-     "result: tool search": 20.3,
-     "start-up floor": 19.2,
-     "result: other": 12.4,
-     "result: pictures": 5.8,
-     "messages and reminders": 3.5,
+     "Claude's words": 36.4,
+     "start-up floor": 19.6,
+     "result: tool search": 19.1,
+     "result: other": 11.3,
+     "result: pictures": 6.0,
+     "messages and reminders": 3.7,
      "result: renders": 2.1,
-     "result: film-file search": 0.9,
-     "result: whole-file .py read": 0.4,
-     "result: page.py": 0.2
+     "result: film-file search": 1.0,
+     "result: whole-file .py read": 0.3,
+     "result: page.py": 0.2,
+     "result: routine": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 19.2,
-     "writing code": 8.6,
-     "small shell commands (listing, moving, copying)": 8.4,
-     "thinking": 7.8,
+     "start-up reading (rules, tools, first files)": 19.6,
+     "writing code": 8.8,
+     "thinking": 8.3,
+     "small shell commands (listing, moving, copying)": 7.4,
      "writing notes": 7.2,
-     "reading kit code": 6.6,
-     "commands": 6.1,
-     "app tools (chats, files sent)": 6.1,
-     "looking at pictures": 5.8,
-     "reading guides": 4.9,
-     "reading notes": 4.2,
-     "renders": 3.0,
-     "helper and chat prompts": 2.8,
-     "messages to Sam": 2.7,
+     "reading kit code": 6.5,
+     "commands": 6.2,
+     "looking at pictures": 6.0,
+     "app tools (chats, files sent)": 5.7,
+     "reading guides": 4.4,
+     "reading notes": 4.0,
+     "renders": 3.3,
+     "helper and chat prompts": 3.2,
+     "messages to Sam": 2.8,
      "running checks and tools": 2.2,
-     "background-job notices": 2.1,
-     "our hooks (start-up, checks after each step)": 0.7,
-     "the app's notices and reminders": 0.6,
-     "reading chat records": 0.4,
-     "start-up and handover tools": 0.3,
+     "background-job notices": 2.0,
+     "our hooks (start-up, checks after each step)": 0.9,
+     "the app's notices and reminders": 0.7,
+     "reading chat records": 0.3,
+     "start-up and handover tools": 0.2,
+     "messages from Sam": 0.1,
      "helper results": 0.1
     },
     "leftover": 0.0
@@ -187,30 +189,31 @@
       0.0121
      ]
     ],
-    "base_pct": 7.5
+    "base_pct": 7.6
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 8
+     "no show": 9
     },
     "other": {
-     "other": 29,
+     "other": 33,
      "guides": 6,
-     "film notes": 14,
+     "film notes": 15,
      "shared:kitfilm.py": 1,
      "shared:photofind.py": 1,
      "shared:catalogue.py": 1,
      "shared:blocks_trump.py": 1,
      "shared:places_tehran.py": 3,
      "shared:places_airbase.py": 2,
-     "shared:film_plan.py": 6,
+     "shared:film_plan.py": 9,
      "shared:filmkit.py": 1,
      "shared:places_parts.py": 1,
      "shared:places.py": 1,
      "shared:places_dubai.py": 1,
      "shared:film_engine.py": 5,
-     "shared:stranger.py": 1
+     "shared:stranger.py": 1,
+     "shared:takes.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -952,10 +955,103 @@
       "this_again.py final",
       "",
       444
+     ],
+     [
+      194,
+      "other",
+      "other",
+      "",
+      "reject|error",
+      "",
+      224
+     ],
+     [
+      195,
+      "other",
+      "other",
+      "source/data source/data/this_again-o1.mp4.wav source/data/this_again-o8.mp4.wav ",
+      "this_again-o[18]",
+      "",
+      392
+     ],
+     [
+      198,
+      "other",
+      "other",
+      "",
+      "this_again.py final",
+      "",
+      605
+     ],
+     [
+      204,
+      "other",
+      "shared:film_plan.py",
+      "/root/.claude/uploads/88cb4a5e-e962-55be-b6d5-2fe50d8589aa guides/satire.md guid",
+      "takes|recording|transcri|hear",
+      "",
+      2767
+     ],
+     [
+      205,
+      "other",
+      "shared:takes.py",
+      "/root/.claude/uploads/88cb4a5e-e962-55be-b6d5-2fe50d8589aa source/takes.py sourc",
+      "U=/root/.claude/uploads/88cb4a5e-e962-55be-b6d5-2fe50d8589aa; sed -n 2,40p sourc",
+      "",
+      5187
+     ],
+     [
+      206,
+      "other",
+      "shared:film_plan.py",
+      "/root/.claude/uploads/88cb4a5e-e962-55be-b6d5-2fe50d8589aa source/film_plan.py s",
+      "silence_|mean_vol|max_vol",
+      "",
+      1414
+     ],
+     [
+      211,
+      "film",
+      "before show",
+      "source/film_plan.py story/this_again-plan.txt",
+      "FACES\\|^LOOK",
+      "",
+      523
+     ],
+     [
+      212,
+      "other",
+      "other",
+      "source/audio/this-again-2.m4a source/audio/this-again-2.words.json",
+      "timeout 110 python3 - <<'E' import sys; sys.path.insert(0,'source') import words",
+      "",
+      2657
+     ],
+     [
+      213,
+      "other",
+      "shared:film_plan.py",
+      "source/audio/this-again-2.words.json source/film_plan.py",
+      "FACES\\|^LOOK",
+      "",
+      785
+     ],
+     [
+      217,
+      "other",
+      "film notes",
+      "notes/this-again.md source/audio/this-again-1",
+      "s sequence is really good but there are jumps in the frames so it needs smoothen",
+      "",
+      697
      ]
     ]
    },
-   "notes_auto": 11
+   "notes_auto": 13,
+   "repeats_maybe": [
+    "One more thing. The buildings in Tehran have a lot of rudimentary cuboids on top of them: "
+   ]
   },
   {
    "date": "2027-01-02",
@@ -1319,76 +1415,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.74,
+   "cost": 2.13,
    "src": "estimate",
    "sid": "session_01J1JB7Voy3UEujua8vCoC2F",
    "effort": "high",
-   "steps": 56,
-   "hist_k": 286,
+   "steps": 67,
+   "hist_k": 330,
    "kinds": {
-    "film-file search": 1.7,
-    "tool search": 17.2,
+    "film-file search": 1.5,
+    "tool search": 17.5,
     "page.py": 0.4,
-    "renders": 13.0,
-    "pictures": 12.8,
-    "reading chat records": 0.7,
-    "app tools (chats, files sent)": 2.3,
+    "renders": 10.9,
+    "pictures": 13.9,
+    "reading chat records": 0.6,
+    "app tools (chats, files sent)": 3.0,
     "small shell commands (listing, moving, copying)": 0.2,
-    "Claude's words (thinking and writing)": 41.4,
-    "start-up reading": 8.6,
+    "Claude's words (thinking and writing)": 42.3,
+    "start-up reading": 8.0,
     "messages and reminders": 1.6
    },
    "calls": {
     "film-file search": 4,
-    "tool search": 33,
+    "tool search": 39,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 14,
-    "pictures": 25,
-    "other": 21
+    "renders": 15,
+    "pictures": 30,
+    "other": 28
    },
    "split": {
-    "usd": 6.3731,
-    "total": 6.3731,
+    "usd": 7.7852,
+    "total": 7.7852,
     "floor_k": 36,
     "blocks": {
-     "new writes": 31.4,
-     "Claude's words": 29.8,
-     "carried history": 28.0,
-     "start-up floor": 10.8
+     "carried history": 30.5,
+     "new writes": 30.1,
+     "Claude's words": 29.4,
+     "start-up floor": 9.9
     },
     "origins": {
-     "Claude's words": 51.7,
-     "result: tool search": 15.6,
-     "result: pictures": 12.6,
-     "start-up floor": 10.8,
-     "result: other": 3.3,
-     "result: film-file search": 2.2,
+     "Claude's words": 52.3,
+     "result: tool search": 14.8,
+     "result: pictures": 13.3,
+     "start-up floor": 9.9,
+     "result: other": 4.0,
+     "result: film-file search": 2.1,
      "messages and reminders": 2.0,
-     "result: renders": 1.2,
+     "result: renders": 1.1,
      "result: page.py": 0.5
     },
     "named": {
      "writing code": 33.7,
-     "looking at pictures": 12.6,
-     "thinking": 11.3,
-     "start-up reading (rules, tools, first files)": 10.8,
+     "looking at pictures": 13.3,
+     "thinking": 11.0,
+     "start-up reading (rules, tools, first files)": 9.9,
      "commands": 4.7,
-     "small shell commands (listing, moving, copying)": 4.3,
-     "running checks and tools": 4.3,
-     "reading notes": 3.8,
-     "start-up and handover tools": 2.8,
-     "reading kit code": 2.4,
-     "app tools (chats, files sent)": 2.2,
+     "small shell commands (listing, moving, copying)": 4.1,
+     "running checks and tools": 4.0,
+     "reading notes": 3.5,
+     "app tools (chats, files sent)": 3.0,
+     "start-up and handover tools": 2.6,
+     "reading kit code": 2.3,
      "renders": 2.1,
-     "messages to Sam": 1.3,
+     "messages to Sam": 1.4,
+     "writing notes": 1.0,
      "reading chat records": 0.9,
-     "background-job notices": 0.9,
+     "background-job notices": 0.8,
      "the app's notices and reminders": 0.7,
-     "helper and chat prompts": 0.5,
-     "our hooks (start-up, checks after each step)": 0.4,
-     "writing notes": 0.2
+     "helper and chat prompts": 0.6,
+     "our hooks (start-up, checks after each step)": 0.5
     },
     "leftover": 0.0
    },
@@ -1398,122 +1494,122 @@
     "work_pct": 0.4,
     "reads": [
      [
-      "notes/this-again-parts.md",
-      3.4,
-      0.0632
-     ],
-     [
       "notes/this-again-beats.md",
       3.4,
-      0.0631
+      0.0706
+     ],
+     [
+      "notes/this-again-parts.md",
+      3.4,
+      0.0706
      ],
      [
       "source/places_miami.py",
       2.7,
-      0.0475
+      0.0535
      ],
      [
       "source/places_gaza.py",
       2.2,
-      0.0395
+      0.0443
      ],
      [
       "/tmp/euro-059.png",
       1.6,
-      0.0288
+      0.0323
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0282
+      0.0317
      ],
      [
       "source/blast.py",
       1.5,
-      0.0281
+      0.0314
      ],
      [
       "/tmp/claude-limits/s2.jpg",
       1.6,
-      0.0272
+      0.0307
      ],
      [
       "story/first_strike-places.txt",
       1.1,
-      0.019
+      0.0213
      ],
      [
       "source/practice.py",
       1.1,
-      0.019
+      0.0213
      ],
      [
       "source/towers.py",
       0.7,
-      0.011
+      0.0124
      ],
      [
       "source/rustic.py",
       0.7,
-      0.011
+      0.0124
      ],
      [
       "source/sizes.py",
       0.7,
-      0.011
+      0.0124
      ],
      [
       "source/house_look.py",
       0.6,
-      0.0109
+      0.0123
      ],
      [
       "source/linetest.py",
       0.6,
-      0.0109
+      0.0123
      ],
      [
       "source/houseline.py",
       0.6,
-      0.0109
+      0.0123
      ],
      [
       "story/this_again-places.txt",
       0.6,
-      0.0108
+      0.0122
      ],
      [
       "story/library_test-places.txt",
       0.6,
-      0.0108
+      0.0122
      ],
      [
       "source/photofind.py",
       0.4,
-      0.0074
+      0.0083
      ],
      [
       "story/first-strike-places.txt",
       0.4,
-      0.0074
+      0.0083
      ],
      [
       "/tmp/tehran-march.png",
       0.1,
-      0.0023
+      0.0026
      ],
      [
       "/tmp/theprint-011.png",
       0.1,
-      0.0023
+      0.0026
      ],
      [
       "/tmp/fs.png",
       0.1,
-      0.0023
+      0.0026
      ]
     ],
-    "base_pct": 6.3
+    "base_pct": 6.1
    },
    "search": {
     "show": 0,
@@ -1526,13 +1622,13 @@
      "shared:catalogue.py": 2,
      "shared:blast.py": 1,
      "shared:places_gaza.py": 1,
-     "shared:photofind.py": 2,
-     "other": 10,
-     "shared:limits.py": 1,
+     "shared:photofind.py": 3,
+     "other": 12,
+     "shared:limits.py": 2,
      "shared:house_look.py": 1,
      "shared:towers.py": 1,
      "shared:places_desert.py": 5,
-     "shared:places_tehran.py": 1,
+     "shared:places_tehran.py": 3,
      "shared:places_telaviv.py": 2,
      "shared:ledger.py": 1,
      "shared:film_plan.py": 1
@@ -1872,6 +1968,60 @@
       "cd /home/user/Animation-; git add -A; git status -s; git commit -qm \"This Again ",
       "",
       255
+     ],
+     [
+      99,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      1697
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      " & g c.html ",
+      "",
+      1841
+     ],
+     [
+      103,
+      "other",
+      "shared:limits.py",
+      "source/data/this-again-refs/euro-059.jpg .claude/hooks/limits.py",
+      "src=\"[^\"]+",
+      "",
+      2060
+     ],
+     [
+      106,
+      "other",
+      "shared:places_tehran.py",
+      "source/places_tehran.py source/places_desert.py",
+      "cooler",
+      "",
+      178
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status -s | head -20",
+      "",
+      344
+     ],
+     [
+      113,
+      "other",
+      "shared:places_tehran.py",
+      "guides/kit-catalogue.md source/places_tehran.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='guides/kit-catalogue.md'; s=open(p)",
+      "",
+      471
      ]
     ]
    },

@@ -13,6 +13,10 @@ Done. Both are drawn from Sam's own photos ("References as checklists" in notes/
 - **Traffic for any film:** source/traffic.py (its first lines say how).
 - **Pictures and clips:** notes/this-again-pics/tehran.jpg, desert.jpg (full size); tehran-small.mp4, desert-small.mp4 (7.5 s each, small, silent).
 
+## Sam's notes on the animatic (2 Jan), both done
+- **"Shot 3: please add a shadowy installation in the distance that is consumed by the explosion."** `installation()` in source/places_desert.py: a big dome and a small one, halls, a stack with a red lamp, a watchtower, a radar mast, a fence, a few lit windows, all near-black on the first light, about 500 dots wide. Black against the flash, then the fire runs out through it from the middle and it is gone by .95 s after the hit. Our own design, bigger than life. I found no usable ground photo of a real site (only views from space), so it is drawn from what such sites are described as having, not from one photo.
+- **"The buildings in Tehran have a lot of rudimentary cuboids on top of them: they should become something more tangible."** `class Roof` in source/places_tehran.py, from eight photos of real Tehran roofs: louvred coolers on legs with a curved duct, standing and lying water tanks, stair huts with a door and a tin roof, dishes, flue pipes, T-shaped cowls, fan units, washing lines, aerials, railings. Any film can use it.
+
 ## Choices made
 - The towers fall away from the avenue, so nothing comes down on the cars. No people anywhere, and nobody seen in the cars.
 - The Milad Tower stands far off on the left, so it reads as Tehran. The mountains are fainter than the beat sheet's words, as in Sam's first photo, but still snowy.
