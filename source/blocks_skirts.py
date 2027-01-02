@@ -118,6 +118,13 @@ def foot(S, G, sd, leg, skin):
     body_ = [ring(.012), ring(.032, (.92, .97)), ring(.050, (.76, .92))]
     base, F = S.poly(hull(ring(0), *body_)), S.poly(hull(*body_))
     under = -float(at.up @ np.array([0, FL.TIP, 1.]))
+    if G['view'] == 'front' and under > 0 and G['J']['F'].get('floor_sat') == 'out':      # legs straight out at us: the shoe's sole is what is nearest, over the leg
+        S.shape(FL._close(leg | (F & ~base), 1.), skin)
+        S.shape(base, col)
+        b = S.poly(hull(ring(0)))
+        S.shape(b, sole, .9)
+        S.line([at(x, 0, -.012) for x in (-.055, .055)], .7, clip=b)
+        return
     if G['view'] == 'front':
         S.shape(base, sole)
         S.shape(F, col, clip=base)

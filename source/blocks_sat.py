@@ -161,7 +161,7 @@ def legs(S, G, sides):
     up = up[np.argsort(up[:, 0] * (1 if G['hip' + far][0] < G['hip' + near][0] else -1))]
     top = mn | S.poly(np.array([G['hip' + far] + [0, .08 * k], *up, G['hip' + near] + [0, .08 * k], G['hip' + near] + [0, -.02 * k], C, G['hip' + far] + [0, -.02 * k]]))      # the near leg, and the front of the trousers between the two thighs
     gap = abs(G['knL'][0] - G['knR'][0]) / k - .180 * lk * th            # daylight between the knees
-    r_ = float(np.clip(gap * .30, 0, .045)) * k * S.px
+    r_ = float(np.clip(gap * .30, 0, .045)) * k * S.px if not four else 0.      # (an ankle on the other knee: only one leg goes down to the floor, there is no gap to go round)
     arch = FL._close(mf | top, r_) & ~(mf | top) if r_ > 1 else S.mask()      # the two inner seams meet in a round arch, never a slit
     low = S.mask()
     y_ = int(S.pt(C)[1] + .010 * k * S.px)
@@ -224,8 +224,10 @@ def four_front(S, G):
     thigh_ = S.poly(cv2.convexHull(np.vstack([ring(H + [0, -.004 * k], .080), ring(K, .084)]).astype(np.float32))[:, 0].astype(float))
     m = FL._close(shin | thigh_, .05 * k * S.px)
     out = 1. if K[0] > H[0] else -1.
-    cut = S.poly(np.array([H + [-out * .005 * k, .2 * k], H + [-out * .005 * k, -.2 * k], H + [-out * .6 * k, -.2 * k], H + [-out * .6 * k, .2 * k]])) & ~cv2.dilate(shin, np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))      # the thigh comes out from under the coat: no line where it does
-    S.shape(m & ~cut, s['legs'], hide=(cv2.dilate(cut, np.ones((2 * int(2 * S.lw) + 1,) * 2, np.uint8)) & G['torso']) if G.get('torso') is not None else None, soft=SOFT * k * S.px)
+    a, b = H + [-out * .115 * k, -.030 * k], H + [out * .050 * k, .088 * k]                     # the thigh comes out of the lap along the crease of the hip, a slant from the crotch up to his side (a step stood up in a jumper's hem)
+    cut = S.poly(np.array([a + [0, -.2 * k], a, b, b + (b - a), b + [-out * .8 * k, .25 * k], a + [-out * .8 * k, -.2 * k]])) & ~cv2.dilate(shin, np.ones((2 * int(S.lw) + 1,) * 2, np.uint8))
+    one = np.abs(np.array(s['legs'][:3], int) - np.array(s['top'][:3], int)).max() < 12        # a suit: coat and trousers are one cloth, no line between them there
+    S.shape(m & ~cut, s['legs'], hide=(cv2.dilate(cut, np.ones((2 * int(2 * S.lw) + 1,) * 2, np.uint8)) & G['torso']) if one and G.get('torso') is not None else None, soft=SOFT * k * S.px)
     n = np.array([-d[1], d[0]])
     n = n if n[1] > 0 else -n                                            # up across the shin
     S.line([K + d * (.070 + .050 * q) * k + n * (.066 - .046 * q) * k * lk for q in np.linspace(0, 1, 7)], .8, clip=m)      # a fold in the crook of the knee
@@ -278,6 +280,8 @@ def _creases(S, G, far, near, M, C, w):
         H, K, u, L, n = thigh(G, sd)
         d = B.unit(G['an' + sd] - K)
         c = M[sd][0] if sd == near else M[sd][0] & ~M[near][0]
+        if G['J']['F'].get('four'):                                       # only where his trousers are: under the shin laid across, a fold's end stuck out beside the leg
+            c = c & cv2.erode(((np.abs(S.im.astype(np.int16) - np.array(G['s']['legs'][:3], np.int16)).max(-1) < 12) * 255).astype(np.uint8), np.ones((3, 3), np.uint8))
         r = .084 * k * lk * th
         x = np.array([-d[1], d[0]])
         x = x if x @ n > 0 else -x                                       # outwards across the shin

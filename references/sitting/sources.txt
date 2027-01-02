@@ -49,3 +49,4 @@ seat-office-chair.jpg                <-  "my new workplace" by matýsek, CC BY 2
 cat-on-lap.jpg                       <-  "Cat on Olympic Mountain" by sburke2478, CC BY 2.0 as listed, https://www.flickr.com/photos/14863785@N03/3146819611: a cat on a lap
 seat-throne.jpg                      <-  "Emperor's Throne" by Tanya.K., CC BY 2.0 as listed, https://www.flickr.com/photos/26010780@N06/3334573559: a throne
 turned-armchair-paper-on-lap.jpg     <-  "William Albert Tuggle, Jr." by Homini:), CC BY 2.0 as listed, https://www.flickr.com/photos/homini/11511140314: a paper on the lap
+front-bench-boy-on-lap.jpg           <-  "DSC_8486BW" by Faith Raider, CC BY 2.0 as listed, https://www.flickr.com/photos/faith-raider/8082752935: a boy on a lap, her arm behind him, her hands in front of him (cropped: no faces kept)

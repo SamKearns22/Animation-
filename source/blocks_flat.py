@@ -2862,12 +2862,18 @@ def seat_under(S, G, q):
         return seat_behind(S, G, q)
     if q.get('kind', 'chair') in ('sofa', 'armchair', 'office chair', 'throne') and (G['side'] or G.get('turned')):
         rustic.straight(S, lambda: chair(S, **q, part='far'))
-        sd = G['near'] if G['side'] else min('LR', key=lambda d: G['sh' + d][0] * -G['turned'])      # the arm of his own that is beside it
-        turn_ = 'before_arms' if 'armrest' in str(G['J']['F']['arms'] if isinstance(G['J']['F']['arms'], str) else G['J']['F']['arms'].get(sd)) else 'over'      # his hand lies on it, or it hides his hand
-        was = G.get(turn_)
-        G[turn_] = lambda S_, G_: (rustic.straight(S_, lambda: chair(S_, **q, part='near')), was and was(S_, G_))
+        seat_near(S, G, q)
         return
     rustic.straight(S, lambda: chair(S, **q))
+
+
+def seat_near(S, G, q):
+    """The arm of a sofa or armchair that is between him and us, in its turn (side on, or turned in)."""
+    sd = G['near'] if G['side'] else min('LR', key=lambda d: G['sh' + d][0] * -G['turned'])      # the arm of his own that is beside it
+    his = G['J']['F'].get('arms') or {}
+    turn_ = 'before_arms' if 'armrest' in str(his if isinstance(his, str) else his.get(sd)) else 'over'      # his hand lies on it, or it hides his hand
+    was = G.get(turn_)
+    G[turn_] = lambda S_, G_: (rustic.straight(S_, lambda: chair(S_, **q, part='near')), was and was(S_, G_))
 
 
 def seat_behind(S, G, q):

@@ -23,7 +23,7 @@ One short entry a job: what Sam asked (his words, date), state, where its own pa
 - **A flat head shake for "no":** DONE, passed 24 Dec ("The head shake is fine"). The new kit's mouths, left open there: DONE 25 Dec (Sam picked 1: flat cut-outs, notes/mouth-job.md). The new people looking 3D to him: started 25 Dec, notes/look-3d-job.md. `notes/head-shake-job.md`.
 
 ## Waiting for Sam to say go
-- **What sitting people cannot do yet** (Sam, 2 Jan: "Add the missing sections of this work into a reserve job"): NOT STARTED. A mug or paper on the lap; a suit worn unbuttoned; legs crossed in a dress turned fully in; an ankle on the other knee; the nick at Hegseth's collar; and, added the same day, three faults (arms from behind, a lump at the shoulder turned in, leaning back), more kinds of seat, hands on a chair's arms, the floor facing us. Each can be built alone, when Sam says go or a film needs it. notes/laps-left-over-job.md.
+- **What sitting people cannot do yet** (Sam, 2 Jan: "Please complete reserve jobs in their entirety"): BUILT 2 Jan, all 13 parts, on branch claude/dreamy-turing-samdxf; Sam has the sheet, waits for his Y, then it goes on the main line. notes/laps-left-over-job.md.
 - **The rough paper look, built in for every new film** (Sam's Y, 26 Dec): BUILT 26 Dec, chat 1 (`source/rustic.py`), PASSED by Sam the same day. notes/rustic-look-job.md.
 - Nothing: both went on 25 Dec ("Do the two").
 

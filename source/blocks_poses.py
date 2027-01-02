@@ -199,17 +199,36 @@ def step_up(who, h):
     return .27 * k if min(J['anL'][1], J['anR'][1]) > low else float(J['anL'][2] + J['anR'][2]) / 2 - .09 * k
 
 
-def rise(who, h, u, room=None, sat=None, up=None, tip=None):
+def rise(who, h, u, room=None, sat=None, up=None, tip=None, out=0.):
     """Between sat (u 0) on a seat h metres high and stood (u 1), for a body seen from the front, the side or behind: his feet come back under him, he leans out over them, then the hips come up and he straightens.
     sat, up: his own frames at either end, if the film has them (a slumped back, a shifted weight). tip: how far from above he was seen sat (blocks_flat.LAP facing us): it eases to the ordinary one as he gets up, and his feet stay on their spot
-    of the floor (f['ahead']), so nothing slides or jumps. room: a bench close in front."""
+    of the floor (f['ahead']), so nothing slides or jumps. room: a bench close in front. out: at least this far in front of his seat's middle when he is up (clear of the arms of a chair)."""
     A, Z = sit(who, h=h) if sat is None else sat, stand(who) if up is None else up
+    if A.get('four'):                                                   # an ankle on the other knee: that foot comes down to the floor first, then he gets up as anybody
+        sd, low, cut = A['four'], sit(who, h=h), .28
+        plain = {q: v for q, v in A.items() if q not in ('four', 'legs')}
+        plain['R'] = np.array(A['R'], float)
+        for b in ('thigh', 'shin', 'foot', 'toe'):
+            for q in 'LR':
+                if b + q in B.B:
+                    plain['R'][B.B[b + q]] = low['R'][B.B[b + q]]
+        if u >= cut:
+            return rise(who, h, (u - cut) / (1 - cut), room, plain, up, tip, out)
+        f = rise(who, h, 0., room, plain, up, tip, out)
+        p = (lambda q: q * q * (3 - 2 * q))(max(u, 0.) / cut)
+        a, z = B.joints(who, A)['an' + sd], B.joints(who, f)['an' + sd]
+        B.reach(f, who, 'leg' + sd, a * (1 - p) + z * p + [0, 0, .10 * math.sin(math.pi * p)], pole=np.array([B.SG[sd] * (1. - .9 * p), .16 + .84 * p, .30 - .05 * p]))
+        b = B.B['foot' + sd]
+        f['R'][b] = _toward(A['R'][b][None], plain['R'][b][None], p)[0]
+        if p < .5:
+            f['four'] = sd
+        return f
     ease = lambda a, b: (lambda q: q * q * (3 - 2 * q))(float(np.clip((u - a) / (b - a), 0, 1)))
     u = float(np.clip(u, 0, 1))
     JA, JZ = B.joints(who, A), B.joints(who, Z)
     k = JA['k']
     hang = min(JA['anL'][1], JA['anR'][1]) > min(JZ['anL'][1], JZ['anR'][1]) + .03      # his feet hang: they come down to the floor first
-    z = step_up(who, h)
+    z = max(step_up(who, h), out)
     if room is not None:                                                # a bench close in front (metres free ahead of the hips): the feet come back under him, and he goes up nearly straight
         z = min(z, room - .23)
     A_root, Z_root = np.array(A['root'], float), np.array(Z['root'], float) + [0, 0, z]
@@ -237,6 +256,10 @@ def rise(who, h, u, room=None, sat=None, up=None, tip=None):
     f['glide'] = True
     e = ease(.60, 1.)
     f['arms'] = {sd: 'lap' if e <= 0 else [('lap', 1 - e), ('hang', e)] for sd in 'LR'}      # hands push on the thighs until he is nearly up, then let go
+    for sd, q in named(A.get('arms') or {}).items():
+        if any(n == 'armrest' for n, _ in q):                           # or on the arms of his chair, until the hips have left the seat
+            e = ease(.10, .55)
+            f['arms'][sd] = [(n, v * (1 - e)) for n, v in q] + [('hang', e)]
     f['rise'] = u
     tip = FL.LAP if tip is None else tip
     w = ease(.15, .90)

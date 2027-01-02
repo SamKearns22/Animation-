@@ -132,18 +132,21 @@ def _round(G, sd, how, o):
 def arms(G, a):
     """His arms with each hand that lies on his lap put on the thing that is there, where it can reach it."""
     how = G['J']['F'].get('on_lap')
-    if not how or not ('lap' in str(a) or 'on_it' in str(a)):
+    if not how or how['kind'] != 'person' and not ('lap' in str(a) or 'on_it' in str(a)):
         return a
     import blocks_poses as PO
     a = PO.named(a)
     can = {sd: hand(G, sd) is not None for sd in a}
+    if how['kind'] == 'person' and can.get(side_of(G, how)):                # his arm on the child's side goes round it, wherever it would have rested: on the arm of the chair it lay across the child's face
+        sd = side_of(G, how)
+        a[sd] = [('on_it' if n in ('armrest', 'hang') else n, w) for n, w in a[sd]]
     return {sd: [('on_it' if n in ('lap', 'on_it') and can[sd] else 'lap' if n == 'on_it' else n, w) for n, w in q] for sd, q in a.items()}
 
 
 # ------------------------------------------------------------------------------------------------ drawing them
 def draw(S, G):
     how = G['J']['F'].get('on_lap')
-    if not how or G['view'] == 'back':
+    if not how or G['view'] == 'back' or how.get('coming'):             # (coming: his hand is on its way there with it, seated.on)
         return
     kind = how['kind']
     if kind == 'person':

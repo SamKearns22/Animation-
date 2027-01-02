@@ -463,7 +463,7 @@ INKED = [False]
 FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
 
 
-def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None, shade=None):
+def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None, shade=None, room=None):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
     shade(rgb) -> rgb: the light where they stand (a drive gone dark). first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
     depth: metres from the lens to their middle (or draw them inside cover.person(img, who, depth), or stand them on a set camera's floor point). With it the clipping checks see every
@@ -480,6 +480,8 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     top = float(PO.spots(G)['crown'][1]) + .18 + G['s'].get('above', 0.)      # above: metres a tall headdress stands over the crown (Count Binface's bin)
     x0, x1 = X + (P[:, 0].min() - .46) * ppm, X + (P[:, 0].max() + .46) * ppm
     y0, y1 = Y - max(top, P[:, 1].max() + .15) * ppm, Y - (P[:, 1].min() - .24) * ppm
+    if room:                                                            # the seat drawn with him is wider than he is: (x0, x1, y0, y1), metres (physical.seat_room)
+        x0, x1, y0, y1 = min(x0, X + room[0] * ppm), max(x1, X + room[1] * ppm), min(y0, Y - room[3] * ppm), max(y1, Y - room[2] * ppm)
     if only and all(q[:3] == 'arm' for q in only):                       # an arm alone (a hand laid on a desk): only its own piece of the page is drawn, not all of him again
         Q = np.array([G[j + q[3]] for q in only for j in ('sh', 'el', 'wr', 'hand')])
         x0, x1, y0, y1 = max(x0, X + (Q[:, 0].min() - .16) * ppm), min(x1, X + (Q[:, 0].max() + .16) * ppm), max(y0, Y - (Q[:, 1].max() + .16) * ppm), min(y1, Y - (Q[:, 1].min() - .16) * ppm)

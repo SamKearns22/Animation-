@@ -114,7 +114,7 @@ def one(who='hegseth', kind='chair', view='front', turned=0., h=None, w=420, tal
         G = FL.track(who, [f], view=view)[0]
         side = view in ('left', 'right')
         kd = {'front': 1, 'back': -1}.get(view, 0)
-        if seated == 'kit':                                                         # the kit's own seat (blocks_seats), as a film draws it
+        if seated == 'kit' and kind != 'none':                                                         # the kit's own seat (blocks_seats), as a film draws it
             q = FL.seat_of(G); q.update(dict(kind=kind) if kind != 'chair' else {})
             FL.seat_under(S, G, q)
         elif seated and kind != 'none':

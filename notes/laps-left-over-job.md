@@ -1,6 +1,8 @@
 # Reserve job: what sitting people cannot do yet (Sam, 2 Jan 2027: "Add the missing sections of this work into a reserve job"; then "Does the sitting kit need any further improvements added to this list?": parts 7 to 13)
 
-NOT STARTED. Waits for Sam's go, or for a film that needs one of them: each part can be built by itself. Opus, medium.
+**BUILT, all 13 parts, 2 Jan (Sam: "Please complete reserve jobs in their entirety"). Waits for Sam to pass the sheet: notes/lap-kit-pics/gaps-sheet.jpg (made by gaps_sheet.py beside it).** On branch claude/dreamy-turing-samdxf only, nothing of it on the main line yet. Passed: merge that branch into the main line, then take "on branch ..." out of the catalogue row and lap-kit.md.
+What was found for 5: the nick was the kit's fault, on everybody in a suit turned in; mended for all. For 6: somebody slumped gets up rightly; laps in a close crowd are right.
+How each part is asked for, and what is still not drawn: `notes/lap-kit.md`, "The rest of sitting".
 The lap itself is finished, passed and on the main line (2 Jan). Read first: `notes/lap-kit.md` (measurements, words, lessons), the MAP of `source/blocks_sat.py`, `guides/satire.md` "The look".
 
 ## The parts, the likeliest to be needed first
