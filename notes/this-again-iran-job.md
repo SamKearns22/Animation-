@@ -7,6 +7,7 @@ Done. Both are drawn from Sam's own photos ("References as checklists" in notes/
 - **Shot 2's times** (the shot's own seconds, source/places_tehran.py): bombs land at 1.5, 3, 4.5, 5.25, 6, 6.75; drivers begin to brake at 2.5. To shift them, before the first drawing: `places_tehran.plan([1.5, 3, ...], brake=2.5)`. It is made for up to 9 s (`SECS`).
 - **The missiles** (asked for by the main chat, 2 Jan): each of the six is seen falling for .8 s before it lands, 52 to 66 dots long, bigger than life, with a thin trail that goes within .9 s (`FALL`, `STAY`). The third comes from the right, clear of the smoke; the fifth goes behind the far smoke just before it lands.
 - **Shot 3's times** (source/places_desert.py): the bomb lands at 1.5 (`places_desert.plan(1.5)`); the light is at our feet 1 s later; the dust sets off .7 s after the hit and is still short of us at 7.5.
+- **The bushes** (a stranger saw nests, 2 Jan): lit, each has a bright top edge only, a dark side down to the sand, twigs that start in the sand, and its shadow falling towards us.
 - **Sounds to lay, if wanted:** each bomb's landing, tyres at 2.5; the desert is silent until the flash.
 - **Cost of a drawing:** about 0.3 s for Tehran, 0.2 s for the desert, before the paper.
 - **Traffic for any film:** source/traffic.py (its first lines say how).
