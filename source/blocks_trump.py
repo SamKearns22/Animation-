@@ -20,7 +20,7 @@ import toys
 
 NAVY, SHIRT, RED, WHITE, BLUE = (34, 42, 74), (243, 242, 238), (196, 28, 40), (240, 238, 232), (52, 78, 146)
 B.SEVEN['trump'] = dict({k: v for k, v in SH.shape('average', 'm').items() if k not in ('short', 'seam', 'style', 'skin', 'hair', 'brow')}, face='trump', wear='two_piece', design='trump', top=NAVY, legs=NAVY, shirt=SHIRT,
-                        tie=RED, shoe=(28, 26, 28))
+                        tie=RED, knot=1.45, shoe=(28, 26, 28))
 B.SEVEN['trump'].update(wide=1.34, waist=1.46, hips=1.26, limb=1.14, belly=.045, shx=.176, deep=1.16, hipx=.098, round=2, hand=.80, arms=.92)      # tall and heavy, carried in front; hands and sleeves sized as Hegseth's are
 B.CAST['trump'] = dict(style='none', skin=B.SK, hair=(229, 200, 140), brow=(202, 154, 94), **B.SEVEN['trump'])
 HEM, TIP, SHUT = -.235, .105, .165              # m from the hip joints: below the jacket, the tie's point, where the jacket's fronts meet
