@@ -36,6 +36,10 @@ people: nobody
 view: telaviv
 people: nobody
 
+## shot dubai: to line 1 end +42.6
+view: dubai
+people: nobody
+
 ## shot mideast: to line 1 end +51.6
 view: mideast
 people: nobody
