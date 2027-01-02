@@ -53,13 +53,15 @@ def seat_h(who):
     return (s['ankle'] + s.get('heel', 0) + s['shin'] - FL._under(s) + .030) * s['size']
 
 
-def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0.):
+def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0., legs=None):
     """Sat facing +z. lean: how far the body tips forward (degrees; less than 0: against the back), slump: a rounder back, knees: how far apart (metres further than the hips; not said: as that person sits, blocks_sat.knees),
-    feet: how far in front of the knees the ankles are (metres), tuck: each foot further back (left, right)."""
+    feet: how far in front of the knees the ankles are (metres), tuck: each foot further back (left, right).
+    legs: None, 'together' (knees and feet), 'apart', 'ankles' (crossed at the ankles) or 'crossed' (one knee over the other)."""
     s = B.CAST[who] if isinstance(who, str) else who
     k = s['size']
     import blocks_sat
-    knees, tuck = blocks_sat.knees(s) if knees is None else knees, blocks_sat.tuck(who) if tuck is None else tuck
+    knees, tuck = blocks_sat.knees(s) + dict(together=-.5, apart=.055, ankles=-.02, crossed=-.045).get(legs, 0.) if knees is None else knees, blocks_sat.tuck(who) if tuck is None else tuck
+    knees = max(knees, -s['hipx'] + .088 * (.35 + .65 * s['limb']) * s.get('thighs', 1.) if not s.get('skirt') else -s['hipx'] + .062)      # two thighs side by side: never one inside the other
     h = seat_h(who) if h is None else h
     f = M.pose(root=(0, h + (FL._under(s) - .012) * k, 0), spine=(lean * .55 - slump * .8, lean * .8 + slump * .2, lean + slump), head=head, armL=(24, 62), armR=(24, 62), out=(10, 10))
     J = B.joints(who, f)
@@ -74,11 +76,29 @@ def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0.
             z = s['thigh'] * k + .035 * k
         else:
             f['R'][B.B['foot' + sd]] = B.Ry(B.SG[sd] * 9)
+        if legs == 'ankles':                                            # one shin over the other, low down: the feet change sides
+            an[0] = J['hip' + sd][0] * (.52 if sd == 'L' else .30) - B.SG[sd] * .105 * k
+            z += (.055 if sd == 'L' else -.02) * k
         an[2] = J['hip' + sd][2] + min(z, .9995 * math.sqrt(max(((s['thigh'] + s['shin']) * k) ** 2 - (J['hip' + sd][1] - an[1]) ** 2, .01)))
-        B.reach(f, who, 'leg' + sd, an, pole=np.array([B.SG[sd] * .10, 1., .25]))
+        B.reach(f, who, 'leg' + sd, an, pole=np.array([B.SG[sd] * (.75 if legs == 'ankles' else .10), 1., .25]))
+    if legs == 'crossed':
+        over(f, who, 'R' if tuck[0] > tuck[1] else 'L')
     f['seat'] = h
     f['arms'] = dict(L='lap', R='lap')
     return f
+
+
+def over(f, who, sd):
+    """Sat, the knee of side sd laid over the other one, its shin hanging across in front."""
+    J = B.joints(who, f)
+    s, k = J['s'], J['k']
+    o = 'L' if sd == 'R' else 'R'
+    H, K = J['hip' + sd], J['kn' + o]
+    th = .15 * k * (.35 + .65 * s['limb']) * s.get('thighs', 1.)
+    to = B.unit(K + [B.SG[o] * .01 * k, th, .05 * k] - H) * s['thigh'] * k
+    shin = B.unit(np.array([B.SG[o] * .34, -1., .34])) * s['shin'] * k
+    B.reach(f, who, 'leg' + sd, H + to + shin, pole=B.unit(to) + [0, .6, 0])
+    f['R'][B.B['foot' + sd]] = B.Ry(B.SG[o] * 24) @ B.Rx(22)
 
 
 def turn(f, view):

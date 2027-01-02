@@ -46,7 +46,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
                                                       `R card tidebell` | `R slab goldhorn shown` (shown: turned to us) | `L binder` | `both binder open` (`open shown`: its pages to us): cards.py
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
     A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `press | serious from "luckily" | play from TIME`: the official while he speaks, a boy between sentences (toys.py); `toys sat` or `toys held` (sat down); `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
-    A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none); `sits: 0.46, slumped`: his back rounded, his head down between his shoulders
+    A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none); `sits: 0.46, legs crossed` (ankles crossed, knees together, knees apart); `sits: 0.46, slumped`: his back rounded, his head down between his shoulders
     A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
     crowd: looks at B | opposition jeers from TIME    a place with a crowd of its own (house of commons): left out, they look at whoever speaks. `government`, `opposition` or nobody named: everybody; `jeers .45`: that share of them joins in,
                                                       arms and papers up; `some rise`: a few get to their feet; `calm from TIME`. Whoever is in `people:` has left their seat in the crowd
@@ -397,6 +397,7 @@ def _act(who, name, view):
     return AC.act(name, who, 'left' if view == 'left' else 'right')
 
 
+LEGS = {'knees together': 'together', 'knees apart': 'apart', 'ankles crossed': 'ankles', 'legs crossed': 'crossed'}      # `sits: H, legs crossed` (blocks_poses.sit); left out: as that person sits
 SLUMP = dict(slump=13., lean=3., head=-9.)                 # `sits: H, slumped`: degrees (blocks_poses.sit); the head lifted again, or he would look at his knees
 
 
@@ -613,8 +614,9 @@ class Film:
             self.actor[w] = {}
             for h in {None, *(k['h'] for k in self.K[w]['sits'] if k['h'])}:
                 self.actor[w][h] = P.Actor(w, self._says(w), seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
-                if h and any(k['h'] == h and k.get('slump') for k in self.K[w]['sits']):
-                    self.actor[w][h].f0 = PO.sit(w, h=h, **SLUMP)
+                how = next((k for k in self.K[w]['sits'] if h and k['h'] == h and (k.get('slump') or k.get('legs'))), None)
+                if how:
+                    self.actor[w][h].f0 = PO.sit(w, h=h, legs=how['legs'], **(SLUMP if how['slump'] else {}))
 
     def _says(self, w):
         """What w says, a line at a time; what w sings is one line from the first word to the last, so the end of one line of a song never shuts the mouth on the next."""
@@ -743,10 +745,10 @@ class Film:
                     more = dict(words=tuple(m.group(3).split()))
                 k['held'] = {} if not m else {sd: dict(kind=m.group(2), two=1, **more) for sd in 'LR'} if m.group(1) == 'both' else {m.group(1): dict(kind=m.group(2), **more)}
             elif ch == 'sits':
-                m = re.match(rf'({NUM})(\s+on a chair)?(,\s*slumped)?$', what)
+                m = re.match(rf'({NUM})(\s+on a chair)?((?:,\s*(?:slumped|{"|".join(LEGS)}))*)$', what)
                 if not m and what != 'stands':
-                    raise Bad('`sits: 0.46`, `sits: 0.46 on a chair` (and `, slumped`) or `stands from TIME`')
-                k.update(h=float(m.group(1)) if m else None, chair=bool(m and m.group(2)), slump=bool(m and m.group(3)))
+                    raise Bad('`sits: 0.46`, `sits: 0.46 on a chair` (and `, slumped`; `, ' + '`, `, '.join(LEGS) + '`) or `stands from TIME`')
+                k.update(h=float(m.group(1)) if m else None, chair=bool(m and m.group(2)), slump=bool(m and 'slumped' in m.group(3)), legs=next((v for q, v in LEGS.items() if m and q in m.group(3)), None))
                 if k['given'] != (None, None):
                     k['t0'] = k['given'][0] if k['given'][0] is not None else k['given'][1] - 1.1
                     k['t1'] = k['t0'] + (k['over'] or 1.1)
@@ -1013,12 +1015,19 @@ class Film:
         walks = [k for q in WALK for k in K[q] if k.get('t0') is not None]
         if gone is not None and K['sits'][gone]['h'] is None and K['sits'][gone - 1]['h'] is not None:
             out = [k for k in walks if K['sits'][gone]['t1'] - .1 <= k['t0'] < t]
-            return PO.step_up(w, K['sits'][gone - 1]['h']) * (1 - smooth((t - out[0]['t0']) / .7) if out else 1.), P.FL.LAP if self.lap_shows(w, K['sits'][gone]['t0']) else P.FL.TIP
-        down = next((k for k in seats if k['t0'] >= t - 1e-4 and k['h'] is not None), None)
-        if down is not None:
+            on = 1 - smooth(2 * (t - out[0]['t0']) / (out[0]['t1'] - out[0]['t0']) - 1) if out else 1.      # walking off, he is clear of the chair before he comes back to its line
+            at, h = K['sits'][gone]['t0'], K['sits'][gone - 1]['h']
+        else:
+            down = next((k for k in seats if k['t0'] >= t - 1e-4 and k['h'] is not None), None)
+            if down is None:
+                return 0., P.FL.TIP
             up = [k for k in walks if s['t0'] - 1e-6 <= k['t0'] and k['t1'] <= down['t0'] + .2]
-            return PO.step_up(w, down['h']) * (smooth((t - up[-1]['t1'] + .6) / .6) if up else 1.), P.FL.LAP if self.lap_shows(w, down['t1']) else P.FL.TIP
-        return 0., P.FL.TIP
+            on = smooth(2 * (t - up[-1]['t0']) / (up[-1]['t1'] - up[-1]['t0'])) if up else 1.
+            at, h = down['t1'], down['h']
+        way = self.view_of(w, self.mark(w, at + 1e-4), s, at + 1e-4)
+        if way not in ('front', 'back'):                                                      # sat side on, he gets up where he stands (PO.rise, room)
+            return 0., P.FL.TIP
+        return PO.step_up(w, h) * on, P.FL.TIP if way == 'back' else P.FL.LAP if self.lap_shows(w, at) else P.FL.TIP
 
     def way_of(self, w, mk, s, t):
         """The way he faces in the picture: front, right, left or back."""
@@ -1210,14 +1219,14 @@ class Film:
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
-        fore, seen_ = self.ahead(s, w, t) if h is None and view in ('front', 'back') else (0., 0.)
+        fore, seen_ = self.ahead(s, w, t) if h is None else (0., 0.)
         best = (9., None)
         for tries in range(8 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again; the closest try is kept (the last one was, however far it had swung past: a hand near his middle hung in the air with the arm folded, 28 Dec)
             act.elbows = {sd: .45 for sd in toy['hands']} if toy else dict(getattr(self, 'elbows', {}).get(w, {}))                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
-            if fore:
+            if fore and view in ('front', 'back'):
                 f.update(root=np.asarray(f['root'], float) + [0, 0, fore], ahead=np.array([0., 0., fore]), sat_tip=seen_)
             if h is not None and view == 'front' and self.lap_shows(w, t):
                 f['tip'] = P.FL.LAP                                                          # sat facing us, his lap shows (not behind a desk, where it is out of sight)
@@ -1320,7 +1329,7 @@ class Film:
                 out = smooth((t - k['t1']) / k['still'])
                 g = between(rest, g, smooth(1 + (t - k['t0']) / LEAD)) if i < 0 else between(g, rest, out)
                 was = B_.joints(w, f) if reach else None
-                f = dict(f, R=np.array(g['R']), root=np.asarray(g['root'], float) + [0, 0, fore])
+                f = dict(f, R=np.array(g['R']), root=np.asarray(g['root'], float) + ([0, 0, fore] if view in ('front', 'back') else [0, -seen_ * fore, 0]), **({} if view in ('front', 'back') else dict(down=seen_ * fore)))      # (side on, along the line in front of the chair, lower in the picture)
                 f['R'][B_.B['head']] = rest['R'][B_.B['head']] if view != 'front' else g['R'][B_.B['head']]
                 for sd, (_, far) in reach.items():                                            # a hand on a rail that goes along with him stays on it as he walks (it swung free: nobody pushed the trolley, 25 Dec)
                     B_.reach(f, w, 'arm' + sd, was['wr' + sd], w=far)
@@ -1693,7 +1702,7 @@ class Film:
             x, d = self.seen(s['view'], c['x'], c['d'])
             if d > .4:
                 X, Y = cam.foot(x, d, c['up'], .45)
-                out.append(dict(kind='chair', X=X, Y=Y, m=1. / cam.ppm(d, c['up']), d=d, seat=PH.seat_drawn(self, s, c, t)[0], mark=dict(x=c['x'], d=c['d'], up=c['up'])))
+                out.append(dict(kind='chair', X=X, Y=Y, m=1. / cam.ppm(d, c['up']), d=d + .12, seat=PH.seat_drawn(self, s, c, t)[0], mark=dict(x=c['x'], d=c['d'], up=c['up'])))
         for w in s['people']:                                                                # what an act is done with (the wall, the ladder, the plank tripped over, the box carried): there the whole shot, not
             for k in self.moves[w]:                                                          # only while the act lasts, and on a page of its own (on his, it was cut off at the edge of his own drawing)
                 if k['kind'] != 'does' or self.shot(k['t0'] + 1e-6)['name'] != s['name']:

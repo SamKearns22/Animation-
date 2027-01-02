@@ -318,6 +318,9 @@ def behind(S, G, sides):
         if bare:
             import blocks_skirts
             blocks_skirts.foot(S, G, sd, m, B.face_of(s).P['col']['skin'])
+            if s.get('skirt') and w > .05:                               # the cloth along her thighs, what shows of it beside her
+                j = len(path) * 9 // 20
+                S.shape(S.tube(path[:j], rr[:j] * 1.10 * w, end=True), s['skirt'].get('col', s['top']))
             continue
         if not boot and w > .15:
             S.shape(S.tube(np.linspace(A + d * .016 * k, A - d * (.030 + SOCK * w) * k, 6), np.linspace(.040, .044, 6) * k * lk, start=False, end=True), sock_col(s))
