@@ -24,6 +24,7 @@ Somebody sat down has a lap by himself: nothing to write in a plan. The photos a
 - `on a chair`: the kit's chair has a seat's top facing us, turns with him, and its back is between us and him from behind.
 
 ## Not yet
+- A mug or a paper resting on the lap has not been tried since the lap was made again (hands have).
 - Legs crossed in a dress or skirt, turned fully in: a strip of the upper leg shows bare beside the cloth (facing us or a little in: fine).
 - An ankle laid on the other knee (the figure four). It needs its own drawing: the shin points across and a shoe's sole faces us.
 - A suit worn undone. The kit's suit has no unbuttoned drawing, stood or sat; it needs that garment first. A long coat and a robe are worn open.

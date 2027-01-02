@@ -12,6 +12,21 @@
 - **Not yet in the kit:** an ankle laid on the other knee; a suit worn undone. A tiny nick where Hegseth's collar meets his neck (there before).
 - **Named, not merged:** claude/children-kit (9 files: kidfaces, kidline), another chat's work.
 
+## Sam's words on this job, each with its answer (2 Jan)
+- The job's own rules, in his first message, all kept: "allows it, and list the rest as links." (sources.txt); "- House style before anything: flat shapes, one colour each, one thin even line. No 3D, no shading."; "- Work on your own branch."; "NOTHING goes on the main line until Sam has passed the sheet: his film This Again is using today's lap, and it must not change under him." (he passed it on scene one and asked for it there); "- Check older films with people sat in them, before and after (the page lists which)."; "- Show Sam one sheet (every angle, ours beside its photo), then a short clip of somebody sitting down, turning and getting up." (both sent).
+- His first message, the ask itself: "Kit job: LAPS, from every angle. (Sam's ask, 2 Jan 2027: "The lap doesn't look great. I will pass the lap fix as a whole kit improvement job... It needs to be fully referenced and able to handle laps at different angles.")"; "follow it, and look at notes/lap-kit-pics/where-it-stands.jpg (today's lap at five angles, beside a real photo of a man sat on the Resolute desk)."; "It goes in the kit, so every film gets it without writing anything new in its plan."
+  - "WHAT IS WRONG NOW (a quick try; none of it has to be kept)": "The legs look like shorts on stumps: a line runs right across each knee. Real trousers are one unbroken leg over the knee and down." fixed. "The thighs hardly come towards us; the coat hides them." fixed. "The coat's hem is two round bibs. It should lie over the thighs and open below its button." fixed. "The knees are too close together, and no sock shows." fixed. "Turned in, the far thigh becomes a lump." fixed. "In a chair he looks stood up." fixed.
+  - "- Angles: facing us; turned a little and fully in, both ways; side on, both ways; from behind; no jump as somebody turns." done. "- Seats: desk edge with legs hanging, office chair, low sofa, bench, high stool, throne." done. "- Legs: apart, together, ankles crossed, feet flat, feet hanging." done, and crossed legs.
+  - "- Clothes: suit buttoned and open, jumper or shirt with trousers, skirt and dress, long coat or robe, uniform. It must read in dark cloth too." done, but for an open suit (the kit has no such garment yet). "- Bodies: thin, average, heavy, a woman, a child." done.
+  - "- Moving: sitting down and getting up without a pop; a hand, mug or paper resting on the lap." moving and hands done; a mug or paper on the lap NOT tried.
+  - "REFERENCES FIRST: at least one real photo for each angle and each kind of seat, measured, and put beside our drawing at the same size. Start with references/sitting/. The project is public: save only photos whose licence allows it, and list the rest as links." done: sheet.jpg, lap-kit.md, sources.txt.
+  - "WHEN SAM PASSES IT: push to the main line, update the kit catalogue, and tell Sam it is done. He tells This Again's main chat himself." done.
+- "Show me what this looks like in scene one, current film." Sent; not good enough.
+- "What's your opinion of what you see?" Told: the coat hung like a bib.
+- "Look at the entirely of H's outfit and update your opinion." Told: the jacket had not sat down with him, the check stopped at the trousers.
+- Two close-ups (the handkerchief; the coat's opening): "These are weak spots too. Update your plan." Then "Y" to the plan: all six steps done.
+- "That looks so, so much better."; "Send it to the main film line please, I'll tell that account it's coming": on the main line.
+
 ## What is wrong now, seen against the photo (references/sitting/legs-dangling-from-desk-edge.jpg: a man in a suit on the edge of the Resolute desk, from the front)
 1. **Shorts on stumps.** Each thigh is a separate outlined flap with a line right across its end, over a narrower shin. In the photo each leg is ONE piece of cloth: it comes over the knee and hangs with no line across. At most a short fold at the side of the knee.
 2. **The thighs hardly come towards us.** The coat covers most of what little there is. A lap is read from the thighs' tops going away to the hips.
