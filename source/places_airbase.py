@@ -123,17 +123,31 @@ def shadow(P, x0, x1, z, long, c=SHADE, skew=-.06):
 
 # ------------------------------------------------------------------------------------------------ the base behind
 def beacon(P, x, y, z, t, ph=0., size=.3):
-    """A red alarm lamp that turns, once in every three quarters of a second: its beam to the left, at us, to the right, then away."""
-    q = int(((t + ph) / .75) % 1 * 4)
-    on = q < 3
-    P.up(x - size * .7, x + size * .7, y - size * .5, y, z, STEEL, .7)
-    if on:
-        for g in ((-1,), (), (1,))[q]:                                                                   # the beam: one flat wedge, paler than the lamp
-            P.q([(x + g * size * .8, y + size * .9, z), (x + g * size * 9, y + size * 2.9, z), (x + g * size * 9, y - size * .9, z)], (236, 128, 104), 0)
-    P.up(x - size, x + size, y, y + size * 2., z, REDLIT if on else LAMP, .8)
-    if q == 1:                                                                                              # full at us: its bulb shows
-        P.up(x - size * .55, x + size * .55, y + size * .4, y + size * 1.6, z, (255, 206, 176), 0)
-    return q in (1, 2)
+    """A red alarm lamp that turns once in three quarters of a second: a domed glass on a foot, and its beam going round level, seen from above. The beam is light, not a thing: what it falls on turns red,
+    in two flat hard-edged steps (a plain red wedge read as a flag: 2 Jan)."""
+    import cv2
+    q = ((t + ph) / .75) % 1
+    g = 2 * math.pi * q + math.pi * 1.1                                                                        # left, at us, right, away
+    (X, Y), (_, _, s) = P.V.xy((x, y + size, z)), P.V.at((x, y + size, z))
+    H, W = P.a.shape[:2]
+    for far, wide, much in ((15., .34, .36), (8.5, .24, .36)):
+        L = far * size * s
+        tip = [(X + L * math.cos(h), Y + L * .42 * -math.sin(h)) for h in np.linspace(g - wide, g + wide, 9)]
+        n = size * s * .5
+        pts = np.array([(X - n * math.sin(g) * .5, Y - n * .5)] + tip + [(X + n * math.sin(g) * .5, Y + n * .5)])
+        x0, y0 = np.maximum(pts.min(0).astype(int) - 2, 0)
+        x1, y1 = np.minimum(pts.max(0).astype(int) + 3, (W, H))
+        if x1 > x0 and y1 > y0:
+            m = np.zeros((y1 - y0, x1 - x0), np.uint8)
+            cv2.fillPoly(m, [B._i(pts - (x0, y0))], 255, cv2.LINE_AA, B.SH)
+            m = m[..., None] / 255. * much
+            P.a[y0:y1, x0:x1] = (P.a[y0:y1, x0:x1] * (1 - m) + np.array((246, 70, 52)) * m).astype(np.uint8)
+    P.up(x - size * 1.15, x + size * 1.15, y - size * .5, y + size * .15, z, STEEL, .7)
+    P.q([(x - size, y + size * .15, z), (x + size, y + size * .15, z)] + [(x + size * math.cos(h), y + size * (1.1 + math.sin(h)), z) for h in np.linspace(0, math.pi, 11)], REDLIT, .8)
+    f = -math.sin(g)                                                                                         # its bright bulb goes round inside the glass
+    if f > -.35:
+        u = math.cos(g) * size * .5
+        P.q([(x + u + size * .34 * math.cos(h), y + size * 1.05 + size * .6 * math.sin(h), z) for h in np.linspace(0, 2 * math.pi, 13)[:-1]], (255, 214, 184), 0)
 
 
 def backdrop(P, t):
@@ -367,10 +381,8 @@ def warehouse(P, t, since, blown):
         xs = np.linspace(DX0 - .3, DX1 + .3, 15)
         P.q([(x, DH + r.uniform(.4, 1.45) * min(1., blown * 1.5), WZ0) for x in xs] + [(DX1 + .2, DH, WZ0), (DX0 - .2, DH, WZ0)], (70, 58, 54), .6)
     P.up(DX0 - .1, DX1 + .1, DH, DH + .28, WZ0, STEEL if not burning else (62, 54, 54), .7)
-    on = beacon(P, WX1 - 1.0, WH + .1, WZ0, t, 0., .34)
+    beacon(P, WX1 - 1.0, WH + .1, WZ0, t, 0., .34)
     beacon(P, WX0 + 1.3, WH + .1, WZ0, t, .375, .34)
-    if on and not burning:                                                                                       # its red on the wall under it: one hard-edged shape
-        P.q([(WX1 - 1.3, WH - .35, WZ0), (WX1 - .7, WH - .35, WZ0), (WX1 - .05, WH - 2.9, WZ0), (WX1 - 1.45, WH - 2.9, WZ0)], mix(WALL, REDLIT, .5), 0)
 
 
 # ------------------------------------------------------------------------------------------------ the wall near us
