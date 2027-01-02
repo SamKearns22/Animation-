@@ -5174,6 +5174,135 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2027-01-02",
+   "chat": "c7db4299",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.07,
+   "src": "estimate",
+   "sid": "session_01J1JB7Yg3dRCo9F2RBEcFf2",
+   "effort": "low",
+   "steps": 8,
+   "hist_k": 48,
+   "kinds": {
+    "tool search": 6.8,
+    "routine": 2.5,
+    "tool lookups": 0.4,
+    "reading chat records": 3.1,
+    "app tools (chats, files sent)": 2.7,
+    "start-up reading": 68.8,
+    "Claude's words (thinking and writing)": 14.4,
+    "messages and reminders": 1.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 4,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 5
+   },
+   "split": {
+    "usd": 0.2523,
+    "total": 0.2523,
+    "floor_k": 37,
+    "blocks": {
+     "start-up floor": 69.3,
+     "new writes": 18.2,
+     "Claude's words": 10.2,
+     "carried history": 2.3
+    },
+    "origins": {
+     "start-up floor": 69.3,
+     "Claude's words": 14.5,
+     "result: tool search": 10.8,
+     "result: other": 2.6,
+     "result: routine": 1.4,
+     "messages and reminders": 1.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 69.3,
+     "start-up and handover tools": 10.1,
+     "commands": 9.5,
+     "thinking": 4.1,
+     "reading chat records": 2.3,
+     "renders": 1.4,
+     "our hooks (start-up, checks after each step)": 1.2,
+     "messages to Sam": 0.9,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "app tools (chats, files sent)": 0.2,
+     "git and saving": 0.1,
+     "background-job notices": 0.1,
+     "tool lookups": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 37,
+    "work_step": 3,
+    "work_pct": 0.06,
+    "reads": [],
+    "base_pct": 10.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01J1JB7XhMjKwYrmCmFDrZJL --film this-ag",
+      "",
+      6973
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g; git status -sb | head; git l",
+      "",
+      121
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sleep 20; tail -5 /tmp/final.log; ls /root/.cache/filmcache/this_again-1080x1920",
+      "",
+      422
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -4 /tmp/final.log",
+      "",
+      197
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
