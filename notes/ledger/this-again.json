@@ -6231,77 +6231,76 @@
    "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 1.41,
+   "cost": 1.67,
    "src": "estimate",
    "sid": "session_01J1JB7XVSdHPFxNyHe28dj8",
    "effort": "xhigh",
-   "steps": 66,
-   "hist_k": 262,
+   "steps": 81,
+   "hist_k": 276,
    "kinds": {
-    "film-file search": 3.8,
-    "tool search": 27.8,
-    "page.py": 1.2,
-    "renders": 7.7,
-    "pictures": 8.1,
+    "film-file search": 3.6,
+    "tool search": 26.2,
+    "page.py": 1.1,
+    "renders": 7.1,
+    "pictures": 8.5,
     "reading chat records": 0.1,
-    "running checks and tools": 0.3,
-    "reading kit code": 0.1,
+    "running checks and tools": 0.2,
     "tool lookups": 0.2,
-    "app tools (chats, files sent)": 0.4,
-    "Claude's words (thinking and writing)": 36.5,
-    "start-up reading": 10.8,
-    "messages and reminders": 3.1
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 36.7,
+    "start-up reading": 11.6,
+    "messages and reminders": 4.2
    },
    "calls": {
     "film-file search": 6,
-    "tool search": 48,
+    "tool search": 49,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 17,
-    "pictures": 15,
+    "renders": 20,
+    "pictures": 18,
     "other": 6
    },
    "split": {
-    "usd": 5.1564,
-    "total": 5.1564,
+    "usd": 6.1178,
+    "total": 6.1178,
     "floor_k": 36,
     "blocks": {
-     "new writes": 35.1,
-     "carried history": 33.2,
-     "Claude's words": 21.0,
-     "start-up floor": 10.7
+     "carried history": 39.5,
+     "new writes": 31.3,
+     "Claude's words": 18.4,
+     "start-up floor": 10.8
     },
     "origins": {
-     "Claude's words": 36.2,
-     "result: tool search": 29.6,
-     "start-up floor": 10.7,
-     "result: pictures": 10.6,
+     "Claude's words": 34.2,
+     "result: tool search": 29.7,
+     "result: pictures": 11.6,
+     "start-up floor": 10.8,
      "result: film-file search": 5.0,
-     "messages and reminders": 3.1,
-     "result: renders": 2.7,
-     "result: page.py": 1.8,
+     "messages and reminders": 3.9,
+     "result: renders": 2.9,
+     "result: page.py": 1.7,
      "result: other": 0.3
     },
     "named": {
-     "reading kit code": 18.1,
-     "writing code": 14.8,
-     "thinking": 13.7,
-     "start-up reading (rules, tools, first files)": 10.7,
-     "looking at pictures": 10.6,
-     "renders": 6.5,
-     "commands": 6.0,
-     "running checks and tools": 5.5,
+     "reading kit code": 17.9,
+     "writing code": 14.0,
+     "thinking": 12.7,
+     "looking at pictures": 11.6,
+     "start-up reading (rules, tools, first files)": 10.8,
+     "renders": 7.1,
+     "commands": 5.9,
+     "running checks and tools": 5.4,
      "reading notes": 4.2,
-     "start-up and handover tools": 2.6,
-     "the app's notices and reminders": 2.0,
-     "reading film code": 1.2,
+     "start-up and handover tools": 2.5,
+     "the app's notices and reminders": 2.1,
+     "background-job notices": 1.2,
+     "reading film code": 1.1,
      "writing notes": 1.1,
-     "background-job notices": 1.0,
      "small shell commands (listing, moving, copying)": 0.6,
+     "messages to Sam": 0.6,
+     "our hooks (start-up, checks after each step)": 0.6,
      "reading guides": 0.6,
-     "messages to Sam": 0.5,
-     "our hooks (start-up, checks after each step)": 0.1,
      "reading chat records": 0.1,
      "app tools (chats, files sent)": 0.1
     },
@@ -6315,75 +6314,75 @@
      [
       "source/blocks_flat.py",
       9.5,
-      0.1884
+      0.2171
      ],
      [
       "source/film_plan.py",
       4.9,
-      0.0978
+      0.1124
      ],
      [
       "source/rustic.py",
       4.0,
-      0.0776
+      0.0896
      ],
      [
       "notes/this-again-oval-job.md",
       3.4,
-      0.0697
+      0.0799
      ],
      [
       "source/blocks_people.py",
       1.6,
-      0.0325
+      0.0373
      ],
      [
       "/tmp/b/f0.png",
       1.6,
-      0.0323
+      0.0371
      ],
      [
       "/tmp/b/sheet.png",
       1.6,
-      0.032
+      0.0368
      ],
      [
       "/tmp/b/aft.png",
       1.6,
-      0.031
+      0.0358
      ],
      [
       "guides/satire.md",
       1.4,
-      0.0289
+      0.0331
      ],
      [
       "source/page.py",
       1.4,
-      0.0289
+      0.0331
      ],
      [
       "story/this_again-plan.txt",
       0.6,
-      0.0124
+      0.0143
      ],
      [
       "source/this_again_oval.py",
       0.6,
-      0.0117
+      0.0135
      ],
      [
       "source/still.py",
       0.2,
-      0.0035
+      0.0041
      ],
      [
       "/tmp/b/pp.png",
       0.1,
-      0.0024
+      0.0028
      ]
     ],
-    "base_pct": 9.1
+    "base_pct": 9.5
    },
    "search": {
     "show": 1,
@@ -6400,7 +6399,7 @@
      "shared:rustic.py": 5,
      "shared:still.py": 1,
      "shared:blocks_hold.py": 2,
-     "other": 4,
+     "other": 5,
      "shared:commons.py": 1,
      "shared:auld_boats.py": 1,
      "film notes": 3,
@@ -6898,6 +6897,15 @@
       "sed -n 585,625p source/film_engine.py | cut -c1-260; sed -n 288,306p source/fini",
       "",
       5823
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "clipping\\|COULD\\|FAULT\\|^  ",
+      "",
+      294
      ]
     ]
    },
