@@ -6228,80 +6228,82 @@
    "chat": "c1e8c7da",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 0.78,
+   "cost": 1.41,
    "src": "estimate",
    "sid": "session_01J1JB7XVSdHPFxNyHe28dj8",
    "effort": "xhigh",
-   "steps": 36,
-   "hist_k": 188,
+   "steps": 66,
+   "hist_k": 262,
    "kinds": {
-    "film-file search": 3.4,
-    "tool search": 31.6,
-    "page.py": 1.5,
-    "renders": 4.2,
-    "pictures": 9.1,
-    "reading chat records": 0.2,
-    "running checks and tools": 0.5,
+    "film-file search": 3.8,
+    "tool search": 27.8,
+    "page.py": 1.2,
+    "renders": 7.7,
+    "pictures": 8.1,
+    "reading chat records": 0.1,
+    "running checks and tools": 0.3,
     "reading kit code": 0.1,
-    "tool lookups": 0.4,
-    "app tools (chats, files sent)": 0.3,
-    "Claude's words (thinking and writing)": 34.8,
-    "start-up reading": 11.2,
-    "messages and reminders": 2.5
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 0.4,
+    "Claude's words (thinking and writing)": 36.5,
+    "start-up reading": 10.8,
+    "messages and reminders": 3.1
    },
    "calls": {
-    "film-file search": 3,
-    "tool search": 32,
+    "film-file search": 6,
+    "tool search": 48,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 5,
-    "pictures": 12,
-    "other": 5
+    "renders": 17,
+    "pictures": 15,
+    "other": 6
    },
    "split": {
-    "usd": 2.8541,
-    "total": 2.8541,
+    "usd": 5.1564,
+    "total": 5.1564,
     "floor_k": 36,
     "blocks": {
-     "new writes": 42.6,
-     "Claude's words": 23.2,
-     "carried history": 22.5,
-     "start-up floor": 11.7
+     "new writes": 35.1,
+     "carried history": 33.2,
+     "Claude's words": 21.0,
+     "start-up floor": 10.7
     },
     "origins": {
-     "Claude's words": 36.4,
-     "result: tool search": 30.2,
-     "start-up floor": 11.7,
-     "result: pictures": 10.9,
-     "result: film-file search": 4.7,
-     "messages and reminders": 2.6,
-     "result: page.py": 2.3,
-     "result: renders": 0.9,
+     "Claude's words": 36.2,
+     "result: tool search": 29.6,
+     "start-up floor": 10.7,
+     "result: pictures": 10.6,
+     "result: film-file search": 5.0,
+     "messages and reminders": 3.1,
+     "result: renders": 2.7,
+     "result: page.py": 1.8,
      "result: other": 0.3
     },
     "named": {
-     "reading kit code": 21.0,
-     "thinking": 15.1,
-     "writing code": 15.1,
-     "start-up reading (rules, tools, first files)": 11.7,
-     "looking at pictures": 10.9,
-     "running checks and tools": 6.3,
-     "commands": 5.8,
-     "reading notes": 3.5,
-     "start-up and handover tools": 3.3,
-     "the app's notices and reminders": 2.2,
-     "renders": 1.6,
-     "reading film code": 1.5,
+     "reading kit code": 18.1,
+     "writing code": 14.8,
+     "thinking": 13.7,
+     "start-up reading (rules, tools, first files)": 10.7,
+     "looking at pictures": 10.6,
+     "renders": 6.5,
+     "commands": 6.0,
+     "running checks and tools": 5.5,
+     "reading notes": 4.2,
+     "start-up and handover tools": 2.6,
+     "the app's notices and reminders": 2.0,
+     "reading film code": 1.2,
+     "writing notes": 1.1,
+     "background-job notices": 1.0,
+     "small shell commands (listing, moving, copying)": 0.6,
      "reading guides": 0.6,
-     "background-job notices": 0.4,
-     "messages to Sam": 0.4,
-     "small shell commands (listing, moving, copying)": 0.3,
+     "messages to Sam": 0.5,
+     "our hooks (start-up, checks after each step)": 0.1,
      "reading chat records": 0.1,
-     "our hooks (start-up, checks after each step)": 0.1
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
@@ -6313,96 +6315,100 @@
      [
       "source/blocks_flat.py",
       9.5,
-      0.1312
+      0.1884
      ],
      [
       "source/film_plan.py",
       4.9,
-      0.0685
+      0.0978
      ],
      [
       "source/rustic.py",
       4.0,
-      0.0536
+      0.0776
      ],
      [
       "notes/this-again-oval-job.md",
       3.4,
-      0.0494
+      0.0697
      ],
      [
       "source/blocks_people.py",
       1.6,
-      0.0229
+      0.0325
      ],
      [
       "/tmp/b/f0.png",
       1.6,
-      0.0227
+      0.0323
      ],
      [
       "/tmp/b/sheet.png",
       1.6,
-      0.0224
+      0.032
      ],
      [
       "/tmp/b/aft.png",
       1.6,
-      0.0214
+      0.031
      ],
      [
       "guides/satire.md",
       1.4,
-      0.0205
+      0.0289
      ],
      [
       "source/page.py",
       1.4,
-      0.0205
+      0.0289
      ],
      [
       "story/this_again-plan.txt",
       0.6,
-      0.0086
+      0.0124
      ],
      [
       "source/this_again_oval.py",
       0.6,
-      0.0083
+      0.0117
      ],
      [
       "source/still.py",
       0.2,
-      0.0024
+      0.0035
      ],
      [
       "/tmp/b/pp.png",
       0.1,
-      0.0016
+      0.0024
      ]
     ],
-    "base_pct": 8.9
+    "base_pct": 9.1
    },
    "search": {
     "show": 1,
     "film": {
      "before show": 1,
      "miss": 1,
-     "after show": 1
+     "after show": 4
     },
     "other": {
      "shared:handover.py": 1,
-     "shared:blocks_people.py": 3,
-     "shared:film_plan.py": 8,
+     "shared:blocks_people.py": 4,
+     "shared:film_plan.py": 11,
      "shared:blocks_flat.py": 5,
      "shared:rustic.py": 5,
      "shared:still.py": 1,
      "shared:blocks_hold.py": 2,
-     "other": 3,
+     "other": 4,
      "shared:commons.py": 1,
      "shared:auld_boats.py": 1,
-     "film notes": 1,
-     "shared:blocks_auld_blessed.py": 1
+     "film notes": 3,
+     "shared:blocks_auld_blessed.py": 1,
+     "shared:words.py": 3,
+     "shared:framestore.py": 2,
+     "shared:finish.py": 3,
+     "shared:film_engine.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -6721,10 +6727,181 @@
       "sed -i 's/first_strike 0/first_strike 18/; s/-P 4/-P 2/' /tmp/b/reg.sh; free -g ",
       "",
       267
+     ],
+     [
+      58,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py source/blocks_flat.py source/blocks_",
+      "git branch -a | head; git status --short | head -20; python3 -m py_compile sourc",
+      "",
+      386
+     ],
+     [
+      59,
+      "film",
+      "after show",
+      "story/*-shots.json notes/logs/*show.log notes/logs story/this-again-shots.json",
+      "ls story/*-shots.json notes/logs/*show.log | head -5; git ls-files story | grep ",
+      "",
+      776
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "/root/.claude/uploads/c1e8c7da-f92f-58cd-84f1-bc420ab76176/e6607ff9-New_Recordin",
+      "silence\\|mean\\|max_v",
+      "",
+      6719
+     ],
+     [
+      64,
+      "film",
+      "after show",
+      "notes/this-again.md story/this_again-plan.txt",
+      "label\\|place name\\|caption\\|lower\\|tehran\\|iran",
+      "",
+      10432
+     ],
+     [
+      66,
+      "other",
+      "film notes",
+      "notes/this-again.md notes/this-again-oval-job.md source/*.sh guides/job-packs.md",
+      "^[+-]",
+      "",
+      424
+     ],
+     [
+      67,
+      "other",
+      "shared:words.py",
+      "/root/.claude/uploads/c1e8c7da-f92f-58cd-84f1-bc420ab76176/e6607ff9-New_Recordin",
+      "def \\|argv",
+      "",
+      692
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "sleep 20; cat /tmp/claude-0/-home-user-Animation-/c1e8c7da-f92f-58cd-84f1-bc420a",
+      "",
+      2799
+     ],
+     [
+      69,
+      "film",
+      "after show",
+      "story/this_again*.txt notes/this-again*.md source/this_again*.py story/*.md sour",
+      "\\bEh\\b\\|normal day",
+      "",
+      1748
+     ],
+     [
+      71,
+      "other",
+      "shared:words.py",
+      "source/audio/this-again-trump-as-sent.words.json source/*.py /home/user/Animatio",
+      "WhisperModel(",
+      "",
+      855
+     ],
+     [
+      72,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "git diff | head -150; sed -n 65,84p source/words.py",
+      "",
+      4046
+     ],
+     [
+      73,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/film_plan.py source/*.py source/blocks_flat.py so",
+      "<<<<<<<\\|>>>>>>>\\|INKED",
+      "",
+      1033
+     ],
+     [
+      76,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py source/data/this_again* source/data/this-again* source/film",
+      "this.again\\|frame",
+      "",
+      8180
+     ],
+     [
+      79,
+      "other",
+      "shared:framestore.py",
+      "notes/this-again.md guides/job-packs.md guides/film-quality-rules.md source/fram",
+      "clean.mp4\\|finish.py",
+      "",
+      3151
+     ],
+     [
+      80,
+      "other",
+      "shared:finish.py",
+      "source/*.py guides/*.md notes/this-again*.md source/finish.py",
+      "splice",
+      "",
+      7532
+     ],
+     [
+      85,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/finish.py",
+      "^def \\|loudnorm\\|lufs\\|SPEED",
+      "",
+      4252
+     ],
+     [
+      86,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/clipstamp.py",
+      "def stamp_render\\|def stamp\\|^def ",
+      "",
+      5886
+     ],
+     [
+      87,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/clipstamp.py",
+      "sed -n 89,182p source/finish.py | cut -c1-200; sed -n 285,325p source/finish.py ",
+      "",
+      4889
+     ],
+     [
+      88,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/finish.py",
+      "def soundtrack",
+      "",
+      3341
+     ],
+     [
+      89,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/finish.py source/clipstamp.py source/film_plan.py",
+      "sed -n 585,625p source/film_engine.py | cut -c1-260; sed -n 288,306p source/fini",
+      "",
+      5823
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 1
   }
  ],
  "checks": {}
