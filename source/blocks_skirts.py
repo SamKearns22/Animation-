@@ -118,6 +118,13 @@ def foot(S, G, sd, leg, skin):
     body_ = [ring(.012), ring(.032, (.92, .97)), ring(.050, (.76, .92))]
     base, F = S.poly(hull(ring(0), *body_)), S.poly(hull(*body_))
     under = -float(at.up @ np.array([0, FL.TIP, 1.]))
+    if G['view'] == 'front' and under > 0 and G['J']['F'].get('floor_sat') == 'out':      # legs straight out at us: the shoe's sole is what is nearest, over the leg
+        S.shape(FL._close(leg | (F & ~base), 1.), skin)
+        S.shape(base, col)
+        b = S.poly(hull(ring(0)))
+        S.shape(b, sole, .9)
+        S.line([at(x, 0, -.012) for x in (-.055, .055)], .7, clip=b)
+        return
     if G['view'] == 'front':
         S.shape(base, sole)
         S.shape(F, col, clip=base)
@@ -282,6 +289,13 @@ def cloth(S, G):
         for sd in 'LR':
             j = max(2, int(long_ * 89) - 2)
             m = m | S.tube(P[sd][0][:j], P[sd][1][:j] * lap + ease * lap)
+            H_, K_ = G['hip' + sd] + [0, .02 * k], G['kn' + sd] + [0, .006 * k]      # as wide as legs() draws the thigh under it: with one knee over the other a strip of it showed bare beside the cloth (2 Jan)
+            z_ = min(1., long_ * (s['thigh'] + s['shin']) / s['thigh'] * .93)
+            if z_ > .7 and G['J']['kn' + sd][1] - G['J']['kn' + ('L' if sd == 'R' else 'R')][1] > .06 * k:      # the knee on top: the cloth is stretched right over it
+                z_ = 1.04
+                j = int((s['thigh'] + .045) / (s['thigh'] + s['shin']) * 89)
+                m = m | S.tube(P[sd][0][:j], (P[sd][1][:j] * 1.10 + ease) * lap)
+            m = m | S.tube(np.linspace(H_, H_ + (K_ - H_) * z_, 8), (np.linspace(.084, .084 - .014 * z_, 8) * k * lk * s.get('thighs', 1.) + ease) * lap)
         m = FL._close(m, .05 * k * S.px * lap)
     if lift > .5 and side:
         for sd in 'LR':                                                # each thigh is covered, the far one too

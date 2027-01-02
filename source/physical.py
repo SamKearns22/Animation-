@@ -45,6 +45,8 @@ def settle(F):
     acts(F)
     go_round(F)
     chairs(F)
+    import seated
+    seated.settle(F)
     hand_to_hand(F)
     gestures_end(F)
     let_go(F)
@@ -416,14 +418,23 @@ def chairs(F):
             mk = F.mark(w, k['t1'] + 1e-4)
             if mk is None:
                 continue
-            q = dict(who=w, x=mk['x'], d=mk['d'], up=mk['up'], faces=mk['faces'], h=k['h'], run=tuple(_run(F, t)[:2]), place=F.place(F.shot(t)), n=k['n'], turned=mk.get('turned'))
+            q = dict(who=w, x=mk['x'], d=mk['d'], up=mk['up'], faces=mk['faces'], h=k['h'], run=tuple(_run(F, t)[:2]), place=F.place(F.shot(t)), n=k['n'], turned=mk.get('turned'), kind=k['kind'], off=k['off'])
+            if k['kind'] == 'sofa':                                                            # one sofa for everybody who sits on it: each one's place on it is measured from its middle
+                import seated
+                old = next((c for c in F.seats_at if c['place'] is q['place'] and c['run'] == q['run'] and seated.same(c, q)), None)
+                if old is not None:
+                    M, e = seated.middle(old)
+                    k['off'] = float((M - [q['x'], q['d']]) @ e)
+                    old['also'].append(dict(q, off=k['off']))
+                    continue
+                q['also'] = []
             if not any(c['place'] is q['place'] and c['run'] == q['run'] and math.hypot(c['x'] - q['x'], c['d'] - q['d']) < .1 for c in F.seats_at):
                 F.seats_at.append(q)
 
 
 def chair_at(F, s, w, mk, t):
-    """The chair w is at now (his feet where they are when he sits on it), or None."""
-    return next((c for c in F.seats_at if c['place'] is F.place(s) and c['run'][0] - 1e-6 <= t < c['run'][1] + 1e-6 and mk and math.hypot(c['x'] - mk['x'], c['d'] - mk['d']) < .06
+    """The chair w is at now (his feet where they are when he sits on it), or None. (A chair belongs to its own stretch of film up to the cut and not on it: on the first drawing of the next one the last one's chair was still there, 2 Jan.)"""
+    return next((c for c0 in F.seats_at for c in (c0, *c0.get('also', ())) if c['place'] is F.place(s) and c['run'][0] - 1e-4 <= t < c['run'][1] - 1e-4 and mk and math.hypot(c['x'] - mk['x'], c['d'] - mk['d']) < .06
                  and not (mk['move'] and mk['move']['kind'] in ('walks', 'runs') and mk['move']['t0'] <= t < mk['move']['t1'])), None)
 
 
@@ -433,11 +444,29 @@ def seat_drawn(F, s, c, t):
     import blocks_poses as PO
     view = F.view_of(c['who'], dict(x=c['x'], d=c['d'], up=c['up'], faces=c['faces'], move=None, turned=c.get('turned')), s, t)
     inn = 0 if view != 'front' or not c.get('turned') else F.turned_in(c['who'], dict(faces=c['faces'], move=None, turned=True), F.way_of(c['who'], dict(x=c['x'], d=c['d'], up=c['up'], faces=c['faces'], move=None), s, t), t)
-    key = ('seat', c['who'], c['h'], view, inn)
+    key = ('seat', c['who'], c['h'], view, inn, c.get('kind'), c.get('off'))
     if key not in F.kept:
-        f = dict(PO.sit(c['who'], h=c['h']), tip=P.FL.LAP, **(dict(turned=inn) if inn else {}))
-        F.kept[key] = P.FL.seat_of(P.laid(c['who'], PO.turn(f, view) if view != 'front' else f, view))
+        f = dict(PO.sit(c['who'], h=c['h']), tip=P.FL.LAP, **(dict(turned=inn) if inn else {}), **(dict(seat_off=c['off']) if c.get('off') else {}))
+        F.kept[key] = dict(P.FL.seat_of(P.laid(c['who'], PO.turn(f, view) if view != 'front' else f, view)), **(dict(kind=c['kind']) if c.get('kind') else {}))
     return F.kept[key], view
+
+
+def seat_room(q):
+    """How far a seat reaches round its sitter: (x0, x1, y0, y1) metres (q: seat_drawn's words)."""
+    if q.get('kind', 'chair') == 'chair':
+        return q['x'] - .4, q['x'] + .4, -.12, q['h'] + .6
+    import blocks_seats
+    c = blocks_seats.SEATS[q['kind']]
+    a = c['wide'] + c['arm'] + .10
+    a = math.hypot(a, .5) if q['front'] else .62
+    o = q.get('off', 0.) * (math.cos(math.radians(q.get('yaw', 0.))) if q['front'] else 0.)
+    return q['x'] + o - a, q['x'] + o + a, -.45, q['h'] + c['back'] + .55
+
+
+def nearest_on(F, s, c, t):
+    """Of those on one sofa, the one nearest the lens: its near arm is beside them (physical.chair_at's entry)."""
+    c0 = next((q for q in F.seats_at if q is c or any(o is c for o in q.get('also', ()))), c)
+    return min((c0, *c0.get('also', ())), key=lambda q: F.seen(s['view'], q['x'], q['d'])[1]) is c
 
 
 # -------------------------------------------------------- things in the hand
@@ -520,6 +549,8 @@ def hand_to_hand(F):
         mk = F.mark(w, tg)
         if mk is None or w not in s['people'] or not PY._inside(F, s, mk['x'], mk['d'], min(tg, s['t1'] - .01), 0.):
             continue                                                                          # nobody sees it
+        if k.get('lapped'):
+            continue                                                                          # on to his own lap, or up off it (seated.settle)
         run = _run(F, tg)
         verb = 'takes up' if take else 'lets go of'
         # another person takes it as he lets go
@@ -768,7 +799,7 @@ def page(img, cam, X, Y, m, d, R, fn):
 def draw_chair(img, cam, c):
     import blocks_people as P
     q = c['seat']
-    page(img, cam, c['X'], c['Y'], c['m'], c['d'], (q['x'] - .4, q['x'] + .4, -.12, q['h'] + .6), lambda S: P.FL.chair(S, **q))
+    page(img, cam, c['X'], c['Y'], c['m'], c['d'], seat_room(q), lambda S: P.FL.chair(S, **q, **(dict(part=c['part']) if c.get('part') else {}), **(dict(empty=True) if c.get('empty') and q.get('kind') else {})))
 
 
 def draw_act(img, cam, c, a):

@@ -173,6 +173,9 @@ def _dressed(s, d, sex, age, no):
     if kind == 'suit':
         s.pop('short', None), s.pop('seam', None)
         s.update(wear='two_piece', shirt=tuple(d.get('shirt', PF.DEFAULTS['shirt'])), tie=tuple(d['tie']) if d.get('tie') and d.get('collar') != 'open' else None)
+        if d.get('unbuttoned') and not d.get('flat'):
+            import blocks_open
+            s = blocks_open.wear(s)
     elif kind == 'dress':
         import blocks_skirts as SK
         s['wear'] = 'plain_tee'
@@ -193,6 +196,9 @@ def _dressed(s, d, sex, age, no):
             try:
                 import blocks_uniforms as UN
                 s = UN.dress_as(s, d['flat'])
+                if d.get('unbuttoned'):                                 # (a pocket square and a pin stay on it)
+                    import blocks_open
+                    s = blocks_open.wear(s)
             except (ImportError, ValueError):
                 no.append(f"{d['flat']!r}: a uniform nobody has drawn yet (plain clothes are drawn)")
     if 'skirt' in ex:
@@ -272,7 +278,7 @@ def as_before(film, w, d):
         if not got:
             continue
         if 'outfit' in got:
-            d.update({k: v for k, v in e.items() if k in ('outfit', 'jacket', 'shirt', 'tie', 'collar', 'trousers', 'shoe', 'dress', 'extras', 'short_sleeve', 'flat') and k not in d})
+            d.update({k: v for k, v in e.items() if k in ('outfit', 'jacket', 'shirt', 'tie', 'collar', 'trousers', 'shoe', 'dress', 'extras', 'short_sleeve', 'flat', 'unbuttoned') and k not in d})
         d.update({k: e[k] for k in got if not d.get(k)})
         SAME[film].append(f'{w}\'s {" and ".join(dict(height="height", figure="build", outfit="clothes")[k] for k in got)}: as in {f[:-11]} (nothing was written)')
         return
@@ -461,7 +467,7 @@ INKED = [False]
 FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
 
 
-def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None, shade=None):
+def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None, shade=None, room=None):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
     shade(rgb) -> rgb: the light where they stand (a drive gone dark). first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
     depth: metres from the lens to their middle (or draw them inside cover.person(img, who, depth), or stand them on a set camera's floor point). With it the clipping checks see every
@@ -478,6 +484,8 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     top = float(PO.spots(G)['crown'][1]) + .18 + G['s'].get('above', 0.)      # above: metres a tall headdress stands over the crown (Count Binface's bin)
     x0, x1 = X + (P[:, 0].min() - .46) * ppm, X + (P[:, 0].max() + .46) * ppm
     y0, y1 = Y - max(top, P[:, 1].max() + .15) * ppm, Y - (P[:, 1].min() - .24) * ppm
+    if room:                                                            # the seat drawn with him is wider than he is: (x0, x1, y0, y1), metres (physical.seat_room)
+        x0, x1, y0, y1 = min(x0, X + room[0] * ppm), max(x1, X + room[1] * ppm), min(y0, Y - room[3] * ppm), max(y1, Y - room[2] * ppm)
     if only and all(q[:3] == 'arm' for q in only):                       # an arm alone (a hand laid on a desk): only its own piece of the page is drawn, not all of him again
         Q = np.array([G[j + q[3]] for q in only for j in ('sh', 'el', 'wr', 'hand')])
         x0, x1, y0, y1 = max(x0, X + (Q[:, 0].min() - .16) * ppm), min(x1, X + (Q[:, 0].max() + .16) * ppm), max(y0, Y - (Q[:, 1].max() + .16) * ppm), min(y1, Y - (Q[:, 1].min() - .16) * ppm)

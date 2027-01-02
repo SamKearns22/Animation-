@@ -1,6 +1,9 @@
 # Reserve job: what sitting people cannot do yet (Sam, 2 Jan 2027: "Add the missing sections of this work into a reserve job"; then "Does the sitting kit need any further improvements added to this list?": parts 7 to 13)
 
-NOT STARTED. Waits for Sam's go, or for a film that needs one of them: each part can be built by itself. Opus, medium.
+**FINISHED: all 13 parts built and passed by Sam, 2 Jan ("Y" to putting them in every film, on the sheet notes/lap-kit-pics/gaps-sheet.jpg and the clip gaps-clip.mp4 beside it); on the main line the same day, with the new children, who sit on a lap rightly at 5 and 11.**
+The moving clip (gaps-clip.mp4, by gaps_clip.py; `14-16` after the name repaints only those seconds) showed three faults no still had, all mended in the tools the same day: after getting up, `arms: lap` took his hands back to where the lap had been (film_plan.frame: no lap, they hang); a paper on the lap ran through the shoe of an ankle on the knee (blocks_laps.Lap: it leans on the shin, behind that shoe); the first drawing after a cut still had the last shot's chair (the chairs' own run, film_plan.things and physical.chair_at). Lesson: look at the first drawing of a clip before painting the rest, and at the drawing on each cut.
+What was found for 5: the nick was the kit's fault, on everybody in a suit turned in; mended for all. For 6: somebody slumped gets up rightly; laps in a close crowd are right.
+How each part is asked for, and what is still not drawn: `notes/lap-kit.md`, "The rest of sitting".
 The lap itself is finished, passed and on the main line (2 Jan). Read first: `notes/lap-kit.md` (measurements, words, lessons), the MAP of `source/blocks_sat.py`, `guides/satire.md` "The look".
 
 ## The parts, the likeliest to be needed first

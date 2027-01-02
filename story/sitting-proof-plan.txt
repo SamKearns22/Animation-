@@ -1,0 +1,122 @@
+# The sitting kit's proof: every new seat, way of sitting and thing on a lap, in the words a film uses. No recording: stand-in times.
+line 1 Clive: I will read this, and then I will go. | at 1.0, takes 2.2
+line 2 Priya: Nobody wakes the cat. | at 8.0, takes 1.4
+line 3 Clive: I could stay here all day. | at 12.0, takes 1.4
+line 4 Clive: Right. Up I get. | at 30.0, takes 1.0
+
+## shot book: to 7.0
+view: office
+people: Clive
+Clive face: calm
+Clive: at 0.05 4.1, faces us
+Clive holds: R book
+Clive sits: in an armchair | stands from 5.2 over 1.1
+Clive lap: book from 1.6
+
+## shot sofa: to 11.0
+join: later
+view: office
+people: Clive, Priya
+Clive face: calm
+Priya face: calm
+Clive: at -0.53 4.1, faces us
+Priya: at 0.53 4.1, faces us
+Clive sits: on a sofa, left end, leaning back
+Clive holds: nothing
+Clive arms: R armrest L lap
+Priya sits: on a sofa, right end, legs crossed
+Priya lap: cat
+
+## shot turned: to 14.0
+join: later
+view: office
+people: Clive
+Clive face: calm
+Clive: at 0.05 4.1, faces left, turned in
+Clive sits: in an armchair, leaning back
+Clive arms: armrests
+
+## shot knee: to 16.0
+join: later
+view: office
+people: Clive
+Clive face: calm
+Clive: at 0.05 4.1, faces right
+Clive sits: on an office chair, ankle on knee
+Clive arms: lap
+Clive lap: paper
+
+## shot stool: to 18.0
+join: later
+view: office
+people: Priya
+Priya face: calm
+Priya: at 0.05 4.1, faces us
+Priya sits: on a bar stool | stands from 17.0 over .9
+Priya lap: phone
+
+## shot throne: to 20.0
+join: later
+view: office
+people: Clive
+Clive face: calm
+Clive: at 0.05 4.1, faces right, turned in
+Clive sits: on a throne
+Clive arms: armrests
+Clive lap: nothing
+
+## shot floor: to 22.0
+join: later
+view: office
+people: Clive, Priya
+Clive face: calm
+Priya face: calm
+Clive: at -0.50 4.1, faces us
+Priya: at 0.55 4.1, faces us
+Clive sits: on the floor, cross-legged
+Clive arms: lap
+Clive lap: mug
+Priya sits: on the floor, legs out
+Priya holds: nothing
+Priya arms: lap
+
+## shot child: to 25.0
+join: later
+view: office
+people: Clive, Tom
+Clive face: calm
+Tom face: calm
+Clive: at 0.05 4.1, faces left, turned in
+Clive sits: in an armchair
+Clive lap: nothing
+Tom sits: on Clive's lap
+Tom looks: at Clive
+
+## shot behind: to 27.0
+join: later
+view: office
+people: Clive, Priya
+Clive face: calm
+Priya face: calm
+Clive: at 0.53 4.1, faces away
+Priya: at -0.53 4.1, faces away
+Clive sits: on a sofa, left end
+Priya sits: on a sofa, right end
+
+## shot side: to 29.0
+join: later
+view: office
+people: Priya, Tom
+Priya face: calm
+Tom face: calm
+Priya: at 0.10 4.1, faces left
+Priya sits: on a sofa, leaning back
+Tom sits: on Priya's lap
+
+## shot slump: to end +2.5
+join: later
+view: office
+people: Clive
+Clive face: calm
+Clive: at 0.05 4.1, faces us
+Clive sits: on a chair, slumped | stands from 31.2 over 1.1

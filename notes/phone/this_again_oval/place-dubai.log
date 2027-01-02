@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/home/user/Animation-/source/phonelook_draw.py", line 143, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/phonelook_draw.py", line 131, in main
+    out = draw(argv[1], argv[2], argv[3], argv[4] if len(argv) > 4 else None)
+  File "/home/user/Animation-/source/phonelook_draw.py", line 93, in draw
+    im = {'person': lambda: draw_person(film, name), 'place': lambda: draw_place(film, name),
+          'pose': lambda: draw_pose(name)}[kind]()
+  File "/home/user/Animation-/source/phonelook_draw.py", line 93, in <lambda>
+    im = {'person': lambda: draw_person(film, name), 'place': lambda: draw_place(film, name),
+                                                                      ~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/phonelook_draw.py", line 72, in draw_place
+    return _strip([_phone(places.picture(view, film))], [view], f'{film}, {view}: as a phone shows it')
+                          ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 896, in picture
+    paint_with(img, desc, view, B.Cam(1.0), 0.0, [], layers=('back', 'mid', 'front'))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 764, in paint_with
+    it.draw(img, cam, t)
+    ~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places.py", line 514, in draw
+    fn(pen, img, lc, self.args, t)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places_dubai.py", line 484, in dubai
+    zoomed(img, t - (START[0] if a['start'] is None else a['start']), (cam.z, cam.cx, cam.cy), paint)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Animation-/source/places_telaviv.py", line 530, in zoomed
+    return paint(img, t)
+  File "/home/user/Animation-/source/places_dubai.py", line 466, in paint
+    todo += [(z, 1, fn) for z, fn in P.items(t)]
+                                     ~~~~~~~^^^
+  File "/home/user/Animation-/source/blocks_dubai.py", line 813, in items
+    G = S[who][min(i, len(S[who]) - 1)]
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range

@@ -1,0 +1,12 @@
+# The sitting kit's proof: one plain room.
+
+# place: office
+colours: wall 206 216 210
+
+## plan (an ordinary office)
+ready: office
+without: the desk; the desk chair; the bin
+
+## view: office (straight on, close enough to see all of them)
+camera: up 1.45, horizon 640, lens 2200, at 0 0, facing 0
+people: A 4.1

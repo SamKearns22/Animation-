@@ -16,7 +16,7 @@ THE LANGUAGE (one fact per line, or several on a line split by ' | '; colours ar
     face: jaw_wide +0.04, nose_long ++, size 0.86   (pushes on the average face; + is one step, ++ two: STEPS)
     eyes: 90 110 130 | lips: 190 122 112 | brows: 150 140 132, width 4.4, thick 0.06
     beard: stubble 0.82 | beard: boxed 46 40 38 | beard: short 30 26 26 | glasses: 40 36 34 | freckles | lashes | piercings: brow, lip, nose
-    outfit: suit navy, shirt white, tie 120 30 40 (or 'no tie'), trousers 50 50 56, sleeves .., shoes .., dress ..
+    outfit: suit navy, shirt white, tie 120 30 40 (or 'no tie'), unbuttoned (a suit worn open, flat people), trousers 50 50 56, sleeves .., shoes .., dress ..
             (suit, jumper, dress, blouse); 'open collar': the shirt open at the neck (chat 15)
     extras: wig, robe, officer, open shirt, crucifix, scarf, zip, flowers, crest, skirt   (parts that sit on top: EXTRAS)
     (Milburn, 17 Nov: `hair: curly, C, big` | `beard: pencil C` | `glasses: C, thick` | extras flowers (a jumper's
@@ -730,6 +730,11 @@ def _fact(d, key, val, people):
         for p in parts[1:]:
             if p == 'no tie':
                 d['tie'] = None
+                continue
+            if p == 'unbuttoned':                      # a suit worn open, its fronts hanging apart (blocks_open; flat people: 2 Jan)
+                if kind != 'suit':
+                    raise DescriptionError('unbuttoned: only a suit can be worn open (outfit: suit ..., unbuttoned)')
+                d['unbuttoned'] = True
                 continue
             if p == 'open collar':                     # the shirt open at the neck (chat 15: an outfit choice)
                 d['collar'] = 'open'

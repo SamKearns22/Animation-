@@ -33,3 +33,20 @@ front-bench-woman-trousers.jpg       <-  Flickr: "A" by Pei Hua Yeap, CC BY 2.0:
 front-stool-uniform.jpg              <-  Library of Congress: Officer Velez, 1850-80, no known restrictions: https://www.loc.gov/pictures/item/2005681699/
 Links only (their rights are not clear, or only a tiny copy is served): Pete Fountain on a high stool, 1959, https://www.loc.gov/pictures/item/97520631/ ; Fred Allen on a bench, https://www.loc.gov/pictures/item/00650676/ ;
 Beatrice Houdini on a desk's edge, 1928, https://www.loc.gov/pictures/item/96520566/
+
+The rest of the sitting kit (2 Jan 2027, found with source/photofind.py), for reference only (never traced):
+front-armchair-ankle-on-knee.jpg     <-  "DLNG2122" by TechCrunch, CC BY 2.0 as listed, https://www.flickr.com/photos/techcrunch/6297723554: an ankle on the other knee, a hand on the chair's arm, an armchair
+leaning-back-armchair-suit.jpg       <-  "Controversy Surrounds Prescription Drug Monitoring Program" by KOMUnews, CC BY 2.0 as listed, https://www.flickr.com/photos/komunews/6963463791: leaning back in an armchair in a suit, his forearms on its arms
+front-sofa-jacket-open.jpg           <-  "Max Hall" by Jacob Gordon, CC BY 2.0 as listed, https://www.flickr.com/photos/jacobg/5459969986: a jacket worn open, on a sofa
+front-stool-jacket-open.jpg          <-  "Wes Eyes Closed" by Wes Schaeffer, CC BY 2.0 as listed, https://www.flickr.com/photos/thesaleswhisperer/16650784120: a jacket worn open, facing us, hands on the thighs
+front-floor-knees-wide.jpg           <-  "Emma" by Ashley Webb, CC BY 2.0 as listed, https://www.flickr.com/photos/xlordashx/10527918133: sat on the floor against a wall, facing us
+front-floor-cross-legged.jpg         <-  "Instructing" by Ven. Dr. Rangama Chandawimala Thero, CC BY 2.0 as listed, https://www.flickr.com/photos/rangama/738798561: cross-legged, facing us
+front-floor-leg-out.jpg              <-  "splits stretching" by blkandwht, CC BY 2.0 as listed, https://www.flickr.com/photos/56932525@N08/14512904636: a leg straight out at us on the floor
+seat-armchair.jpg                    <-  "Living Room" by Callie Reed, CC BY 2.0 as listed, https://www.flickr.com/photos/machineisorganic/4560438599: an armchair
+seat-armchair-wings.jpg              <-  "Hospital Room" by Kyle Taylor, CC BY 2.0 as listed, https://www.flickr.com/photos/kyletaylor/936422226: an armchair
+seat-sofa.jpg                        <-  "Dinning area" by jgagnon, CC BY 2.0 as listed, https://www.flickr.com/photos/jgagnon/8701308063: a sofa
+seat-office-chair.jpg                <-  "my new workplace" by matýsek, CC BY 2.0 as listed, https://www.flickr.com/photos/mdclxvi/2167829729: an office chair from the side
+cat-on-lap.jpg                       <-  "Cat on Olympic Mountain" by sburke2478, CC BY 2.0 as listed, https://www.flickr.com/photos/14863785@N03/3146819611: a cat on a lap
+seat-throne.jpg                      <-  "Emperor's Throne" by Tanya.K., CC BY 2.0 as listed, https://www.flickr.com/photos/26010780@N06/3334573559: a throne
+turned-armchair-paper-on-lap.jpg     <-  "William Albert Tuggle, Jr." by Homini:), CC BY 2.0 as listed, https://www.flickr.com/photos/homini/11511140314: a paper on the lap
+front-bench-boy-on-lap.jpg           <-  "DSC_8486BW" by Faith Raider, CC BY 2.0 as listed, https://www.flickr.com/photos/faith-raider/8082752935: a boy on a lap, her arm behind him, her hands in front of him (cropped: no faces kept)

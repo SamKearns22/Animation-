@@ -53,25 +53,39 @@ def seat_h(who):
     return (s['ankle'] + s.get('heel', 0) + s['shin'] - FL._under(s) + .030) * s['size']
 
 
-def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0., legs=None, faces=0):
+def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0., legs=None, faces=0, back=0.):
     """Sat facing +z. lean: how far the body tips forward (degrees; less than 0: against the back), slump: a rounder back, knees: how far apart (metres further than the hips; not said: as that person sits, blocks_sat.knees),
     feet: how far in front of the knees the ankles are (metres), tuck: each foot further back (left, right).
-    legs: None, 'together' (knees and feet), 'apart', 'ankles' (crossed at the ankles) or 'crossed' (one knee over the other).
+    legs: None, 'together' (knees and feet), 'apart', 'ankles' (crossed at the ankles), 'crossed' (one knee over the other) or 'four' (an ankle laid on the other knee; in a skirt: 'crossed').
+    On the floor (h 0): 'floor' (cross-legged), 'out' (legs straight out in front).
+    back: leaning back against the chair, degrees (18 is easy, 26 a sprawl): his hips come forward on the seat until his shoulder blades lie on its back, his feet go out, his chin comes down (f['slid']: how far forward, metres; the seat stays where it was).
     faces: turned in to the right of the picture 1, the left -1: the leg on top then points the way he faces (the other one comes at us end on, a thin stick)."""
     s = B.CAST[who] if isinstance(who, str) else who
     k = s['size']
     import blocks_sat
-    knees, tuck = blocks_sat.knees(s) + dict(together=-.5, apart=.055, ankles=-.02, crossed=-.045).get(legs, 0.) if knees is None else knees, blocks_sat.tuck(who) if tuck is None else tuck
+    legs = 'crossed' if legs == 'four' and s.get('skirt') else legs
+    if legs in ('floor', 'out'):
+        return _floor(who, legs, back, head)
+    knees, tuck = blocks_sat.knees(s) + dict(together=-.5, apart=.055, ankles=-.02, crossed=-.045, four=-.055).get(legs, 0.) if knees is None else knees, blocks_sat.tuck(who) if tuck is None else tuck
     knees = max(knees, -s['hipx'] + .088 * (.35 + .65 * s['limb']) * s.get('thighs', 1.) if not s.get('skirt') else -s['hipx'] + .062)      # two thighs side by side: never one inside the other
     h = seat_h(who) if h is None else h
-    f = M.pose(root=(0, h + (FL._under(s) - .012) * k, 0), spine=(lean * .55 - slump * .8, lean * .8 + slump * .2, lean + slump), head=head, armL=(24, 62), armR=(24, 62), out=(10, 10))
+    if back:
+        feet, knees = feet + .006 * back, knees + .0012 * back
+    f = M.pose(root=(0, h + (FL._under(s) - .012) * k, 0), spine=(lean * .55 - slump * .8 - back * 1.15, lean * .8 + slump * .2 - back * 1.05, lean + slump - back * .85), head=head + .30 * back, armL=(24, 62), armR=(24, 62), out=(10, 10))
     J = B.joints(who, f)
+    if back:
+        W = lambda y: FL._w(dict(s=s, J=J, k=k), y)[2] * k               # noqa: E731  how far his back stands behind his spine
+        ys = [y for y in np.linspace(.10, .46, 19) if J['at'](y)[1] < h + .46]      # as much of him as the chair's back reaches
+        f['slid'] = max(0., max(W(y) - (J['at'](y)[2] - J['P'][2]) for y in ys) - max(.165, W(0.)) - .004)
+        f['back'] = back
+        f['root'] = f['root'] + [0, 0, f['slid']]
+        J = B.joints(who, f)
     for j, sd in enumerate('LR'):
         an = np.array([J['hip' + sd][0] + B.SG[sd] * knees * k, (s['ankle'] + s.get('heel', 0)) * k, 0.])
         d = J['hip' + sd][1] - an[1]                                # the knee straight over the foot when the thigh lies level
         z = s['thigh'] * k * .985 + feet * k - tuck[j] * k
         far = math.hypot(d, z)
-        if J['hip' + sd][1] - (s['shin'] * k + .02) > an[1] + s['shin'] * k + .14 * k - (s['shin'] * k + .02):  # a high seat: the feet hang, toes a little down
+        if J['hip' + sd][1] - (s['shin'] * k + .02) > an[1] + s['shin'] * k + (.14 + max(0., FL._under(s) - .105)) * k - (s['shin'] * k + .02):  # a high seat: the feet hang, toes a little down
             an[1] = J['hip' + sd][1] - s['shin'] * k * .97 - .012 * k
             f['R'][B.B['foot' + sd]] = B.Ry(B.SG[sd] * 9) @ B.Rx(14)
             z = s['thigh'] * k + .035 * k
@@ -82,6 +96,8 @@ def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0.
             z += (.055 if sd == 'L' else -.02) * k
         an[2] = J['hip' + sd][2] + min(z, .9995 * math.sqrt(max(((s['thigh'] + s['shin']) * k) ** 2 - (J['hip' + sd][1] - an[1]) ** 2, .01)))
         B.reach(f, who, 'leg' + sd, an, pole=np.array([B.SG[sd] * (.75 if legs == 'ankles' else .10), 1., .25]))
+    if legs == 'four':
+        four(f, who, ('R' if faces > 0 else 'L') if faces else 'R' if tuck[0] > tuck[1] else 'L')
     if legs == 'crossed':
         over(f, who, ('R' if faces > 0 else 'L') if faces else 'R' if tuck[0] > tuck[1] else 'L')
     f['seat'] = h
@@ -102,7 +118,67 @@ def over(f, who, sd):
     f['R'][B.B['foot' + sd]] = B.Ry(B.SG[o] * 24) @ B.Rx(22)
 
 
+def _foot_to(f, sd, toe, up):
+    """Turn a foot: toe, where its toes point; up, from its sole to its ankle."""
+    Y = B.unit(np.asarray(up, float))
+    Z = np.asarray(toe, float)
+    Z = B.unit(Z - Y * (Z @ Y))
+    f['R'][B.B['foot' + sd]] = np.stack([np.cross(Y, Z), Y, Z], 1)
+
+
+def four(f, who, sd):
+    """Sat, the ankle of side sd laid on the other knee: the knee falls out to his side, the shin lies across his lap and the foot hangs past the knee, its toes ahead of him (references/sitting/front-armchair-ankle-on-knee)."""
+    J = B.joints(who, f)
+    s, k, g = J['s'], J['k'], B.SG[sd]
+    o = 'L' if sd == 'R' else 'R'
+    th = (.078 * s.get('thighs', 1.) + .052) * k * (.35 + .65 * s['limb'])
+    A = J['kn' + o] + [-g * .055 * k, th, -.055 * k]
+    B.reach(f, who, 'leg' + sd, A, pole=np.array([g, .16, .30]))
+    J = B.joints(who, f)
+    d = B.unit(J['an' + sd] - J['kn' + sd])
+    _foot_to(f, sd, [-g * .25, .22, 1.], -d)
+    f['four'] = sd
+
+
+def _floor(who, legs, back=0., head=0.):
+    """Sat on the floor: cross-legged ('floor', the knees out to his sides and the shins crossed in front) or with his legs straight out ('out')."""
+    s = B.CAST[who] if isinstance(who, str) else who
+    k = s['size']
+    lean = -back if back else 4. if legs == 'floor' else -6.
+    f = M.pose(root=(0, (FL._under(s) - .004) * k, 0), spine=(lean * 1.1 - 4, lean + 3, lean + 5), head=head, armL=(24, 62), armR=(24, 62), out=(10, 10))
+    J = B.joints(who, f)
+    low = (s['ankle'] + s.get('heel', 0)) * k
+    for sd in 'LR':
+        g, H = B.SG[sd], J['hip' + sd]
+        if legs == 'out':
+            n = (s['thigh'] + s['shin']) * k * .992
+            A = np.array([H[0] + g * .035 * k, .062 * k, 0.])
+            A[2] = H[2] + math.sqrt(n * n - (H[1] - A[1]) ** 2)
+            B.reach(f, who, 'leg' + sd, A, pole=np.array([g * .15, 1., .1]))
+            _foot_to(f, sd, [g * .30, 1., .16], [0., .16, -1.])
+        else:
+            first = sd == 'L'                                          # one shin in front of the other
+            A = np.array([-g * .115 * k, .055 * k, H[2] + (.335 if first else .255) * k])
+            B.reach(f, who, 'leg' + sd, A, pole=np.array([g, .06, .14]))
+            J2 = B.joints(who, f)
+            d = B.unit(J2['an' + sd] - J2['kn' + sd])
+            _foot_to(f, sd, [-g * .55, -.10, .85], -d * .55 + [0., .8, 0.])
+    f['seat'], f['floor_sat'] = 0., legs
+    f['arms'] = dict(L='lap', R='lap')
+    return f
+
+
+def _mirror(f):
+    """His legs the other way round (the left one does what the right one did)."""
+    X, R = np.diag([-1., 1., 1.]), np.array(f['R'])
+    for b in ('thigh', 'shin', 'foot'):
+        R[B.B[b + 'L']], R[B.B[b + 'R']] = X @ f['R'][B.B[b + 'R']] @ X, X @ f['R'][B.B[b + 'L']] @ X
+    return dict(f, R=R, four='R' if f['four'] == 'L' else 'L')
+
+
 def turn(f, view):
+    if f.get('four') and view in ('right', 'left') and f['four'] == ('R' if view == 'right' else 'L'):      # side on it is always the far ankle that lies on the near knee: its sole is turned to us
+        f = _mirror(f)
     T = B.Ry(FL.VIEWS[view])
     more = dict(ahead=T @ np.asarray(f['ahead'], float)) if f.get('ahead') is not None else {}
     return dict(f, root=T @ np.asarray(f['root'], float), R=np.einsum('ij,njk->nik', T, f['R']), **more)
@@ -123,17 +199,36 @@ def step_up(who, h):
     return .27 * k if min(J['anL'][1], J['anR'][1]) > low else float(J['anL'][2] + J['anR'][2]) / 2 - .09 * k
 
 
-def rise(who, h, u, room=None, sat=None, up=None, tip=None):
+def rise(who, h, u, room=None, sat=None, up=None, tip=None, out=0.):
     """Between sat (u 0) on a seat h metres high and stood (u 1), for a body seen from the front, the side or behind: his feet come back under him, he leans out over them, then the hips come up and he straightens.
     sat, up: his own frames at either end, if the film has them (a slumped back, a shifted weight). tip: how far from above he was seen sat (blocks_flat.LAP facing us): it eases to the ordinary one as he gets up, and his feet stay on their spot
-    of the floor (f['ahead']), so nothing slides or jumps. room: a bench close in front."""
+    of the floor (f['ahead']), so nothing slides or jumps. room: a bench close in front. out: at least this far in front of his seat's middle when he is up (clear of the arms of a chair)."""
     A, Z = sit(who, h=h) if sat is None else sat, stand(who) if up is None else up
+    if A.get('four'):                                                   # an ankle on the other knee: that foot comes down to the floor first, then he gets up as anybody
+        sd, low, cut = A['four'], sit(who, h=h), .28
+        plain = {q: v for q, v in A.items() if q not in ('four', 'legs')}
+        plain['R'] = np.array(A['R'], float)
+        for b in ('thigh', 'shin', 'foot', 'toe'):
+            for q in 'LR':
+                if b + q in B.B:
+                    plain['R'][B.B[b + q]] = low['R'][B.B[b + q]]
+        if u >= cut:
+            return rise(who, h, (u - cut) / (1 - cut), room, plain, up, tip, out)
+        f = rise(who, h, 0., room, plain, up, tip, out)
+        p = (lambda q: q * q * (3 - 2 * q))(max(u, 0.) / cut)
+        a, z = B.joints(who, A)['an' + sd], B.joints(who, f)['an' + sd]
+        B.reach(f, who, 'leg' + sd, a * (1 - p) + z * p + [0, 0, .10 * math.sin(math.pi * p)], pole=np.array([B.SG[sd] * (1. - .9 * p), .16 + .84 * p, .30 - .05 * p]))
+        b = B.B['foot' + sd]
+        f['R'][b] = _toward(A['R'][b][None], plain['R'][b][None], p)[0]
+        if p < .5:
+            f['four'] = sd
+        return f
     ease = lambda a, b: (lambda q: q * q * (3 - 2 * q))(float(np.clip((u - a) / (b - a), 0, 1)))
     u = float(np.clip(u, 0, 1))
     JA, JZ = B.joints(who, A), B.joints(who, Z)
     k = JA['k']
     hang = min(JA['anL'][1], JA['anR'][1]) > min(JZ['anL'][1], JZ['anR'][1]) + .03      # his feet hang: they come down to the floor first
-    z = step_up(who, h)
+    z = max(step_up(who, h), out)
     if room is not None:                                                # a bench close in front (metres free ahead of the hips): the feet come back under him, and he goes up nearly straight
         z = min(z, room - .23)
     A_root, Z_root = np.array(A['root'], float), np.array(Z['root'], float) + [0, 0, z]
@@ -161,6 +256,10 @@ def rise(who, h, u, room=None, sat=None, up=None, tip=None):
     f['glide'] = True
     e = ease(.60, 1.)
     f['arms'] = {sd: 'lap' if e <= 0 else [('lap', 1 - e), ('hang', e)] for sd in 'LR'}      # hands push on the thighs until he is nearly up, then let go
+    for sd, q in named(A.get('arms') or {}).items():
+        if any(n == 'armrest' for n, _ in q):                           # or on the arms of his chair, until the hips have left the seat
+            e = ease(.10, .55)
+            f['arms'][sd] = [(n, v * (1 - e)) for n, v in q] + [('hang', e)]
     f['rise'] = u
     tip = FL.LAP if tip is None else tip
     w = ease(.15, .90)
@@ -189,6 +288,16 @@ def spots(G):
 
 
 # ------------------------------------------------------------------------------------------------ where a hand can be
+def reach_seat(G, arms):
+    """His arms, with a hand on his lap where the arm of his seat is out of his reach (the far arm of a sofa)."""
+    if 'armrest' not in str(arms):
+        return arms
+    import blocks_seats
+    arms = named(arms)
+    far = [sd for sd, q in arms.items() if any(n == 'armrest' for n, _ in q) and blocks_seats.rest(G, sd, 1. if G['sh' + sd][0] > (G['shL'][0] + G['shR'][0]) / 2 else -1.) is None]
+    return {sd: [('lap' if n == 'armrest' and sd in far else n, w) for n, w in q] for sd, q in arms.items()}
+
+
 def _st(G, sd, name):
     """(elbow, middle of the hand) of one named place, in the picture."""
     s, k, g, v = G['s'], G['k'], G['face'], G['view']
@@ -265,9 +374,38 @@ def _st(G, sd, name):
         lk = .35 + .65 * s['limb']
         if G['side']:
             th = B.unit(K - H)
-            h = H + (K - H) * (.66 if near else .78) + np.array([-th[1], th[0]]) * g * (np.interp(.7, [.5, 1], [.080, .062]) * k * lk * s.get('thighs', 1.) + r * .80)
+            if G['J']['F'].get('floor_sat') == 'floor':                  # cross-legged, side on: a hand on the knee
+                return by(H + np.array([(.20 if near else .24) * g, .092 * lk]) * k + [0, r * .8], V(.55, -.80), 1.)
+            h = H + (K - H) * (.66 if near else .78) * (.62 if G['J']['F'].get('four') else 1.) + np.array([-th[1], th[0]]) * g * (np.interp(.7, [.5, 1], [.080, .062]) * k * lk * s.get('thighs', 1.) + r * .80)
             return by(h, V(.80, -.62), 1.)
+        if v == 'back':                                                 # from behind the forearm goes away from us: the upper arm hangs close, the elbow is beside his waist, and the rest is out of sight in front of him (references/sitting/behind-bench-four-people; it stuck out like hands on hips: 2 Jan)
+            E = down(6, .97)
+            return E, E + V(-.80, -.08) * lf * .46
+        if G['J']['F'].get('floor_sat') == 'floor':                      # cross-legged: a hand on each thigh, short of the knee
+            return by(H + (K - H) * (.88 if G.get('turned') and o * G['turned'] > 0 else .62) + [0, .060 * k * lk + r * .3], V(-.10, -1), .86)
+        if G['J']['F'].get('four') and G['J']['F']['four'] != sd:          # the other hand lies on the shin that is laid across
+            A_ = G['an' + G['J']['F']['four']]
+            K_ = G['kn' + G['J']['F']['four']]
+            return by(A_ + (K_ - A_) * .30 + [0, .050 * k * lk + r * .2], V(-.12, -1), 1.)
         return by(K + [-.012 * k * o, .046 * k * lk + r * .2], V(-.12, -1), 1.)
+    if name == 'on_it':                                                 # on what lies or sits on his lap (blocks_laps)
+        import blocks_laps
+        h, d = blocks_laps.hand(G, sd)
+        return by(h, V(*d), 1.)
+    if name == 'armrest':                                               # on the arm of the chair he sits in (blocks_seats.REST; f['seat_kind']): the forearm lies along it and the hand over its end
+        import blocks_seats
+        E_, H_ = blocks_seats.rest(G, sd, o)
+        E_, H_ = E_ + [0, .040 * k * (.35 + .65 * s['limb'])], H_ + [0, r * .62]
+        n_ = np.linalg.norm(E_ - Sh)
+        if n_ > lu:                                                     # lower than his elbow comes: he leans no further, the elbow stops over it
+            E_ = Sh + (E_ - Sh) * lu / n_
+        elif G['side'] and n_ < .97 * lu:                               # side on an arm keeps its length: the elbow goes back along the rest
+            E_ = E_ - [g * math.sqrt(max(0., (.985 * lu) ** 2 - (Sh - E_)[1] ** 2)) + (E_ - Sh)[0], 0]
+        d_ = H_ - E_
+        n_ = np.linalg.norm(d_)
+        if n_ > lf or G['side']:
+            H_ = E_ + d_ * lf / n_
+        return E_, H_
     if name == 'clasp':
         H = P(.030 if not G['side'] else w(.0) + .045, -.030)
         return by(H, V(-.62, -.72) if not G['side'] else V(.42, -1), .98)
@@ -386,8 +524,8 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'clasp', 'waist', 'offer', 'upheld', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'dangle', 'open', 'chest', 'pocket', 'accuse', 'point')
-BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), clasped=dict(L='clasp', R='clasp'), waist=dict(L='waist', R='waist'), offer=dict(L='offer', R='offer'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
+STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'on_it', 'armrest', 'clasp', 'waist', 'offer', 'upheld', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'dangle', 'open', 'chest', 'pocket', 'accuse', 'point')
+BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), armrests=dict(L='armrest', R='armrest'), clasped=dict(L='clasp', R='clasp'), waist=dict(L='waist', R='waist'), offer=dict(L='offer', R='offer'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
 
@@ -442,6 +580,8 @@ def lay(G, arms):
         if top == 'fold_under' and a > .8 and G['view'] == 'front' or top == 'pocket' and a > .8:
             G.setdefault('tucked', set()).add(sd)
         if G['side'] and top in ('fold_under', 'support') and sd != G['near']:
+            G.setdefault('tucked', set()).add(sd)
+        if top == 'lap' and a > .5 and G['view'] == 'back':             # in front of him, out of sight
             G.setdefault('tucked', set()).add(sd)
         if G['side'] and a > .8 and top in ('fold_under', 'support') and sd != G['near']:      # the far hand comes round and lies on the near arm
             G['round'] = sd

@@ -147,6 +147,8 @@ def flat(who, f, p):
     if tip and f.get('ahead') is not None:                           # up off a seat, or on his way (blocks_poses.rise): his feet stay on the spot of floor they had when he sat, in front of the seat and so lower in the picture
         ah = float((T @ np.asarray(f['ahead'], float))[2])
         z0 = ah - f.get('sat_tip', LAP if v == 'front' else TIP) * ah / tip
+    if tip and f.get('slid'):                                        # leaning back (blocks_poses.sit): his hips are forward on the seat, so lower in the picture; the seat itself has not moved
+        z0 = z0 - float((T @ np.array([0., 0., f['slid']]))[2])
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     G = dict(who=who, s=s, k=k, J=J, z0=z0, view=v, side=side, face=1 if v != 'left' else -1, p=p, tip=tip, act=f.get('sq') is not None, turned=inn)      # act: off his seat, down on the floor or climbing (blocks_acts)
     # the spine in the picture, and which way is across it
@@ -154,7 +156,8 @@ def flat(who, f, p):
     if not side:                                                     # leaning to us or away the trunk is drawn a little shorter, never folded up (guides 5: the head never dips far), but for f['fold']: doubled over with laughter on purpose (Auld Lang Syne, blocks_auld_blessed.hysterics)
         d3 = np.diff(J['sp'], axis=0)
         L = np.linalg.norm(d3, axis=1)
-        dy = np.maximum(d3[:, 1] - tip * d3[:, 2], f.get('fold', .84) * np.sqrt(np.maximum(L ** 2 - np.minimum(np.abs(d3[:, 0]), .5 * L) ** 2, 0)))
+        tb = tip * (1 - min(1., f.get('back', 0.) / 12.))                # (leaning back he is drawn as from his own level: seen from above the trunk would look longer, and it did not show at all)
+        dy = np.maximum(d3[:, 1] - tb * d3[:, 2], f.get('fold', .84) * np.sqrt(np.maximum(L ** 2 - np.minimum(np.abs(d3[:, 0]), .5 * L) ** 2, 0)))
         i0 = int(np.argmin(abs(YS)))
         y = np.r_[0, np.cumsum(dy)]
         sp = np.stack([sp[:, 0], y - y[i0] + pt(J['P'])[1]], 1)
@@ -186,12 +189,20 @@ def flat(who, f, p):
         G['hand' + sd] = w + B.unit(w - e) * B.hand_r(s) * k * .72
         G['z' + sd] = float(J['palm' + sd][2] - np.interp(.30, YS, J['sp'][:, 2]))     # in front of the chest or behind it
     G['near'] = 'L' if v == 'left' else 'R'
+    if side and f.get('back') and not f.get('four') and f.get('legs') != 'crossed':      # leaning back, the far leg never shows behind the near one: it was a dark spike behind his knee
+        far = 'L' if G['near'] == 'R' else 'R'
+        for j in ('hip', 'kn', 'an', 'heel', 'ball'):                  # (knees together, the far foot a little further out)
+            G[j + far] = G[j + G['near']] + [(0. if j in ('hip', 'kn') else .040) * k * G['face'], 0]
     for sd in 'LR':
         G['lap' + sd] = _lap(G, sd) if not G['act'] and sd not in f.get('placed', ()) else np.zeros(2)       # blocks_acts puts its hands itself; f['placed']: a hand on a desk or a rail is not in his lap (it dragged
                                                                                                              # a typing hand 8 cm down off the keys: Patriots 2, 25 Dec)
     if f.get('arms'):                                              # a hand put somewhere by name: folded, at the chin, on a desk (blocks_poses)
         import blocks_poses
-        blocks_poses.lay(G, f['arms'])
+        arms_ = blocks_poses.reach_seat(G, f['arms'])
+        if f.get('on_lap'):
+            import blocks_laps
+            arms_ = blocks_laps.arms(G, arms_)
+        blocks_poses.lay(G, arms_)
     if v == 'front':
         lv = lambda d: float(np.hypot(d[0], d[2])) if d[2] > 0 else 0.      # noqa: E731  how level a thigh lies, whichever way it points (turned in with one knee over the other, it points half across: only its share towards us was counted, and the coat hung as if he stood)
         fw = np.mean([np.clip(lv((J['kn' + sd] - J['hip' + sd]) / (s['thigh'] * k)), 0, 1) for sd in 'LR'])
@@ -336,6 +347,8 @@ def _limb(G, sd, a, b, c, l1, l2, leg):
     pt = lambda q: np.array([q[0], q[1] - tip * (q[2] - z0)])
     A, m, e = G[a + sd], pt(J[b + sd]), pt(J[c + sd])
     m, e = m + (A - pt(J[a + sd])) * (0 if leg else 1), e + (A - pt(J[a + sd])) * (0 if leg else 1)
+    if G['side'] and leg and J['F'].get('floor_sat') == 'floor':     # cross-legged, seen from the side: the near knee points at us
+        return m, e
     if G['side'] and J['F'].get('limp'):                            # blocks_falls: a slack limb lies out over the floor towards us or away, and is drawn as short as it looks
         return m, e
     if G['side'] and leg or G['side'] and not G['act'] and np.linalg.norm(e - A) > .55 * (l1 + l2):   # (an act's arm is drawn where its elbow is, so it can swing across)
@@ -691,6 +704,13 @@ def _legs(S, G, sides):
     if G.get('satb', 0) > 0 and not G['act']:                         # sat with his back to us
         import blocks_sat
         return blocks_sat.behind(S, G, sides)
+    if G['side'] and G['J']['F'].get('floor_sat') == 'floor':
+        import blocks_sat
+        return blocks_sat.floor_side(S, G, sides)
+    if G['side'] and G['J']['F'].get('four') and len(sides) == 2:     # an ankle on the other knee: the near leg, and the far one's sole over it
+        import blocks_sat
+        _legs(S, G, sides[1:])
+        return blocks_sat.four_side(S, G, sides[0])
     lk = .35 + .65 * s['limb']
     th, sn = s.get('thighs', 1.), s.get('shins', 1.)                 # a build's own legs: thighs and shins thicker or thinner than its arms say
     for sd in sides:
@@ -726,7 +746,9 @@ def _legs(S, G, sides):
             bk_ = (_w(G, 0.)[2] + .001) * k                              # his seat is as deep as what he wears over it, no more and no less: no gap between the shirt and the chair, and no trousers bulging out behind the shirt
             far_ = H[0] - (bk_ - r1) * g
             S.poly(cv2.convexHull(np.vstack([ring(H + [-min(.050 * k, bk_ - r0) * g, -.03 * un], r0), ring((far_, H[1] + (yb + r1 - H[1]) * w), r1), ring((far_, H[1] + .02 * k), r1)]).astype(np.float32))[:, 0], m)
-            if w > 0:
+            if w > 0 and G['J']['F'].get('floor_sat'):                   # legs out on the floor: the cloth lies on it under the thigh and lifts a little at the knee, in one line
+                S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, yb), (H[0] + .20 * k * g, yb + .002 * k), (K[0] - .02 * k * g, kb + .004 * k), (K[0], K[1])], m)
+            elif w > 0:
                 S.poly([(H[0] - .10 * k * g, H[1]), (H[0] - .10 * k * g, H[1] + (yb - H[1]) * w), (K[0] - .045 * k * g, kb + (min(yb, kb) - kb) * w), (K[0] - .045 * k * g, K[1])], m)
         sat_ = G.get('sat', 0) > .3
         if sat_:                                                       # sat facing us: the thigh comes at us and turns down into the shin, all one shape (no circular knees: Sam, 25 Nov)
@@ -737,7 +759,7 @@ def _legs(S, G, sides):
             m = S.tube(path[t_ > .40], rr[t_ > .40] * np.interp(t_[t_ > .40], [.4, .6, 1], [.95, 1., 1.] if s['wear'] == 'two_piece' else [.86, .92, 1]))      # (a suit's trouser leg is as wide below the knee as above it: narrower, they were breeches)
             if not boot:
                 _hem(S, G, sd, m, path[-1], rr[-1])
-        if G['side'] and sd == G['near'] and _high(G):
+        if G['side'] and sd == G['near'] and _top(G):
             m = m | _seat_side(S, G)
             m = m | _close(m, .26 * k * S.px) & S.disc(H + [0, .02 * k], .19 * k)      # the crease of the hip in one easy curve, whatever the stride
         if G['side'] and sd == G['near'] and not G['act'] and _lift(G) > .6:      # the top of his lap is one line, from under the coat to the knee: no step where the seat's round meets the thigh
@@ -760,8 +782,16 @@ def _legs(S, G, sides):
             _cargo(S, G, sd, path, rr, m)
         if _kit(s, 'leg'):
             _kit(s, 'leg')(S, G, sd, path, rr, m)
-    if _high(G) and len(sides) == 2 and not G['side']:
+    if _top(G) and len(sides) == 2 and not G['side']:
         _seat(S, G, sides[-1])
+
+
+def _top(G):
+    """How high the trousers are drawn: to the waistband under a tucked shirt, and under a suit worn open (blocks_open)."""
+    if G['s'].get('unbuttoned') and not G['s'].get('bare') and not G['act'] and not G.get('sat', 0) > 0 and G['view'] != 'back' and not (G['side'] and any(B.unit(G['kn' + sd] - G['hip' + sd])[1] > -.42 for sd in 'LR')):
+        import blocks_open
+        return blocks_open.WAIST
+    return _high(G)
 
 
 def _high(G):
@@ -776,7 +806,7 @@ def _high(G):
 def _seat_side(S, G):
     """Side on, the top of the trousers: waistband, belly and seat, as a mask that is drawn as one piece with the near leg, with one line round both."""
     s, k, g = G['s'], G['k'], G['face']
-    ys = np.linspace(_high(G) + .004, -.01, 7)
+    ys = np.linspace(_top(G) + .004, -.01, 7)
     r_ = LEG_SIDE[1] * (.35 + .65 * s['limb']) * s.get('thighs', 1.) * (1 + (s.get('deep', 1.) - 1) * .95)
     H, K = G['hip' + G['near']], G['kn' + G['near']]
     d = B.unit(K - H)
@@ -799,7 +829,7 @@ NECK_FAR = .97                                                      # how much o
 def _seat(S, G, over):
     """The top of the trousers, waist to crotch, one piece with the legs; the shirt's hem lies over its top edge. over: the leg drawn last."""
     s, k = G['s'], G['k']
-    top, r_ = _high(G), .084 * (.35 + .65 * s['limb']) * s.get('thighs', 1.) * k
+    top, r_ = _top(G), .084 * (.35 + .65 * s['limb']) * s.get('thighs', 1.) * k
     c, ax, up = _on(G, 0.)
     out, inn = [], {}
     for sd in 'LR':
@@ -897,10 +927,11 @@ def _under(s):
 
 def seat_of(G):
     """The chair for someone sat in drawing G: what chair() is given (the middle of its seat, its height, which way it faces, front on or not)."""
-    k = G['k']
+    k, sl = G['k'], G['J']['F'].get('slid', 0.)
+    off = dict(off=G['J']['F']['seat_off']) if G['J']['F'].get('seat_off') else {}      # at one end of a sofa (blocks_seats.END)
     if G['side']:
-        return dict(x=G['hip' + G['near']][0] + (.03 - max(0., _w(G, 0.)[2] - .165) * k) * G['face'], h=G['hip' + G['near']][1] - (_under(G['s']) - .012) * k, face=G['face'], front=False)
-    return dict(x=(G['hipR'][0] + G['hipL'][0]) / 2, h=G['hipR'][1] - (_under(G['s']) - .012) * k, face=G['face'], front=True, **(dict(yaw=180., tip=TIP) if G['view'] == 'back' else dict(yaw=G['turned'] * INWARD) if G.get('turned') else {}))
+        return dict(off, x=G['hip' + G['near']][0] + (.03 - sl - max(0., _w(G, 0.)[2] - .165) * k) * G['face'], h=G['hip' + G['near']][1] - (_under(G['s']) - .012) * k, face=G['face'], front=False)
+    return dict(off, x=(G['hipR'][0] + G['hipL'][0]) / 2, h=G['hipR'][1] - (_under(G['s']) - .012) * k + G['tip'] * sl * (-1 if G['view'] == 'back' else 1), face=G['face'], front=True, **(dict(yaw=180., tip=TIP) if G['view'] == 'back' else dict(yaw=G['turned'] * INWARD) if G.get('turned') else {}))
 
 
 def _turn(a, m, e):
@@ -1186,12 +1217,18 @@ def _torso(S, G):
             c_ = H_ + d_ * .15 * k
             over = lambda up: S.poly([c_ + n_ * up * k - d_ * .03 * k, c_ - n_ * .4 * k, c_ - n_ * .4 * k + d_ * .6 * k, c_ + n_ * up * k + d_ * .6 * k])      # noqa: E731
             m = m & ~(G['near_leg'] & over(.4)) & ~over(.100 * (.35 + .65 * s['limb']) * s.get('thighs', 1.))
-    S.shape(m, s['robe'] if s['wear'] == 'robe' and v == 'back' else s['top'], hide=bare)
+    whole = m
+    if s.get('unbuttoned') and v == 'front':                          # the suit worn open: what shows between its fronts, then the coat without it
+        import blocks_open
+        m, whole = blocks_open.front(S, G, m)
+        bare = None
+    if not (s.get('unbuttoned') and G['side']):                       # (side on blocks_open.side paints it, after what shows in front of it)
+        S.shape(m, s['robe'] if s['wear'] == 'robe' and v == 'back' else s['top'], hide=bare)
     coat_ = not G['side'] and G.get('sat') and s['wear'] == 'two_piece' and not _high(G)      # sat facing us, the coat lies on his thighs, and so does all that is drawn on it
     if coat_:
         import blocks_sat
     if not G['side']:
-        for d in W.DESIGN[s.get('design', s['wear'])](s, n) if not _kit(s, 'paint') else ():
+        for d in W.DESIGN['open' if s.get('unbuttoned') and v == 'front' else s.get('design', s['wear'])](s, n) if not _kit(s, 'paint') else ():
             if bool(d.get('back')) != (v == 'back') or d.get('hem') or 'c' in d and tuple(d['c']) in (s.get('sleeve'), s.get('robe')):
                 continue                                               # sleeves and a robe's fronts are pieces of their own
             cl = d.get('closed', 1)
@@ -1223,6 +1260,7 @@ def _torso(S, G):
             _robe(S, G, m)
     else:
         _side_clothes(S, G, m)
+    m = whole
     G['torso'] = m | G.pop('caped') if G.get('caped') is not None else m
     return m
 
@@ -1277,6 +1315,9 @@ def _side_clothes(S, G, m):
 
 def _side_suit(S, G, m):
     """The lapel's edge, a sliver of shirt and tie (or of an open neck), the pocket."""
+    if G['s'].get('unbuttoned'):
+        import blocks_open
+        return blocks_open.side(S, G, m)
     s, g = G['s'], G['face']
     f = lambda y: _w(G, y)[1]
     at = lambda p: body(G, np.array(p, float) * [g, 1])
@@ -1801,6 +1842,8 @@ def _arm(S, G, sd):
         path, rr = np.stack([np.interp(u, t, path[:, j]) for j in (0, 1)], 1), np.interp(u / cut, [0, .10, .30, .60, 1], [.030, .044, .057, .062, .064]) * k * lk * slim
         G.setdefault('sleeve_end', {})[sd] = path[-1], B.unit(path[-1] - path[-3])
     m = S.tube(path, rr)
+    if not G['side'] and G.get('turned') and G.get('arm', {}).get(sd) in ('lap', 'on_it') and wear != 'armour':
+        m = m & ~_shoulder(S, G, Sh, path, rr)
     G.setdefault('arm_m', {})[sd] = m
     bent_ = not s.get('short') and wear != 'armour' and _turn(Sh, E, Wr) > CROOK
     if bent_:
@@ -1835,6 +1878,10 @@ def _arm(S, G, sd):
         cap = not G['side'] and (hang > 0 or B.unit(E - Sh)[1] < .10)      # hanging or held out, not raised: the slope, the corner, the arm
         if cap:                                                        # the point of the shoulder is round: no corner where the sleeve starts
             U0, U = U, _shoulder(S, G, Sh, path, rr, U)
+            if G.get('turned'):                                         # turned in, the coat's top and the shoulder's line met beside the collar with a nick of wall between them (Hegseth, This Again: 2 Jan)
+                a_, (_, ax_, up_) = _slope_line(G, Sh)[0], _on(G, B.SHY)
+                o_ = ax_ * (1 if (Sh - a_) @ ax_ > 0 else -1)
+                U = U | _close(U, .045 * k * S.px) & S.poly([a_ - o_ * .010 * k + up_ * .06 * k, a_ + o_ * .06 * k + up_ * .06 * k, a_ + o_ * .06 * k - up_ * .06 * k, a_ - o_ * .010 * k - up_ * .06 * k])
         near = S.disc(Sh + [0, .030 * k], .095 * k)
         if hang > 0 or cap:                                            # one line from the neck over the shoulder and down the sleeve
             c_ = _on(G, B.SHY)
@@ -1870,7 +1917,7 @@ def _arm(S, G, sd):
             own_ = (hide & cv2.erode(G['torso'], np.ones((2 * (int(S.lw) + S.ss) + 1,) * 2, np.uint8))) > 0      # clear of the body's own outline: on white cloth a trace of it showed
             if s.get('short'):                                          # nothing of the bare arm under the sleeve comes back
                 own_ = own_ & (cv2.dilate(ba, np.ones((2 * int(S.lw) + 3,) * 2, np.uint8)) == 0)
-            if (_kit(s, 'paint') or G.get('arm', {}).get(sd, 'hang') not in ('hang', 'carry', 'lap')) and not s.get('short'):                                        # a forearm laid across the chest covers what is drawn there
+            if (_kit(s, 'paint') or G.get('arm', {}).get(sd, 'hang') not in ('hang', 'carry', 'lap', 'on_it')) and not s.get('short'):                                        # a forearm laid across the chest covers what is drawn there
                 own_ = own_ & (S.tube(path[t >= .5], rr[t >= .5]) == 0)
             if not _kit(s, 'cover'):                                    # cover: the sleeve hides the panels under it
                 S.im[own_] = keep[own_]
@@ -2021,7 +2068,7 @@ def _kept(S, G, base):
     return out
 
 
-def _shoulder(S, G, Sh, path, rr, U):
+def _shoulder(S, G, Sh, path, rr, U=None):
     """From the collar along a gentle slope, round the point of the shoulder and down the sleeve (references/shoulders: nine cartoon suits and a real one all have the three: slope 18 to 28
     degrees, a clear round corner, then the arm falls). The corner is where the joint is; it was one long curve from neck to elbow until 25 Dec, so nobody had a shoulder."""
     k = G['k']
@@ -2043,6 +2090,9 @@ def _shoulder(S, G, Sh, path, rr, U):
     h = .56 if ta @ tb < .5 else .40
     w = np.linspace(0, 1, 40)[:, None]
     q = (1 - w) ** 3 * t + 3 * w * (1 - w) ** 2 * (t + ta * h * x) + 3 * w * w * (1 - w) * (b - tb * h * x) + w ** 3 * b
+    if U is None:                                                      # what sticks out past that curve: an arm that swings in across him (a hand on the lap, turned in) had the round end of its sleeve standing up beside the slope as a lump (2 Jan)
+        o_ = out * .20 * k
+        return S.poly(np.vstack([t, q, b + o_, t + o_ + up * .25 * k, t + up * .25 * k]))
     return U | S.poly(np.vstack([a, q, path[i], Sh - up * .03 * k, Sh - out * .05 * k - up * .02 * k, body(G, [(math.copysign(.05, out[0]), .40)])[0]]))
 
 
@@ -2062,6 +2112,34 @@ def _gap(S, full, base, near):
         else:
             for e in S.edge(q):
                 S.stroke(e, clip=cv2.dilate(near, np.ones((2 * int(S.lw) + 9,) * 2, np.uint8)), closed=True)
+
+
+def _specks(S, G):
+    """Turned in, the shirt and the lapel over it slide by different amounts, and a speck of shirt (or of wall) was left showing outside the collar, up on the shoulder. Nothing but coat is there (2 Jan)."""
+    k, s, r = G['k'], G['s'], .065 * G['k']
+    _, ax, up = _on(G, B.SHY)
+    shirt, bare = np.array(s['shirt'][:3]), getattr(S, 'bare', None)
+    for sd in 'LR':
+        Sh = G['sh' + sd]
+        a = _slope_line(G, Sh)[0]
+        o = ax * (1 if (Sh - a) @ ax > 0 else -1)
+        q = S.pt(np.array([a - [r, r], a + [r, r]]))
+        x0, x1, y0, y1 = max(0, int(q[:, 0].min())), min(S.W, int(q[:, 0].max())), max(0, int(q[:, 1].min())), min(S.H, int(q[:, 1].max()))
+        if x1 - x0 < 4 or y1 - y0 < 4:
+            continue
+        im = S.im[y0:y1, x0:x1].astype(int)
+        like = np.abs(im - shirt).max(-1) < 14
+        if bare is not None:
+            like |= np.abs(im - bare[y0:y1, x0:x1].astype(int)).max(-1) < 6
+        n, L, st, cen = cv2.connectedComponentsWithStats(like.astype(np.uint8), connectivity=4)
+        for i in range(1, n):
+            x, y, w, h, n_ = st[i]
+            if not 2 < n_ < 1.3e-4 * (k * S.px) ** 2 or x == 0 or y == 0 or x + w == x1 - x0 or y + h == y1 - y0:
+                continue                                               # big, or going on out of this corner: shirt or wall that is meant to be there
+            p = np.array([(cen[i][0] - (x1 - x0) / 2), -(cen[i][1] - (y1 - y0) / 2)]) / S.px      # from beside the collar
+            if p @ o < (.004 if p @ up > -.006 * k else -.014) * k and p @ up > -.03 * k:
+                continue                                               # the collar's own stand
+            S._ink(cv2.dilate((L == i).astype(np.uint8) * 255, np.ones((3, 3), np.uint8)), x0, y0, s['top'])
 
 
 def _sliver(S, G, path, m, hand, Sh, col):
@@ -2475,7 +2553,7 @@ def arms_behind(G):
     if G.get('turned'):                                            # turned in, the far arm is behind him unless it comes round in front
         sd = 'L' if G['turned'] > 0 else 'R'
         c = _on(G, .25)[0][0]
-        if G.get('arm', {}).get(sd, 'hang') not in ('hang', 'carry', 'lap', 'pocket', 'behind'):
+        if G.get('arm', {}).get(sd, 'hang') not in ('hang', 'carry', 'lap', 'on_it', 'pocket', 'behind'):
             return []
         return [sd] if (G['hand' + sd][0] - c) * G['turned'] > .06 * G['k'] and G['hand' + sd][1] < G['sh' + sd][1] - .25 * G['k'] else []
     if 'sides' in G:                                               # settled over the whole move (_sides)
@@ -2608,6 +2686,10 @@ def _person(S, G):
         S.did('body')
         lay(True)
         S.did('head')
+        if G['J']['F'].get('on_lap') and (not G['J']['F'].get('four') or G['J']['F']['on_lap']['kind'] == 'person'):      # a book, a mug, a cat, a child (blocks_laps); an ankle on the other knee: under that shoe (blocks_sat.four_side)
+            import blocks_laps
+            blocks_laps.draw(S, G)
+            S.did('before')
         if G.get('before_arms'):
             G['before_arms'](S, G)
             S.did('before')
@@ -2625,6 +2707,9 @@ def _person(S, G):
         if _kit(G['s'], 'over') and G['s'].get('uni'):                  # a helmet or a stethoscope, from the side too (The Patriots 2, 24 Dec); the heroes' own draw theirs elsewhere
             _kit(G['s'], 'over')(S, G)
             S.did('body')
+        if G.get('over'):
+            G['over'](S, G)
+            S.did('before')
         return S
     order = 'LR' if G['J']['anL'][2] < G['J']['anR'][2] else 'RL'
     behind = arms_behind(G)
@@ -2650,19 +2735,27 @@ def _person(S, G):
     _skirted(S, G, True)
     _collar(S, G)
     S.did('body')
+    if v == 'front' and G['J']['F'].get('four') and G.get('sat', 0) > 0 and not G['s'].get('bare'):      # an ankle on the other knee: that leg lies across his lap, over the coat's hem
+        import blocks_sat
+        blocks_sat.four_front(S, G)
+        S.did('legs')
     caped = v == 'back' and G['s'].get('cape')
     if not caped:
         lay(True)
         S.did('head')
+    if G['J']['F'].get('on_lap') and v != 'back':                   # a book, a mug, a cat, a child (blocks_laps)
+        import blocks_laps
+        blocks_laps.draw(S, G)
+        S.did('before')
     if G.get('before_arms'):                                       # a desk top or steering wheel, under the hands
         G['before_arms'](S, G)
         S.did('before')
     for sd in behind:                                              # forearms out of sight behind the body: the shoulders and upper arms still belong to this side
-        if (sd in G.get('arm', ()) or G.get('turned')) and not caped:
+        if (sd in G.get('arm', ()) or G.get('turned')) and not caped and sd not in G.get('arm_done', ()):
             was = S.im.copy()
             _arm(S, G, sd)
             up_ = S.disc(G['sh' + sd] + [0, -.004 * G['k']], .118 * G['k'] if not G.get('turned') else .24 * G['k'])     # only the top of the sleeve, where it grows out of the shoulder; lower down the body's own side is in front
-            if G.get('arm', {}).get(sd, 'hang') not in ('fold_over', 'fold_under', 'support', 'behind'):
+            if G.get('arm', {}).get(sd, 'hang') not in ('fold_over', 'fold_under', 'support', 'behind', *(('lap',) if v == 'back' else ())):
                 up_ = up_ & ~S.tube(np.linspace(G['el' + sd], G['hand' + sd], 12), np.full(12, .070 * G['k'] * (.3 + .7 * G['s']['limb'])), end=True)
                 out_ = S.mask()
             else:
@@ -2677,9 +2770,11 @@ def _person(S, G):
                 S.stroke(seam[1], 1.)
             S.did('arm' + sd)
     for sd in 'RL' if G.get('first') == 'R' else 'LR':
-        if sd not in behind:
+        if sd not in behind and sd not in G.get('arm_done', ()):
             _arm(S, G, sd)
             S.did('arm' + sd)
+    if v == 'front' and G.get('turned') and G['s'].get('shirt'):
+        _specks(S, G)
     if not caped:
         _hair_over(S, G, lay, *[sd for sd in 'LR' if sd not in behind])
         S.did('head')
@@ -2691,7 +2786,7 @@ def _person(S, G):
     if _kit(G['s'], 'over'):
         _kit(G['s'], 'over')(S, G)
         S.did('body')
-    if v == 'back' and G.get('over'):                              # the back of the chair he sits on
+    if G.get('over'):                                              # the back of the chair he sits on, or the near arm of it when his hand is not on it
         G['over'](S, G)
         S.did('before')
     return S
@@ -2733,9 +2828,12 @@ def shadow(S, G, floor=0.):
     S._ink(a, 0, 0, (60, 54, 50))
 
 
-def chair(S, x, h, face=1, col=(150, 104, 66), front=False, part='all', yaw=0., tip=LAP):
+def chair(S, x, h, face=1, col=(150, 104, 66), front=False, part='all', yaw=0., tip=LAP, kind='chair', **more):
     """A plain flat chair. x: the middle of its seat, h: the seat's height; side on (its back away from where he faces) or front on: then it is seen from as high as the lap of whoever sits on it.
     yaw (front on): degrees it is turned, 180: from behind, its back nearest us. part (from behind): 'seat', all but its back; 'back', what stands between us and whoever sits on it."""
+    if kind != 'chair':                                              # a sofa, an armchair, an office chair, a bar stool, a throne
+        import blocks_seats
+        return blocks_seats.seat(S, x, h, kind, face=face, front=front, part=part, yaw=yaw, tip=tip, **({} if col == (150, 104, 66) else dict(col=col)), **more)
     if not front:
         q = lambda a, b, c, d: S.poly([(x + face * a, c), (x + face * b, c), (x + face * b, d), (x + face * a, d)])      # noqa: E731
         for r in [(-.235, -.195, 0, h + .46), (.175, .215, 0, h), (-.235, .235, h - .055, h)]:
@@ -2765,6 +2863,26 @@ def chair(S, x, h, face=1, col=(150, 104, 66), front=False, part='all', yaw=0., 
                 S.shape(S.poly([z(a, h, d), z(e, h, g), z(e, h - .055, g), z(a, h - .055, d)]), col)
     if part != 'seat' and c <= 0:
         back()
+
+
+def seat_under(S, G, q):
+    """Whatever he sits on, drawn round him: what is behind him now, and what comes between him and us (a chair's back from behind, the near arm of an armchair) in its turn. Called before he is drawn."""
+    if G['view'] == 'back':
+        return seat_behind(S, G, q)
+    if q.get('kind', 'chair') in ('sofa', 'armchair', 'office chair', 'throne') and (G['side'] or G.get('turned')):
+        rustic.straight(S, lambda: chair(S, **q, part='far'))
+        seat_near(S, G, q)
+        return
+    rustic.straight(S, lambda: chair(S, **q))
+
+
+def seat_near(S, G, q):
+    """The arm of a sofa or armchair that is between him and us, in its turn (side on, or turned in)."""
+    sd = G['near'] if G['side'] else min('LR', key=lambda d: G['sh' + d][0] * -G['turned'])      # the arm of his own that is beside it
+    his = G['J']['F'].get('arms') or {}
+    turn_ = 'before_arms' if 'armrest' in str(his if isinstance(his, str) else his.get(sd)) else 'over'      # his hand lies on it, or it hides his hand
+    was = G.get(turn_)
+    G[turn_] = lambda S_, G_: (rustic.straight(S_, lambda: chair(S_, **q, part='near')), was and was(S_, G_))
 
 
 def seat_behind(S, G, q):
