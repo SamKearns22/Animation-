@@ -45,5 +45,5 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - Trump's eyes start down on the desk and lift to Hegseth on "Hey"; in shot 8 they are on him from the cut.
 - The plan reads clean but for one line in the practice, "hegseth's left hand jumps": only because the practice puts the two shots side by side. The clipping check of the whole practice clip was not run to its end: let the film's own do it.
 - Subtitles fall on the desk and Hegseth's legs, clear of both faces.
-- After joining the main line (2 Jan, 09:20 UTC) the shared places file could not be read: nobody had registered `tehran` and `moab desert`. Two import lines added in source/places_parts.py; the oval picture is the same dot for dot after the join.
+- After joining the main line (2 Jan, 09:20 UTC) the shared places file could not be read: nobody had registered `tehran` and `moab desert`. The main chat added the import lines at the same time as I did, and those are kept; the oval picture is the same dot for dot after the join.
 - Each place's block in story/this_again-places.txt reads; the template's `office` view was taken out of it.
