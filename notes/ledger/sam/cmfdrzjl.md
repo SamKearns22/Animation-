@@ -82,3 +82,7 @@ Can we make H's plane movements wider and more gradual, and his head movements s
 ### 2027-01-02T11:23:35
 Also, start with Trump looking up at him. He starts currently looking at the camera and it doesn't quite work.
 
+### 2027-01-02T11:23:57
+Fix Trump's collar and tie
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
