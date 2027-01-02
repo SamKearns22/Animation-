@@ -214,12 +214,13 @@ def coat_edge(G, sg, side, apex):
     r = .090 * k * lk * th
     L = max(L, .06 * k)
     far = min(COVER * L, .085 * k)
-    eo = H + u * far * .92 + n * (r + .006 * k)                          # out at the side it goes round the thigh
+    eo = H + u * far * 1.04 + n * (r + .006 * k)                         # out at the side it goes round the thigh
     if (eo - side)[0] * sg < 0:                                          # a belly wider than the thighs: the coat hangs from the belly
         eo = np.array([side[0] - sg * .004 * k, eo[1]])
-    em, ec = H + u * (far + .022 * k) + n * r * .42, H + u * (far + .026 * k) - n * r * .18
-    ei = H + u * (far - .006 * k) - n * r * .56                          # the rounded corner of the front
-    return FL._curve(np.array([side, side, (side + eo) / 2 + n * .004 * k, eo, em, ec, ei, ei * .5 + apex * .5 + n * .002 * k, apex, apex]), False)
+    em, ec = H + u * (far + .012 * k) + n * r * .30, H + u * (far + .012 * k) - n * r * .34      # nearly straight across the thigh's top
+    ei = H + u * (far - .022 * k) - n * r * .60                          # the rounded corner of the front
+    ef = ei * .5 + apex * .5
+    return FL._curve(np.array([side, side, (side + eo) / 2 + n * .004 * k, eo + [0, .012 * k], eo - n * .010 * k - [0, .002 * k], em, ec, ei, ef, apex, apex]), False)
 
 
 def hem(G, P, n):
@@ -263,7 +264,7 @@ def panels(S, G, hem_y=None):
         r = .090 * k * lk * th
         y = max(K[1] - max(.10, L - .80 * s['thigh']) * k, G['an' + sd][1] + .02 * k)
         x = max(K[0] * sg + r + .034 * k, H[0] * sg + r + .060 * k) * sg
-        y = H[1] + (y - H[1]) * w
+        y = (H[1] - (L - .02) * k) * (1 - w) + y * w                     # getting up, they are as long as they hang when he stands
         sw = G.get('sway', 0.)
         p = [(H[0], H[1] + .10 * k), (H[0] + sg * r, H[1] + .08 * k), (H[0] + (x - H[0]) * .72, H[1] - .01 * k), (x, K[1] + .01 * k), (x + sg * .006 * k + sw, y), (x + sg * .006 * k + sw, y), (x - sg * .075 * k + sw, y - .012 * k), (x - sg * .15 * k + sw, y), (x - sg * .15 * k + sw, y), (K[0] - sg * .02 * k, K[1])]
         S.shape(S.poly(FL._curve(np.array(p))), s['robe'] if s['wear'] == 'robe' else s['top'])

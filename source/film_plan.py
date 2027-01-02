@@ -998,10 +998,27 @@ class Film:
         k = mk['move']
         if not mk.get('turned') or v not in ('left', 'right') or k is not None and k['kind'] in WALK and k['t0'] - LEAD <= t < k['t1'] + .12:
             return 0
-        a, b, _ = self.now(self.K[w]['sits'], t)
-        if a and a['h'] is not None or b and b['h'] is not None:
-            raise Bad(f'line {mk["n"]}: {w} is turned in and sat: that drawing is for people on their feet')
         return 1 if v == 'right' else -1
+
+    def lap_shows(self, w, t):
+        """Sat facing us, he is seen from a little higher, so that his lap shows; not with a hand on a desk in front of him, where it is out of sight."""
+        return not any((q or {}).get('at') and q['at'][0] == 'on' and q['at'][1] not in self.cast for sd in 'LR' for q in self.now(self.K[w]['hand ' + sd], t)[:2])
+
+    def ahead(self, s, w, t):
+        """(metres, how high we see him from when he sits). Somebody on his feet who gets up from a seat in this shot, or is about to sit down on one: how far in front of his mark he stands, metres (his feet are where they are when he sits: the seat is on the mark). He comes off it as he
+        walks away, and onto it in the last steps of walking up."""
+        K = self.K[w]
+        seats = [k for k in K['sits'] if s['t0'] - 1e-6 <= k['t0'] < s['t1']]
+        gone = next((i for i in range(len(K['sits']) - 1, 0, -1) if K['sits'][i] in seats and K['sits'][i]['t1'] <= t + 1e-4), None)
+        walks = [k for q in WALK for k in K[q] if k.get('t0') is not None]
+        if gone is not None and K['sits'][gone]['h'] is None and K['sits'][gone - 1]['h'] is not None:
+            out = [k for k in walks if K['sits'][gone]['t1'] - .1 <= k['t0'] < t]
+            return PO.step_up(w, K['sits'][gone - 1]['h']) * (1 - smooth((t - out[0]['t0']) / .7) if out else 1.), P.FL.LAP if self.lap_shows(w, K['sits'][gone]['t0']) else P.FL.TIP
+        down = next((k for k in seats if k['t0'] >= t - 1e-4 and k['h'] is not None), None)
+        if down is not None:
+            up = [k for k in walks if s['t0'] - 1e-6 <= k['t0'] and k['t1'] <= down['t0'] + .2]
+            return PO.step_up(w, down['h']) * (smooth((t - up[-1]['t1'] + .6) / .6) if up else 1.), P.FL.LAP if self.lap_shows(w, down['t1']) else P.FL.TIP
+        return 0., P.FL.TIP
 
     def way_of(self, w, mk, s, t):
         """The way he faces in the picture: front, right, left or back."""
@@ -1193,13 +1210,16 @@ class Film:
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
+        fore, seen_ = self.ahead(s, w, t) if h is None and view in ('front', 'back') else (0., 0.)
         best = (9., None)
         for tries in range(8 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again; the closest try is kept (the last one was, however far it had swung past: a hand near his middle hung in the air with the arm folded, 28 Dec)
             act.elbows = {sd: .45 for sd in toy['hands']} if toy else dict(getattr(self, 'elbows', {}).get(w, {}))                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
-            if h is not None and not rise and view == 'front' and not any((q or {}).get('at') and (q['at'][0] == 'on' and q['at'][1] not in self.cast) for sd in 'LR' for q in self.now(K['hand ' + sd], t)[:2]):
+            if fore:
+                f.update(root=np.asarray(f['root'], float) + [0, 0, fore], ahead=np.array([0., 0., fore]), sat_tip=seen_)
+            if h is not None and view == 'front' and self.lap_shows(w, t):
                 f['tip'] = P.FL.LAP                                                          # sat facing us, his lap shows (not behind a desk, where it is out of sight)
             if reach:
                 f['placed'] = tuple(sd for sd, (_, far) in sorted(reach.items()) if far > .5)
@@ -1288,8 +1308,9 @@ class Film:
             f['shrug'] = {sd: toy['shrug'] for sd in 'LR'}
         behind = None
         if rise is not None:
-            g = PO.rise(w, *rise, room=.23 if view not in ('front', 'back') else None)            # side on his feet come back under him first, so he ends where he stands (else he snaps back 35 cm: Patriots 2 again)
-            f = dict(f, root=g['root'], R=np.where(np.isin(np.arange(len(g['R'])), [B_.B[q] for q in ('neck', 'head')])[:, None, None], f['R'], g['R']), glide=True,
+            still = self.acts(w, None, t).at(t) if rise[1] > .3 else None                         # he ends in his own way of standing (his weight on one leg), not the kit's plain one
+            g = PO.rise(w, *rise, room=.23 if view not in ('front', 'back') else None, sat=f, up=still, tip=f.get('tip', P.FL.TIP))            # side on his feet come back under him first, so he ends where he stands (else he snaps back 35 cm: Patriots 2 again)
+            f = dict(f, root=g['root'], tip=g['tip'], sat_tip=g['sat_tip'], ahead=g['ahead'], R=np.where(np.isin(np.arange(len(g['R'])), [B_.B[q] for q in ('neck', 'head')])[:, None, None], f['R'], g['R']), glide=True,
                      arms=dict(g['arms'], **{sd: arms[sd] for sd in f.get('held', {}) if sd in arms}))
         if k is not None and not plain_:
             if k['kind'] in WALK:
@@ -1299,7 +1320,7 @@ class Film:
                 out = smooth((t - k['t1']) / k['still'])
                 g = between(rest, g, smooth(1 + (t - k['t0']) / LEAD)) if i < 0 else between(g, rest, out)
                 was = B_.joints(w, f) if reach else None
-                f = dict(f, R=np.array(g['R']), root=g['root'])
+                f = dict(f, R=np.array(g['R']), root=np.asarray(g['root'], float) + [0, 0, fore])
                 f['R'][B_.B['head']] = rest['R'][B_.B['head']] if view != 'front' else g['R'][B_.B['head']]
                 for sd, (_, far) in reach.items():                                            # a hand on a rail that goes along with him stays on it as he walks (it swung free: nobody pushed the trolley, 25 Dec)
                     B_.reach(f, w, 'arm' + sd, was['wr' + sd], w=far)
@@ -1717,7 +1738,7 @@ class Film:
             import blocks_topple as TP
             return rustic.whole(img, lambda im: TP.draw(im, cam, p))
         if p['behind'] and p['behind'][0] == 'chair':
-            first = lambda S, G: P.FL.chair(S, **p['behind'][1])                              # noqa: E731
+            first = (lambda S, G: P.FL.seat_behind(S, G, p['behind'][1])) if p['view'] == 'back' and p['behind'][1].get('yaw') == 180. else lambda S, G: P.FL.chair(S, **p['behind'][1])      # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
         G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, shade=self.shade(p['set'], p['f'].get('lit', 0.)))
         if only:

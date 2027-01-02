@@ -2,7 +2,7 @@
 
   sit(who, h=None, ...) ......... a frame of someone sat facing +z (turn() it to the side); h: the seat's height in metres, None: a seat that fits them. A child on a high seat dangles its feet
   stand(who, ...) ............... a plain standing frame, soles on the floor
-  rise(who, h, u, room=) ........ from sat (u 0) to stood (u 1), or back: out over the feet, hips up, then straight; the feet never move. Front, side and back (Commons, 24 Dec)
+  rise(who, h, u, room=) ........ from sat (u 0) to stood (u 1), or back: feet in under him, out over them, hips up, then straight; nothing slides or jumps (the lap's tilt eases away, f['ahead']). Front, side and back (Commons, 24 Dec)
                                   room: metres free ahead of the hips when a bench or table is close in front: he tucks his feet, leans little and stays inside it
   turn(f, view) ................. the same frame seen 'front', 'right', 'left' or 'back'
   arms .......................... f['arms'] = {'R': 'chin', 'L': 'support'}: where a hand is, by name, for any build and in every view (STATES). A list [(name, weight), ..] is on its way
@@ -82,35 +82,58 @@ def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0.
 
 
 def turn(f, view):
-    return dict(f, root=B.Ry(FL.VIEWS[view]) @ np.asarray(f['root'], float), R=np.einsum('ij,njk->nik', B.Ry(FL.VIEWS[view]), f['R']))
+    T = B.Ry(FL.VIEWS[view])
+    more = dict(ahead=T @ np.asarray(f['ahead'], float)) if f.get('ahead') is not None else {}
+    return dict(f, root=T @ np.asarray(f['root'], float), R=np.einsum('ij,njk->nik', T, f['R']), **more)
 
 
-def rise(who, h, u, room=None):
-    """Between sat (u 0) on a seat h metres high and stood (u 1), for a body seen from the front, the side or behind: he leans out over his feet first, then the hips come up over them, then he straightens. The feet stay where they are."""
-    A, Z = sit(who, h=h), stand(who)
-    if u <= 0:
-        return A
+def _toward(a, b, u):
+    """Bones a turned a share u of the way to bones b."""
+    import blocks_moves as MV
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    return a if u <= 0 else b if u >= 1 else np.einsum('bij,bjk->bik', a, MV.expR(MV.logR(np.einsum('bji,bjk->bik', a, b)) * u))
+
+
+def step_up(who, h):
+    """How far in front of the seat's middle somebody's feet are when they have got up from it, metres: they come back under the knees first; off a high seat or a desk's edge they come down close in front of it."""
+    J = B.joints(who, sit(who, h=h))
+    s, k = J['s'], J['k']
+    low = (s['ankle'] + s.get('heel', 0)) * k + .03
+    return .27 * k if min(J['anL'][1], J['anR'][1]) > low else float(J['anL'][2] + J['anR'][2]) / 2 - .09 * k
+
+
+def rise(who, h, u, room=None, sat=None, up=None, tip=None):
+    """Between sat (u 0) on a seat h metres high and stood (u 1), for a body seen from the front, the side or behind: his feet come back under him, he leans out over them, then the hips come up and he straightens.
+    sat, up: his own frames at either end, if the film has them (a slumped back, a shifted weight). tip: how far from above he was seen sat (blocks_flat.LAP facing us): it eases to the ordinary one as he gets up, and his feet stay on their spot
+    of the floor (f['ahead']), so nothing slides or jumps. room: a bench close in front."""
+    A, Z = sit(who, h=h) if sat is None else sat, stand(who) if up is None else up
     ease = lambda a, b: (lambda q: q * q * (3 - 2 * q))(float(np.clip((u - a) / (b - a), 0, 1)))
-    J = B.joints(who, A)
-    feet = {sd: J['an' + sd].copy() for sd in 'LR'}
-    f = dict(A, R=np.array(A['R']), root=np.array(A['root'], float))
-    lift = ease(.30, 1.)
-    if room is not None:                                                # a bench close in front (metres free ahead of the hips): the feet come back under him first, and he goes up nearly straight
-        back = max(0., (feet['L'][2] + feet['R'][2]) / 2 - .02 - (room - .23))
-        for sd in 'LR':
-            feet[sd] = feet[sd] - [0, 0, back * ease(0., .35)]
-        z_ = room - .23
-    fwd = ease(0., .75)
-    z = (feet['L'][2] + feet['R'][2]) / 2 - .02 if room is None else min(z_, (feet['L'][2] + feet['R'][2]) / 2)
-    if u >= 1:
-        return dict(Z, root=np.asarray(Z['root'], float) + [0, 0, z], rise=1.)      # stood where his feet were, a step in front of the seat
-    f['root'] = np.array([A['root'][0], A['root'][1] * (1 - lift) + Z['root'][1] * lift, A['root'][2] * (1 - fwd) + z * fwd])
-    lean = (34 if room is None else 11) * math.sin(math.pi * min(1., u / .95)) ** 1.0
+    u = float(np.clip(u, 0, 1))
+    JA, JZ = B.joints(who, A), B.joints(who, Z)
+    k = JA['k']
+    hang = min(JA['anL'][1], JA['anR'][1]) > min(JZ['anL'][1], JZ['anR'][1]) + .03      # his feet hang: they come down to the floor first
+    z = step_up(who, h)
+    if room is not None:                                                # a bench close in front (metres free ahead of the hips): the feet come back under him, and he goes up nearly straight
+        z = min(z, room - .23)
+    A_root, Z_root = np.array(A['root'], float), np.array(Z['root'], float) + [0, 0, z]
+    first = 'LR'.index('L' if JA['anL'][2] < JA['anR'][2] else 'R')     # the foot already further back goes first
+    f = dict(A, R=np.array(A['R'], float), root=A_root.copy())
+    fwd, lift = ease(.05, .80), ease(.25 if not hang else .10, 1.)
+    f['root'] = np.array([A_root[0] * (1 - fwd) + Z_root[0] * fwd, A_root[1] * (1 - lift) + Z_root[1] * lift, A_root[2] * (1 - fwd) + Z_root[2] * fwd])
+    f['R'] = _toward(A['R'], Z['R'], ease(.35, 1.))
+    lean = (34 if room is None else 11) * math.sin(math.pi * min(1., u / .95)) * float(np.clip((Z_root[1] - A_root[1]) / (.36 * k), .15, 1))      # off a high seat he hardly needs to lean
     for m, s_ in (('abdomen', .4), ('chest', 1.), ('neck', .5), ('head', .1)):
-        f['R'][B.B[m]] = B.Rx(lean * s_) @ (Z if lift > .5 else A)['R'][B.B[m]]
-    for sd in 'LR':
-        B.reach(f, who, 'leg' + sd, feet[sd], pole=np.array([B.SG[sd] * .12, .6 * (1 - lift) + .1, 1.]))
-        f['R'][B.B['foot' + sd]] = A['R'][B.B['foot' + sd]]
+        f['R'][B.B[m]] = B.Rx(lean * s_) @ f['R'][B.B[m]]
+    legs, last = f['R'].copy(), ease(.82, 1.)
+    for i, sd in enumerate('LR'):
+        t0 = .0 if i == first else .12
+        g = ease(t0, t0 + .30) if not hang else ease(0., .45)
+        foot = JA['an' + sd] * (1 - g) + (JZ['an' + sd] + [0, 0, z]) * g + [0, 0 if hang else .022 * k * math.sin(math.pi * g), 0]
+        B.reach(f, who, 'leg' + sd, foot, pole=np.array([B.SG[sd] * .10 * (1 - lift), .6 * (1 - lift) + .05, 1.]))
+        b = B.B['foot' + sd]
+        f['R'][b] = _toward(A['R'][b][None], Z['R'][b][None], g)[0]
+    L_ = [B.B[q + sd] for q in ('thigh', 'shin') for sd in 'LR']
+    f['R'][L_] = _toward(f['R'][L_], legs[L_], last)
     for b in ('uarm', 'farm', 'hand'):                                  # the arms he lets hang are his standing ones, not the seated ones underneath
         for sd in 'LR':
             f['R'][B.B[b + sd]] = Z['R'][B.B[b + sd]]
@@ -118,10 +141,11 @@ def rise(who, h, u, room=None):
     e = ease(.60, 1.)
     f['arms'] = {sd: 'lap' if e <= 0 else [('lap', 1 - e), ('hang', e)] for sd in 'LR'}      # hands push on the thighs until he is nearly up, then let go
     f['rise'] = u
+    tip = FL.LAP if tip is None else tip
+    w = ease(.15, .90)
+    f.update(tip=tip * (1 - w) + FL.TIP * w, sat_tip=tip, ahead=np.array([0., 0., z]))
     return f
 
-
-# ------------------------------------------------------------------------------------------------ where the head is, before it is drawn
 def spots(G):
     """Places on the head in the picture: chin, mouth, eyes, ear, crown. Side on they are on the outline of the face."""
     s, u, J = G['s'], G['J']['u'], G['J']

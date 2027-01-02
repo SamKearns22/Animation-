@@ -416,7 +416,7 @@ def chairs(F):
             mk = F.mark(w, k['t1'] + 1e-4)
             if mk is None:
                 continue
-            q = dict(who=w, x=mk['x'], d=mk['d'], up=mk['up'], faces=mk['faces'], h=k['h'], run=tuple(_run(F, t)[:2]), place=F.place(F.shot(t)), n=k['n'])
+            q = dict(who=w, x=mk['x'], d=mk['d'], up=mk['up'], faces=mk['faces'], h=k['h'], run=tuple(_run(F, t)[:2]), place=F.place(F.shot(t)), n=k['n'], turned=mk.get('turned'))
             if not any(c['place'] is q['place'] and c['run'] == q['run'] and math.hypot(c['x'] - q['x'], c['d'] - q['d']) < .1 for c in F.seats_at):
                 F.seats_at.append(q)
 
@@ -431,10 +431,11 @@ def seat_drawn(F, s, c, t):
     """(how the chair is drawn from this camera: chair()'s own words, which way he sits in it)"""
     import blocks_people as P
     import blocks_poses as PO
-    view = F.view_of(c['who'], dict(x=c['x'], d=c['d'], up=c['up'], faces=c['faces'], move=None), s, t)
-    key = ('seat', c['who'], c['h'], view)
+    view = F.view_of(c['who'], dict(x=c['x'], d=c['d'], up=c['up'], faces=c['faces'], move=None, turned=c.get('turned')), s, t)
+    inn = 0 if view != 'front' or not c.get('turned') else F.turned_in(c['who'], dict(faces=c['faces'], move=None, turned=True), F.way_of(c['who'], dict(x=c['x'], d=c['d'], up=c['up'], faces=c['faces'], move=None), s, t), t)
+    key = ('seat', c['who'], c['h'], view, inn)
     if key not in F.kept:
-        f = PO.sit(c['who'], h=c['h'])
+        f = dict(PO.sit(c['who'], h=c['h']), tip=P.FL.LAP, **(dict(turned=inn) if inn else {}))
         F.kept[key] = P.FL.seat_of(P.laid(c['who'], PO.turn(f, view) if view != 'front' else f, view))
     return F.kept[key], view
 
