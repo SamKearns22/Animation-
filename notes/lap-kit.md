@@ -23,7 +23,8 @@ Somebody sat down has a lap by himself: nothing to write in a plan. The photos a
 - `stands from TIME` and sitting down: the feet come back under the knees, he leans out over them, and nothing slides; he stands in front of the seat afterwards, not in it. Walking up to a chair, he walks in front of it.
 - `on a chair`: the kit's chair has a seat's top facing us, turns with him, and its back is between us and him from behind.
 
-## Not yet
+## Not yet (the reserve job: notes/laps-left-over-job.md)
+- A mug or a paper resting on the lap has not been tried since the lap was made again (hands have).
 - Legs crossed in a dress or skirt, turned fully in: a strip of the upper leg shows bare beside the cloth (facing us or a little in: fine).
 - An ankle laid on the other knee (the figure four). It needs its own drawing: the shin points across and a shoe's sole faces us.
 - A suit worn undone. The kit's suit has no unbuttoned drawing, stood or sat; it needs that garment first. A long coat and a robe are worn open.
