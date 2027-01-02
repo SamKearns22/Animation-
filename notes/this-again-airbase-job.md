@@ -32,6 +32,16 @@ shot4-airbase.jpg (6.9 s in, 1080 x 1920) and shot4-airbase-small.mp4 (9 s, sile
 - The crew now run a little further from us, so the wall hides none of them. The door, the roof and the hole are clear of it.
 - Left out: his hills and grass (flat sand there), and the dry weeds at the wall's foot, which is below the picture.
 
+## Sam's note on the animatic (2 Jan): "the air defence vehicle that is firing hard rounds need more work ... made of rudimentary shapes. Look for reference?"
+- Redrawn as a real machine: the **Centurion C-RAM**, the US Army's land version of the Phalanx, on its trailer (source/places_cram.py). Measured off a side-on photo; chart: references/this-again/cram-chart.png.
+- It has its white radar drum, camera and radar horn, six barrels in an open steel cradle, ammunition drum, turntable, steps, dark green generator, cabinets, cables, legs, wheels, ladder.
+- It swings up before it opens fire, then follows in small quick steps; the barrels spin, the flash flickers, the belt runs, thin smoke drifts off.
+- **No empty cases drop:** the real gun takes them back into its drum.
+- The far gun on the right is the same machine, small, mostly behind a jet's tail. The far gun on the left stands behind the warehouse: only its tracers show.
+- Firing times are the same. Which gun goes after which drone was shared out again, so the near one fires up to the left and is seen from its side; the drones burst when and where they did.
+- Why it was poor the first time: I had photos of this gun and drew it from memory of them, in plain boxes, without measuring.
+- Also mended: one runner went through the gun's trailer at about 8 s; he now runs in front of it.
+
 ## What it cannot do
 - Still camera only: a push-in would have to enlarge the finished picture.
 - No sound made.
