@@ -279,7 +279,7 @@ def toys_near(u, beat=None):
 
 
 SWEEP = 3.5                                                # seconds from one end of the plane's arc round and back to it (Sam, 2 Jan: "wider and more gradual"; 1.55 before)
-ARC = dict(at=(.088, .535), a=.375, b=.060, tilt=35., dip=.13)      # its path, metres over the seat: the middle, half its length, half its width, how it leans: from low across his lap to high by his far shoulder; and how far it dips between the two, a swoop, so it never passes his mouth
+ARC = dict(at=(.133, .558), a=.375, b=.060, tilt=28., dip=.125)      # its path, metres over the seat: the middle, half its length, half its width, how it leans: from low across his lap to high by his far shoulder; and how far it dips between the two, a swoop, so it never passes his mouth
 
 
 def _sweep(v):
@@ -293,6 +293,9 @@ def _sweep(v):
             -a * s * math.cos(t) + b * c * math.sin(t), -a * s * math.sin(t) - b * c * math.cos(t) - 2 * ARC['dip'] * s * c, f)
 
 
+SHOULDER, REACH = (.23, .667), .54                              # his left shoulder over the seat; how far from it the plane may go, across him: further, his elbow comes in over his chest and the upper arm is lost (a stump: This Again, 2 Jan)
+
+
 def toys_sat(u, beat=None):
     """Two toys in the hands of somebody sat down, metres over his seat. The plane (his left hand) goes round one wide lazy arc: down across his lap, under the missile, up and back past his shoulder. The missile (his right) noses
     after it in a small loop of its own. His eyes are on the plane; his head drifts after it, half a second behind and never in a hurry (Sam, 2 Jan: the plane wider and more gradual, the head slower)."""
@@ -303,7 +306,7 @@ def toys_sat(u, beat=None):
     d = _one(x, y, float(np.clip(math.degrees(math.atan2(dy, abs(dx) + .08)), -38, 38)), 1.0 + .06 * s, .26 + .05 * s)
     g = f - 1.0
     m = _one(-.345 + .045 * math.cos(g), .640 + .050 * math.sin(g), 20 * math.cos(g) + 6, 1.0, .25)
-    lo, hi = -.22, .40                                       # the two ends of the plane's way, across
+    lo, hi = -.21, .46                                       # the two ends of the plane's way, across
     late = np.mean([_sweep(u - v)[:2] for v in np.linspace(.12, 1.1, 10)], 0)                  # where the plane was over the last second: his head goes by that
     gaze = lambda q: float(np.interp(q, [lo, hi], [-38., 50.]))      # noqa: E731  how far round a thing is, degrees
     turned = float(np.interp(late[0], [lo, hi], [-.62, .70]))                                # share of the turned-in head, + to the right of the picture
@@ -358,7 +361,7 @@ def check(top=1.15, mouth=(0., 1.60), half=.70):
         q = flight('toys sat', i / 12)
         for sd, h in q['hands'].items():
             P = outline(q['toys'][sd], h)
-            v = dict(hand=float(h[1]) - .25, mouth=np.hypot(P[:, 0], P[:, 1] - .79).min() - .15, side=.56 - np.abs(P[:, 0]).max())
+            v = dict(hand=float(h[1]) - .25, mouth=np.hypot(P[:, 0], P[:, 1] - .79).min() - .15, side=.56 - np.abs(P[:, 0]).max(), reach=REACH - math.hypot(h[0] - SHOULDER[0], h[1] - SHOULDER[1]) if sd == 'L' else 9.)
             for k, x in v.items():
                 near['toys sat', k] = min(near.get(('toys sat', k), 9.), float(x))
                 if x < 0:
