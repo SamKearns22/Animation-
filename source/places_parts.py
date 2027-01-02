@@ -544,4 +544,6 @@ import places_auld_binface  # noqa: E402,F401  (registers an English village on 
 import places_auld_moscow   # noqa: E402,F401  (registers a stone balcony over Red Square on a winter night: St Basil's, clock tower, arcade, snow; Auld Lang Syne, 31 Dec)
 import places_telaviv  # noqa: E402,F401  (registers Tel Aviv before dawn, interceptors twirling up to falling missiles; This Again, 2 Jan)
 import places_mideast  # noqa: E402,F401  (registers the Middle East from very high up, missiles crossing both ways; This Again, 2 Jan)
+import places_tehran  # noqa: E402,F401  (registers central Tehran from a roof under air strikes; This Again, 2 Jan)
+import places_desert  # noqa: E402,F401  (registers the desert at first light and the great bomb; This Again, 2 Jan)
 import places_airbase  # noqa: E402,F401  (registers the UAE air base under the Shahed swarm; This Again, 2 Jan)

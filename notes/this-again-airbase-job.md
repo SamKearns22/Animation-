@@ -30,3 +30,6 @@ shot4-airbase.jpg (6.9 s in, 1080 x 1920) and shot4-airbase-small.mp4 (9 s, sile
 - No sound made.
 - The crew are about a seventeenth of the picture's height: they read as running people, not as faces.
 - The uniform is plain sand, not camouflage: a pattern that small would shimmer.
+
+## Mended on the way
+- source/places_parts.py did not load the Tehran and desert places, so the film's list of places would not open at all: the two lines are added, and all five places now load together.
