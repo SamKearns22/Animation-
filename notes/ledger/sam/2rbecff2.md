@@ -28,3 +28,6 @@ No place names in the White House and Middle East from space scene
 ### 2027-01-02T14:43:15
 Handover the other job please and continue
 
+### 2027-01-02T14:54:02
+What specific rule does that? Because if I ask for it, I want it to be an implicit override
+
