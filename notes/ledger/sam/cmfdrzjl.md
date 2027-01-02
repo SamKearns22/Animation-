@@ -79,3 +79,6 @@ It's "Eh"
 ### 2027-01-02T11:22:39
 Can we make H's plane movements wider and more gradual, and his head movements slower to compensate
 
+### 2027-01-02T11:23:35
+Also, start with Trump looking up at him. He starts currently looking at the camera and it doesn't quite work.
+
