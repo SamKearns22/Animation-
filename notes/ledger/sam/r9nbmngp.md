@@ -9,3 +9,6 @@ Actually his turned face looks amazing here.
 ### 2027-01-02T10:46:58
 The lap doesn't look great. I will pass the lap fix as a whole kit improvement job to my other account. It needs to be fully referenced and able to handle laps at different angles. Could you write a handover for me please? For animatic 2 use what you have here and I'll inform you when the lap job is done.
 
+### 2027-01-02T10:49:27
+Post the handover here for me to copy paste
+
