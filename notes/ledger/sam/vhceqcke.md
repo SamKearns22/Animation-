@@ -62,3 +62,6 @@ Show me what this looks like in scene one, current film.
 ### 2027-01-02T11:38:00
 What's your opinion of what you see?
 
+### 2027-01-02T11:38:43
+Look at the entirely of H's outfit and update your opinion.
+
