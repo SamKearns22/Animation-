@@ -50,3 +50,4 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - Each place's block in story/this_again-places.txt reads; the template's `office` view was taken out of it.
 - **Sam, 2 Jan: "Trump 3/4 face doesn't look right in terms of proportions ... doesn't adapt to the individual".** He was right: every turned head was the front drawing slid by one rule. Trump now has his own (`three` in references/faces/trump/trace.py), measured on the photo Sam sent; nothing in the plan changes. Hegseth still has the general one.
 - His shut mouth had lost its line whenever his head also nodded (my bug in the new head, mended in blocks_face._slid); `listless` turns its ends down more.
+- **Hegseth's turned face is passed as it is** (Sam, 2 Jan, asked whether to redo it: "Actually his turned face looks amazing here."). Leave it alone.
