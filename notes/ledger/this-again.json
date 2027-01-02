@@ -10,80 +10,81 @@
    "notes": 10,
    "repeats": [],
    "model": "opus",
-   "cost": 2.23,
+   "cost": 2.65,
    "src": "estimate",
    "sid": "session_01J1JB7XhMjKwYrmCmFDrZJL",
    "effort": "xhigh",
-   "steps": 69,
-   "hist_k": 363,
+   "steps": 86,
+   "hist_k": 126,
    "kinds": {
-    "tool search": 21.2,
-    "whole-file .py read": 0.5,
-    "page.py": 0.4,
-    "renders": 6.0,
-    "pictures": 3.8,
-    "tool lookups": 0.1,
-    "app tools (chats, files sent)": 9.9,
-    "small shell commands (listing, moving, copying)": 4.6,
-    "reading guides": 1.1,
+    "film-file search": 1.3,
+    "tool search": 19.9,
+    "whole-file .py read": 0.4,
+    "page.py": 0.3,
+    "renders": 5.3,
+    "pictures": 3.7,
+    "app tools (chats, files sent)": 8.9,
+    "small shell commands (listing, moving, copying)": 3.9,
+    "reading guides": 0.9,
     "helper results": 0.1,
-    "reading chat records": 0.7,
-    "Claude's words (thinking and writing)": 38.7,
-    "start-up reading": 9.5,
-    "messages and reminders": 3.4
+    "reading chat records": 0.6,
+    "Claude's words (thinking and writing)": 35.8,
+    "start-up reading": 15.6,
+    "messages and reminders": 3.0
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 46,
+    "film-file search": 5,
+    "tool search": 55,
     "whole-file .py read": 1,
     "page.py": 2,
     "routine": 0,
-    "renders": 13,
-    "pictures": 16,
-    "other": 48
+    "renders": 15,
+    "pictures": 18,
+    "other": 52
    },
    "split": {
-    "usd": 8.0129,
-    "total": 8.0129,
+    "usd": 9.5401,
+    "total": 9.5401,
     "floor_k": 34,
     "blocks": {
-     "carried history": 37.4,
-     "new writes": 32.5,
-     "Claude's words": 21.0,
-     "start-up floor": 9.2
+     "carried history": 33.3,
+     "new writes": 30.7,
+     "Claude's words": 20.4,
+     "start-up floor": 15.6
     },
     "origins": {
-     "Claude's words": 37.5,
-     "result: tool search": 24.6,
-     "result: other": 17.1,
-     "start-up floor": 9.2,
-     "result: pictures": 4.9,
-     "messages and reminders": 3.3,
-     "result: renders": 2.5,
-     "result: whole-file .py read": 0.6,
+     "Claude's words": 35.8,
+     "result: tool search": 22.6,
+     "start-up floor": 15.6,
+     "result: other": 14.9,
+     "result: pictures": 4.7,
+     "messages and reminders": 3.0,
+     "result: renders": 2.2,
+     "result: whole-file .py read": 0.5,
+     "result: film-file search": 0.4,
      "result: page.py": 0.3
     },
     "named": {
-     "small shell commands (listing, moving, copying)": 12.5,
-     "start-up reading (rules, tools, first files)": 9.2,
-     "writing notes": 9.0,
-     "writing code": 8.6,
-     "thinking": 7.8,
-     "app tools (chats, files sent)": 7.7,
-     "reading guides": 7.2,
-     "reading kit code": 7.2,
-     "commands": 5.7,
-     "reading notes": 5.1,
-     "looking at pictures": 4.9,
-     "helper and chat prompts": 3.7,
-     "renders": 2.8,
-     "messages to Sam": 2.8,
-     "background-job notices": 2.4,
-     "running checks and tools": 1.6,
+     "start-up reading (rules, tools, first files)": 15.6,
+     "small shell commands (listing, moving, copying)": 10.7,
+     "writing code": 8.7,
+     "writing notes": 8.2,
+     "thinking": 7.7,
+     "reading kit code": 7.0,
+     "app tools (chats, files sent)": 6.9,
+     "reading guides": 6.2,
+     "commands": 5.4,
+     "reading notes": 4.8,
+     "looking at pictures": 4.7,
+     "helper and chat prompts": 3.1,
+     "messages to Sam": 2.6,
+     "renders": 2.4,
+     "background-job notices": 2.1,
+     "running checks and tools": 2.0,
      "reading chat records": 0.5,
-     "start-up and handover tools": 0.4,
-     "the app's notices and reminders": 0.4,
      "our hooks (start-up, checks after each step)": 0.4,
+     "the app's notices and reminders": 0.4,
+     "start-up and handover tools": 0.4,
      "messages from Sam": 0.1
     },
     "leftover": 0.0
@@ -96,100 +97,100 @@
      [
       "guides/kit-catalogue.md",
       9.0,
-      0.1662
+      0.1698
      ],
      [
       "guides/satire.md",
       4.5,
-      0.0845
+      0.0863
      ],
      [
       "guides/job-packs.md",
       2.7,
-      0.0507
+      0.0518
      ],
      [
       "guides/film-quality-rules.md",
       2.4,
-      0.0451
+      0.0461
      ],
      [
       "notes/ledger/sam/cmfdrzjl.md",
       2.1,
-      0.0439
+      0.0448
      ],
      [
       "/tmp/sp.png",
       1.6,
-      0.0314
-     ],
-     [
-      "notes/archive/first-strike.md",
-      1.5,
-      0.0275
-     ],
-     [
-      "story/first_strike-plan.txt",
-      1.5,
-      0.0275
+      0.032
      ],
      [
       "/tmp/ref/sheet1.jpg",
       1.6,
-      0.0275
+      0.0282
      ],
      [
       "/tmp/ref/pf-hangar/sheet.jpg",
       1.6,
-      0.0275
+      0.0282
+     ],
+     [
+      "notes/archive/first-strike.md",
+      1.5,
+      0.0281
+     ],
+     [
+      "story/first_strike-plan.txt",
+      1.5,
+      0.0281
      ],
      [
       "guides/pose-kits.md",
       1.3,
-      0.0247
+      0.0252
      ],
      [
       "guides/methods.md",
       1.3,
-      0.0247
+      0.0252
      ],
      [
       "story/status.md",
       1.3,
-      0.0247
+      0.0252
      ],
      [
       "notes/auld-lang-syne-trump.md",
       1.3,
-      0.0247
+      0.0252
      ],
      [
       "notes/_template.md",
       0.6,
-      0.0118
+      0.0121
      ],
      [
       "guides/beat-sheet-template.md",
       0.6,
-      0.0118
+      0.0121
      ],
      [
       "guides/preflight.md",
       0.6,
-      0.0118
+      0.0121
      ],
      [
       "notes/next-jobs.md",
       0.6,
-      0.0118
+      0.0121
      ]
     ],
-    "base_pct": 5.8
+    "base_pct": 6.1
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 5
     },
     "other": {
      "other": 19,
@@ -200,7 +201,11 @@
      "shared:catalogue.py": 1,
      "shared:blocks_trump.py": 1,
      "shared:places_tehran.py": 3,
-     "shared:places_airbase.py": 1
+     "shared:places_airbase.py": 1,
+     "shared:film_plan.py": 6,
+     "shared:filmkit.py": 1,
+     "shared:places_parts.py": 1,
+     "shared:places.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -618,6 +623,132 @@
       "s own photo. Not yet sent to Sam.\\n- **The cut (first guess, seconds):**\",1); op",
       "",
       28
+     ],
+     [
+      130,
+      "film",
+      "before show",
+      "source/this_again.py story/this_again-plan.txt story/this_again_oval-plan.txt st",
+      "^# place|^## view|^view|start ",
+      "",
+      4949
+     ],
+     [
+      131,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py story/*-plan.txt",
+      "music|song|sound|effects|hook|pace|silent|voice|to end|people:|flash|cut|line N|",
+      "",
+      822
+     ],
+     [
+      132,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "song|SONG|MUSIC|music",
+      "",
+      6169
+     ],
+     [
+      133,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/sounds.py source/audiokit.py notes/this-again-pics so",
+      "'sounds'|\\.sounds|real start|def onset|def lay|def load",
+      "",
+      2345
+     ],
+     [
+      134,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/sounds.py",
+      "def find\\b\\|def get\\|def take\\|def path\\|lead\\|onset",
+      "",
+      2872
+     ],
+     [
+      135,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py source/film_plan.py source/audio/this-again-nightfall.m4a",
+      "^def place",
+      "",
+      2348
+     ],
+     [
+      136,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/*.py",
+      "def when",
+      "",
+      6319
+     ],
+     [
+      137,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places.py source/places_telaviv.py source/places_t",
+      "start",
+      "",
+      4673
+     ],
+     [
+      138,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/places.py source/songs.py",
+      "pieces",
+      "",
+      5672
+     ],
+     [
+      139,
+      "other",
+      "shared:places.py",
+      "source/places.py source/film_plan.py story/*-places.txt",
+      "^def pieces",
+      "",
+      3563
+     ],
+     [
+      140,
+      "film",
+      "before show",
+      "source/film_plan.py source/audio source/audiokit.py story/this_again-plan.txt no",
+      "self.pieces = lru_cache\\|_time_shots()",
+      "",
+      2832
+     ],
+     [
+      141,
+      "film",
+      "before show",
+      "source/this_again.py story/this_again-plan.txt source/film_plan.py",
+      "^LOOK",
+      "",
+      352
+     ],
+     [
+      142,
+      "film",
+      "before show",
+      "story/this_again-plan.txt source/film_plan.py",
+      "this_again.py stills",
+      "",
+      782
+     ],
+     [
+      147,
+      "film",
+      "before show",
+      "notes/this-again.md notes/this-again-oval-job.md story/this_again-plan.txt",
+      "s own photo. Not yet sent to Sam.\",\"the tower, masts and wall of Sam",
+      "",
+      30
      ]
     ]
    },
