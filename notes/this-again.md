@@ -90,6 +90,8 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 
 **Sam's answers, 2 Jan:** 1 "Y" (my pick: Hegseth sits on the CORNER OF THE DESK, higher than Trump) · 2 "Make it UAE" (Dubai stays; the place, signs, uniforms and the ban are the UAE's; nothing says Saudi Arabia) · 3 "1" (debris and dust hide the crushed man, no blood, no legs) · 4 "Y" (piano alone, no explosion sounds) · 5 "Y" (the beats, and security running past the crushed man)
 
+**Slip, 2 Jan:** five press photos (euro-059, tehran-march, tehran-today, tehran-today2, theprint-011) went into the public project in commit 4bc2419eb, because this chat's page wrongly said git ignored source/data. Taken out of the current version and the folder ignored the same hour; they are still in the history (commit 4bc2419eb), and clearing that rewrites the main line: Sam's decision, asked 2 Jan. None of his own photos went in.
+
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - **What we draw (decided at the start, 2 Jan):** satire of two public figures starting a war out of spite over an election. Trump and Hegseth are our own flat drawings; everybody else is invented. The dead are never the joke: the joke is the two men's boredom.
 - **All five places at one moment, which is true:** about sunrise in Iran it is just after sunrise in the UAE and still dark in Tel Aviv.
