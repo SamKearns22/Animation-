@@ -161,7 +161,33 @@ def handed_model(tin, film=None, notes=None):
 
 
 SAY_EFFORT = ("CHAIN GUARD: this opens a round of Sam's notes, so its effort was set to medium (Sam's Y, 23 Dec: the next four "
-              "rounds, then compared; source/rounds.py). Sam's word 'override' leaves it as asked.")
+              "rounds, then compared; source/rounds.py). An effort Sam named himself, or his word 'override', leaves it as asked.")
+
+
+def asked_effort(effort, path):
+    """Sam, 2 Jan 2027: "if I ask for it, I want it to be an implicit override". True when one of his last typed
+    messages names this effort with the model or the word effort ("on Opus Extra", "high effort")."""
+    word = {'xhigh': r'(?:extra(?:[ -]high)?|x-?high)', 'high': 'high', 'max': 'max', 'low': 'low'}.get(effort)
+    if not word or not path:
+        return False
+    sys.path.insert(0, os.path.join(ROOT, 'source'))
+    import override
+    try:
+        raw = open(path, 'rb').read()[-4_000_000:].decode('utf-8', 'replace').splitlines()
+    except OSError:
+        return False
+    said = []
+    for ln in reversed(raw):
+        try:
+            t = override._text(json.loads(ln))
+        except ValueError:
+            continue
+        if t is not None:
+            said.append(t)
+        if len(said) == 10:
+            break
+    pat = rf'\b(?:opus|sonnet|effort)\b(?: level)?[ ,:]*(?:(?:on|to|at) )?{word}\b|\b{word}[ -]effort\b'
+    return any(re.search(pat, t, re.I) for t in said)
 
 
 def round_effort(tin, film, line, inp=None, log=LOG):
@@ -176,6 +202,9 @@ def round_effort(tin, film, line, inp=None, log=LOG):
             return None
     except Exception:
         return None                              # never block a handover
+    if inp is not None and asked_effort(tin.get('effort'), inp.get('transcript_path')):
+        _log('override', f'effort {tin.get("effort")} asked by Sam ({film})', log)
+        return None
     if inp is not None and _override('chain guard (medium effort on a notes round)', inp):
         return None
     _log('effort', f'{tin.get("effort") or "none"} -> medium ({film}): ' + str(tin.get('title', ''))[:50], log)
@@ -298,6 +327,11 @@ def test():
     a, b = hi("DWP'd: Sam's notes on animatic 3"), hi('Plan the next film')
     if '"effort": "medium"' not in a or START not in a or '"effort": "medium"' in b:
         bad.append(f'a notes round was not set to medium, or a planning chat was: {a[:160]} / {b[:160]}')
+    said = os.path.join(d, 'said.jsonl')
+    for words, want in (('hand over on Opus Extra to fix the arm', True), ('the arm needs extra care', False), ('set the effort level to extra', True)):
+        open(said, 'w').write(json.dumps({'type': 'user', 'message': {'content': words}}) + '\n')
+        if asked_effort('xhigh', said) != want:
+            bad.append(f'effort asked by Sam read wrongly from: {words}')
     sys.modules.pop('rounds')
     if was:
         sys.modules['rounds'] = was
