@@ -11,5 +11,6 @@ Read this page, then your part's shots in notes/this-again-beats.md and its rows
 | E. The Dubai street, its people, the debris, the expat, the security men | source/places_dubai.py, source/blocks_dubai.py |
 | Main chat: the plan, the song, sounds, joining, everything said to Sam | notes/this-again*.md, story/this_again-plan.txt, source/this_again.py |
 
+Part D: shot 5 is staged from Sam's own photo; its checklist is the first row of "References as checklists" in notes/this-again.md.
 Song: cuts fall on bars of 1.5 s from 1:28.03 of the mix without solo strings; strikes land on beats (every .375 s). Times of each shot: notes/this-again.md "The cut".
 No blood anywhere. No real person but Trump and Hegseth. No logos, airline or brand names.
