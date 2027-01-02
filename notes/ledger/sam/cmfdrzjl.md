@@ -76,3 +76,6 @@ One more thing. The buildings in Tehran have a lot of rudimentary cuboids on top
 ### 2027-01-02T10:37:51
 It's "Eh"
 
+### 2027-01-02T11:22:39
+Can we make H's plane movements wider and more gradual, and his head movements slower to compensate
+
