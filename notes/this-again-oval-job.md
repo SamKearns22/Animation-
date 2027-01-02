@@ -56,3 +56,11 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - **"Have Hesgeth more focussed on his toys in this scene, following the plane around with his eyes"**: eyes lead, head a beat behind, all the way round (they were on the missile).
 - **"he can be looking at Trump in the final scene"**: shot 8 is `hegseth plays: toys held` and `hegseth looks: at trump`; toys still, face turned and down to him. So shot 8 no longer opens on shot 1's drawing.
 - **Hegseth's head can now turn either way, whichever way his body faces** (`head_own`).
+
+## Trump's head, redrawn (2 Jan, a side chat; Sam's Y to the trial the same day: "Y")
+- **Sam:** "I think our Hegseth face looks so much better compared to our Trump face in our latest film, scene one. How could we improve Trump and bring him in line to the same quality, without losing our stylistic choices or house style". Picture he said Y to: `notes/this-again-pics/trump-head-trial.jpg`.
+- **Why he looked weaker:** Hegseth's features were traced from photos, Trump's from MidTerminal's own drawing of him (31 Dec), a copy of a cartoon: eyes with no fold or bag, brows 20 units too high and nearly skin-coloured, a mouth a third too narrow, a nose 9 units short whose lines crossed its nostrils. And a tool gap: a head with its own turned drawing (`three`) got no pencil in its hair.
+- **Done:** `references/faces/trump/trace.py` (eyes, brows, nose, mouth, ear, creases, pale patches, colours of brow, lip and line, the turned hair), measured on a01 and a05. Kept: head shape, dome, fringe, tan, suit. **In the tool:** `rustic.swept`, the pencil for every `three` head along the way its strands are combed (`three['sweep']` adds paths where there are none).
+- **`listless` was read as "grave" (smile under -.3, blocks_speech.kind), so he scowled on "Eh", in the third animatic too.** It is -.28 now: "flat", one brow lifts.
+- **Trap:** a render with `--span` pushes its few drawings over the whole film's kept ones in the online store when it ends (framestore.save). With another chat rendering the same film, start yours with `FRAMESTORE=0`.
+- **Not done:** the blind name test; his side view (unchanged); Auld Lang Syne's `loving` look on the new face (looked at: listless, glad, a blink, talking).

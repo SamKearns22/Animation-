@@ -739,6 +739,8 @@ class Draw:
             self.poly(put(s['p'], 120, True), s['c'], hair)
         for s in self.three.get('strands', ()):
             self.stroke(put(s['p'], 60), s.get('w', 1.7), s.get('c', self.P['col']['strand']), clip=hair, a=s.get('a', 1), seen=False)
+        for s in rustic.swept(self.F) if rustic.ON[0] else ():      # the pencil every other head has, along the way the hair is swept
+            self.stroke(put(s['p'], 30), s['w'], rustic.tone(self.P['col']['hair']), clip=hair, a=s['a'], seen=False)
         for s in self.three.get('lines', ()):
             self.stroke(put(s['p'], 40), s.get('w', 1.6), s.get('c', self.P['col'].get('line', INK)), s.get('ends', (.2, .2)), clip=face, seen=False)
         self.raw = False
