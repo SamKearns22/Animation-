@@ -505,6 +505,18 @@ class Film:
                 q['_stretches'] = [(0., d)]
             q['end'] = t = q['start'] + d
             q['heard'] = P.words(dict(q, _heard=None))
+            f = os.path.join(HERE, 'audio', q['audio'] + '.words.json')
+            if q['_voice'] is not None and not q['sung'] and not q.get('_said') and os.path.exists(f) and len(q['heard']) == len(q['text'].split()):
+                # the words as heard in his take time the mouths and the subtitles too (This Again, 2 Jan: they went by counted syllables, and "Anything you want" came up a second early);
+                # the listener is late on the first word after a pause, so that word starts where the voice does
+                H = [list(h) for h in q['heard']]
+                for i, h in enumerate(H):
+                    for a, _ in q['_stretches']:
+                        a += q['start']
+                        if a < h[0] <= a + .35 and (not i or H[i - 1][1] <= a + .12):
+                            h[0] = a
+                q['heard'] = [tuple(h) for h in H]
+                q['_said'] = [(x - q['start'], y - q['start'], w) for x, y, w in H]
             q['words'] = [(a, b, plain(w)) for a, b, w in q['heard']]
             q['timed'] = True
 

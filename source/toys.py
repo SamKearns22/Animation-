@@ -278,30 +278,38 @@ def toys_near(u, beat=None):
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d)}, eyes=(.12 * down, .10 - .75 * down), nod=-2. + 7. * down - 1. * hop, turn=2. * math.cos(f) * down, lean=1., bounce=.012 * hop, shrug=.010 * hop)
 
 
-SWEEP = 1.55                                               # seconds from one end of the plane's arc round and back to it
+SWEEP = 3.5                                                # seconds from one end of the plane's arc round and back to it (Sam, 2 Jan: "wider and more gradual"; 1.55 before)
+ARC = dict(at=(.088, .535), a=.375, b=.060, tilt=35., dip=.13)      # its path, metres over the seat: the middle, half its length, half its width, how it leans: from low across his lap to high by his far shoulder; and how far it dips between the two, a swoop, so it never passes his mouth
+
+
+def _sweep(v):
+    """Where the plane is at v seconds, and which way it is going: (x, y, dx, dy, the turn round the arc)."""
+    f = 2 * math.pi * v / SWEEP
+    f = f + .24 * math.sin(f - 1.1)                          # a little quicker down and through, a little slower over the top
+    k = 1 + .05 * math.sin(2 * math.pi * v / 8.3)            # no two sweeps the same size
+    c, s, t = math.cos(f), math.sin(f), math.radians(ARC['tilt'])
+    a, b = ARC['a'] * k, ARC['b'] * k
+    return (ARC['at'][0] + a * c * math.cos(t) + b * s * math.sin(t), ARC['at'][1] + a * c * math.sin(t) - b * s * math.cos(t) - ARC['dip'] * s * s,
+            -a * s * math.cos(t) + b * c * math.sin(t), -a * s * math.sin(t) - b * c * math.cos(t) - 2 * ARC['dip'] * s * c, f)
 
 
 def toys_sat(u, beat=None):
-    """Two toys in the hands of somebody sat down, metres over his seat. The plane (his left hand) goes round a long leaning loop: down past his lap, under the missile, up and back behind; quick through the bottom, slow as it turns
-    over at the top. The missile (his right) noses after it in a small loop of its own. His eyes are on the plane, his head follows a beat behind (until 2 Jan they were on the missile: Sam's note)."""
-    at = lambda v: (lambda f: (.180 + .28 * math.cos(f) * .839 + .09 * math.sin(f) * .545, .452 + .28 * math.cos(f) * .545 - .09 * math.sin(f) * .839))((lambda q: q + .42 * math.sin(q - 1.1))(2 * math.pi * v / SWEEP))      # noqa: E731  where the plane is at v
-    f = 2 * math.pi * u / SWEEP
-    f = f + .42 * math.sin(f - 1.1)                          # the zoom: fast down and through, slow over the top
-    k = 1 + .10 * math.sin(2 * math.pi * u / 4.1)            # no two sweeps the same size
-    c, s, tilt = math.cos(f), math.sin(f), math.radians(33)
-    a, b = .280 * k, .090 * k
-    x, y = .180 + a * c * math.cos(tilt) + b * s * math.sin(tilt), .452 + a * c * math.sin(tilt) - b * s * math.cos(tilt)
-    dx, dy = -a * s * math.cos(tilt) + b * c * math.sin(tilt), -a * s * math.sin(tilt) - b * c * math.cos(tilt)
-    way = float(np.clip(dx / .16, -1, 1))                   # which way it flies: it comes round at each end, seen for a drawing or two a little nose on
-    way = way if abs(way) > .45 else math.copysign(.45, way)
-    d = _one(x, y, float(np.clip(math.degrees(math.atan2(dy, abs(dx) + .05)), -42, 42)), 1.0 + .06 * s, .26 + .05 * s)
+    """Two toys in the hands of somebody sat down, metres over his seat. The plane (his left hand) goes round one wide lazy arc: down across his lap, under the missile, up and back past his shoulder. The missile (his right) noses
+    after it in a small loop of its own. His eyes are on the plane; his head drifts after it, half a second behind and never in a hurry (Sam, 2 Jan: the plane wider and more gradual, the head slower)."""
+    x, y, dx, dy, f = _sweep(u)
+    s = math.sin(f)
+    way = float(np.clip(dx / .20, -1, 1))                   # which way it flies: it comes round at each end, seen for a few drawings nose on
+    way = way if abs(way) > .36 else math.copysign(.36, way)
+    d = _one(x, y, float(np.clip(math.degrees(math.atan2(dy, abs(dx) + .08)), -38, 38)), 1.0 + .06 * s, .26 + .05 * s)
     g = f - 1.0
-    m = _one(-.335 + .050 * math.cos(g), .610 + .060 * math.sin(g), 24 * math.cos(g) + 6, 1.0, .25)
-    late, gaze = np.mean([at(u - v) for v in (.03, .08, .14)], 0), lambda q: float(np.interp(q, [-.08, .43], [-34., 50.]))      # late: where the plane was a moment ago, his head goes by that. gaze: how far round a thing is, degrees
-    turned = float(np.interp(late[0], [-.08, .43], [-.66, .74]))                             # share of the turned-in head, + to the right of the picture
+    m = _one(-.345 + .045 * math.cos(g), .640 + .050 * math.sin(g), 20 * math.cos(g) + 6, 1.0, .25)
+    lo, hi = -.22, .40                                       # the two ends of the plane's way, across
+    late = np.mean([_sweep(u - v)[:2] for v in np.linspace(.12, 1.1, 10)], 0)                  # where the plane was over the last second: his head goes by that
+    gaze = lambda q: float(np.interp(q, [lo, hi], [-38., 50.]))      # noqa: E731  how far round a thing is, degrees
+    turned = float(np.interp(late[0], [lo, hi], [-.62, .70]))                                # share of the turned-in head, + to the right of the picture
     toy = lambda kind, q, **h: dict(kind=kind, ang=round(float(q['ang']), 1), big=round(float(q['big']), 3), **h)      # noqa: E731
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d, way=round(way, 2))},
-                eyes=(float(np.clip((gaze(x) - 27. * turned) / 22., -1, 1)), float(np.interp(y, [.28, .62], [-.95, -.35]))), nod=float(np.interp(late[1], [.28, .62], [12., 2.])), turn=0., head=turned, lean=0., bounce=0., shrug=.006 + .006 * s)
+                eyes=(float(np.clip((gaze(x) - 27. * turned) / 26., -1, 1)), float(np.interp(y, [.30, .78], [-.95, -.12]))), nod=float(np.interp(late[1], [.30, .78], [11., 0.])), turn=0., head=turned, lean=0., bounce=0., shrug=.004 + .004 * s)
 
 
 def toys_held(u, beat=None):

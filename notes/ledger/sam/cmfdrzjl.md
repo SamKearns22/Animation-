@@ -76,3 +76,17 @@ One more thing. The buildings in Tehran have a lot of rudimentary cuboids on top
 ### 2027-01-02T10:37:51
 It's "Eh"
 
+### 2027-01-02T11:22:39
+Can we make H's plane movements wider and more gradual, and his head movements slower to compensate
+
+### 2027-01-02T11:23:35
+Also, start with Trump looking up at him. He starts currently looking at the camera and it doesn't quite work.
+
+### 2027-01-02T11:23:57
+Fix Trump's collar and tie
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2027-01-02T11:30:33
+Could you make the piano a bit louder?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+

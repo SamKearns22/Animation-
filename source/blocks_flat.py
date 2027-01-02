@@ -406,7 +406,8 @@ def _inward(G, x, y, h=None):
         c_, s_ = math.cos(math.radians(INWARD)), math.sin(math.radians(INWARD))
         R = np.array([_w(G, q) for q in ys])                       # his half width, and how far his front and back stand from the middle, at each height
         wide = [np.hypot(c_, s_ * (f + b) / (2 * w)) for w, f, b in R]       # an oval as wide and as deep as he is, turned
-        G['oval'] = np.r_[ys, .475, .505, .60], np.r_[wide, [wide[-1], .97, .97]], np.r_[[min(s_ * f / w, .46 * q) for (w, f, _), q in zip(R, wide)], [.36, .34, .34]]
+        part = s_ / math.sin(math.radians(27.))                    # the collar's own numbers were measured at 27 degrees: a man turned less has them less, or the knot slides off the tie (Trump, This Again: Sam, 2 Jan)
+        G['oval'] = np.r_[ys, .475, .505, .60], np.r_[wide, [wide[-1], 1 - .03 * part, 1 - .03 * part]], np.r_[[min(s_ * f / w, .46 * q) for (w, f, _), q in zip(R, wide)], [.36 * part, .34 * part, .34 * part]]
     h, d = h or float(np.interp(max(y, .0), *G['half'])), G['turned']
     narrow, across = (float(np.interp(y, G['oval'][0], G['oval'][i])) for i in (1, 2))      # how wide he is there beside the front drawing; how far his middle line goes, share of the half width
     u = x * d / h                                                 # + the way he faces
@@ -1628,7 +1629,9 @@ def _collar(S, G):
         for sg in (1, -1):
             p = _curve(np.array([(.004, .490), (.004, .490), (n * .6, .497), (n * 1.02, .520), (n * 1.02, .520), (n * 1.13, .499), (n * 1.13, .499), (n + .004, .474), (n - .020, .434), (n - .020, .434), (.018, .468)]) * [sg, 1])
             S.shape(S.poly(body(G, p)), sh, .85)
-        S.shape(S.poly(body(G, _curve([(-.0175, .492), (-.0175, .492), (.0175, .492), (.0175, .492), (.0125, .455), (.0125, .455), (-.0125, .455), (-.0125, .455)]))), tie, .85)
+        w_ = .0175 * s.get('knot', 1.)                                 # `knot` in a person's look: how fat he ties it, beside everyone else's
+        b_ = .0125 * (1 + .25 * (s.get('knot', 1.) - 1))
+        S.shape(S.poly(body(G, _curve([(-w_, .492), (-w_, .492), (w_, .492), (w_, .492), (b_, .455), (b_, .455), (-b_, .455), (-b_, .455)]))), tie, .85)
         for x, y in ((-.007, .484), (.007, .484), (0, .474), (-.006, .464), (.006, .464)) if s.get('tie_dots') else ():      # the knot has the tie's own pattern
             S.fill(S.disc(body(G, [(x, y)])[0], .0021 * G['k']), s['tie_dots'])
     elif v == 'front':                                             # open at the neck: one leaf each side, down to the top button

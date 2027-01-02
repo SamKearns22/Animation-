@@ -2,7 +2,7 @@
 # Every time after shot 1 hangs on the end of line 1, so Sam's recording moves the whole film by itself, the music and each scene's own clock with it.
 # The cuts are on the music (160 beats a minute, a bar is 1.5 s): Nightfall starts on shot 2's first drawing; its deep bass lands 39.0 s later, on shot 7's (two bars off its front since Sam shortened Dubai, 2 Jan).
 pace: 1                                                    # the cuts are on the music's beats, so the film plays as drawn
-music: this-again-nightfall.m4a | from line 1 end +.6, to line 1 end +48.6, skip 3
+music: this-again-nightfall.m4a | from line 1 end +.6, to line 1 end +48.6, skip 3, gain 1.35
 
 line 1 hegseth: Hey, Democrats take Congress tomorrow. Anything you want to do today? | at 0.9
 line 2 trump: Eh, I don't know. Let's just have a normal day. | at line 1 end +49.5
@@ -15,7 +15,7 @@ hegseth: at 0.63 5.55, faces us
 trump sits: 0.46, slumped
 hegseth sits: 0.81
 trump hand R: on the desk .13 .05
-trump looks: down | at hegseth from "Hey"
+trump looks: at hegseth
 trump face: listless
 hegseth plays: toys sat
 hegseth face: intent
