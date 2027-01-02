@@ -27,16 +27,18 @@ WOOD, WOOD2, CLOTH, CLOTH2, GOLD, RED, STEEL = (150, 104, 66), (172, 124, 82), (
 def cast():
     P.cast('this_again')
     C = B.CAST
-    C.setdefault('open', dict(C['hegseth'], who='open', open_coat=True))
     suit = lambda b, sx, c=(58, 62, 74), **k: dict({q: v for q, v in C[f'{sx}_{b}'].items() if q not in ('short', 'seam')}, wear='two_piece', top=c, legs=c, shirt=(238, 238, 234), tie=(120, 40, 44), shoe=(40, 34, 32), **k)      # noqa: E731
     C.setdefault('s_slim', suit('slim', 'm')); C.setdefault('s_heavy', suit('heavy', 'm', (50, 54, 62))); C.setdefault('s_black', suit('average', 'm', (34, 34, 38))); C.setdefault('s_woman', suit('slim', 'w', (70, 62, 84)))
     C.setdefault('j_man', dict(C['m_average'], wear='plain_jumper', top=(96, 116, 100), legs=(64, 66, 78)))
+    for b in ('s_slim', 's_heavy', 's_black', 's_woman'):                       # the suit worn open
+        C.setdefault('o' + b[1:], __import__('blocks_open').wear(C[b]))
+    C.setdefault('o_bare', __import__('blocks_open').wear(dict(C['s_slim'], tie=None)))
     for n, line, b in (('u_coat', 'overcoat 70 66 62', 'm_average'), ('u_lab', 'labcoat', 'm_slim'), ('u_para', 'paramedic', 'm_average')):
         s = {q: v for q, v in C[b].items() if q not in ('short', 'seam')}; U.dress_as(s, line) if U.dress_as(dict(s), line) is None else s.update(U.dress_as(s, line)); C.setdefault(n, s)
     P.CAST.update({k: v for k, v in C.items() if k not in P.CAST}) if hasattr(P, 'CAST') and P.CAST is not C else None
 
 
-H = dict(desk=.81, chair=.46, sofa=.36, bench=.44, stool=.76, throne=.50, none=.46)
+H = dict({k: v['h'] for k, v in __import__('blocks_seats').SEATS.items()}, desk=.81, chair=.46, bench=.44, stool=.76, none=.46)
 
 
 def seat(S, G, kind, h, front, tip, x=0., over=False):
@@ -86,14 +88,23 @@ def seat(S, G, kind, h, front, tip, x=0., over=False):
         box(-.9, .9, .22, .50, -.18, WOOD); [box(a, a + .06, -h, -.05, .20, WOOD) for a in (-.75, .69)]; top(-.9, .9, 0, -.18, .22, WOOD2, .02); box(-.9, .9, -.06, 0, .22, WOOD)
 
 
-def one(who='hegseth', kind='chair', view='front', turned=0., h=None, w=420, tall=760, px=430, at=None, tip=None, arms='hang', f=None, seated=True, bare=False, **k):
+def one(who='hegseth', kind='chair', view='front', turned=0., h=None, w=420, tall=760, px=430, at=None, tip=None, arms='hang', f=None, seated=True, bare=False, off=0., on_lap=None, **k):
     cast() if 'hegseth' not in B.CAST or 's_slim' not in B.CAST else None
     h = H[kind] if h is None else h
     f = PO.sit(who, h=h, faces=turned, **k) if f is None else f
+    if seated == 'kit' and kind not in ('chair', 'none'):
+        f['seat_kind'] = kind
+        f['seat_off'] = off
+    if on_lap:
+        import blocks_laps
+        f['on_lap'] = dict(kind=on_lap) if isinstance(on_lap, str) else dict(on_lap)
+        if f['on_lap']['kind'] == 'person' and 'f' not in f['on_lap']:
+            f['on_lap']['f'] = blocks_laps.child(f['on_lap']['who'])
+            f['on_lap']['f'] = PO.turn(f['on_lap']['f'], view) if view != 'front' else f['on_lap']['f']
     if arms:
         f['arms'] = dict(L=arms, R=arms) if isinstance(arms, str) else arms
     if view in ('front', 'back'):
-        f['tip'] = tip or FL.LAP
+        f['tip'] = tip or (FL.LAP if seated != 'kit' or view == 'front' else FL.TIP)
     f = PO.turn(f, view) if view != 'front' else f
     was = FL.INWARD, FL.SHOULDERS, FL.HIPS, BF.TURNED
     if turned:
@@ -103,7 +114,10 @@ def one(who='hegseth', kind='chair', view='front', turned=0., h=None, w=420, tal
         G = FL.track(who, [f], view=view)[0]
         side = view in ('left', 'right')
         kd = {'front': 1, 'back': -1}.get(view, 0)
-        if seated and kind != 'none':
+        if seated == 'kit' and kind != 'none':                                                         # the kit's own seat (blocks_seats), as a film draws it
+            q = FL.seat_of(G); q.update(dict(kind=kind) if kind != 'chair' else {})
+            FL.seat_under(S, G, q)
+        elif seated and kind != 'none':
             if kd < 0:
                 G['on_seat'] = lambda S_, G_: rustic.straight(S_, lambda: seat(S_, G_, kind, h, kd, G_['tip'], over=True))
             else:

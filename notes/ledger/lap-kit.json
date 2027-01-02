@@ -1,0 +1,2064 @@
+{
+ "film": "lap-kit",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2027-01-02",
+   "chat": "8a38ea03",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 6.49,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZK8Zmzy2c35zWSJpV",
+   "effort": "xhigh",
+   "steps": 207,
+   "hist_k": 176,
+   "kinds": {
+    "tool search": 28.8,
+    "whole-file .py read": 1.5,
+    "renders": 2.9,
+    "pictures": 12.1,
+    "reading notes": 0.5,
+    "reading chat records": 0.5,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.4,
+    "running checks and tools": 0.1,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "Claude's words (thinking and writing)": 35.9,
+    "start-up reading": 14.5,
+    "messages and reminders": 2.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 203,
+    "whole-file .py read": 9,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 20,
+    "pictures": 89,
+    "other": 43
+   },
+   "split": {
+    "usd": 23.7519,
+    "total": 23.7519,
+    "floor_k": 33,
+    "blocks": {
+     "new writes": 34.0,
+     "carried history": 26.2,
+     "Claude's words": 23.8,
+     "start-up floor": 16.0
+    },
+    "origins": {
+     "Claude's words": 39.5,
+     "result: tool search": 28.1,
+     "start-up floor": 16.0,
+     "result: pictures": 11.9,
+     "messages and reminders": 2.3,
+     "result: other": 1.4,
+     "result: whole-file .py read": 0.5,
+     "result: renders": 0.3
+    },
+    "named": {
+     "reading kit code": 20.2,
+     "writing code": 17.9,
+     "thinking": 16.1,
+     "start-up reading (rules, tools, first files)": 16.0,
+     "looking at pictures": 11.9,
+     "reading notes": 4.5,
+     "commands": 3.5,
+     "running checks and tools": 2.8,
+     "background-job notices": 1.3,
+     "writing notes": 1.2,
+     "reading guides": 0.8,
+     "reading chat records": 0.7,
+     "the app's notices and reminders": 0.6,
+     "messages to Sam": 0.6,
+     "start-up and handover tools": 0.5,
+     "renders": 0.5,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "helper and chat prompts": 0.1,
+     "git and saving": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 33,
+    "work_step": 11,
+    "work_pct": 0.47,
+    "reads": [
+     [
+      "source/blocks_flat.py",
+      24.5,
+      0.3772
+     ],
+     [
+      "source/blocks_poses.py",
+      10.4,
+      0.162
+     ],
+     [
+      "source/blocks_sat.py",
+      6.5,
+      0.104
+     ],
+     [
+      "guides/job-packs.md",
+      4.0,
+      0.0661
+     ],
+     [
+      "notes/lap-kit-pics/rig.py",
+      3.3,
+      0.053
+     ],
+     [
+      "source/blocks_seats.py",
+      2.2,
+      0.0328
+     ],
+     [
+      "guides/satire.md",
+      1.8,
+      0.0287
+     ],
+     [
+      "notes/lap-kit-pics/sitting-gaps.jpg",
+      1.6,
+      0.0256
+     ],
+     [
+      "notes/lap-kit-pics/sheet.jpg",
+      1.6,
+      0.0256
+     ],
+     [
+      "notes/lap-kit.md",
+      1.3,
+      0.0218
+     ],
+     [
+      "notes/laps-left-over-job.md",
+      1.1,
+      0.019
+     ],
+     [
+      "story/status.md",
+      1.1,
+      0.019
+     ],
+     [
+      "notes/next-jobs.md",
+      1.1,
+      0.0181
+     ],
+     [
+      "notes/ledger/sam/35zwsjpv.md",
+      1.1,
+      0.0181
+     ],
+     [
+      "notes/lap-kit-pics/heads.py",
+      0.9,
+      0.0134
+     ],
+     [
+      "notes/lap-kit-pics/sheet.py",
+      0.9,
+      0.0134
+     ],
+     [
+      "notes/ledger/sam/azbkjzh6.md",
+      0.3,
+      0.0054
+     ],
+     [
+      "notes/ledger/sam/vhceqcke.md",
+      0.3,
+      0.0054
+     ],
+     [
+      "notes/lap-kit-job.md",
+      0.3,
+      0.0054
+     ]
+    ],
+    "base_pct": 5.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 41,
+     "film notes": 10,
+     "guides": 2,
+     "shared:film_plan.py": 25,
+     "shared:blocks_sat.py": 12,
+     "shared:blocks_poses.py": 17,
+     "shared:blocks_flat.py": 32,
+     "shared:blocks_seats.py": 9,
+     "shared:blocks_young.py": 1,
+     "shared:photofind.py": 4,
+     "shared:blocks_moves.py": 1,
+     "shared:physical.py": 9,
+     "shared:blocks_skirts.py": 3,
+     "shared:blocks_wear.py": 2,
+     "shared:wikifetch.py": 1,
+     "shared:blocks_acts.py": 1,
+     "shared:blocks_body.py": 1,
+     "shared:blocks_uniforms.py": 2,
+     "shared:blocks_people.py": 3,
+     "shared:blocks_open.py": 8,
+     "shared:rustic.py": 1,
+     "shared:people.py": 3,
+     "shared:cat.py": 2,
+     "shared:blocks_laps.py": 6,
+     "shared:seated.py": 2,
+     "shared:blocks_crowd.py": 1,
+     "shared:house_look.py": 1,
+     "shared:handover.py": 2,
+     "shared:kittests.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "reserve",
+      "",
+      1870
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "reserve job\\|reserve list\\|in reserve\\|reserve:",
+      "",
+      5140
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/ledger/sam/azbkjzh6.md notes/ledger/sam/vhceqcke.md notes/lap-kit.md notes",
+      "ls -la reserve | head; cat notes/ledger/sam/azbkjzh6.md notes/ledger/sam/vhceqck",
+      "",
+      5230
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      16129
+     ],
+     [
+      8,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "sed -n '/^## The look/,/^## /p' guides/satire.md",
+      "",
+      7093
+     ],
+     [
+      9,
+      "other",
+      "shared:film_plan.py",
+      "source/blocks_*.py source/film_plan.py source/body*.py notes/lap-kit-pics source",
+      "wc -l source/blocks_*.py source/film_plan.py source/body*.py | tail -60; ls note",
+      "",
+      2330
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "notes/lap-kit-pics/rig.py",
+      "cat notes/lap-kit-pics/rig.py | head -115; cat references/sitting/sources.txt | ",
+      "",
+      9756
+     ],
+     [
+      12,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py",
+      "sed -n 1,118p source/blocks_sat.py",
+      "",
+      6841
+     ],
+     [
+      13,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py",
+      "sed -n 119,235p source/blocks_sat.py",
+      "",
+      6978
+     ],
+     [
+      14,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py",
+      "sed -n 236,350p source/blocks_sat.py",
+      "",
+      7169
+     ],
+     [
+      15,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py",
+      "sed -n 351,445p source/blocks_sat.py",
+      "",
+      5019
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "sed -n 1,110p source/blocks_poses.py",
+      "",
+      7894
+     ],
+     [
+      25,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_seats.py source/blocks_skirts.py source/blo",
+      "^def \\|^class \\|^[A-Z_]* = ",
+      "",
+      11181
+     ],
+     [
+      26,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_seats.py source/blocks_skirts.py source/blo",
+      "^def \\|^class \\|^[A-Z_]* = ",
+      "",
+      6303
+     ],
+     [
+      27,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "sed -n 111,395p source/blocks_poses.py # all",
+      "",
+      21361
+     ],
+     [
+      28,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_flat.py",
+      "sed -n 395,470p source/blocks_poses.py; sed -n 118,420p source/blocks_flat.py # ",
+      "",
+      24360
+     ],
+     [
+      29,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 570,912p source/blocks_flat.py # all",
+      "",
+      20935
+     ],
+     [
+      30,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1076,1300p source/blocks_flat.py # all",
+      "",
+      15718
+     ],
+     [
+      31,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1620,1680p source/blocks_flat.py; sed -n 1737,2130p source/blocks_flat.py",
+      "",
+      2214
+     ],
+     [
+      32,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 2462,2780p source/blocks_flat.py # all",
+      "",
+      18011
+     ],
+     [
+      33,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py",
+      "lines 1737+205",
+      "",
+      18611
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py",
+      "lines 1981+150",
+      "",
+      10520
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "notes/lap-kit-pics/rig.py notes/lap-kit-pics/heads.py notes/lap-kit-pics/sheet.p",
+      "sed -n 70,150p notes/lap-kit-pics/rig.py; cat notes/lap-kit-pics/heads.py | head",
+      "",
+      10610
+     ],
+     [
+      36,
+      "other",
+      "shared:blocks_seats.py",
+      "source/blocks_seats.py",
+      "cat source/blocks_seats.py | sed -n 1,82p; sed -n 215,290p source/blocks_seats.p",
+      "",
+      8633
+     ],
+     [
+      37,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "chair\\|sits\\|lap\\b\\|slump\\|sofa",
+      "",
+      8694
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/lap-kit-pics",
+      ", dict(view=",
+      "",
+      58
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "notes/*.md",
+      "children-kit",
+      "",
+      651
+     ],
+     [
+      44,
+      "other",
+      "film notes",
+      "notes/children-job.md",
+      "STATUS\\|DONE\\|finished\\|passed",
+      "",
+      5109
+     ],
+     [
+      45,
+      "other",
+      "shared:blocks_young.py",
+      "notes/children-job.md source/blocks_young.py",
+      "cd /home/user/Animation-; sed -n 8,16p notes/children-job.md; git fetch --depth ",
+      "",
+      1628
+     ],
+     [
+      48,
+      "other",
+      "film notes",
+      "notes/learn/body-kit notes/next-jobs.md story/status.md notes/keyboard-karen.md",
+      "Keyboard Karen",
+      "",
+      1360
+     ],
+     [
+      54,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py",
+      "sed -n 1,40p source/photofind.py | cut -c1-260; python3 source/photofind.py 2>&1",
+      "",
+      3710
+     ],
+     [
+      55,
+      "other",
+      "shared:film_plan.py",
+      "source/plan_*.py source/film_plan.py",
+      "def chair_at",
+      "",
+      889
+     ],
+     [
+      56,
+      "other",
+      "shared:blocks_moves.py",
+      "source/blocks_moves.py",
+      "^def pose",
+      "",
+      3938
+     ],
+     [
+      57,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py",
+      " &\nf stool ",
+      "",
+      820
+     ],
+     [
+      58,
+      "other",
+      "shared:physical.py",
+      "source/physical.py",
+      "chair",
+      "",
+      1074
+     ],
+     [
+      59,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py",
+      "; }\nq ",
+      "",
+      453
+     ],
+     [
+      60,
+      "other",
+      "shared:physical.py",
+      "source/physical.py",
+      "sed -n 388,470p source/physical.py; sed -n 760,775p source/physical.py # all",
+      "",
+      4446
+     ],
+     [
+      64,
+      "other",
+      "shared:blocks_skirts.py",
+      "source/blocks_skirts.py",
+      "sed -n 1,27p source/blocks_skirts.py; sed -n 150,340p source/blocks_skirts.py # ",
+      "",
+      15122
+     ],
+     [
+      65,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py source/*.py source/blocks_flat.py",
+      "two_piece",
+      "",
+      15092
+     ],
+     [
+      66,
+      "other",
+      "shared:wikifetch.py",
+      "notes/known-fixes.md source/wikifetch.py notes/lap-kit-job.md guides/*.md",
+      "openverse\\|flickr",
+      "",
+      518
+     ],
+     [
+      68,
+      "other",
+      "film notes",
+      "notes/known-fixes.md source/*fetch*.py source/photo*.py",
+      "sed -n 5,24p notes/known-fixes.md | cut -c1-900; ls source/*fetch*.py source/pho",
+      "",
+      2051
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/ph && ls s2 | head -4; grep -n \"\" s2/credits.txt | sed -n 1,4p | cut -",
+      "",
+      979
+     ],
+     [
+      78,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py /home/user/Animation-/source/blocks_poses.py /home/user/Anim",
+      ",",
+      "",
+      897
+     ],
+     [
+      86,
+      "other",
+      "shared:blocks_skirts.py",
+      "source/blocks_skirts.py",
+      "legs(S, G, sides)",
+      "",
+      2799
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/lap-kit-pics/scene-one.jpg",
+      "cat > /tmp/w/p5b.py <<'E' from t import go if __name__=='__main__': Z=dict(w=420",
+      "",
+      108
+     ],
+     [
+      93,
+      "other",
+      "shared:blocks_acts.py",
+      "source/blocks_acts.py",
+      "def \\|sat on the floor\\|tailor\\|cross",
+      "",
+      2410
+     ],
+     [
+      96,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "def _ink",
+      "",
+      727
+     ],
+     [
+      97,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 975,1120p source/blocks_flat.py # all",
+      "",
+      9823
+     ],
+     [
+      98,
+      "other",
+      "shared:blocks_body.py",
+      "source/blocks_body.py source/blocks_acts.py",
+      "^def reach",
+      "",
+      4828
+     ],
+     [
+      108,
+      "other",
+      "shared:blocks_poses.py",
+      "/home/user/Animation-/source/blocks_poses.py /home/user/Animation-/source/blocks",
+      "side",
+      "",
+      99
+     ],
+     [
+      115,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "long_coat\\|labcoat\\|overcoat",
+      "",
+      6825
+     ],
+     [
+      116,
+      "other",
+      "shared:blocks_wear.py",
+      "source/blocks_wear.py source/blocks_people.py",
+      "'suit'\\|suit ",
+      "",
+      6038
+     ],
+     [
+      117,
+      "other",
+      "shared:blocks_seats.py",
+      "source/blocks_seats.py",
+      "git status --short | head -40; git branch --show-current; git log --oneline -2; ",
+      "",
+      25934
+     ],
+     [
+      119,
+      "other",
+      "shared:blocks_seats.py",
+      "source/blocks_seats.py",
+      "open_coat",
+      "",
+      233
+     ],
+     [
+      120,
+      "other",
+      "shared:blocks_seats.py",
+      "source/blocks_seats.py source/blocks_flat.py",
+      "def seat_under",
+      "",
+      8123
+     ],
+     [
+      121,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/*.py",
+      "def shape",
+      "",
+      10263
+     ],
+     [
+      122,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_seats.py source/blocks_flat.py",
+      "def edge",
+      "",
+      4207
+     ],
+     [
+      123,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_seats.py source/blocks_flat.py",
+      "def _st\\b\\|def _st(",
+      "",
+      1414
+     ],
+     [
+      124,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_flat.py source/blocks_seats.py",
+      "_st(",
+      "",
+      1538
+     ],
+     [
+      125,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py /home/user/Animation-/source/blocks_flat.py /home/user/An",
+      ",dict(view=",
+      "",
+      944
+     ],
+     [
+      126,
+      "other",
+      "shared:blocks_poses.py",
+      "/home/user/Animation-/source/blocks_poses.py",
+      "python3 - <<'E' p='/home/user/Animation-/source/blocks_poses.py'; s=open(p).read",
+      "",
+      73
+     ],
+     [
+      128,
+      "other",
+      "shared:blocks_seats.py",
+      "/home/user/Animation-/source/blocks_seats.py /home/user/Animation-/source/blocks",
+      "back",
+      "",
+      327
+     ],
+     [
+      129,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 2715,2750p source/blocks_flat.py | cut -c1-240; python3 - <<'E' from PIL ",
+      "",
+      1841
+     ],
+     [
+      131,
+      "other",
+      "shared:blocks_flat.py",
+      "source/*.py /home/user/Animation-/source/blocks_flat.py",
+      "\\['over'\\]",
+      "",
+      919
+     ],
+     [
+      133,
+      "other",
+      "shared:blocks_seats.py",
+      "/home/user/Animation-/source/blocks_seats.py source/blocks_flat.py",
+      ")\nopen(p,'w').write(s)\nE\ngrep -n ",
+      "",
+      2516
+     ],
+     [
+      134,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 2592,2700p source/blocks_flat.py | cut -c1-210 # all",
+      "",
+      5334
+     ],
+     [
+      135,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py",
+      "armchair",
+      "",
+      107
+     ],
+     [
+      137,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_poses.py source/blocks_sat.py",
+      "slid",
+      "",
+      9705
+     ],
+     [
+      138,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py /notes/lap-kit-pics",
+      "sed -n 144,200p source/blocks_flat.py | cut -c1-230; cat > /tmp/w/ocmp.py <<'E' ",
+      "",
+      5399
+     ],
+     [
+      139,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py source/blocks_poses.py source/blocks",
+      ") and not f.get(",
+      "",
+      2155
+     ],
+     [
+      141,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py /home/user/Animation-/source/blocks_flat.py",
+      "lap",
+      "",
+      4613
+     ],
+     [
+      142,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n '/^def _torso/,/^def _skirted/p' source/blocks_flat.py | cut -c1-260 # al",
+      "",
+      2145
+     ],
+     [
+      143,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def _torso",
+      "",
+      9029
+     ],
+     [
+      144,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py",
+      "^def ",
+      "",
+      5169
+     ],
+     [
+      146,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "^def _legs",
+      "",
+      8854
+     ],
+     [
+      147,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py /home/user/Animation-/source/blocks_",
+      "def _lining",
+      "",
+      5664
+     ],
+     [
+      149,
+      "other",
+      "shared:blocks_uniforms.py",
+      "source/blocks_uniforms.py",
+      "sed -n 560,702p source/blocks_uniforms.py | cut -c1-330 # all",
+      "",
+      7417
+     ],
+     [
+      150,
+      "other",
+      "other",
+      "",
+      ",dict(view=",
+      "",
+      82
+     ],
+     [
+      153,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/*.py source/blocks_flat.py source/blocks_*.py sou",
+      "_high(G)",
+      "",
+      9851
+     ],
+     [
+      154,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_*.py source/blocks_dd source/blocks_auld sou",
+      "^def _torso",
+      "",
+      9273
+     ],
+     [
+      155,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_wear.py",
+      "sed -n \"/^def _seated_skirt/,/^def /p\" source/blocks_flat.py | cut -c1-230; sed ",
+      "",
+      7592
+     ],
+     [
+      158,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py",
+      ",",
+      "",
+      70
+     ],
+     [
+      160,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py",
+      "lap",
+      "",
+      69
+     ],
+     [
+      162,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py /home/user/Animation-/source/blocks_",
+      " else s[",
+      "",
+      69
+     ],
+     [
+      164,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_sat.py source/blocks_poses.py /home/user/Ani",
+      "s\\['tie'\\]\\|get('tie')",
+      "",
+      1275
+     ],
+     [
+      166,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "INWARD\\|_specks\\|turned')",
+      "",
+      2599
+     ],
+     [
+      168,
+      "other",
+      "shared:rustic.py",
+      "source/rustic.py",
+      "o_slim",
+      "",
+      881
+     ],
+     [
+      169,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 1795,1842p source/blocks_flat.py | cut -c1-330; sed -n 1876,1960p source/",
+      "",
+      11966
+     ],
+     [
+      170,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py /home/user/Animation-/source/blocks_",
+      "def four_front",
+      "",
+      3706
+     ],
+     [
+      172,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py",
+      "o_slim",
+      "",
+      246
+     ],
+     [
+      176,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py /home/user/Animation-/source/blocks_",
+      "python3 - <<'E' p='/home/user/Animation-/source/blocks_open.py'; s=open(p).read(",
+      "",
+      70
+     ],
+     [
+      178,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py",
+      "python3 - <<'E' p='/home/user/Animation-/source/blocks_open.py'; s=open(p).read(",
+      "",
+      70
+     ],
+     [
+      180,
+      "other",
+      "shared:blocks_open.py",
+      "/home/user/Animation-/source/blocks_open.py source/blocks_people.py source/*peop",
+      ",",
+      "",
+      5030
+     ],
+     [
+      181,
+      "other",
+      "shared:people.py",
+      "source/people.py notes/*.md story/*people.txt",
+      "scene-one",
+      "",
+      5048
+     ],
+     [
+      182,
+      "other",
+      "shared:people.py",
+      "source/people.py source/blocks_people.py source/blocks_open.py source/blocks_pos",
+      "'collar', 'kit_hat'",
+      "",
+      4073
+     ],
+     [
+      183,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "held",
+      "",
+      17012
+     ],
+     [
+      184,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py",
+      "^def mug",
+      "",
+      14189
+     ],
+     [
+      185,
+      "other",
+      "shared:blocks_poses.py",
+      "source/*.py guides/kit-catalogue.md source/blocks_poses.py",
+      "def .*cat\\b\\|'cat'\\|def cat(",
+      "",
+      6593
+     ],
+     [
+      186,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "cat-on-lap\\|paper-on-lap",
+      "",
+      1200
+     ],
+     [
+      188,
+      "other",
+      "shared:cat.py",
+      "source/cat.py source/blocks_flat.py source/film_plan.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      12384
+     ],
+     [
+      189,
+      "other",
+      "shared:cat.py",
+      "source/cat.py",
+      "sed -n 138,222p source/cat.py | cut -c1-200; sed -n 250,435p source/cat.py | cut",
+      "",
+      14551
+     ],
+     [
+      191,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py /home/user/Animation-/notes/lap-kit-pics/rig.py",
+      "sed -i \"1836s/== 'lap'/in ('lap', 'on_it')/; 1911s/'carry', 'lap')/'carry', 'lap",
+      "",
+      173
+     ],
+     [
+      193,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py /home/user/Animation-/source/blocks_",
+      "python3 - <<'E' def ed(p,prs): s=open(p).read() for a,b in prs: assert s.count(a",
+      "",
+      70
+     ],
+     [
+      197,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py /home/user/Animation-/source/blocks_laps.py /tmp/w/orig/n",
+      "^def turn",
+      "",
+      965
+     ],
+     [
+      199,
+      "other",
+      "shared:blocks_laps.py",
+      "/home/user/Animation-/notes/lap-kit-pics/rig.py /home/user/Animation-/source/blo",
+      "python3 - <<'E' p='/home/user/Animation-/notes/lap-kit-pics/rig.py'; s=open(p).r",
+      "",
+      1064
+     ],
+     [
+      201,
+      "other",
+      "shared:blocks_flat.py",
+      "/home/user/Animation-/source/blocks_flat.py",
+      "s_slim",
+      "",
+      4020
+     ],
+     [
+      202,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py source/blocks_flat.py",
+      "sed -n 276,296p source/blocks_sat.py | cut -c1-200; sed -n 370,385p source/block",
+      "",
+      4103
+     ],
+     [
+      205,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py",
+      "sed -n \"/^def top_of_gap/,/^def _walk/p\" source/blocks_sat.py | cut -c1-240",
+      "",
+      1244
+     ],
+     [
+      206,
+      "other",
+      "shared:blocks_sat.py",
+      "/home/user/Animation-/source/blocks_sat.py source/blocks_laps.py",
+      "python3 - <<'E' p='/home/user/Animation-/source/blocks_sat.py'; s=open(p).read()",
+      "",
+      1228
+     ],
+     [
+      208,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "LEGS\\b\\|SLUMP\\b\\|'sits'\\|'sit'\\|\\['legs'\\]\\|chair",
+      "",
+      6465
+     ],
+     [
+      209,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/film_plan.py",
+      "chair",
+      "",
+      5480
+     ],
+     [
+      210,
+      "other",
+      "shared:physical.py",
+      "source/physical.py",
+      "sed -n 405,450p source/physical.py | cut -c1-330; sed -n 712,775p source/physica",
+      "",
+      5959
+     ],
+     [
+      211,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1138,1165p source/film_plan.py | cut -c1-260; echo ----; sed -n 1183,1262",
+      "",
+      8886
+     ],
+     [
+      212,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1262,1400p source/film_plan.py | cut -c1-320 # all",
+      "",
+      11384
+     ],
+     [
+      213,
+      "other",
+      "shared:physical.py",
+      "source/physical.py",
+      "sed -n 1,60p source/physical.py | cut -c1-280; sed -n 452,640p source/physical.p",
+      "",
+      16040
+     ],
+     [
+      214,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/film_plan.py",
+      "sed -n 640,712p source/physical.py | cut -c1-260; echo; sed -n 1405,1470p source",
+      "",
+      10726
+     ],
+     [
+      215,
+      "other",
+      "shared:blocks_seats.py",
+      "notes/lap-kit-pics/rig.py source/blocks_seats.py source/blocks_laps.py",
+      "^def \\|^[A-Z_]* *=",
+      "",
+      18439
+     ],
+     [
+      216,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/blocks_flat.py",
+      "^def sit",
+      "",
+      10068
+     ],
+     [
+      217,
+      "other",
+      "other",
+      "",
+      "git log --oneline -8; git log --oneline -6 origin/claude/create-claude-md-oe8z4g",
+      "",
+      2155
+     ],
+     [
+      218,
+      "other",
+      "shared:blocks_seats.py",
+      "source/blocks_seats.py source/blocks_flat.py",
+      "def seat_under",
+      "",
+      16157
+     ],
+     [
+      219,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 1672,1800p source/film_plan.py | cut -c1-330 # all",
+      "",
+      8635
+     ],
+     [
+      220,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_laps.py",
+      "sed -n 1800,1880p source/film_plan.py | cut -c1-420; sed -n 1,108p source/blocks",
+      "",
+      13787
+     ],
+     [
+      221,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/film_plan.py",
+      "self.actor\\|def acts\\|def mark\\|def now\\|def view_of\\|def way_of\\|def state\\|def",
+      "",
+      17378
+     ],
+     [
+      222,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "sed -n 585,615p source/film_plan.py | cut -c1-260; echo ....; sed -n 655,745p so",
+      "",
+      11541
+     ],
+     [
+      223,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/*.py source/physical.py",
+      "K\\['sits'\\]\\|\\]\\['sits'\\]\\|'sits'",
+      "",
+      9628
+     ],
+     [
+      224,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_people.py",
+      "^def draw",
+      "",
+      9392
+     ],
+     [
+      225,
+      "other",
+      "shared:blocks_people.py",
+      "source/blocks_people.py source/blocks_laps.py source/film_plan.py",
+      "class Actor",
+      "",
+      11199
+     ],
+     [
+      226,
+      "other",
+      "shared:physical.py",
+      "source/*.py source/physical.py source/film_plan.py source/blocks_poses.py",
+      "seats_at\\|\\.chair_at\\|seat_drawn\\|'behind'\\]",
+      "",
+      7714
+     ],
+     [
+      227,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/film_plan.py source/blocks_laps.py story/*-plan.md story/*pla",
+      "settle(",
+      "",
+      5724
+     ],
+     [
+      229,
+      "other",
+      "shared:blocks_seats.py",
+      "source/blocks_seats.py /home/user/Animation-/source/film_plan.py /home/user/Anim",
+      " else ",
+      "",
+      2694
+     ],
+     [
+      230,
+      "other",
+      "shared:blocks_laps.py",
+      "/home/user/Animation-/source/blocks_laps.py /home/user/Animation-/source/blocks_",
+      ":\\n        return\\n    kind = how[",
+      "",
+      3050
+     ],
+     [
+      231,
+      "other",
+      "shared:film_plan.py",
+      "story/sitting-proof-places.txt story/sitting-proof-people.txt notes/laps-left-ov",
+      "cat > story/sitting-proof-places.txt <<'E' # The sitting kit's proof: one plain ",
+      "",
+      1244
+     ],
+     [
+      232,
+      "other",
+      "shared:people.py",
+      "source/people.py story/*-people.txt",
+      "boy\\|child\\|age",
+      "",
+      2733
+     ],
+     [
+      233,
+      "other",
+      "shared:blocks_people.py",
+      "story/auld_boats-people.txt source/blocks_people.py /home/user/Animation-/story/",
+      "head: child\\|'child'\\|child_age\\|kid",
+      "",
+      1941
+     ],
+     [
+      234,
+      "other",
+      "shared:film_plan.py",
+      "story/sitting-proof-people.txt source/film_plan.py",
+      "sed -i 's/^body: 1.16 m, build slim, man/body: 1.16 m/; s/^head: child 7, hair b",
+      "",
+      3606
+     ],
+     [
+      235,
+      "other",
+      "shared:film_plan.py",
+      "/home/user/Animation-/story/sitting-proof-plan.txt source/film_plan.py /source/f",
+      "E",
+      "",
+      1142
+     ],
+     [
+      236,
+      "other",
+      "shared:seated.py",
+      "/home/user/Animation-/source/seated.py source/*.py story/sitting-proof-plan.txt",
+      "stand in one place",
+      "",
+      200
+     ],
+     [
+      238,
+      "other",
+      "shared:blocks_poses.py",
+      "source/blocks_poses.py source/film_plan.py notes/lap-kit-pics",
+      "^        arms, reach, gesture",
+      "",
+      4540
+     ],
+     [
+      239,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      "python3 - <<'E' def ed(p,L): p='/home/user/Animation-/source/'+p; s=open(p).read",
+      "",
+      643
+     ],
+     [
+      241,
+      "other",
+      "other",
+      "/home/user/Animation-/source/blocks_*.py",
+      "floor_sat",
+      "",
+      2611
+     ],
+     [
+      245,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py",
+      "sed -n 160,235p source/blocks_sat.py | cut -c1-230",
+      "",
+      5778
+     ],
+     [
+      246,
+      "other",
+      "shared:blocks_flat.py",
+      "source/*.py source/blocks_flat.py",
+      "_shoe(",
+      "",
+      5085
+     ],
+     [
+      250,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_skirts.py",
+      "foot\\b\\|_pump\\|def .*leg\\|shoe",
+      "",
+      5362
+     ],
+     [
+      251,
+      "other",
+      "shared:blocks_skirts.py",
+      "source/blocks_skirts.py",
+      "sed -n 49,160p source/blocks_skirts.py | cut -c1-230",
+      "",
+      6868
+     ],
+     [
+      254,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_crowd.py",
+      "^def \\|^MAP\\|lap\\|bench",
+      "",
+      4457
+     ],
+     [
+      256,
+      "other",
+      "shared:blocks_poses.py",
+      "source/*.py source/blocks_poses.py",
+      "\\.ahead(\\|'four'",
+      "",
+      6809
+     ],
+     [
+      257,
+      "other",
+      "other",
+      "",
+      "):                                                      # sat side on, he gets u",
+      "",
+      70
+     ],
+     [
+      259,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py",
+      ") and not (self.sits_as(w, h, t)[",
+      "",
+      150
+     ],
+     [
+      261,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/physical.py",
+      "still=",
+      "",
+      373
+     ],
+     [
+      262,
+      "other",
+      "shared:blocks_crowd.py",
+      "source/blocks_crowd.py",
+      "cat > /tmp/w/crowd.py <<'E' import sys,os; sys.path.insert(0,os.environ.get('ROO",
+      "",
+      2777
+     ],
+     [
+      263,
+      "other",
+      "shared:seated.py",
+      "/home/user/Animation-/source/seated.py",
+      "python3 - <<'E' s=open('/tmp/w/crowd.py').read() a=s.index('A=[]'); s=s[:a]+\"if ",
+      "",
+      140
+     ],
+     [
+      265,
+      "other",
+      "other",
+      "",
+      "^$\\|user\\|sys",
+      "",
+      1047
+     ],
+     [
+      267,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/w/cmpf.py <<'E' import sys, os, pickle ROOT=sys.argv[1]; out=sys.argv",
+      "",
+      651
+     ],
+     [
+      268,
+      "other",
+      "shared:house_look.py",
+      "notes/lap-kit-pics/sheet.py source/house_look.py notes/laps-left-over-job.md",
+      "def for_sam",
+      "",
+      10032
+     ],
+     [
+      269,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/8a38ea03-bd20-558f-9b00-def15bc8aad",
+      "kid/08\\|08.jpg",
+      "",
+      1058
+     ],
+     [
+      270,
+      "other",
+      "other",
+      "",
+      "08",
+      "",
+      1661
+     ],
+     [
+      272,
+      "other",
+      "other",
+      "notes/lap-kit-pics/gaps_sheet.py source/fonts/DejaVuSans-Bold.ttf",
+      ", kind=",
+      "",
+      276
+     ],
+     [
+      274,
+      "other",
+      "other",
+      "notes/lap-kit-pics/gaps_sheet.py",
+      "python3 - <<'E' p='notes/lap-kit-pics/gaps_sheet.py'; s=open(p).read() s=s.repla",
+      "",
+      519
+     ],
+     [
+      276,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/8a38ea03-bd20-558f-9b00-def15bc8aad4/tas",
+      "",
+      327
+     ],
+     [
+      277,
+      "other",
+      "other",
+      "",
+      "pkill -f /tmp/w/cmpf.py; pkill -f cmpf.py; sleep 1; cat > /tmp/w/cmpg.py <<'E' i",
+      "",
+      172
+     ],
+     [
+      278,
+      "other",
+      "other",
+      "/tmp/w/orig/notes/lap-kit-pics /home/user/Animation-/notes/lap-kit-pics/crossed-",
+      ", ",
+      "",
+      210
+     ],
+     [
+      280,
+      "other",
+      "shared:blocks_sat.py",
+      "source/blocks_sat.py /home/user/Animation-/source/blocks_sat.py",
+      "    cut = S.poly(np.array(\\[H + ",
+      "",
+      1193
+     ],
+     [
+      282,
+      "other",
+      "shared:blocks_sat.py",
+      "/home/user/Animation-/source/blocks_sat.py",
+      "python3 - <<'E' p='/home/user/Animation-/source/blocks_sat.py'; s=open(p).read()",
+      "",
+      69
+     ],
+     [
+      283,
+      "other",
+      "film notes",
+      "notes/lap-kit.md guides/kit-catalogue.md notes/next-jobs.md story/status.md guid",
+      "A lap, from every angle",
+      "",
+      8570
+     ],
+     [
+      288,
+      "other",
+      "shared:handover.py",
+      "guides/film-quality-rules.md source/handover.py notes/next-jobs.md",
+      "children",
+      "",
+      6657
+     ],
+     [
+      290,
+      "other",
+      "other",
+      "notes/lap-kit-pics/gaps_sheet.py notes/lap-kit-pics/gaps-sheet.jpg /home/user/An",
+      "Warn\\|o_ =",
+      "",
+      89
+     ],
+     [
+      295,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/ledger.py",
+      "appcost",
+      "",
+      1183
+     ],
+     [
+      297,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =\\|mouths",
+      "",
+      141
+     ],
+     [
+      301,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3 4 5 6 7 8 9 10 11; do sleep 10; done; ls /tmp/gaps_clip | wc -l; ",
+      "",
+      360
+     ],
+     [
+      304,
+      "other",
+      "other",
+      "",
+      "ps aux | grep gaps_clip | grep -v grep | awk '{print $2,$3,$6,$10}'; ls /tmp/gap",
+      "",
+      882
+     ],
+     [
+      305,
+      "other",
+      "other",
+      "notes/lap-kit-pics/gaps_sheet.py notes/lap-kit-pics/gaps-sheet.jpg",
+      "timeout 115 python3 notes/lap-kit-pics/gaps_sheet.py notes/lap-kit-pics/gaps-she",
+      "",
+      269
+     ],
+     [
+      308,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git diff --stat | tail -5; git add -A && git commit -",
+      "",
+      232
+     ],
+     [
+      309,
+      "other",
+      "other",
+      "",
+      "cmpg|gaps_clip",
+      "",
+      769
+     ],
+     [
+      310,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/lap-kit-pics/gaps-clip.mp4",
+      "DONE\\|Error",
+      "",
+      238
+     ],
+     [
+      313,
+      "other",
+      "other",
+      "notes/lap-kit-pics/gaps_clip.py notes/lap-kit-pics/gaps-clip.mp4",
+      "FIRST\\|Error",
+      "",
+      61
+     ],
+     [
+      315,
+      "other",
+      "other",
+      "",
+      "DONE\\|Error\\|Killed",
+      "",
+      398
+     ],
+     [
+      317,
+      "other",
+      "other",
+      "notes/lap-kit-pics/gaps-clip.mp4",
+      "rm -f notes/lap-kit-pics/gaps-clip.mp4 && git add -A && git commit -qm \"Sitting ",
+      "",
+      70
+     ],
+     [
+      318,
+      "other",
+      "film notes",
+      "/home/user/Animation-/notes/lap-kit-pics/gaps-clip.mp4 /home/user/Animation-/sto",
+      "tail -3 /tmp/w/clip.log; ls -la /home/user/Animation-/notes/lap-kit-pics/gaps-cl",
+      "",
+      1878
+     ],
+     [
+      320,
+      "other",
+      "film notes",
+      "story/sitting-proof-plan.txt",
+      "sed -n '70,140p' story/sitting-proof-plan.txt; python3 - <<'E' from PIL import I",
+      "",
+      1110
+     ],
+     [
+      322,
+      "other",
+      "shared:film_plan.py",
+      "source/*.py source/film_plan.py source/seated.py source/blocks_poses.py source/p",
+      "rise(",
+      "",
+      4892
+     ],
+     [
+      325,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_poses.py source/seated.py",
+      "def slump\\|slumped",
+      "",
+      9639
+     ],
+     [
+      326,
+      "other",
+      "shared:blocks_laps.py",
+      "source/blocks_laps.py",
+      "'paper'\\|paper",
+      "",
+      1554
+     ],
+     [
+      327,
+      "other",
+      "shared:blocks_laps.py",
+      "story/*-plan.txt source/blocks_laps.py source/blocks_sat.py",
+      "arms: .*lap",
+      "",
+      11061
+     ],
+     [
+      328,
+      "other",
+      "shared:blocks_sat.py",
+      "notes/lap-kit-pics/gaps_sheet.py notes/lap-kit-pics/rig.py source/blocks_sat.py ",
+      "on_lap",
+      "",
+      9030
+     ],
+     [
+      329,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py source/blocks_laps.py source/*.py source/film_plan.py note",
+      "    def now\\|def now",
+      "",
+      6187
+     ],
+     [
+      330,
+      "other",
+      "shared:film_plan.py",
+      "source/film_plan.py source/blocks_laps.py source/blocks_sat.py source/blocks_fla",
+      "hang",
+      "",
+      131
+     ],
+     [
+      332,
+      "other",
+      "other",
+      "notes/lap-kit-pics/gaps_sheet.py",
+      "Office\\|office",
+      "",
+      387
+     ],
+     [
+      334,
+      "other",
+      "shared:blocks_laps.py",
+      "source/blocks_laps.py",
+      "Warn\\|o_ =",
+      "",
+      31
+     ],
+     [
+      336,
+      "other",
+      "film notes",
+      "story/*-plan.txt notes/lap-kit-pics/gaps_clip.py",
+      "stands",
+      "",
+      1698
+     ],
+     [
+      338,
+      "other",
+      "other",
+      "",
+      "DONE\\|Error\\|Killed",
+      "",
+      460
+     ],
+     [
+      340,
+      "other",
+      "shared:physical.py",
+      "source/physical.py source/film_plan.py",
+      "Warn\\|o_ =",
+      "",
+      4419
+     ],
+     [
+      341,
+      "other",
+      "shared:physical.py",
+      "source/*.py source/physical.py",
+      "'run'\\]",
+      "",
+      2780
+     ],
+     [
+      345,
+      "other",
+      "film notes",
+      "notes/laps-left-over-job.md notes/next-jobs.md",
+      "sitting people cannot",
+      "",
+      1966
+     ],
+     [
+      346,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =\\|mouths\\|LOOK",
+      "",
+      1879
+     ],
+     [
+      350,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; if [ -n \"$(git status --short)\" ]; then git add -A",
+      "",
+      67
+     ],
+     [
+      353,
+      "other",
+      "other",
+      "",
+      "^(UU|AA|DU|UD)",
+      "",
+      1636
+     ],
+     [
+      354,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "Warn\\|o_ =\\|mouths",
+      "",
+      193
+     ],
+     [
+      356,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =\\|mouths\\|LOOK",
+      "",
+      164
+     ],
+     [
+      358,
+      "other",
+      "film notes",
+      "notes/*.md guides/*.md story/status.md notes/next-jobs.md",
+      "dreamy-turing\\|waits for his Y\\|until Sam passes\\|Waits for Sam to pass",
+      "",
+      7379
+     ],
+     [
+      360,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "ERR\\|Error",
+      "",
+      523
+     ],
+     [
+      361,
+      "other",
+      "shared:blocks_laps.py",
+      "notes/laps-left-over-job notes/archive/laps-left-over-job source/blocks_laps.py ",
+      "Deprec\\|return bool",
+      "",
+      827
+     ],
+     [
+      362,
+      "other",
+      "other",
+      "",
+      "Warn\\|o_ =\\|mouths\\|LOOK",
+      "",
+      195
+     ],
+     [
+      363,
+      "other",
+      "other",
+      "",
+      "^(UU|AA)",
+      "",
+      147
+     ]
+    ]
+   },
+   "notes_auto": 1
+  }
+ ],
+ "checks": {}
+}

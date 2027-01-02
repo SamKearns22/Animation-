@@ -27,6 +27,5 @@ None in the making.
 
 ## Waiting for Sam to say go
 
-- **What sitting people cannot do yet** (Sam, 2 Jan: "Add the missing sections of this work into a reserve job"): NOT STARTED. A mug or paper on the lap; a suit worn unbuttoned; legs crossed in a dress turned fully in; an ankle on the other knee;
 - **The rough paper look, built in for every new film** (Sam's Y, 26 Dec): BUILT 26 Dec, chat 1 (`source/rustic.py`), PASSED by Sam the same day. notes/rustic-look-job.md.
 - Nothing: both went on 25 Dec ("Do the two").

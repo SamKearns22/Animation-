@@ -30,5 +30,9 @@ film_plan.film(globals(), 'this_again')
 import blocks_hold               # noqa: E402
 blocks_hold.turns(FROM_PLAN, dict(hegseth=[(-1., -.7, -.5)], trump=[(-1., .6, .25)]))      # noqa: F821  both men turned a little in (notes/this-again-oval-job.md)
 
+# Sam, 2 Jan: "Place names like they do in films": (from s, to s, name). finish.py puts them on with the subtitles; none on the
+# White House or the view from space.
+PLACE_NAMES = [(6.25, 10.75, 'TEHRAN'), (13.75, 18.25, 'NORTHERN IRAN'), (21.25, 25.75, 'KUWAIT'), (30.25, 34.75, 'TEL-AVIV'), (36.25, 40.75, 'DUBAI')]
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
