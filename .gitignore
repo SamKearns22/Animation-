@@ -92,3 +92,6 @@ out/auld_ending1-crowd-*.pkl*
 
 # press photos fetched to look at (references/this-again/sources.tsv): never in this public project
 source/data/this-again-refs/
+
+# This Again: the two White House stretches while they are being spliced
+source/data/this_again-o[18]*
