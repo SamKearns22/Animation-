@@ -6228,80 +6228,83 @@
    "chat": "c1e8c7da",
    "stage": "auto",
    "round": null,
-   "notes": 2,
+   "notes": 3,
    "repeats": [],
    "model": "opus",
-   "cost": 2.03,
+   "cost": 2.79,
    "src": "estimate",
    "sid": "session_01J1JB7XVSdHPFxNyHe28dj8",
    "effort": "xhigh",
-   "steps": 95,
-   "hist_k": 308,
+   "steps": 99,
+   "hist_k": 316,
    "kinds": {
-    "film-file search": 3.3,
-    "tool search": 25.6,
-    "page.py": 1.0,
-    "renders": 7.4,
-    "pictures": 8.7,
-    "reading chat records": 0.2,
+    "film-file search": 2.5,
+    "tool search": 19.3,
+    "page.py": 0.8,
+    "renders": 5.5,
+    "pictures": 6.7,
+    "reading chat records": 0.1,
     "running checks and tools": 0.2,
     "tool lookups": 0.1,
     "app tools (chats, files sent)": 0.5,
-    "Claude's words (thinking and writing)": 37.5,
-    "start-up reading": 11.1,
-    "messages and reminders": 4.3
+    "Claude's words (thinking and writing)": 27.7,
+    "memory lapses (re-paying for the whole chat after a gap)": 25.3,
+    "start-up reading": 8.0,
+    "messages and reminders": 3.2
    },
    "calls": {
     "film-file search": 6,
-    "tool search": 57,
+    "tool search": 59,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
-    "renders": 25,
-    "pictures": 20,
-    "other": 9
+    "renders": 26,
+    "pictures": 21,
+    "other": 11
    },
    "split": {
-    "usd": 7.436,
-    "total": 7.436,
+    "usd": 10.2012,
+    "total": 10.2012,
     "floor_k": 36,
     "blocks": {
-     "carried history": 42.0,
-     "new writes": 29.3,
-     "Claude's words": 18.4,
-     "start-up floor": 10.3
+     "new writes": 46.2,
+     "carried history": 32.3,
+     "Claude's words": 13.9,
+     "start-up floor": 7.7
     },
     "origins": {
-     "Claude's words": 34.9,
-     "result: tool search": 29.3,
-     "result: pictures": 11.7,
-     "start-up floor": 10.3,
-     "result: film-file search": 4.7,
-     "messages and reminders": 4.0,
-     "result: renders": 3.1,
-     "result: page.py": 1.6,
+     "Claude's words": 26.5,
+     "cache re-write": 24.2,
+     "result: tool search": 22.0,
+     "result: pictures": 9.1,
+     "start-up floor": 7.7,
+     "result: film-file search": 3.5,
+     "messages and reminders": 3.1,
+     "result: renders": 2.4,
+     "result: page.py": 1.2,
      "result: other": 0.3
     },
     "named": {
-     "reading kit code": 17.1,
-     "writing code": 13.7,
-     "thinking": 12.5,
-     "looking at pictures": 11.7,
-     "start-up reading (rules, tools, first files)": 10.3,
-     "renders": 7.2,
-     "commands": 5.7,
-     "running checks and tools": 5.6,
-     "reading notes": 4.0,
-     "start-up and handover tools": 2.4,
-     "writing notes": 2.3,
-     "the app's notices and reminders": 2.0,
-     "background-job notices": 1.2,
-     "reading film code": 1.0,
-     "messages to Sam": 0.9,
-     "small shell commands (listing, moving, copying)": 0.8,
-     "our hooks (start-up, checks after each step)": 0.8,
-     "reading guides": 0.6,
-     "reading chat records": 0.2,
+     "memory lapses (re-paying for the whole chat)": 24.2,
+     "reading kit code": 12.8,
+     "writing code": 10.2,
+     "thinking": 9.3,
+     "looking at pictures": 9.1,
+     "start-up reading (rules, tools, first files)": 7.7,
+     "renders": 5.4,
+     "commands": 4.4,
+     "running checks and tools": 4.2,
+     "reading notes": 3.0,
+     "writing notes": 1.8,
+     "start-up and handover tools": 1.8,
+     "the app's notices and reminders": 1.6,
+     "background-job notices": 0.9,
+     "reading film code": 0.8,
+     "messages to Sam": 0.7,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "reading guides": 0.4,
+     "reading chat records": 0.1,
      "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
@@ -6314,75 +6317,75 @@
      [
       "source/blocks_flat.py",
       9.5,
-      0.2438
+      0.2515
      ],
      [
       "source/film_plan.py",
       4.9,
-      0.1261
+      0.13
      ],
      [
       "source/rustic.py",
       4.0,
-      0.1007
+      0.1039
      ],
      [
       "notes/this-again-oval-job.md",
       3.4,
-      0.0893
+      0.0921
      ],
      [
       "source/blocks_people.py",
       1.6,
-      0.0418
+      0.043
      ],
      [
       "/tmp/b/f0.png",
       1.6,
-      0.0416
+      0.0429
      ],
      [
       "/tmp/b/sheet.png",
       1.6,
-      0.0413
+      0.0426
      ],
      [
       "/tmp/b/aft.png",
       1.6,
-      0.0403
+      0.0416
      ],
      [
       "guides/satire.md",
       1.4,
-      0.037
+      0.0381
      ],
      [
       "source/page.py",
       1.4,
-      0.037
+      0.0381
      ],
      [
       "story/this_again-plan.txt",
       0.6,
-      0.0161
+      0.0166
      ],
      [
       "source/this_again_oval.py",
       0.6,
-      0.0151
+      0.0156
      ],
      [
       "source/still.py",
       0.2,
-      0.0046
+      0.0047
      ],
      [
       "/tmp/b/pp.png",
       0.1,
-      0.0031
+      0.0032
      ]
     ],
-    "base_pct": 9.2
+    "base_pct": 7.0
    },
    "search": {
     "show": 1,
@@ -6399,10 +6402,10 @@
      "shared:rustic.py": 5,
      "shared:still.py": 1,
      "shared:blocks_hold.py": 2,
-     "other": 7,
+     "other": 8,
      "shared:commons.py": 1,
      "shared:auld_boats.py": 1,
-     "film notes": 4,
+     "film notes": 5,
      "shared:blocks_auld_blessed.py": 1,
      "shared:words.py": 3,
      "shared:framestore.py": 2,
@@ -6979,10 +6982,28 @@
       "git add -A && git commit -q -m \"Logs kept by the tools Co-Authored-By: Claude Op",
       "",
       123
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      "All:[0-9.]*",
+      "",
+      347
+     ],
+     [
+      122,
+      "other",
+      "film notes",
+      "notes/this-again.md",
+      "python3 - <<'E' p='notes/this-again.md';s=open(p).read() a=\"- **Caption credit (",
+      "",
+      135
      ]
     ]
    },
-   "notes_auto": 2,
+   "notes_auto": 3,
    "repeats_maybe": [
     "@\"/root/.claude/uploads/c1e8c7da-f92f-58cd-84f1-bc420ab76176/e6607ff9-New_Recording_4.m4a\""
    ]
