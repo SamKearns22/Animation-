@@ -59,3 +59,6 @@ Sam it is done. He tells This Again's main chat himself.
 ### 2027-01-02T11:36:01
 Show me what this looks like in scene one, current film.
 
+### 2027-01-02T11:38:00
+What's your opinion of what you see?
+
