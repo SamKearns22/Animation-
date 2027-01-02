@@ -1187,6 +1187,9 @@ class Film:
             lean_ = toy['lean']
             if toy['eyes'] is not None:                                                      # None: the plan says where he looks
                 eyes, nod, turn = toy['eyes'], toy['nod'], toy['turn']
+            elif abs(eyes[0]) > .2:                                                          # he has left his toys for somebody: his whole face goes to them, and down to them if they sit lower (level, he looked over Trump's head)
+                low = eyes[1] < -.1
+                toy, eyes, nod = dict(toy, head=math.copysign(.85, eyes[0])), (float(np.clip(1.2 * eyes[0], -.9, .9)), eyes[1] - .45 * low), nod + toy['nod'] * low
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u

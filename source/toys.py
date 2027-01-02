@@ -297,7 +297,7 @@ def toys_sat(u, beat=None):
     d = _one(x, y, float(np.clip(math.degrees(math.atan2(dy, abs(dx) + .05)), -42, 42)), 1.0 + .06 * s, .26 + .05 * s)
     g = f - 1.0
     m = _one(-.335 + .050 * math.cos(g), .610 + .060 * math.sin(g), 24 * math.cos(g) + 6, 1.0, .25)
-    late, gaze = np.mean([at(u - v) for v in (.10, .18, .26)], 0), lambda q: float(np.interp(q, [-.08, .43], [-34., 50.]))      # late: where the plane was a moment ago, his head goes by that. gaze: how far round a thing is, degrees
+    late, gaze = np.mean([at(u - v) for v in (.03, .08, .14)], 0), lambda q: float(np.interp(q, [-.08, .43], [-34., 50.]))      # late: where the plane was a moment ago, his head goes by that. gaze: how far round a thing is, degrees
     turned = float(np.interp(late[0], [-.08, .43], [-.66, .74]))                             # share of the turned-in head, + to the right of the picture
     toy = lambda kind, q, **h: dict(kind=kind, ang=round(float(q['ang']), 1), big=round(float(q['big']), 3), **h)      # noqa: E731
     return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d, way=round(way, 2))},
@@ -309,7 +309,7 @@ def toys_held(u, beat=None):
     b = .006 * math.sin(2 * math.pi * u / 3.4)
     m, d = _one(-.315, .440 + b, 12, 1.0, .25), _one(.300, .470 + b, 10, 1.0, .26)
     toy = lambda kind, q: dict(kind=kind, ang=round(float(q['ang']), 1), big=1.0)      # noqa: E731
-    return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d)}, eyes=None, nod=0., turn=0., lean=0., bounce=0., shrug=.006)
+    return dict(hands={'R': m['p'], 'L': d['p']}, toys={'R': toy('toymissile', m), 'L': toy('toyjet', d)}, eyes=None, nod=7., turn=0., lean=0., bounce=0., shrug=.006)
 
 
 def flight(name, u, beat=None):

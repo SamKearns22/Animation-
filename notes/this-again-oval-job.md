@@ -29,7 +29,6 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
     trump shrugs: slight at "Eh"
 
 - The lines: `line 1 hegseth: Hey, Democrats get in tomorrow. What do you want to do today?` and `line 2 trump: Eh. Let's just have a normal day.` Mouths, blinks and brows follow Sam's recording by themselves.
-- **Shots 1 and 8 open on the same drawing:** the toys start from the same place at each cut, whatever the time.
 - Any length works: the toys never stop and nothing is tied to a time but the shrug, which is tied to the word.
 
 ## What is new, and its numbers
@@ -51,3 +50,9 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - **Sam, 2 Jan: "Trump 3/4 face doesn't look right in terms of proportions ... doesn't adapt to the individual".** He was right: every turned head was the front drawing slid by one rule. Trump now has his own (`three` in references/faces/trump/trace.py), measured on the photo Sam sent; nothing in the plan changes. Hegseth still has the general one.
 - His shut mouth had lost its line whenever his head also nodded (my bug in the new head, mended in blocks_face._slid); `listless` turns its ends down more.
 - **Hegseth's turned face is passed as it is** (Sam, 2 Jan, asked whether to redo it: "Actually his turned face looks amazing here."). Leave it alone.
+
+## Sam's notes on the animatic (2 Jan, passed on by the main chat), done in the film's own plan
+- **"Currently Hesgeth needs a lap. Currently his torso just meets his legs in a flat way. I think our sitting kits know how to do this?"** They did, for crowds on benches only. Now everybody sat facing us has one. Sam: "The lap doesn't look great": it stays as it is for animatic 2, and the whole kit job goes to his other account (notes/lap-kit-job.md). I said no photo existed: there was one, references/sitting/legs-dangling-from-desk-edge.jpg.
+- **"Have Hesgeth more focussed on his toys in this scene, following the plane around with his eyes"**: eyes lead, head a beat behind, all the way round (they were on the missile).
+- **"he can be looking at Trump in the final scene"**: shot 8 is `hegseth plays: toys held` and `hegseth looks: at trump`; toys still, face turned and down to him. So shot 8 no longer opens on shot 1's drawing.
+- **Hegseth's head can now turn either way, whichever way his body faces** (`head_own`).
