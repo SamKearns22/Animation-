@@ -428,24 +428,43 @@ def street():
 
 
 # ------------------------------------------------------------------------------------------------ the strikes
-class Bomb:
-    """It is seen for a third of a second, steep and dark, and lands on the drawing its time names."""
+FALL = .8                        # seconds each missile is seen coming down, from the top of the page
+STAY = .9                        # and how long its trail hangs after it has landed
 
-    def __init__(self, p, t, lean=.16):
+
+class Bomb:
+    """A missile seen coming down out of the sky at a slant, dark on the pale sky and bigger than life so a phone shows it, its thin trail behind it. Its nose is on the target on the drawing its time names."""
+
+    def __init__(self, p, t, lean=.34):
         self.p, self.t, self.lean = np.asarray(p, float), t, lean
 
     def items(self, view, t):
         q = self.t - t
-        return [(view.far(self.p[2]) - 30, lambda a: self.paint(a, view, q))] if 0 < q < .42 else []
+        return [(view.far(self.p[2]) - 30, lambda a: self.paint(a, view, q))] if -STAY < q < FALL else []
 
     def paint(self, a, view, q):
-        v = np.array([self.lean, -1.]) / np.hypot(self.lean, 1)
+        v = np.array([self.lean, 1.]) / np.hypot(self.lean, 1)
         x, y, k = view.at(self.p)
-        c = np.array([x, y]) - v * q * 1500.
+        end = np.array([x, y])
+        whole = (y + 70) / v[1]                                            # dots from above the page to where it lands
+        L, W = float(np.clip(13 * k, 52, 66)), float(np.clip(2.2 * k, 9, 11)) / 2
+        nose = end - v * whole * max(q, 0.) / FALL
         n = np.array([-v[1], v[0]])
-        L, W = max(17., 6. * k), max(3.2, .9 * k)
-        B.poly(a, [c + v * L, c + v * L * .6 + n * W, c - v * L * .5 + n * W, c - v * L * .5 - n * W, c + v * L * .6 - n * W], (62, 60, 68), B.LINE)
-        B.poly(a, [c - v * L * .35 + n * W * 2.3, c - v * L * .8 + n * W * 2.3, c - v * L * .8 - n * W * 2.3, c - v * L * .35 - n * W * 2.3], (62, 60, 68), 1)
+        gone = max(0., -q) / STAY                                          # the trail thins and goes from its top
+        u = np.linspace(min(1., gone * 1.15), 1, 14)
+        top = end - v * whole
+        line = top + (nose - v * L * .9 - top) * u[:, None] + n * (np.sin(u * 9) * 5 * gone)[:, None]
+        half = (1.2 + 2.1 * u) * (1 - gone) ** .6
+        if gone < .97:
+            B.poly(a, np.r_[line + n * half[:, None], (line - n * half[:, None])[::-1]], (150, 148, 152), 0)
+        if q <= 0:
+            return
+        P = lambda f, w: nose - v * L * f + n * W * w                      # noqa: E731
+        dark = (54, 56, 66)
+        for sg in (1, -1):                                                 # fins, then the body, then a pale band round it
+            B.poly(a, [P(.72, sg), P(1., sg * 2.7), P(1.04, sg * 2.7), P(1., sg * .6)], dark, 1)
+        B.poly(a, [P(0, 0), P(.1, .75), P(.24, 1), P(1, 1), P(1, -1), P(.24, -1), P(.1, -.75)], dark, B.LINE)
+        B.poly(a, [P(.3, 1), P(.38, 1), P(.38, -1), P(.3, -1)], (214, 208, 190), 0)
 
 
 class Mushroom:
@@ -526,7 +545,7 @@ def raid(strikes, secs):
             out.append(T)
             top = np.asarray(T.point(.5, .45), float)
         near = 14.
-        out += [Bomb(top, t, (.16, -.2)[k % 2]),
+        out += [Bomb(top, t, (.34, .3, -.2, .28, .36, .33)[k % 6]),
                 B.Burst(900 + k, top + (0, size * .3, 0), t, size, look='tehran', slow=1.25, near=near + 2),
                 B.Burst(930 + k, top + (size * .5, size * .1, 0), t + .1, size * .6, look='tehran', slow=1.2, near=near + 3),
                 B.Burst(960 + k, top + (-size * .6, 0, 0), t + .16, size * .55, look='tehran', slow=1.2, near=near + 3),
