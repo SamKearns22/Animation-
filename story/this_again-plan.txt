@@ -15,7 +15,7 @@ hegseth: at 0.63 5.55, faces us
 trump sits: 0.46, slumped
 hegseth sits: 0.81
 trump hand R: on the desk .13 .05
-trump looks: down | at hegseth from "Hey"
+trump looks: at hegseth
 trump face: listless
 hegseth plays: toys sat
 hegseth face: intent
