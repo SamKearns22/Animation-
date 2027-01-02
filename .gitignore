@@ -89,3 +89,6 @@ source/data/keyboard-karen-fx.wav
 # the protest crowd's kept drawings (Auld Lang Syne): they draw themselves again
 out/auld_protest-crowd-*.pkl*
 out/auld_ending1-crowd-*.pkl*
+
+# press photos fetched to look at (references/this-again/sources.tsv): never in this public project
+source/data/this-again-refs/

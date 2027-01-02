@@ -397,7 +397,9 @@ from places_parts import kind    # noqa: E402
 @kind('moab desert', params={'start': 'f'}, defaults={'start': None}, band=True)
 def moab(p, img, cam, a, t):
     """The desert and the bomb in one line: the whole picture at the shot's own second."""
-    paint(img, t - (START['desert'] if a['start'] is None else a['start']))
+    from places_telaviv import zoomed
+    cam = getattr(cam, 'cam', cam)
+    zoomed(img, t - (START['desert'] if a['start'] is None else a['start']), (cam.z, cam.cx, cam.cy), paint)
 
 
 if __name__ == '__main__':

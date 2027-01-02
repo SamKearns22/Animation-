@@ -239,7 +239,7 @@ class Arc:
         u = np.linspace(0, 1, self.N + 1)[:, None]
         v = (np.sin((1 - u) * om) * va + np.sin(u * om) * vb) / np.sin(om)
         r = np.random.default_rng([31, seed])
-        up = om * r.uniform(.15, .62) * (4 * u * (1 - u)) ** .9
+        up = om * r.uniform(.15, .62) * min(1, .22 / om) * (4 * u * (1 - u)) ** .9
         side = np.cross(va, vb)
         v = v + side / np.linalg.norm(side) * om * r.uniform(-.16, .16) * (4 * u * (1 - u))      # no two take quite the same way, so the map fills
         self.way = put(v * (1 + up))
@@ -335,7 +335,7 @@ def paint(img, t):
 from places_parts import kind    # noqa: E402
 
 
-@kind('mideast', params={'start': 'f'}, defaults={'start': None}, band=True)
+@kind('mideast', params={'start': 'n'}, defaults={'start': None}, band=True)
 def mideast(p, img, cam, a, t):
     """All of shot 7 in one line. `start`: the second on the film's clock when it begins."""
     cam = getattr(cam, 'cam', cam)

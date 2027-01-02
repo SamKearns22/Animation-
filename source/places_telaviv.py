@@ -439,7 +439,7 @@ def falling(p, f, t):
     p.poly(turned([(22, -11), (50, 0), (22, 11)], x, y, th, 1.), (132, 62, 48))
 
 
-VIEW = B.View((0, 0, 0), 10000., 0., 0.)          # ten dots to a metre, 1000 m off: a page place is (x / 10, -y / 10, 1000)
+
 
 
 def sparks(p, x, y, t, size, seed):
@@ -518,7 +518,7 @@ def paint(img, t):
 
 @functools.lru_cache(4)
 def VIEW_K(k):
-    return B.View((0, 0, 0), 10000., 0., 0., w=1080)
+    return B.View((0, 0, 0), 10000., 0., 0., w=W * k)          # k: the film paints its pages twice the size
 
 
 # ------------------------------------------------------------------------------------------------ the word for places.py
@@ -538,7 +538,7 @@ def zoomed(img, t, zoom, paint=paint):
 from places_parts import kind    # noqa: E402
 
 
-@kind('telaviv', params={'start': 'f'}, defaults={'start': None}, band=True)
+@kind('telaviv', params={'start': 'n'}, defaults={'start': None}, band=True)
 def telaviv(p, img, cam, a, t):
     """All of shot 5 in one line. `start`: the second on the film's clock when it begins."""
     cam = getattr(cam, 'cam', cam)

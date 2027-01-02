@@ -582,7 +582,9 @@ from places_parts import kind    # noqa: E402
 @kind('tehran', params={'start': 'f'}, defaults={'start': None}, band=True)
 def tehran(p, img, cam, a, t):
     """Tehran in one line: the whole picture at the shot's own second."""
-    paint(img, t - (START['tehran'] if a['start'] is None else a['start']))
+    from places_telaviv import zoomed
+    cam = getattr(cam, 'cam', cam)
+    zoomed(img, t - (START['tehran'] if a['start'] is None else a['start']), (cam.z, cam.cx, cam.cy), paint)
 
 
 if __name__ == '__main__':
