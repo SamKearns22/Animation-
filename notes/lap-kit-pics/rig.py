@@ -89,7 +89,7 @@ def seat(S, G, kind, h, front, tip, x=0., over=False):
 def one(who='hegseth', kind='chair', view='front', turned=0., h=None, w=420, tall=760, px=430, at=None, tip=None, arms='hang', f=None, seated=True, bare=False, **k):
     cast() if 'hegseth' not in B.CAST or 's_slim' not in B.CAST else None
     h = H[kind] if h is None else h
-    f = PO.sit(who, h=h, **k) if f is None else f
+    f = PO.sit(who, h=h, faces=turned, **k) if f is None else f
     if arms:
         f['arms'] = dict(L=arms, R=arms) if isinstance(arms, str) else arms
     if view in ('front', 'back'):

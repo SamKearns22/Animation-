@@ -14,15 +14,17 @@ Somebody sat down has a lap by himself: nothing to write in a plan. The photos a
 | a trouser leg's width at the knee | .19 to .28 m | .18, and wider with the build |
 | the knee | a soft corner; a short fold in from each side, never a line across | `_knee`, `_creases` |
 | a long open coat | falls beside the thighs, behind the legs; from behind it is spread on the seat | `panels`, `front_of` |
-| a skirt | its hem lies over both knees, and both show under it | blocks_skirts.cloth |
+| a skirt | one cloth stretched over both knees, its hem nearly straight, both knees under it; never a line up its middle (it reads as shorts) | blocks_skirts.cloth |
 
 ## What it can be asked for
 - `sits: 0.46` as before. New, if the joke needs it: `, legs crossed` `, ankles crossed` `, knees together` `, knees apart` (also with `on a chair` and `slumped`).
+- `legs crossed` with `turned in`: the leg on top points the way he faces by itself.
 - `faces left, turned in` works sat down too, and `blocks_hold.turns` turns somebody sat by any share.
 - `stands from TIME` and sitting down: the feet come back under the knees, he leans out over them, and nothing slides; he stands in front of the seat afterwards, not in it. Walking up to a chair, he walks in front of it.
 - `on a chair`: the kit's chair has a seat's top facing us, turns with him, and its back is between us and him from behind.
 
 ## Not yet
+- Legs crossed in a dress or skirt, turned fully in: a strip of the upper leg shows bare beside the cloth (facing us or a little in: fine).
 - An ankle laid on the other knee (the figure four). It needs its own drawing: the shin points across and a shoe's sole faces us.
 - A suit worn undone. The kit's suit has no unbuttoned drawing, stood or sat; it needs that garment first. A long coat and a robe are worn open.
 

@@ -265,7 +265,7 @@ def cloth(S, G):
         dip = dip * (1 + .8 * lap); a, b = a + across * .05 * lap, b - across * .05 * lap; across = b - a
     kind = c.get('kind', 'plain')
     wav = lambda x: 0. if kind == 'plain' else .006 * k * math.sin(x * math.pi * 9) * (1 - lift)
-    hem = np.array([a + across * x + dn * (dip * (4 * x * (1 - x) * (1 - lap) + (.5 - .5 * math.cos(4 * math.pi * x)) * .9 * lap) + wav(x)) for x in u])      # sat: the edge goes over each knee
+    hem = np.array([a + across * x + dn * (dip * (4 * x * (1 - x) * (1 - lap) + (1 - abs(2 * x - 1) ** 3.) * .62 * lap) + wav(x)) for x in u])      # sat: one cloth stretched over both knees, its edge nearly straight (it dipped over each knee, and with a line up its middle a skirt looked like shorts: 2 Jan)
     out_ = np.vstack([ya, A_, hem, B_[::-1], yb[::-1]])
     m = S.poly(out_)
     for i in range(n - 1):                                             # swept, so a fold over the knee never turns inside out
@@ -325,9 +325,9 @@ def cloth(S, G):
     elif flare >= .05 and lift < .5:                                    # two soft folds rising from the hem
         for x, i0 in ((.30, n // 2 + 2), (.68, n // 2 + 5)):
             S.line([A_[i] + (B_[i] - A_[i]) * (x + .02 * (n - 1 - i) / n) for i in range(i0, n)], .7, clip=m)
-    if lap > .3:                                                       # the dip of the cloth between the two thighs
-        q, e_ = (a + b) / 2, (G['hipL'] + G['hipR']) / 2
-        S.line([q + (e_ - q) * x * .62 + [.006 * k * math.sin(3 * x), 0] for x in np.linspace(.0, 1, 9)], .7, clip=m)
+    if lap > .3:                                                       # sat, the cloth is pulled across from hip to hip: a short fold in from each side, and nothing down its middle
+        for E_, sg_, i0, ln in ((A_, 1, n // 5, .070), (B_, -1, n // 4, .055)):
+            S.line([E_[i0] + [sg_ * ln * k * x, (-.020 * x + .012 * x * x) * k] for x in np.linspace(0, 1, 9)], .75, clip=m)
     if c.get('tuck', True):
         b_ = c.get('belt')
         if b_:

@@ -628,7 +628,8 @@ class Film:
                 self.actor[w][h] = P.Actor(w, self._says(w), seed=7 + 4 * i, seat=h, rate=self.sr, dur=self.dur)
                 how = next((k for k in self.K[w]['sits'] if h and k['h'] == h and (k.get('slump') or k.get('legs'))), None)
                 if how:
-                    self.actor[w][h].f0 = PO.sit(w, h=h, legs=how['legs'], **(SLUMP if how['slump'] else {}))
+                    mk_ = next((s['marks'][w] for s in self.D['shots'] if (s['marks'].get(w) or {}).get('turned')), {})      # legs crossed: the leg on top points the way he faces
+                    self.actor[w][h].f0 = PO.sit(w, h=h, legs=how['legs'], faces=dict(left=-1, right=1).get(mk_.get('faces'), 0), **(SLUMP if how['slump'] else {}))
 
     def _says(self, w):
         """What w says, a line at a time; what w sings is one line from the first word to the last, so the end of one line of a song never shuts the mouth on the next."""

@@ -193,7 +193,8 @@ def flat(who, f, p):
         import blocks_poses
         blocks_poses.lay(G, f['arms'])
     if v == 'front':
-        fw = np.mean([np.clip(((J['kn' + sd] - J['hip' + sd]) / (s['thigh'] * k))[2], 0, 1) for sd in 'LR'])
+        lv = lambda d: float(np.hypot(d[0], d[2])) if d[2] > 0 else 0.      # noqa: E731  how level a thigh lies, whichever way it points (turned in with one knee over the other, it points half across: only its share towards us was counted, and the coat hung as if he stood)
+        fw = np.mean([np.clip(lv((J['kn' + sd] - J['hip' + sd]) / (s['thigh'] * k)), 0, 1) for sd in 'LR'])
         G['sat'] = float(np.clip((fw - .55) / .30, 0, 1))              # 0 standing, 1 sat facing us
     if v == 'back' and not G['act']:
         fw = np.mean([np.clip(((J['hip' + sd] - J['kn' + sd]) / (s['thigh'] * k))[2], 0, 1) for sd in 'LR'])
