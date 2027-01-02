@@ -227,3 +227,4 @@ airbase: references/this-again/airbase-plan.png   # our own measured plan; the p
 # This Again, shots 2 and 3: charts of Sam's own photos (press photos, so not kept here); the rest are links in references/this-again/sources.tsv
 tehran: references/this-again/tehran-positions.png
 moab desert: references/this-again/desert-positions.png
+dubai: references/this-again/dubai-plan.png   # our own measured plan; the photos it is from are links in sources.tsv (press photos, not saved: public project)

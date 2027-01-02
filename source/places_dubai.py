@@ -476,7 +476,7 @@ def paint(img, t, people=True):
 def _kind():
     from places_parts import kind
 
-    @kind('dubai', params={'start': 'f'}, defaults={'start': None}, band=True)
+    @kind('dubai', params={'start': 'n'}, defaults={'start': None}, band=True)
     def dubai(p, img, cam, a, t):
         from places_telaviv import zoomed
         cam = getattr(cam, 'cam', cam)

@@ -10,4 +10,5 @@ Done 2 Jan 2027. Code: `source/places_dubai.py` (street, ramp, debris, the whole
 - **Sign:** SHELTER over ملجأ, joined, read from the right; checked letter by letter at large size.
 - **Uniform:** Dubai police photos (sand shirt and trousers, dark green beret, red cord, dark red shoes); the badge is a plain gold disc, the patch plain green.
 - **What it cannot do:** the hats, headcloths and beret are drawn from the side only. The camera is still; no close-up of the expat's face.
+- Tested through a film plan (`view: dubai`, `people: nobody`), stills at 36.5 and 43.85: right.
 - No sound in it (Sam, 2 Jan: piano alone).
