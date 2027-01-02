@@ -95,3 +95,5 @@ source/data/this-again-refs/
 
 # This Again: the two White House stretches while they are being spliced
 source/data/this_again-o[18]*
+source/data/this_again-p[0-9]*
+source/data/world/--main--/this_again-p[0-9]*
