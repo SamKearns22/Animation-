@@ -22,6 +22,7 @@ view: oval desk
 people: trump, hegseth
 trump looks: at hegseth
 trump face: listless
-hegseth plays: toys sat
+hegseth plays: toys held
+hegseth looks: at trump
 hegseth face: intent
 trump shrugs: slight at "Eh"

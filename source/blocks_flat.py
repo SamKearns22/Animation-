@@ -30,6 +30,7 @@ import rustic
 from blocks_body import INK, SG, YS, dk, rad
 
 VIEWS = {'front': 0, 'right': 90, 'left': -90, 'back': 180}     # which way the body faces in the picture
+LAP = .40                                                       # somebody sat facing us, seen from a little higher so that his lap shows: f['tip'] (film_plan gives it to everybody sat facing us; Sam, 2 Jan, Hegseth on the desk: "needs a lap. Currently his torso just meets his legs in a flat way")
 TIP = .17                                                       # we look very slightly down: what is nearer sits a touch lower
 FAR = 1.                                                        # the far arm and leg: the same flat colour (no darker side: Sam, 14 Nov)
 SEAM_SIDE = .190                                                # the same from the side
@@ -719,7 +720,7 @@ def _legs(S, G, sides):
         lap_ = sat_ and G['tip'] > TIP and G.get('sat', 0) > .5 and v_front(G)
         if lap_:                                                       # sat on a bench facing us: the shin hangs behind the end of the thigh
             t_ = B.along(path)
-            m = S.tube(path[t_ > .40], rr[t_ > .40] * np.interp(t_[t_ > .40], [.4, .6, 1], [.86, .92, 1]))
+            m = S.tube(path[t_ > .40], rr[t_ > .40] * np.interp(t_[t_ > .40], [.4, .6, 1], [.95, 1., 1.] if s['wear'] == 'two_piece' else [.86, .92, 1]))      # (a suit's trouser leg is as wide below the knee as above it: narrower, they were breeches)
             if not boot:
                 _hem(S, G, sd, m, path[-1], rr[-1])
         if G['side'] and sd == G['near'] and _high(G):
@@ -825,6 +826,12 @@ def _thigh(S, H, K, k, w):
     x = np.array([-u[1], u[0]])
     L = float(np.linalg.norm(K - H)) / k
     a, b = .086 * w, .094 * w
+    off = math.degrees(math.atan2(abs(u[0]), max(1e-6, -u[1])))
+    if off > 12:                                                     # the knee goes out to one side (sat turned a little in): the end of the thigh still faces us, its edge nearly level over the shin. Turned with the thigh it was a diamond
+        b = .090 * w; g = math.radians(.22 * off) * math.copysign(1, u[0]); x2, y2 = np.array([math.cos(g), math.sin(g)]), np.array([math.sin(g), -math.cos(g)])
+        ring = H + a * k * np.stack([np.cos(q_ := np.linspace(0, 2 * math.pi, 40)), np.sin(q_)], 1)
+        end = K + _curve(np.array([(-b, -.055), (-b * 1.02, 0), (-b * .96, .040), (-b * .62, .058), (b * .62, .058), (b * .96, .040), (b * 1.02, 0), (b, -.055), (b * .5, -.075), (-b * .5, -.075)])) @ np.stack([x2, y2]) * k
+        return S.poly(cv2.convexHull(np.vstack([ring, end]).astype(np.float32))[:, 0].astype(float))
     p = [(-a, -.03), (-a, -.03), (-b, L * .55), (-b * 1.02, L + .010), (-b * .90, L + .050), (-b * .45, L + .060), (b * .45, L + .060), (b * .90, L + .050), (b * 1.02, L + .010), (b, L * .55), (a, -.03), (a, -.03)]
     return S.poly(H + _curve(np.array([(q[0], q[1]) for q in p])) @ np.stack([x, u]) * k)
 
@@ -1109,6 +1116,10 @@ def _torso(S, G):
     elif G.get('sat'):                                                # sat facing us the jacket ends in the lap, and the thighs show under it
         P2 = P.copy()
         P2[:, 1] = np.where(P[:, 1] < .03, .03 - (.03 - P[:, 1]) * (1 - .78 * G['sat']), P[:, 1])
+        if v == 'front' and G['tip'] > TIP and G['sat'] > .5 and s['wear'] == 'two_piece' and not _high(G):      # his lap shows: the coat falls forward over both thighs and parts below its button
+            i_ = len(c); w_ = P2[i_ - 1, 0]; x_ = np.linspace(.97, -.97, 41); far_ = np.abs(x_)
+            drop = .074 * np.clip(1 - ((far_ - .56) / .50) ** 2, 0, 1) ** .6 * np.clip((far_ - .03) / .14, 0, 1)
+            P2 = np.vstack([P2[:i_], np.c_[x_ * w_, P2[i_ - 1, 1] - drop + .022 * np.clip(1 - far_ / .15, 0, 1)], P2[i_:]])
         Q = body(G, P2)
     m = S.poly(Q)
     if G.get('turned'):                                               # turned in, the points slide across him: the coat is filled up to the shoulder's own line, so that a lapel runs right up to the collar
@@ -2123,7 +2134,7 @@ def _head(S, G):
     facing = abs(wrap(yaw)) < 45 or abs(wrap(yaw)) > 135
     tin = G['turned'] or (float(G['face']) if G['side'] and J['F'].get('head_in') and abs(wrap(yaw)) < 45 else 0.) or (float(J['F'].get('head_turn', 0.)) if v == 'front' and facing else 0.)      # `head_turn` 1 | -1: the measured three-quarter head over a body facing us; the head's own turn in: with the body's, or over a body side on (a plan's `turns: in`)
     if tin and J['F'].get('head_part'):                              # his head has its own share of the turn (blocks_hold.turns): all of it, however far his chest has come. It was multiplied by the chest's share, so a head hung back until the chest was round (1 Jan)
-        tin = math.copysign(1., tin)
+        tin = math.copysign(1., J['F'].get('head_own') or tin)
     nod = float(np.clip(math.degrees(math.asin(float(np.clip(-H[1, 2], -1, 1)))) + float(J['F'].get('bow', 0.)), -14, 14)) if facing else 0.          # `bow`: the face bowed to somebody held dear (blocks_fond); nobody else has it
     if v == 'back' or abs(wrap(yaw)) > 135:
         nod *= .5

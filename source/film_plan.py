@@ -45,7 +45,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A holds: R mug from TIME | nothing from TIME      blocks_flat's held things (`both paper`: one page in both hands). In the middle of a shot it is fetched from the nearest table and put back on one, or handed over (B holds it from then)
                                                       `R card tidebell` | `R slab goldhorn shown` (shown: turned to us) | `L binder` | `both binder open` (`open shown`: its pages to us): cards.py
     A walks: from -2 3.2 to -0.45 3.2, from TIME      also runs. `by TIME`: he arrives then. The pace comes from the way and the time; feet stay planted
-    A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `press | serious from "luckily" | play from TIME`: the official while he speaks, a boy between sentences (toys.py); `toys sat` (sat down); `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
+    A plays: aeroplane | dive from "action"           flies a toy (toys.py; standing, facing us): one arm up, a toy missile in coaxing swoops; `toys big | hit from TIME`: a missile chasing a drone, on his toes; `press | serious from "luckily" | play from TIME`: the official while he speaks, a boy between sentences (toys.py); `toys sat` or `toys held` (sat down); `nothing from TIME`. Eyes, head and the hands that hold toys are the move's own
     A sits: 0.46 on a chair | stands from TIME        the seat's height; `on a chair`: the kit's chair is drawn under them (a bench or throne of the set needs none); `sits: 0.46, slumped`: his back rounded, his head down between his shoulders
     A types: from TIME by TIME                        (`hard from TIME`: big stabs without a stop, for a close look at the hands) two fingers jabbing a keyboard his hands are already `on the keyboard`: a jab or two a word, in step with what he says then, and still in his pauses
     crowd: looks at B | opposition jeers from TIME    a place with a crowd of its own (house of commons): left out, they look at whoever speaks. `government`, `opposition` or nobody named: everybody; `jeers .45`: that share of them joins in,
@@ -1184,7 +1184,9 @@ class Film:
                 reach[sd] = (np.array(v, float) * size + [0, h or 0., 0], 1.)                # (sat: the move's heights are over his seat)
             for sd in {*reach} - {*toy['hands']}:                                            # his other hand, resting on something near him: no further out than the drawing can put it (it hung 8 cm above the lectern)
                 reach[sd][0][2] = min(reach[sd][0][2], .28)
-            eyes, nod, turn, lean_ = toy['eyes'], toy['nod'], toy['turn'], toy['lean']
+            lean_ = toy['lean']
+            if toy['eyes'] is not None:                                                      # None: the plan says where he looks
+                eyes, nod, turn = toy['eyes'], toy['nod'], toy['turn']
         go = {sd: v.copy() for sd, (v, _) in reach.items()}
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
@@ -1194,6 +1196,8 @@ class Film:
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
+            if h is not None and not rise and view == 'front' and not any((q or {}).get('at') and (q['at'][0] == 'on' and q['at'][1] not in self.cast) for sd in 'LR' for q in self.now(K['hand ' + sd], t)[:2]):
+                f['tip'] = P.FL.LAP                                                          # sat facing us, his lap shows (not behind a desk, where it is out of sight)
             if reach:
                 f['placed'] = tuple(sd for sd, (_, far) in sorted(reach.items()) if far > .5)
             put = [sd for sd, (_, far) in reach.items() if far > .99]
@@ -1273,6 +1277,8 @@ class Film:
         a, b, u = self.now(K['holds'], t)
         if a and a['held']:
             f['held'] = {sd: dict(v) for sd, v in a['held'].items()}
+        if toy and toy.get('head') is not None and inn:                                       # his head goes round after the toy by degrees
+            f['head_part'], f['head_own'] = max(.06, abs(toy['head'])), math.copysign(1., toy['head'])      # (either way, whichever way his body is turned)
         if toy:
             f['held'] = {**f.get('held', {}), **toy['toys']}
             f['root'] = np.asarray(f['root'], float) + [0, toy['bounce'], 0]

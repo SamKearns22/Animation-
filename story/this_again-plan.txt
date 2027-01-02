@@ -54,6 +54,7 @@ hegseth sits: 0.81
 trump hand R: on the desk .13 .05
 trump looks: at hegseth
 trump face: listless
-hegseth plays: toys sat
+hegseth plays: toys held
+hegseth looks: at trump
 hegseth face: intent
 trump shrugs: slight at "Eh"
