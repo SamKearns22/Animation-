@@ -14,11 +14,11 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
     ## shot oval 1: to TIME
     view: oval desk
     people: trump, hegseth
-    trump: at -0.03 6.5, faces us
+    trump: at -0.03 6.62, faces us
     hegseth: at 0.63 5.55, faces us
     trump sits: 0.46, slumped
     hegseth sits: 0.81
-    trump hand R: on the desk .13 .14
+    trump hand R: on the desk .13 .05
     trump looks: down | at hegseth from "Hey"
     trump face: listless
     hegseth plays: toys sat
@@ -43,8 +43,10 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - Trump's left hand is in his lap, out of sight behind the desk.
 - The plane turns over in one or two drawings at each end of its sweep: seen still, there it is thin.
 - Trump's eyes start down on the desk and lift to Hegseth on "Hey"; in shot 8 they are on him from the cut.
-- The plan reads clean but for one line in the practice, "hegseth's left hand jumps": only because the practice puts the two shots side by side. The clipping check of the whole practice clip was not run to its end: let the film's own do it.
+- **Changed after the first hand-over (2 Jan, 09:45 UTC): Trump's mark is `-0.03 6.62` and his hand `on the desk .13 .05`** (at 6.5 his tummy was 11 cm inside the desk top: hidden, but the clipping check stops a film for it). Both pictures now pass it.
+- The plan reads clean but for one line in the practice, "hegseth's left hand jumps": only because the practice puts the two shots side by side.
 - Subtitles fall on the desk and Hegseth's legs, clear of both faces.
 - After joining the main line (2 Jan, 09:20 UTC) the shared places file could not be read: nobody had registered `tehran` and `moab desert`. The main chat added the import lines at the same time as I did, and those are kept; the oval picture is the same dot for dot after the join.
 - Each place's block in story/this_again-places.txt reads; the template's `office` view was taken out of it.
 - **Sam, 2 Jan: "Trump 3/4 face doesn't look right in terms of proportions ... doesn't adapt to the individual".** He was right: every turned head was the front drawing slid by one rule. Trump now has his own (`three` in references/faces/trump/trace.py), measured on the photo Sam sent; nothing in the plan changes. Hegseth still has the general one.
+- His shut mouth had lost its line whenever his head also nodded (my bug in the new head, mended in blocks_face._slid); `listless` turns its ends down more.

@@ -608,7 +608,7 @@ class Draw:
         if getattr(self, 'raw', False):                          # a point of his own three-quarter drawing is where it is
             return X
         X = np.array(X, float)
-        if self.three:
+        if self.three and self.turned:                           # (_ln works back from the picture with the turn taken off: his shut mouth's line was thrown off his face whenever he nodded as well, 2 Jan)
             X[:, 0] = self._inward(X[:, 0], X[:, 1])
         elif self.turned:                                          # the face slides; what stands behind it (the hair over the ears, the back of the skull) goes where its own depth puts it at the same turn. Until 29 Dec it was slid like the face,
             t, g = np.radians(TURNED), np.maximum(ss(-X[:, 2], 78, 112), ss(-X[:, 1], 70, 130)) * (not self.F.knit)     # (and the crown, whose hair stands further forward than the brow) and the back of the head came out up to a tenth of its width short, with hair hanging down beside the far eye (Sam: "It's also the shape of the skull that seems slightly off")
