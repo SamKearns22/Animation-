@@ -1,4 +1,4 @@
-"""MAP  blocks_open: a suit worn unbuttoned (Sam, 2 Jan 2027, notes/laps-left-over-job.md part 2). The passed suit, its two fronts hanging apart: the shirt and tie down to a belt between them, the trousers under that.
+"""MAP  blocks_open: a suit worn unbuttoned (Sam, 2 Jan 2027, notes/archive/laps-left-over-job.md part 2). The passed suit, its two fronts hanging apart: the shirt and tie down to a belt between them, the trousers under that.
 In a film's people file: `outfit: suit 52 58 70, tie 120 40 44, unbuttoned` (people.py, blocks_people). Stood, sat, on the way up, facing us, turned in, side on; from behind it is the same coat.
 
   wear(s, belt=None) ......... a suited person (CAST entry) with the coat undone

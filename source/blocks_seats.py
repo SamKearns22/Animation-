@@ -293,7 +293,7 @@ def draw(S, sc, G=None, col=None):
     return G
 
 
-# ------------------------------------------------------------------------------------------------ seats to sit back in (Sam, 2 Jan 2027, notes/laps-left-over-job.md part 10)
+# ------------------------------------------------------------------------------------------------ seats to sit back in (Sam, 2 Jan 2027, notes/archive/laps-left-over-job.md part 10)
 # Measured from references/sitting/seat-*.jpg. Metres from the middle of the seat: wide (half the seat between its arms), arm (how thick an arm is), up (the arm's top over the seat), deep (its front edge), back (how high the back stands over the seat)
 SEATS = {
     'sofa': dict(wide=.80, arm=.17, up=.20, deep=.34, back=.42, thick=.17, pad=.15, h=.43, col=(126, 138, 122)),

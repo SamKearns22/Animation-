@@ -12,7 +12,7 @@ A practice job on the kit, no film. The before picture: animations/children-befo
 - **Looked at, 2 Jan:** the line-up matches what Sam passed. Stills before and after: this_again 12 (10 dot for dot the same; the two of Dubai differ only at its running children), patriots-2-new 12 (11 the same; one differs, only at the boy in the boat). Not checked: commons (minutes a frame). Kit tests as before: knee_one_shape still red, red on the main line without this too
 - **Mended on the way:** `blocks_dubai` (built after the children) asked for the old one-age face, which no longer fits the bodies: now by age. `blocks_folk.head('boy')` with no age now refuses and says what to ask for
 - **If redrawn, children change in:** This Again (Dubai, far off), patriots-2-new (the boy in the boat), auld_boats, patriot-christmas. The finished videos stay as they are
-- **Branches, 2 Jan:** `claude/this-again-final` holds nothing that is not on the main line. `claude/dreamy-turing-samdxf` (sitting) waits for Sam in its own chat: not merged, not ours
+- **Branches, 2 Jan:** `claude/this-again-final` holds nothing that is not on the main line. `claude/dreamy-turing-samdxf` (sitting): passed and merged 2 Jan
 - **To change them later:** `blocks_young.STYLE` / `ROUND` (how childlike the face is), `blocks_shapes.KIDS` (the body). Still to learn: bunches on a turned head
 - **Not yours:** Keyboard Karen; Harry and Ron (their own traced heads); the neck of the grown-ups (his choice, never raise it)
 

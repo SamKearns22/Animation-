@@ -23,7 +23,7 @@ Somebody sat down has a lap by himself: nothing to write in a plan. The photos a
 - `stands from TIME` and sitting down: the feet come back under the knees, he leans out over them, and nothing slides; he stands in front of the seat afterwards, not in it. Walking up to a chair, he walks in front of it.
 - `on a chair`: the kit's chair has a seat's top facing us, turns with him, and its back is between us and him from behind.
 
-## The rest of sitting (2 Jan, the reserve job `notes/laps-left-over-job.md`; on branch claude/dreamy-turing-samdxf until Sam passes the sheet notes/lap-kit-pics/gaps-sheet.jpg)
+## The rest of sitting (2 Jan, the reserve job `notes/archive/laps-left-over-job.md`; passed by Sam 2 Jan: notes/lap-kit-pics/gaps-sheet.jpg, gaps-clip.mp4)
 Every word a plan can use is in the MAP of `source/seated.py`; the proof film with each of them is story/sitting-proof-plan.txt.
 | what | the word | where it is drawn |
 |---|---|---|

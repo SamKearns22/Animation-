@@ -1,4 +1,4 @@
-"""MAP  seated: what a film's plan can say about somebody sitting, and what it means in the drawing (Sam, 2 Jan 2027, notes/laps-left-over-job.md). film_plan reads it with read() and lap(); physical.settle calls settle().
+"""MAP  seated: what a film's plan can say about somebody sitting, and what it means in the drawing (Sam, 2 Jan 2027, notes/archive/laps-left-over-job.md). film_plan reads it with read() and lap(); physical.settle calls settle().
 
   A sits: 0.46 | on a chair | 0.44 on a sofa, left end | in an armchair | on an office chair | on a bar stool | on a throne | on the floor
           the number: how high the seat is (left out: as high as that seat is). `a`: the kit's own seat is drawn under him, in every shot of the place; a seat of the set needs only its height

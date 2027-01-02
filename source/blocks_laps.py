@@ -1,4 +1,4 @@
-"""MAP  blocks_laps: what lies, stands or sits ON somebody's lap (Sam, 2 Jan 2027, notes/laps-left-over-job.md parts 1 and 13). It is laid on the thighs as they are drawn, so it goes with them as they turn or lean.
+"""MAP  blocks_laps: what lies, stands or sits ON somebody's lap (Sam, 2 Jan 2027, notes/archive/laps-left-over-job.md parts 1 and 13). It is laid on the thighs as they are drawn, so it goes with them as they turn or lean.
 
   f['on_lap'] = dict(kind='book') ... in somebody's frame (blocks_poses.sit). kind: THINGS: book (open), shut book, paper, papers (a stack), clipboard, phone, mug; cat; person (who=, f=: somebody small, see child()).
                                       on='L'|'R': on that thigh (a phone, a mug, a child; the near one if left out); col: its colour
