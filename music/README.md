@@ -47,7 +47,7 @@ Do not use: Les Deux Love Orchestra's big band version (its owner's Wikimedia pa
 same licence, though the Internet Archive copy says public domain); Bobby Cole, Jazzaria, Kara Square and the Rare Tunes versions (non-commercial, and
 most also no-changes); the UCD Choral Scholars upload (marked public domain by an uploader, not shown to be the choir's own release).
 
-## Dark building piano for missile strikes and war (2 Jan; three sent to Sam, waiting for his pick; film not yet named)
+## Dark building piano for missile strikes and war (2 Jan; CHOSEN by Sam 2 Jan: no. 1, Nightfall ("Nightfall is great"), for This Again…; its credit line goes in the post's caption)
 
 Sam asked for building, rhythmic, apocalyptic piano: "a quiet, dark urgency, a building crisis". Chosen by measurement (steady pulse, quiet start,
 loudness rise) and the makers' own descriptions, not by ear. All three are CC BY 4.0: free in any film, cutting allowed, credit required in the post's

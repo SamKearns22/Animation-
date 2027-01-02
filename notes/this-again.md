@@ -2,10 +2,10 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** (3, by number)
-- **Done:**
-- **Next:** (stage, model and effort)
-- **Needs Sam:** (numbered, my pick first; or "nothing")
+- **Rules that bite next:** 74 (nothing drawn before his Y to the beats), 3, 97. This is the film's main chat: it asks Sam about the film
+- **Done:** 2 Jan: brief written down, have/adapt/new list, news checked, reference links in references/this-again/sources.tsv (still to find: a Dubai policeman's uniform, a Tehran street from the ground, a Shahed close up), Nightfall measured, beats in notes/this-again-beats.md
+- **Next:** on his Y, open five side chats at once (notes/this-again-parts.md), Opus, high; this chat writes the plan, cuts the song, joins
+- **Needs Sam:** his Y to the beats, four answers (Hegseth's seat, Dubai, the crushed man, piano alone), his recording of the two lines
 - **Read:** (which sections of which guide; nothing else)
 - **Lost / Added:** (what fixes took away, what I added)
 - **Open rule requests:** (or "none")
@@ -75,7 +75,18 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 |---|------|------|------|------|--------------------|------------------|--------|
 | 1 |      |      |      |      |                    |                  | open   |
 
+## Facts checked, 2 Jan 2027 (look again on the day it is posted)
+- US and Israel struck Iran again on the evening of 1 Jan (early 2 Jan in Tehran): PBS/AP, NBC. AP calls the timing "no coincidence": Democrats take over Congress the next day, 3 Jan. So line 1's "tomorrow" is true only if posted on 2 Jan.
+- **Real people are dying:** 49 or more killed in Iran (Iranian state-linked media, by CNN's live page, 2 Jan). In Feb a girls' school in Minab was hit. No casualties are drawn in Tehran (his brief).
+- A MOAB really was dropped on 1 Jan, on an Iranian island (Central Command, with video; Farsi Island, says CNN). His brief puts it in a desert: kept.
+- Iran hit back at Israel and the Gulf before dawn on 2 Jan: explosions over Dubai, interceptions over Tel Aviv.
+- **Filming:** it is the UAE's law, not Saudi Arabia's. A British tourist of 60 was charged in Dubai in March 2026 for filming missiles (ITV, LBC); 21 people charged together.
+- Debris killed a driver in Al Barsha, Dubai, 7 March 2026. Dubai has no public bomb shelters: people ran to underground car parks (The National).
+
 Decisions made (kept so a long session or a new session never has to rediscover them):
+- **What we draw (decided at the start, 2 Jan):** satire of two public figures starting a war out of spite over an election. Trump and Hegseth are our own flat drawings; everybody else is invented. The dead are never the joke: the joke is the two men's boredom.
+- **All five places at one moment, which is true:** about sunrise in Iran it is just after sunrise in the UAE and still dark in Tel Aviv.
+- **The cut (first guess, seconds):** 1 Oval 5.5 · 2 Tehran 7.5 · 3 desert 7.5 · 4 air base 9 · 5 Tel Aviv 6 · 6 Dubai 12 (the five = 42.0, the song's build from 1:28.03) · 7 Middle East 9 (lands on the bass, 2:10.03) · 8 Oval 4.5, silence. About 61 s. Every cut in the montage is on a bar (1.5 s).
 - 
 
 Screenplay and title: given 02 Jan 2027 (the film's start)
@@ -114,6 +125,24 @@ Screenplay and title: given 02 Jan 2027 (the film's start)
 
 | brief lines | thing (in Sam's kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |
 |---|---|---|---|---|
+| 3, 22, 23 | Trump, sat slumped at the desk, eyes up; says his line | ADAPT | references/faces/trump, source/blocks_trump.py, source/blocks_seats.py | his head, suit and tie are built; he has only stood so far: sitting, slumped, behind the desk |
+| 4, 5, 6 | Hegseth with the toy missile and toy F-16, zooming, sweeping arcs, eyes on the missile | ADAPT | source/blocks_hegseth.py, source/toys.py (`plays: toys near`) | built standing and facing us; now on the corner of the desk (or a chair), one hand sweeps the plane, his eyes follow the missile |
+| 3, 22 | The Oval Office by day | HAVE | story/auld_trump-places.txt (`oval office`, `sky day`), source/places_auld_trump.py | a new view that holds the desk and both men; exactly the same view in shots 1 and 8 |
+| 7, 21 | Nightfall, cut to the film | ADAPT | music/README.md; the mix without solo strings | from 1:28.03: 42.0 s of build, the bass lands at 2:10.03; bars of 1.5 s (160 beats a minute, measured) |
+| 8 | Central Tehran in the morning: flat roofs, tower blocks, the snowy Alborz behind, a wide road with moving traffic | NEW | nearest: source/places_miami.py (a city from the air) | places_tehran.py; flat cars, buses, yellow taxis that drive in lanes |
+| 8 | Air strikes landing in the city, smoke that stays | ADAPT | source/places_gaza.py `gaza strike`, source/blast.py, source/towers.py | more of them, timed to the piano; no people seen |
+| 9, 10 | The Iranian desert at first light; the MOAB: flash, white fireball, rising cap, light running over the scrub, then the shock wave's dust | NEW | nearest: source/blast.py, `gaza land` in source/places_gaza.py | places_desert.py; the light is hard-edged flat shapes, no glow |
+| 11, 12, 13 | A UAE air base: runway, hangars, warehouse, parked jets, red alarm lights, launchers, people running | NEW | nearest: source/places_havana.py (a yard struck) | places_airbase.py; hangar hit through the roof, flame and dust out of the door |
+| 11 | A swarm of Shahed drones from the east horizon | ADAPT | source/swarm.py, source/drone.py | the Cuban drone is a delta like it: checked against Shahed photos; black against the sunrise |
+| 12 | Anti-air defences: Patriot launchers, tracer guns | NEW | nearest: the parade's missile launchers in source/places_auld_moscow.py | in places_airbase.py |
+| 12 | Air force ground crew and soldiers in desert uniform, running | ADAPT | source/blocks_folk.py, source/blocks_auld_kyiv.py (`pixel`), the plan's `runs:` | desert colours, ear defenders, helmets |
+| 14 | Tel Aviv from a distance, before dawn: towers, sea, interceptors corkscrewing up to meet falling missiles | NEW | nearest: source/places_miami.py, source/swarm.py | places_telaviv.py; the curling climb copied from last night's AP photo |
+| 15 | A Dubai street with the shelter's entrance, glass towers, palms | NEW | nearest: source/places_street.py | places_dubai.py |
+| 15 | Citizens running to the shelter: every kind of person who lives in Dubai | ADAPT | source/blocks_folk.py, source/blocks_acts.py (`runs:`), source/blocks_crowd.py | new clothes: white kandura, abaya, a delivery rider, office and site workers; side on |
+| 16 | Burning debris falling; a sharp, heavy piece lands on a running man | NEW | nearest: source/blast.py (thrown chunks), source/blocks_falls.py | the piece, its fall by weight, the landing and dust |
+| 17 | The British expat filming, shocked | ADAPT | source/blocks_folk.py, source/blocks_flat.py (phone), guides/acting-set.md (shock) | an invented man: sunburnt, polo, shorts, flip-flops |
+| 18 | Dubai security men punch and kick him to the ground | ADAPT | source/blocks_bouts.py, source/blocks_falls.py (`shoved`) | uniforms are new; two on one; side on |
+| 20 | The Middle East from very high up, missiles crossing both ways between Iran, Israel and the US bases | NEW | nearest: source/swarm.py (arcs) | places_mideast.py: coastlines traced from open map data, no words |
 
 ## Methods for this film (read before planning)
 (methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
