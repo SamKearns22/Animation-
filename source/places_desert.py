@@ -439,11 +439,15 @@ BRANDS = [(.30, 2.7, 6.5, 25., (985, 430), 1.5), (.18, 2.0, -66., 210., (270, 64
           (.4, 2.2, 95., 330., (900, 700), 4.4), (.62, 1.9, -210., 620., (330, 860), 6.)]
 
 
-def brands(a, t, near):
-    """Burning wreckage flung out of the fire in high arcs, each trailing torn black smoke, landing on the plain with its own burst and burning there. near: the ones that come down this side of the far plain."""
+OUT = .4                         # the share of its arc a piece has flown when it comes out from behind the cloud
+
+
+def brands(a, t, near, behind=False):
+    """Burning wreckage flung out of the fire in high arcs, each trailing torn black smoke, landing on the plain with its own burst and burning there. near: the ones that come down this side of the far plain. behind: the first
+    stretch of every arc, which the cloud hides: they burst out of it."""
     q = t - HIT[0]
     for i, (go, fly, x1, z1, top, size) in enumerate(BRANDS):
-        if (z1 < 700) != near:
+        if not behind and (z1 < 700) != near:
             continue
         v = (q - go) / fly
         if v <= 0 or v > 1.5:
@@ -459,22 +463,22 @@ def brands(a, t, near):
 
         def wide(v):
             return 7 + (big - 7) * np.asarray(v, float) ** 2.2
-        n, r = 120, np.random.default_rng([37, i])                             # the smoke: puffs left behind along the arc, swelling, then gone
+        n, r = 260, np.random.default_rng([37, i])                             # the smoke: puffs left behind along the arc, swelling, then gone
         puffs = []
         for m in range(n):
             born = (m + .5) / n
             age = (v - born) * fly
-            if age <= 0 or age > 1.15:
+            if age <= 0 or age > 1.15 or (born < OUT) != behind:
                 continue
             x, y = at(born)
             e = float(wide(born)) * (.95 + 1.1 * age ** .6) * float(np.clip((1.15 - age) / .7, 0, 1)) ** .6 * r.uniform(.8, 1.25)
             puffs.append((B._turn(B.LUMP[(m * 7 + i) % len(B.LUMP)], m + age * .5), x + r.uniform(-.3, .3) * e, y - 26 * age, max(e, 0.), max(e, 0.), age))
         for lo, hi, col in ((.28, 9., (78, 66, 74)), (.1, .3, (128, 78, 66)), (0., .13, (236, 128, 56))):
             B.heap(a, [f[:5] for f in puffs if lo <= f[5] < hi], col, B.LINE)
-        if v < 1:
+        if v < 1 and (v < OUT) == behind:
             x, y = at(v)
             e, g = float(wide(v)), q * (5 + i % 3) * (-1) ** i
-            d = at(v) - at(v - .02)
+            d = at(v) - at(max(0., v - .02)) + (0, 1e-6)
             g0 = np.arctan2(-d[0], d[1])                                       # its flames stream out behind it
             for m, (long, fat, col) in enumerate(((5.2, 1.5, (222, 92, 46)), (3.7, 1.15, (246, 158, 66)), (2.3, .75, (255, 226, 150)))):
                 f = B.TONGUE[(i * 3 + m + int(t * 12)) % len(B.TONGUE)] * (fat * e, long * e) + (0, .8 * e)
@@ -497,7 +501,7 @@ def landings(hit):
 @functools.lru_cache(None)
 def site_goes(hit):
     """The installation's own stores going up as the fire reaches them."""
-    return [B.Burst(90 + i, (X0 + x / UP, 34., FAR), hit + w, 62., slow=.9, n=18) for i, (x, w) in enumerate(((-120, .34), (150, .46), (-215, .58), (225, .66)))]
+    return [B.Burst(90 + i, (X0 + x / UP, 34., FAR), hit + w, 62., slow=.9, n=18) for i, (x, w) in enumerate(((-120, .42), (150, .54), (-215, .8), (225, .92)))]
 
 
 PARTS = [   # the installation, in dots round where the bomb lands (x, then up), bigger than life so a phone shows it: [name, its middle, outline, 0 dark or 1 a shade lighter]
@@ -513,45 +517,127 @@ DARK, DARK2 = (40, 36, 48), (62, 54, 66)
 LAMPS = ((-236, 53, 4), (-98, 30, 4), (58, 145, 4), (110, 24, 3), (122, 24, 3))
 
 
+def edge_of_fire(q):
+    """How far along the ground the front of the fire has rolled, in dots either side of where the bomb landed."""
+    return 0. if q <= .12 else 30 + 330 * (1 - np.exp(-(q - .12) / .75))
+
+
+def reached(x):
+    """Seconds after the hit when that front gets to x dots from the middle."""
+    return .12 if abs(x) <= 30 else .12 - .75 * np.log(max(1e-3, 1 - (abs(x) - 30) / 330.))
+
+
+def _cut(p, cell):
+    """The part of a shape inside one cell (four corners, in order)."""
+    p = [np.asarray(v, float) for v in p]
+    for k in range(4):
+        a, b = cell[k], cell[(k + 1) % 4]
+        side = lambda v: (b[0] - a[0]) * (v[1] - a[1]) - (b[1] - a[1]) * (v[0] - a[0])      # noqa: E731
+        out = []
+        for m in range(len(p)):
+            u, v = p[m - 1], p[m]
+            su, sv = side(u), side(v)
+            if (su >= 0) != (sv >= 0):
+                out.append(u + (v - u) * su / (su - sv))
+            if sv >= 0:
+                out.append(v)
+        p = out
+        if len(p) < 3:
+            return None
+    return np.array(p)
+
+
+@functools.lru_cache(None)
+def rubble():
+    """Every building broken along uneven lines: [(building, piece, its middle, when the fire reaches it, how it flies)]."""
+    r, out, step = np.random.default_rng(51), [], 15.
+    xs, ys = np.arange(-270, 286, step), np.arange(-4, 176, step)
+    G = np.stack(np.meshgrid(xs, ys, indexing='ij'), -1) + r.uniform(-4.6, 4.6, (len(xs), len(ys), 2))
+    G[:, 0, 1] = -2
+    for b, (name, mid, pts, tone_) in enumerate(PARTS):
+        for i in range(len(xs) - 1):
+            for k in range(len(ys) - 1):
+                w = _cut(pts, [G[i, k], G[i + 1, k], G[i + 1, k + 1], G[i, k + 1]])
+                if w is None or np.ptp(w[:, 0]) * np.ptp(w[:, 1]) < 4:
+                    continue
+                o = w.mean(0)
+                out.append((b, w, o, reached(o[0]) + r.uniform(0, .07) + o[1] * .0012, (r.uniform(70, 260), r.uniform(50, 250) + o[1] * .5, r.uniform(-9, 9))))
+    return out
+
+
 def installation(a, t):
     """A shadowy site on the horizon, our own design: a big dome and a small one, halls, a stack, a watchtower, a radar mast, a fence. Before the flash: near-silhouette on the first light, a few small lamps. At the flash:
-    a black cut-out. Then the fire runs out through it from the middle: each part is thrown outwards, breaks and is gone; nothing of it is seen whole again."""
+    a black cut-out, whole. Then the fire's front rolls out along the ground (surge, drawn before it): a building stands, solid, until that front reaches it, and breaks up from that side, piece by piece; the pieces are
+    thrown out and up, tumble and fall, and the fire passes in front of them. Nothing is ever just taken away."""
     q = t - HIT[0]
     cx, cy = VIEW.cx + X0 * UP, HORIZON + 1
-    if q > .95:
+    if q > 2.4:
         return
-    black = q >= 0
-    gone = lambda x: .2 + .42 * abs(x) / 240.                                  # when the fire reaches it   # noqa: E731
-    fence = [x for x in range(-330, 331, 15) if q < gone(x)]
+    black, front_ = q >= 0, edge_of_fire(q)
+    ink_ = (20, 18, 24) if black else DARK2
+    fence = [x for x in range(-330, 331, 15) if abs(x) > front_]
     for x in fence:
-        B.poly(a, [(cx + x, cy), (cx + x, cy - 13)], None, 1, (20, 18, 24) if black else DARK2, False)
+        B.poly(a, [(cx + x, cy), (cx + x, cy - 13)], None, 1, ink_, False)
     for u in (6, 12):
         for sg in (-1, 1):
             near = [x for x in fence if x * sg >= 0]
             if near:
-                B.poly(a, [(cx + min(near), cy - u), (cx + max(near), cy - u)], None, 1, (20, 18, 24) if black else DARK2, False)
-    for name, mid, pts, tone_ in PARTS:
-        p, late = np.array(pts, float), q - gone(mid)
+                B.poly(a, [(cx + min(near), cy - u), (cx + max(near), cy - u)], None, 1, ink_, False)
+    hit = set() if q < .12 else {b for b, w, o, when, fly in rubble() if q >= when}
+    for b, (name, mid, pts, tone_) in enumerate(PARTS):
         c = (22, 20, 26) if black else (DARK, DARK2)[tone_]
-        if late <= 0:
+        if b not in hit:
+            p = np.array(pts, float)
             B.poly(a, np.stack([cx + p[:, 0], cy - p[:, 1]], 1), c, 0 if black else 1, (26, 24, 32))
             if name == 'dome' and not black:                                     # its seam and its door, so it is a building and not a hill
                 B.poly(a, [(cx - 74, cy - 50), (cx + 38, cy - 50)], None, 1, (84, 72, 82), False)
                 B.poly(a, [(cx - 26, cy), (cx - 26, cy - 20), (cx - 10, cy - 20), (cx - 10, cy)], (26, 24, 32), 0)
+    flying = []
+    for b, w, o, when, (out, up, spin) in rubble() if hit else ():
+        if b not in hit:
             continue
-        if late < .32:                                                          # blown out and broken: its two halves turn and shrink
-            sg, k = np.sign(mid) or 1, 1 - late / .32
-            for half in (-1, 1):
-                w = p[(p[:, 0] - mid) * half >= -2]
-                if len(w) < 3:
-                    continue
-                o = w.mean(0)
-                g = sg * late * (3.2 + half)
-                m = (w - o) @ np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]]) * k ** .6 * .9
-                B.poly(a, np.stack([cx + o[0] + sg * late * 190 + m[:, 0], cy - o[1] - late * (90 + 60 * half) - m[:, 1]], 1), c, 0)
+        late = q - when
+        if late <= 0:                                                            # still standing: sealed to its neighbours
+            B.poly(a, np.stack([cx + w[:, 0], cy - w[:, 1]], 1), (22, 20, 26), 1, (22, 20, 26))
+        else:
+            flying.append((late, w, o, out, up, spin))
+    for late, w, o, out, up, spin in flying:
+        k = float(np.clip((1.15 - late) / .7, 0, 1)) ** .6
+        y = o[1] + up * late - 210 * late ** 2
+        if k <= .05 or y < -4:
+            continue
+        g = spin * late
+        m = (w - o) @ np.array([[np.cos(g), -np.sin(g)], [np.sin(g), np.cos(g)]]) * 1.12 * k
+        sg = np.sign(o[0]) or 1.
+        B.poly(a, np.stack([cx + o[0] + sg * out * late + m[:, 0], cy - y - m[:, 1]], 1), mix((22, 20, 26), (104, 52, 44), min(1., late * .8)), 0)
     if not black:
         for x, u, w in LAMPS:
             B.poly(a, [(cx + x - w, cy - u - w), (cx + x + w, cy - u - w), (cx + x + w, cy - u + w), (cx + x - w, cy - u + w)], (246, 206, 118) if x != 58 else (214, 84, 62), 0)
+
+
+def surge(a, t):
+    """The front of the fire rolling out along the ground, IN FRONT of the installation: what it reaches goes behind it."""
+    q = t - HIT[0]
+    far = edge_of_fire(q)
+    die = float(np.clip((2.3 - q) / .9, 0, 1)) ** .7
+    if far <= 0 or die <= 0:
+        return
+    cx, r = VIEW.cx + X0 * UP, np.random.default_rng(43)
+    tall = (50 + 46 * min(1., q / .6)) * die
+    w = min(1., q / 1.6)
+    deep, fold, pale = mix((252, 206, 120), (200, 88, 52), w), mix((253, 234, 184), (242, 158, 78), w), mix(WHITE, (252, 222, 156), w)
+    lumps_ = []
+    for i in range(84):                                                      # the same folded cauliflower as the cap: lumps at every height, in small clouds one over another
+        u, v = r.uniform(-1, 1), r.uniform(0, 1) ** 1.3
+        e = tall * r.uniform(.17, .3) * (1.15 - .3 * v)
+        roof = (1 - abs(u) ** 5) ** .5 * (1 - .22 * abs(u))
+        lumps_.append((i, B._turn(B.LUMP[int(r.integers(len(B.LUMP)))], r.uniform(0, 6.3) + np.sign(u) * q * 2.5), cx + u * max(6., far - e * .7), HORIZON - e * .4 - tall * v * roof, e))
+    for i in range(22):                                                      # its foot, closed from end to end
+        e = tall * .3
+        lumps_.append((-1, B.LUMP[i], cx + ((i + .5) / 22 * 2 - 1) * max(6., far - e * .7), HORIZON - e * .5, e))
+    cloud(a, [(m, x, y, e * 1.3, e * 1.25) for i, m, x, y, e in lumps_], deep)
+    for k, (c, g) in enumerate(((fold, 1.12), (fold, 1.05), (pale, 1.05), (deep, .8), (pale, 1.), (WHITE, 1.05), (fold, .8), (WHITE, .95), (pale, .8), (WHITE, .85))):
+        cloud(a, [(m, x, y + (4 if c == deep else -2), e * g * 1.08, e * g) for i, m, x, y, e in lumps_ if i >= 0 and i % 10 == k], c)
 
 
 def cloud(a, shapes, c):
@@ -631,11 +717,14 @@ def paint(img, t, view=None):
     halo(a, t)
     if q < 0 or q >= .24:
         installation(a, t)                                                   # the fire swallows it
+    brands(a, t, False, behind=True)
     brands(a, t, False)
     fire(a, t)
     for th in site_goes(HIT[0]):
         for _, go in th.items(VIEW, t):
             go(a)
+    if q >= .24:
+        surge(a, t)
     flash(a, t)
     if 0 <= q < .24:
         installation(a, t)                                                   # for the flash itself it is a black cut-out
