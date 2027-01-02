@@ -36,7 +36,7 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=119, jaw_drop=27, rest=dict(l
     mouth=dict(ot=[(-38, 118), (-24, 114), (-10, 111), (0, 113), (10, 111), (24, 114), (38, 118)], it=[(-38, 118), (-18, 117), (0, 117), (18, 117), (38, 118)], ib=[(-38, 118), (-18, 117), (0, 117), (18, 117), (38, 118)], ob=[(-38, 118), (-22, 128), (0, 131), (22, 128), (38, 118)], w=2.6, teeth=9, corner=[]),
     looks=dict(                                                  # singing and pleased with himself: joyful's smile, but the brows stay down on his eyes in Midterminal's V (joyful lifts them up under his fringe, and they were gone)
         glad=dict(smile=1.2, lids=1.08, squint=.12, browR=-.1, browL=-.1, frown=.55),
-        listless=dict(smile=-.22, lids=1.28, squint=.0, browR=.35, browL=.35, worry=.3, frown=.0),      # This Again (2 Jan): slumped at his desk with nothing to do; the lids far enough up that his eyes show when they lift
+        listless=dict(smile=-.42, lids=1.28, squint=.0, browR=.35, browL=.35, worry=.3, frown=.0),      # This Again (2 Jan): slumped at his desk with nothing to do; the lids far enough up that his eyes show when they lift
         loving=dict(smile=.75, lids=2.3, squint=.0, browR=.6, browL=.6, worry=.9),      # the one fond look at the ghost (Sam, 31 Dec: "look lovingly at Epstein once during the song"); worry under .5, or he frowns on a sung word
         **{'glad big': dict(smile=1.3, lids=1.16, squint=.10, browR=.1, browL=.1, frown=.45)}),
     # Turned a little to one side (facing the right), measured on a03 (the photo Sam sent, 2 Jan: "Trump 3/4 face doesn't look right in terms of proportions"): the hair is a low sweep that leans out past the far brow in a blunt wing
