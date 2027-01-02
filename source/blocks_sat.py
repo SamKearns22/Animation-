@@ -287,6 +287,7 @@ def _creases(S, G, far, near, M, C, w):
     if G['J']['F'].get('four'):
         return
     a, b = FL.body(G, [(.003, APEX - .01)])[0], top_of_gap(S, G, M[far][0] | M[near][0], C)      # the front seam: from the coat's button to the very top of the gap, never loose in the cloth (Sam, 2 Jan)
+    G['fly'] = b
     S.line(_walk([a, a * .45 + b * .55 + [0, .004 * k], b], 12), .8)
 
 
@@ -304,6 +305,12 @@ def top_of_gap(S, G, m, C):
     lab = cv2.erode(lab.astype(np.uint8), np.ones((int(5 * S.lw) | 1,) * 2, np.uint8))      # wider than a pen line
     if not lab.any():
         return C
+    n, L = cv2.connectedComponents(lab)                                  # the gap is the daylight nearest the crotch: what shows beside the far thigh of somebody turned in is not it (a seam ran out of his coat into the air)
+    c = S.pt(C) - [xa, max(0, y0)]
+    off = [float(np.hypot(*(np.argwhere(L == i)[:, ::-1] - c).T).min()) for i in range(1, n)]
+    if min(off) > .11 * G['k'] * S.px:
+        return C
+    lab = L == 1 + int(np.argmin(off))
     i = int(np.nonzero(lab.any(1))[0][0])
     j = float(np.nonzero(lab[i])[0].mean())
     return np.array([(xa + j - o[0]) / S.px, (o[1] - max(0, y0) - i + 2.5 * S.lw) / S.px])

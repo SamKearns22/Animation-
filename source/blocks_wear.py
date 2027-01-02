@@ -174,7 +174,7 @@ def bomber(s, n):
     return D
 
 
-DESIGN = dict(two_piece=two_piece, robe=robe, armour=armour, bomber=bomber)
+DESIGN = dict(open=lambda s, n: __import__('blocks_open').lapels(s, n), two_piece=two_piece, robe=robe, armour=armour, bomber=bomber)
 _PAINT = {}
 
 

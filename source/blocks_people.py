@@ -169,6 +169,9 @@ def _dressed(s, d, sex, age, no):
     if kind == 'suit':
         s.pop('short', None), s.pop('seam', None)
         s.update(wear='two_piece', shirt=tuple(d.get('shirt', PF.DEFAULTS['shirt'])), tie=tuple(d['tie']) if d.get('tie') and d.get('collar') != 'open' else None)
+        if d.get('unbuttoned') and not d.get('flat'):
+            import blocks_open
+            s = blocks_open.wear(s)
     elif kind == 'dress':
         import blocks_skirts as SK
         s['wear'] = 'plain_tee'
@@ -189,6 +192,9 @@ def _dressed(s, d, sex, age, no):
             try:
                 import blocks_uniforms as UN
                 s = UN.dress_as(s, d['flat'])
+                if d.get('unbuttoned'):                                 # (a pocket square and a pin stay on it)
+                    import blocks_open
+                    s = blocks_open.wear(s)
             except (ImportError, ValueError):
                 no.append(f"{d['flat']!r}: a uniform nobody has drawn yet (plain clothes are drawn)")
     if 'skirt' in ex:
@@ -268,7 +274,7 @@ def as_before(film, w, d):
         if not got:
             continue
         if 'outfit' in got:
-            d.update({k: v for k, v in e.items() if k in ('outfit', 'jacket', 'shirt', 'tie', 'collar', 'trousers', 'shoe', 'dress', 'extras', 'short_sleeve', 'flat') and k not in d})
+            d.update({k: v for k, v in e.items() if k in ('outfit', 'jacket', 'shirt', 'tie', 'collar', 'trousers', 'shoe', 'dress', 'extras', 'short_sleeve', 'flat', 'unbuttoned') and k not in d})
         d.update({k: e[k] for k in got if not d.get(k)})
         SAME[film].append(f'{w}\'s {" and ".join(dict(height="height", figure="build", outfit="clothes")[k] for k in got)}: as in {f[:-11]} (nothing was written)')
         return

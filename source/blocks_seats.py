@@ -307,31 +307,39 @@ KINDS = {'sofa': 'sofa', 'couch': 'sofa', 'armchair': 'armchair', 'office chair'
 FRONT, BACK = .345, -.195                                        # where a hand lies along an arm; the front of every back, which his shoulder blades meet (blocks_poses.sit)
 
 
-def _at(x, face, front, yaw, tip):
-    """(a across, up, d ahead) -> the picture; and how near us a place is."""
+def _at(x, face, front, yaw, tip, off=0.):
+    """(a across, up, d ahead) -> the picture; and how near us a place is. off: how far across from whoever sits there its middle is."""
     if not front:
         return (lambda a, u, d: np.array([x + face * d, u])), lambda a, d: -a * face
     c, s_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
-    return (lambda a, u, d: np.array([x + a * c + d * s_, u - tip * (d * c - a * s_)])), lambda a, d: d * c - a * s_
+    return (lambda a, u, d: np.array([x + (a + off) * c + d * s_, u - tip * (d * c - (a + off) * s_)])), lambda a, d: d * c - a * s_
+
+
+END = SEATS['sofa']['wide'] * 2 / 3                              # at one end of a sofa: on its end cushion, as far from its arm as in an armchair
 
 
 def rest(G, sd, o):
-    """(elbow, hand) on the arm of the seat he is in, before the thickness of his own arm: o, which side of the picture."""
+    """(elbow, hand) on the arm of the seat he is in, before the thickness of his own arm; None if that arm is out of his reach (the middle of a sofa). o: which side of the picture."""
     kind = G['J']['F'].get('seat_kind') or 'armchair'
     c = SEATS[kind]
+    if not c['arm']:
+        raise ValueError(f'a {kind} has no arms to rest a hand on')
     q = FL.seat_of(G)
-    at, _ = _at(q['x'], q['face'], q['front'], q.get('yaw', 0.), q.get('tip', FL.LAP if q['front'] else 0.))
-    a = (c['wide'] + c['arm'] * .42) * (1. if q['front'] and G['view'] == 'front' else -1.) * o
+    off = q.get('off', 0.)
+    at, _ = _at(q['x'], q['face'], q['front'], q.get('yaw', 0.), q.get('tip', FL.LAP if q['front'] else 0.), off)
+    a = (c['wide'] + c['arm'] * .42) * ((1. if G['view'] == 'front' else -1.) * o if q['front'] else q['face'] * (-1 if sd == G['near'] else 1))
+    if abs(a + off) > .46:
+        return None
     f = c['deep'] - .045
     return at(a, q['h'] + c['up'], f - .30), at(a, q['h'] + c['up'], f)
 
 
-def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col=None, empty=False):
+def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col=None, empty=False, off=0.):
     """One seat, flat, seen as its sitter is. part: 'all'; 'far', all that is behind him, and 'near', the arm between him and us (side on or turned in); from behind, 'seat', all but its back, and 'back'.
-    empty: nobody in it (the cushion is not pressed down)."""
+    empty: nobody in it (the cushion is not pressed down). off: its middle is this far across from him (one end of a sofa, END)."""
     c = SEATS[kind]
     col = tuple(col or c['col'])
-    at, near = _at(x, face, front, yaw, tip)
+    at, near = _at(x, face, front, yaw, tip, off)
     lo, hi = dk(col, .84), dk(col, 1.10)
     W, A, F_, T = c['wide'], c['arm'], c['deep'], c['thick']
     soft = {'sofa': .030, 'armchair': .030, 'office chair': .022}.get(kind, .006) * S.px
@@ -344,10 +352,18 @@ def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col
             return P([(0, u0, d0), (0, u0, d1), (0, u1, d1), (0, u1, d0)], w, r)
         side = [((a0, d1), (a1, d1)), ((a1, d1), (a1, d0)), ((a1, d0), (a0, d0)), ((a0, d0), (a0, d1))]
         mid = near((a0 + a1) / 2, (d0 + d1) / 2)
-        P([(a0, u1, d0), (a1, u1, d0), (a1, u1, d1), (a0, u1, d1)], top or w, min(r, .012 * S.px))
-        for (p, q) in sorted(side, key=lambda e: near((e[0][0] + e[1][0]) / 2, (e[0][1] + e[1][1]) / 2)):
-            if near((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) - mid > .004 and abs((at(p[0], 0, p[1]) - at(q[0], 0, q[1]))[0]) > .008:
-                P([(p[0], u0, p[1]), (q[0], u0, q[1]), (q[0], u1, q[1]), (p[0], u1, p[1])], w, r)
+        seen = [(p, q) for p, q in sorted(side, key=lambda e: near((e[0][0] + e[1][0]) / 2, (e[0][1] + e[1][1]) / 2))
+                if near((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) - mid > .004 and abs((at(p[0], 0, p[1]) - at(q[0], 0, q[1]))[0]) > .008]
+        faces = [S.poly([at(a, u1, d) for a, d in ((a0, d0), (a1, d0), (a1, d1), (a0, d1))])] + [S.poly([at(p[0], u0, p[1]), at(q[0], u0, q[1]), at(q[0], u1, q[1]), at(p[0], u1, p[1])]) for p, q in seen]
+        whole = np.zeros_like(faces[0])                                  # one thing: its corners are rounded all together, so no wall shows between its sides
+        for m in faces:
+            whole |= m
+        rim = np.zeros_like(whole)
+        for e in S.edge(cv2.morphologyEx(whole, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)), r):
+            cv2.fillPoly(rim, [np.round(e).astype(np.int32)], 255)
+        S.shape(rim, w, 1.)
+        for m, c_ in zip(faces, [top or w] + [w] * len(seen)):
+            S.shape(m & rim, c_, .9, soft=.5)
     if kind == 'bar stool':
         if part in ('back', 'near'):
             return
@@ -391,8 +407,8 @@ def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col
             full = cos_ < 0                                             # from behind it goes down to the floor
             if kind == 'sofa' and not full:
                 box(-W - .02, W + .02, .07, h + c['back'] - .05, B0 - .03, B0, lo)
-                for a in (-1, 1):                                      # two back cushions
-                    box(min(0, a * W) + .004, max(0, a * W) - .004, h - .02, h + c['back'], B0, B1, col, hi)
+                for a in sorted((-1, 0, 1), key=lambda a: near(a * W, 0.)):      # three back cushions, the nearest last
+                    box((a - .5) * W * 2 / 3 + .004, (a + .5) * W * 2 / 3 - .004, h - .02, h + c['back'], B0, B1, col, hi)
             else:
                 box(-W - (A * .6 if full else .0), W + (A * .6 if full else .0), .07 if full else h - .04, h + c['back'], B0, B1, col, hi)
         else:
@@ -431,16 +447,16 @@ def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col
             return
         for a, d in sorted([(a, d) for a in (-1, 1) for d in (B1 - .04, F_ - .07)], key=lambda q: near(q[0] * W, q[1])):
             box(a * (W + A * .4) - .022, a * (W + A * .4) + .022, 0., .09, d, d + .045, FEET, r=.003 * S.px)
-        box(-W, W, .07, h - c['pad'], B1 - .05, F_ - .015, lo)
+        box(-W, W, .07, h - c['pad'] + .01, B1 - .05, F_ - .004, lo, r=.004 * S.px)
 
     def cushion():
-        n = 2 if kind == 'sofa' and front else 1
+        n = 3 if kind == 'sofa' and front else 1
         give = 0. if empty or kind in ('throne',) else .016 if kind != 'office chair' else .008      # it gives a little under him: its edge dips where he sits
-        for i in range(n):
+        for i in sorted(range(n), key=lambda i: near(-W + 2 * W * (i + .5) / n, 0.)):
             a0, a1 = -W + 2 * W * i / n, -W + 2 * W * (i + 1) / n
-            box(a0 + .003, a1 - .003, h - c['pad'], h + (0 if front else give), B1, F_, col, hi)
+            box(a0 + .003, a1 - .003, h - c['pad'], h + (0 if front else give), B1, F_, col, hi, r=min(soft, .014 * S.px))
         if give and front and cos_ > 0:
-            e = [(a, h - give * math.exp(-(a / .20) ** 2) + .002, F_) for a in np.linspace(-.34, .34, 31)]
+            e = [(a - off, h - give * math.exp(-(a / .20) ** 2) + .002, F_) for a in np.linspace(-.34, .34, 31)]
             e = [p for p in e if abs(p[0]) < W - .02]
             S.fill(S.poly([at(*p) for p in e] + [at(e[-1][0], h + .010, F_), at(e[0][0], h + .010, F_)]), hi)
             S.line([at(*p) for p in e], .9)
@@ -452,7 +468,7 @@ def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col
         else:
             split = (arms_[:1], arms_[1:])
     else:
-        split = ([-face] if A else [], [face] if A else [])              # the one beyond him, the one on our side
+        split = ([face] if A else [], [-face] if A else [])              # the one beyond him, the one on our side
     if part == 'near':
         return [arm(a) for a in split[1]] and None
     if part == 'back':
@@ -461,7 +477,11 @@ def seat(S, x, h, kind, face=1, front=False, part='all', yaw=0., tip=FL.LAP, col
         base(); cushion(); [arm(a) for a in arms_]
         return back() if part == 'all' else None
     if front:
-        base(); back(); [arm(a) for a in split[0]] if split[1] else None; cushion()
+        if split[1]:                                                     # turned: the seat hides the inside of the arm beyond it
+            back(); [arm(a) for a in split[0]]; base()
+        else:
+            base(); back()
+        cushion()
         [arm(a) for a in split[0]] if not split[1] else None
         base_front = None                                                # noqa: F841
     else:

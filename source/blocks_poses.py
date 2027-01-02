@@ -265,6 +265,16 @@ def spots(G):
 
 
 # ------------------------------------------------------------------------------------------------ where a hand can be
+def reach_seat(G, arms):
+    """His arms, with a hand on his lap where the arm of his seat is out of his reach (the far arm of a sofa)."""
+    if 'armrest' not in str(arms):
+        return arms
+    import blocks_seats
+    arms = named(arms)
+    far = [sd for sd, q in arms.items() if any(n == 'armrest' for n, _ in q) and blocks_seats.rest(G, sd, 1. if G['sh' + sd][0] > (G['shL'][0] + G['shR'][0]) / 2 else -1.) is None]
+    return {sd: [('lap' if n == 'armrest' and sd in far else n, w) for n, w in q] for sd, q in arms.items()}
+
+
 def _st(G, sd, name):
     """(elbow, middle of the hand) of one named place, in the picture."""
     s, k, g, v = G['s'], G['k'], G['face'], G['view']
@@ -355,6 +365,10 @@ def _st(G, sd, name):
             K_ = G['kn' + G['J']['F']['four']]
             return by(A_ + (K_ - A_) * .30 + [0, .050 * k * lk + r * .2], V(-.12, -1), 1.)
         return by(K + [-.012 * k * o, .046 * k * lk + r * .2], V(-.12, -1), 1.)
+    if name == 'on_it':                                                 # on what lies or sits on his lap (blocks_laps)
+        import blocks_laps
+        h, d = blocks_laps.hand(G, sd)
+        return by(h, V(*d), 1.)
     if name == 'armrest':                                               # on the arm of the chair he sits in (blocks_seats.REST; f['seat_kind']): the forearm lies along it and the hand over its end
         import blocks_seats
         E_, H_ = blocks_seats.rest(G, sd, o)
@@ -487,7 +501,7 @@ def _two(d, l1, l2, like):
     return u * x + p * (1 if p @ like >= 0 else -1) * math.sqrt(max(0., l1 * l1 - x * x))
 
 
-STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'armrest', 'clasp', 'waist', 'offer', 'upheld', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'dangle', 'open', 'chest', 'pocket', 'accuse', 'point')
+STATES = ('hang', 'rest_on', 'fold_over', 'fold_under', 'support', 'chin', 'cheek', 'mouth', 'mic', 'eyes', 'temple', 'ear', 'crown', 'hip', 'lap', 'on_it', 'armrest', 'clasp', 'waist', 'offer', 'upheld', 'behind', 'hold', 'read', 'out', 'shrug', 'carry', 'raise', 'desk', 'wheel', 'keys', 'put', 'wave', 'aside', 'dangle', 'open', 'chest', 'pocket', 'accuse', 'point')
 BOTH = dict(folded=dict(R='fold_over', L='fold_under'), hips=dict(L='hip', R='hip'), thinking=dict(R='chin', L='support'), lap=dict(L='lap', R='lap'), armrests=dict(L='armrest', R='armrest'), clasped=dict(L='clasp', R='clasp'), waist=dict(L='waist', R='waist'), offer=dict(L='offer', R='offer'), behind=dict(L='behind', R='behind'), desk=dict(L='desk', R='desk'),
             wheel=dict(L='wheel', R='wheel'), keys=dict(L='keys', R='keys'), shrug=dict(L='shrug', R='shrug'), shock=dict(L='cheek', R='cheek'), read=dict(L='read', R='read'), facepalm=dict(R='eyes'))
 
