@@ -25,10 +25,16 @@ shot4-airbase.jpg (6.9 s in, 1080 x 1920) and shot4-airbase-small.mp4 (9 s, sile
 - Everyone wears plain sand clothes, armour and helmets, or a yellow ground-crew vest: no badge, flag, name or maker's mark anywhere. Jets and launchers are unmarked too.
 - Nobody is hit: the fire and dust stop short of everyone.
 
+## Added from Sam's own photo (2 Jan, after the first version; the row "SAM'S OWN for shot 4" in notes/this-again.md)
+- Added: a grey concrete wall with razor wire right across the foot of the picture; a long low line of sheds and arched hangars across the runway; two red and white masts; three small white vehicles; a pale runway.
+- Changed: the tower is now round with a green glass top; the smoke climbs leaning to the right.
+- The crew now run a little further from us, so the wall hides none of them. The door, the roof and the hole are clear of it.
+- Left out: his hills and grass (flat sand there), and the dry weeds at the wall's foot, which is below the picture.
+
 ## What it cannot do
 - Still camera only: a push-in would have to enlarge the finished picture.
 - No sound made.
-- The crew are about a seventeenth of the picture's height: they read as running people, not as faces.
+- The crew are about a twentieth of the picture's height: they read as running people, not as faces.
 - The uniform is plain sand, not camouflage: a pattern that small would shimmer.
 
 ## Mended on the way

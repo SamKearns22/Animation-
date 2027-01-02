@@ -8,6 +8,7 @@ references/this-again/sources.tsv (Al Dhafra from above, a Patriot and its crew,
                             door and the hole spit fire). Hand in others: scene(img, t, guns=3., launch=(3.75, 4.5, 5.25), strike=6.)
 What happens: 0 specks on the sunrise, alarm lights turning, people running | 3 guns, then Patriots; drones burst in the air | 6 one drone dives through the warehouse roof, the next beat its door vomits fire
 and dust and so does the hole it made | after: the hole, the torn door, the fire and the smoke stay.
+From Sam's photo (written out in notes/this-again.md): the wall and razor wire near us, the long line of sheds, the round tower with its green glass, the two masts, smoke leaning right.
 Parts: camera 40 | sky, ground 75 | far base 130 | jets, launcher, gun 200 | warehouse 330 | swarm 440 | guns and rockets 530 | the fire out of the door 620 | scene 700
     python3 source/places_airbase.py OUT.jpg [seconds ...]     stills side by side;   ... clip OUT.mp4     the shot by itself
 """
@@ -33,7 +34,7 @@ LINE = B.LINE
 
 SKY = [(0, (96, 108, 138)), (250, (132, 126, 146)), (430, (178, 146, 142)), (575, (216, 168, 132)), (675, (238, 192, 136))]          # flat bands, high to low
 CLOUD, CLOUD2, SUN = (152, 134, 146), (226, 176, 136), (252, 230, 178)
-SAND, APRON, APRON2, TAR, SHADE = (190, 158, 124), (166, 150, 134), (150, 135, 121), (116, 108, 104), (122, 110, 106)
+SAND, APRON, APRON2, TAR, SHADE = (190, 158, 124), (166, 150, 134), (150, 135, 121), (176, 164, 148), (122, 110, 106)
 WALL, WALL2, RIB, ROOF, ROOF2, DOOR, DARK = (186, 172, 148), (168, 154, 132), (146, 132, 112), (204, 186, 156), (190, 172, 142), (150, 144, 132), (52, 48, 50)
 RED, REDLIT, LAMP = (206, 46, 40), (232, 74, 58), (120, 42, 38)
 JET, JET2, GLASS = (150, 156, 162), (128, 134, 142), (74, 86, 102)
@@ -102,7 +103,7 @@ def ground(P):
     P.q([(x, y, 1100) for x, y in far] + [(900, -2, 1100), (-900, -2, 1100)], mix(FAR, (150, 122, 116), .5), .6)
     P.flat(-400, 400, 128, 190, TAR, .7)                                                                    # the runway
     for x in np.arange(-190, 200, 16):
-        P.flat(x, x + 8, 156, 159.5, (214, 204, 186), 0)
+        P.flat(x, x + 8, 156, 159.5, (228, 220, 204), 0)
     P.flat(-60, 60, 8, 112, APRON, .8)                                                                      # the apron and its slabs
     for z in (16, 20, 25, 31, 39, 49, 62, 80):
         P.line([(-60, 0, z), (60, 0, z)], APRON2, .8)
@@ -136,22 +137,51 @@ def beacon(P, x, y, z, t, ph=0., size=.3):
 
 
 def backdrop(P, t):
-    for x, w in ((-150, 34), (-108, 34), (64, 30), (100, 30), (136, 30)):                                       # far shelters across the runway
-        z = 225
-        arch = [(x + w / 2 * math.cos(g), 11 * math.sin(g), z) for g in np.linspace(0, math.pi, 13)]
-        P.q(arch, mix(WALL2, FAR, .35), .7)
-        P.q([(x + w * .34 * math.cos(g), 7.6 * math.sin(g), z) for g in np.linspace(0, math.pi, 11)], mix(DARK, FAR, .35), .6)
-    x, z = 41., 120.                                                                                         # the tower
-    c, d = mix(WALL2, FAR, .18), mix(DARK, GLASS, .5)
-    shadow(P, x - 2.2, x + 2.2, z, 50)
-    P.up(x - 2.1, x + 2.1, 0, 23, z, c, .8)
-    for y in (5, 10, 15):
-        P.up(x - .6, x + .6, y, y + 1.8, z, d, .6)
-    P.q([(x - 3.1, 23, z), (x + 3.1, 23, z), (x + 3.9, 24.2, z), (x - 3.9, 24.2, z)], mix(c, INK, .15), .7)
-    P.q([(x - 3.3, 24.2, z), (x + 3.3, 24.2, z), (x + 4.1, 28.2, z), (x - 4.1, 28.2, z)], d, .8)
-    for u in (-1.9, 0, 1.9):
-        P.line([(x + u * .86, 24.2, z), (x + u * 1.1, 28.2, z)], INK, .6)
-    P.up(x - 4.5, x + 4.5, 28.2, 29.4, z, c, .8)
+    r = random.Random(31)                                                                                   # across the runway one long low line of sand-coloured sheds and arched hangars (Sam's photo, 2 Jan)
+    x, z = -118., 225.
+    for i in range(13):
+        w = (15, 21, 13, 24, 17)[i % 5] + r.uniform(-1, 2)
+        c, h = mix((WALL2, WALL, TAN)[i % 3], FAR, .35), r.uniform(6.5, 9)
+        m = x + w / 2
+        if i % 3 == 1:                                                                                      # an arch
+            P.q([(m + w / 2 * math.cos(g), (h + 2.5) * math.sin(g) ** .8, z) for g in np.linspace(0, math.pi, 15)], c, .6)
+        else:
+            P.q([(x, 0, z), (x + w, 0, z), (x + w, h, z), (m, h + 1.8, z), (x, h, z)], c, .6)
+        if i % 4 != 2:                                                                                       # its mouth, open and dark, or a plain door and a row of windows
+            P.up(m - w * .26, m + w * .26, 0, h * .66, z, mix(DARK, FAR, .25 if i % 2 else .5), .5)
+        else:
+            for u in (-.3, -.1, .1, .3):
+                P.up(m + u * w - .8, m + u * w + .8, h * .45, h * .72, z, mix(GLASS, FAR, .3), .4)
+        x += w + r.uniform(.5, 3)
+    for x, top in ((53., 39.), (61., 35.)):                                                                  # two red and white lattice masts
+        z = 222.
+        n = 7
+        W_ = lambda y: 1.7 - 1.1 * y / top                                                                   # noqa: E731
+        for i in range(n):
+            y0, y1, c = top * i / n, top * (i + 1) / n, (196, 62, 50) if i % 2 == 0 else (232, 224, 210)
+            P.line([(x - W_(y0), y0, z), (x - W_(y1), y1, z)], c, 1.5), P.line([(x + W_(y0), y0, z), (x + W_(y1), y1, z)], c, 1.5)
+            P.line([(x - W_(y0), y0, z), (x + W_(y1), y1, z)], c, 1.), P.line([(x + W_(y0), y0, z), (x - W_(y1), y1, z)], c, 1.)
+    for x, w in ((-27., 1), (24., -1), (66., 1)):                                                                # small white cars and a van on the runway's far side
+        z = 180.
+        shadow(P, x - 2.3, x + 2.3, z, 5)
+        P.q([(x + w * u, y, z) for u, y in ((-2.3, .5), (2.3, .5), (2.3, 1.3), (1.3, 1.45), (.7, 2.3), (-2.2, 2.3))], (226, 222, 212), .5)
+        P.q([(x + w * u, y, z) for u, y in ((.55, 1.45), (1.1, 1.45), (.6, 2.1), (.2, 2.1))], GLASS, 0)
+        for u in (-1.4, 1.4):
+            P.ring(x + u, .5, z, .5, TYRE, 0, 9)
+    x, z = 41., 120.                                                                                         # the tower: tall, round, sand-coloured, a green glass top
+    c, d = mix(WALL, TAN, .35), (74, 116, 98)
+    shadow(P, x - 2.6, x + 2.6, z, 50)
+    O = lambda y, a, k=.16: [(x + a * math.cos(g), y - a * k * math.sin(g), z) for g in np.linspace(0, math.pi, 13)]          # noqa: E731  the near half of a round edge (right to left)
+    T = lambda y0, a0, y1, a1, col, w=.8: P.q(O(y0, a0) + O(y1, a1)[::-1], col, w)                                       # noqa: E731
+    T(0, 2.5, 22.5, 2.2, c)
+    for y in (6, 12, 18):
+        P.line(O(y, 2.35), RIB, .6)
+        P.up(x - .4, x + .4, y + 1.2, y + 2.9, z, DARK, .5)
+    T(22.5, 2.3, 24.2, 3.9, mix(c, INK, .14))
+    T(24.2, 3.6, 28.2, 4.3, d)
+    for u in (-.72, -.27, .27, .72):
+        P.line([(x + 3.6 * u, 24.2 - .5 * (1 - u * u) ** .5, z), (x + 4.3 * u, 28.2 - .6 * (1 - u * u) ** .5, z)], INK, .6)
+    T(28., 4.7, 29.4, 4.7, c)
     P.line([(x, 29.4, z), (x, 34, z)], INK, .8)
     beacon(P, x + 2.6, 29.5, z, t, .2, .8)
     for x in (-52, -30, -8, 14, 62):                                                                         # lamps along the runway's edge, red
@@ -341,6 +371,30 @@ def warehouse(P, t, since, blown):
     beacon(P, WX0 + 1.3, WH + .1, WZ0, t, .375, .34)
     if on and not burning:                                                                                       # its red on the wall under it: one hard-edged shape
         P.q([(WX1 - 1.3, WH - .35, WZ0), (WX1 - .7, WH - .35, WZ0), (WX1 - .05, WH - 2.9, WZ0), (WX1 - 1.45, WH - 2.9, WZ0)], mix(WALL, REDLIT, .5), 0)
+
+
+# ------------------------------------------------------------------------------------------------ the wall near us
+CONCRETE, CONCRETE2, WIRE = (158, 156, 150), (146, 144, 139), (74, 74, 78)
+
+
+def perimeter(P):
+    """The base's own wall right across the foot of the picture, seen from outside and above it: plain grey concrete slabs, coils of razor wire on dark posts leaning out at us (Sam's photo, 2 Jan)."""
+    z, h = 14.2, 2.1
+    for i in range(-5, 6):
+        x = i * 1.62 - .5
+        P.q([(x, 0, z), (x + 1.58, 0, z), (x + 1.58, h, z), (x, h, z)], CONCRETE if i % 2 else CONCRETE2, .9)
+        P.q([(x, h, z), (x + 1.58, h, z), (x + 1.58, h, z + .28), (x, h, z + .28)], mix(CONCRETE, (232, 214, 184), .4), .8)
+        P.q([(x + .74, h - .3, z), (x + .85, h - .3, z), (x + .85 + .05 * i, h + .86, z - .16), (x + .76 + .05 * i, h + .86, z - .16)], WIRE, .6)          # its post
+    for k, y in ((0, h + .2), (.2, h + .74)):                                                                    # two straight strands and the coil between
+        P.line([(-9, y, z - .15 - .25 * k), (9, y, z - .15 - .25 * k)], WIRE, .7)
+    pts, n = [], 760
+    for i in range(n):
+        g = i * 2 * math.pi / 20
+        pts.append((-8.6 + i * .0226 + .33 * math.cos(g), h + .48 + .36 * math.sin(g), z - .1))
+    P.line(pts, WIRE, .7)
+    for i in range(0, n, 10):                                                                                    # its blades
+        x, y, zz = pts[i]
+        P.q([(x - .055, y, zz), (x, y + .035, zz), (x + .055, y, zz), (x, y - .035, zz)], (196, 194, 188), .4)
 
 
 # ------------------------------------------------------------------------------------------------ the swarm
@@ -586,10 +640,10 @@ def _cast(guns, launch, strike, blast):
     D = WZ0
     F += [B.Debris(1, tuple(h), strike, 7, .35, 7., WH, colours=[ROOF, ROOF2, RIB], stay=False),
           B.Burst(2, tuple(h + [0, 1.2, 0]), b, 7.5), B.Burst(3, tuple(h + [.6, 5.5, 0]), b + .1875, 5.5), B.Debris(4, tuple(h + [0, 1, 0]), b, 26, .7, 21., 0., colours=[ROOF, ROOF2, RIB, DARK], near=10., quick=1.15),
-          B.Fire(5, tuple(h + [0, -.9, 0]), 4.6, b, 7., near=.6), B.Smoke(6, tuple(h + [0, 2., .2]), 4.2, b + .15, 6.2, -1.5, 4.4, .075, 2.1),
+          B.Fire(5, tuple(h + [0, -.9, 0]), 4.6, b, 7., near=.6), B.Smoke(6, tuple(h + [0, 2., .2]), 4.2, b + .15, 6.4, 1.3, 4.4, .075, 2.1),
           Vomit(7, DX0, DX1, DH, D, b, 1.6, 7.6), Vomit(8, DX0 - 1, DX1 + 1, DH, D, b + .08, 1.5, 8.4, 190, True),
           B.Debris(9, ((DX0 + DX1) / 2, 2.5, D - 4), b, 18, .45, 13., 0., colours=[DOOR, TAN2, DARK, STEEL], near=0.),
-          B.Fire(10, ((DX0 + DX1) / 2, 0., D), 9.2, b + .35, 7.4, near=.7), B.Smoke(11, ((DX0 + DX1) / 2, DH + .2, D), 7., b + .55, 6.5, -1.6, 2.6, .12, 1.3, near=.1)]
+          B.Fire(10, ((DX0 + DX1) / 2, 0., D), 9.2, b + .35, 7.4, near=.7), B.Smoke(11, ((DX0 + DX1) / 2, DH + .2, D), 7., b + .55, 6.5, .6, 2.6, .12, 1.3, near=.1)]
     return S, R, T, F
 
 
@@ -658,6 +712,7 @@ def scene(img, t, guns=None, launch=None, strike=None, blast=None, people=True):
         q = [(-6.5 + (6.5 + 2. * g) * math.cos(h) * r.uniform(.92, 1.08), 0, WZ0 - 4.6 * g + 4.6 * g * math.sin(h) * r.uniform(.92, 1.08)) for h in np.linspace(0, 2 * math.pi, 20)[:-1]]
         todo.append((WZ1 + .2, lambda: None))
         todo.append((WZ0 + .01, lambda: P.q([(x, 0, min(z, WZ0 - .05)) for x, _, z in q], (196, 128, 76), 0)))
+    todo.append((14.2, lambda: perimeter(P)))
     crew = CR.people(t, strike) if people else []
     cam = body.Cam(1., 540., 960.)
 
