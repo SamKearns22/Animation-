@@ -31,3 +31,6 @@ Handover the other job please and continue
 ### 2027-01-02T14:54:02
 What specific rule does that? Because if I ask for it, I want it to be an implicit override
 
+### 2027-01-02T15:15:01
+Let's change it so that if I give an explicit instruction to set an effort level it is followed.
+
