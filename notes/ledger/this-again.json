@@ -1,0 +1,471 @@
+{
+ "film": "this-again",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2027-01-02",
+   "chat": "88cb4a5e",
+   "stage": "auto",
+   "round": null,
+   "notes": 7,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.1,
+   "src": "estimate",
+   "sid": "session_01J1JB7XhMjKwYrmCmFDrZJL",
+   "effort": "xhigh",
+   "steps": 27,
+   "hist_k": 274,
+   "kinds": {
+    "tool search": 24.7,
+    "whole-file .py read": 0.7,
+    "page.py": 0.6,
+    "renders": 6.9,
+    "pictures": 2.0,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 9.2,
+    "small shell commands (listing, moving, copying)": 6.0,
+    "reading guides": 1.3,
+    "helper results": 0.2,
+    "Claude's words (thinking and writing)": 34.2,
+    "start-up reading": 11.4,
+    "messages and reminders": 2.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 29,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 7,
+    "pictures": 4,
+    "other": 26
+   },
+   "split": {
+    "usd": 3.8911,
+    "total": 3.8911,
+    "floor_k": 34,
+    "blocks": {
+     "new writes": 49.4,
+     "Claude's words": 23.4,
+     "carried history": 15.6,
+     "start-up floor": 11.5
+    },
+    "origins": {
+     "Claude's words": 34.6,
+     "result: tool search": 27.6,
+     "result: other": 17.7,
+     "start-up floor": 11.5,
+     "result: pictures": 2.7,
+     "messages and reminders": 2.7,
+     "result: renders": 2.1,
+     "result: whole-file .py read": 0.6,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "small shell commands (listing, moving, copying)": 14.9,
+     "writing code": 11.7,
+     "start-up reading (rules, tools, first files)": 11.5,
+     "thinking": 8.7,
+     "reading kit code": 8.3,
+     "reading guides": 8.1,
+     "app tools (chats, files sent)": 7.1,
+     "writing notes": 6.5,
+     "reading notes": 5.7,
+     "commands": 5.6,
+     "looking at pictures": 2.7,
+     "background-job notices": 2.2,
+     "renders": 2.1,
+     "running checks and tools": 1.7,
+     "messages to Sam": 1.5,
+     "helper and chat prompts": 0.5,
+     "start-up and handover tools": 0.4,
+     "the app's notices and reminders": 0.2,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "messages from Sam": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 34,
+    "work_step": 24,
+    "work_pct": 0.94,
+    "reads": [
+     [
+      "guides/kit-catalogue.md",
+      9.0,
+      0.0903
+     ],
+     [
+      "guides/satire.md",
+      4.5,
+      0.0463
+     ],
+     [
+      "guides/job-packs.md",
+      2.7,
+      0.028
+     ],
+     [
+      "notes/ledger/sam/cmfdrzjl.md",
+      2.1,
+      0.0264
+     ],
+     [
+      "guides/film-quality-rules.md",
+      2.4,
+      0.0247
+     ],
+     [
+      "/tmp/sp.png",
+      1.6,
+      0.0179
+     ],
+     [
+      "notes/archive/first-strike.md",
+      1.5,
+      0.015
+     ],
+     [
+      "story/first_strike-plan.txt",
+      1.5,
+      0.015
+     ],
+     [
+      "/tmp/ref/sheet1.jpg",
+      1.6,
+      0.0141
+     ],
+     [
+      "/tmp/ref/pf-hangar/sheet.jpg",
+      1.6,
+      0.0141
+     ],
+     [
+      "guides/pose-kits.md",
+      1.3,
+      0.0134
+     ],
+     [
+      "guides/methods.md",
+      1.3,
+      0.0134
+     ],
+     [
+      "story/status.md",
+      1.3,
+      0.0134
+     ],
+     [
+      "notes/auld-lang-syne-trump.md",
+      1.3,
+      0.0134
+     ],
+     [
+      "notes/_template.md",
+      0.6,
+      0.0065
+     ],
+     [
+      "guides/beat-sheet-template.md",
+      0.6,
+      0.0065
+     ],
+     [
+      "guides/preflight.md",
+      0.6,
+      0.0065
+     ],
+     [
+      "notes/next-jobs.md",
+      0.6,
+      0.0065
+     ]
+    ],
+    "base_pct": 4.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 15,
+     "guides": 5,
+     "film notes": 5,
+     "shared:kitfilm.py": 1,
+     "shared:photofind.py": 1,
+     "shared:catalogue.py": 1,
+     "shared:blocks_trump.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "music|piano|soundtrack|score\\b",
+      "",
+      2285
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "source/audio guides/film-quality-rules.md guides/best-practice.md guides/job-pac",
+      "music|piano|licen[cs]e|royalty|incompetech|macleod",
+      "",
+      3042
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "cd /tmp; curl -sS -m 30 https://incompetech.com/music/royalty-free/pieces.json -",
+      "",
+      1598
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/ledger/sam/cmfdrzjl.md",
+      "cat music/README.md | cut -c1-900; cat notes/ledger/sam/cmfdrzjl.md | head -40",
+      "",
+      8368
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "cd /tmp; for p in 1 2 3 4 5 6; do curl -sS -m 30 \"https://www.scottbuckley.com.a",
+      "",
+      5687
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "href=\"/?[a-z0-9-]+\\.html\"",
+      "",
+      6752
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      15513
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "[a-z0-9/_.-]+\\.mp3",
+      "",
+      16647
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "creativecommons.org/[a-z]+/[a-z0-9./-]+",
+      "",
+      3129
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "^/music",
+      "",
+      10257
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "curl -sS -L -m 90 -e \"https://www.free-stock-music.com/\" -o \"$0.mp3\" \"$1\"",
+      "",
+      942
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "A dark, atmospheric.{0,1500}",
+      "",
+      12583
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "mkdir -p review/war-piano && cp /tmp/cand/nightfall-nostrings.mp3 \"review/war-pi",
+      "",
+      246
+     ],
+     [
+      27,
+      "other",
+      "guides",
+      "guides/*.md guides/job-packs.md",
+      "git status --short | head; git fetch -q origin claude/create-claude-md-oe8z4g cl",
+      "",
+      10783
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "saved \\(handover|Ledger:",
+      "",
+      2585
+     ],
+     [
+      30,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n '/Working with Sam/,/^## [A-Z]/p' guides/film-quality-rules.md | cut -c1-",
+      "",
+      9702
+     ],
+     [
+      32,
+      "other",
+      "film notes",
+      "notes/_template.md guides/beat-sheet-template.md guides/preflight.md notes/next-",
+      "cat notes/_template.md guides/beat-sheet-template.md guides/preflight.md | cut -",
+      "",
+      10154
+     ],
+     [
+      33,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "git log --oneline -1 && cat guides/kit-catalogue.md | cut -c1-420 | sed -n 1,150",
+      "",
+      22557
+     ],
+     [
+      34,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "cat guides/kit-catalogue.md | cut -c1-420 | sed -n 151,290p",
+      "",
+      13569
+     ],
+     [
+      35,
+      "other",
+      "film notes",
+      "notes/archive/first-strike.md story/first_strike-plan.txt",
+      "cat notes/archive/first-strike.md | cut -c1-1100 | head -110; echo ------; cat s",
+      "",
+      11969
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "guides/pose-kits.md guides/methods.md story/status.md notes/auld-lang-syne-trump",
+      "cat guides/pose-kits.md guides/methods.md | cut -c1-900; tail -30 story/status.m",
+      "",
+      21470
+     ],
+     [
+      37,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py notes/_template.md notes/this-again.md",
+      ",\n",
+      "",
+      5578
+     ],
+     [
+      52,
+      "other",
+      "film notes",
+      "//theprint.in/defence/us-mother-of-all-bombs-gbu-43-moab-iran-history/3142454/",
+      "^(twz|moab|theprint|kcra|natl|ctv|yta|ksat|adab|sat|geye|axgulf|aolteh|guj)",
+      "",
+      5369
+     ],
+     [
+      53,
+      "other",
+      "shared:photofind.py",
+      "source/photofind.py",
+      "cd /home/user/Animation-; for q in \"tehran\" \"highway traffic city morning smog\" ",
+      "",
+      2123
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "^(opb1|opb2|npr1)",
+      "",
+      719
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "sed -n 71,121p /tmp/claude-limits/print-30615-21816.txt | cut -c1-430",
+      "",
+      12737
+     ],
+     [
+      61,
+      "other",
+      "shared:catalogue.py",
+      "notes/archive/first-strike-parts.md notes/first-strike.md notes/archive/first-st",
+      "cut -c1-700 notes/archive/first-strike-parts.md | head -50; git log --format='%a",
+      "",
+      6792
+     ],
+     [
+      64,
+      "other",
+      "shared:blocks_trump.py",
+      "notes/this-again.md source/blocks_trump.py source/blocks_seats.py source/blocks_",
+      "),\n(",
+      "",
+      2383
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "^(nellis|centcom|twzp|dnews|itv|lbc|parsi|ktpol|iwire)",
+      "",
+      3651
+     ]
+    ]
+   },
+   "notes_auto": 7
+  }
+ ],
+ "checks": {}
+}
