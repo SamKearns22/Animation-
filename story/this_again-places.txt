@@ -47,3 +47,14 @@ camera: up 2.3, horizon 1290, lens 1500
 moab desert: x -600 to 600, z 0 to 900, depth 2200, start 13 (the desert and the bomb)
 
 # ---------------------------------------------------------------- shots 2 and 3, the Iran chat: to here
+
+# ---------------------------------------------------------------- shot 6, the Dubai chat: from here
+# `start`: the second on the film's clock when the shot begins. The run, the debris, the blows are all timed from it: move it with the cut. Their own seconds: T in source/places_dubai.py.
+
+# place: dubai
+colours: sky 200 210 208
+## view: dubai (the street and the shelter, just after sunrise)
+camera: up 2, horizon 860, lens 1300
+dubai: x -12 to 12, z 0 to 40, depth 27, start 35.5 (the street, everybody in it and the debris)
+
+# ---------------------------------------------------------------- shot 6, the Dubai chat: to here

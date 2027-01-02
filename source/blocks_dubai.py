@@ -398,7 +398,7 @@ def _victim(t):
     if t >= PD.T['crush'] - 1e-6:
         return None
     F, X = _run('du_shirt', 'left')
-    fast, mid = 1.1, int(len(F) * .70)
+    fast, mid = 1.0, int(len(F) * .70)
     j = mid + (t - PD.T['crush']) * FPS * fast
     if j < 0:
         return None
@@ -458,10 +458,10 @@ def fight():
     d = A.ready()
     sh = d['hL'] - d['oL']
     A.X += p[0] - (A.X - (sh[0] + A.q.arm * .95 + A.q.r * 1.6 + .30 * A.q.k))
-    run1 = _arrive('du_cop1', A, T['punch'] - .30, 1.35)
+    run1 = _arrive('du_cop1', A, T['punch'] - .34, 1.0)
     A.keys = []
     A.add(0, run1['key'])
-    A.add(T['punch'] - .30, run1['key'])
+    A.add(T['punch'] - .34, run1['key'])
     A.strike(T['punch'], E, 'cross', 'face', wind=.20, hold=.10, back=.30)
     E.hurt(T['punch'], 'head', 1., then=False)
     E.add(T['punch'] + .48, E.ready(hL=(60, 138), hR=(44, 132)))                            # his hands go to his face
@@ -485,7 +485,7 @@ def fight():
     w = FL.body(G, [(-(FL._w(G, .06)[2] - .012), .06)])[0]
     C.add(0, C.ready())
     C.X = float(w[0]) - .80 * C.q.k
-    turn = T['punch'] + .30
+    turn = T['punch'] + .70
     run2 = _arrive('du_cop2', dict(X=C.X + .1, view='left'), turn - .10, 1.45)
     C.keys = []
     C.add(0, C.easy())
@@ -497,7 +497,7 @@ def fight():
     A.guard(T['body'] + .6)
     A.f = [A.f[0] - .34, A.f[1] - .34]                                                      # out of the way as he falls
     A.add(T['kick'] + .25, A.ready())
-    for z, t, kx in ((C, T['down1'], .30), (A, T['down2'], .55)):                             # he is down, and they go on
+    for z, t, kx in ((C, T['down1'], .30), (A, T['down2'], .66)):                             # he is down, and they go on
         rest = [q['root'][2] for q in fl][-1] + sz + HIM
         p = np.array([rest + kx - .30, .21])
         m = (p[0] - z.X) * z.g - .80 * z.q.k
@@ -505,6 +505,9 @@ def fight():
         z.add(t - .42, z.ready())
         z._kick(t, (p - [z.X, 0]) * [z.g, 1], .26, .12, .40)
         z.guard(t + .60)
+        if z is C:                                                                           # and steps back to let the other in
+            z.f = [m + .21 - .42, m - .21 - .42]
+            z.add(t + .95, z.ready())
     for z, hit in ((A, (T['punch'], T['body'], T['down2'])), (C, (T['kick'], T['down1']))):
         z.mood(0, GRIM)
         for t in hit:
@@ -651,7 +654,7 @@ def items(t):
         put(FL.track('du_shirt', [dict(f, root=np.array([0., f['root'][1], f['root'][2]]))], view='left')[0], x, d)
     S = fight()
     i = int(round(t * FPS))
-    for who, z in (('du_cop1', AWAY - .01 if PD.T['punch'] - .3 < t < PD.T['body'] + .3 else AWAY + .05), ('du_cop2', AWAY + .04), ('du_expat', AWAY)):
+    for who, z in (('du_cop1', AWAY - .01 if PD.T['punch'] - .34 < t < PD.T['body'] + .3 else AWAY + .05), ('du_cop2', AWAY + .04), ('du_expat', AWAY)):
         G = S[who][min(i, len(S[who]) - 1)]
         if G is not None:
             d = AWAY

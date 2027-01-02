@@ -29,8 +29,8 @@ W, H = 1080, 1920
 EYE, HZ, F = 2.0, 860., 1300.
 VIEW = BL.View(eye=(0., EYE, 0.), f=F, horizon=HZ, near=1.)
 # seconds of the shot. hits: the burning bits (when, across, away, how big)
-T = dict(crush=4.5, punch=8.25, body=9.0, kick=9.75, down1=10.875, down2=11.625, cops=6.95, hits=((.75, -1.75, 12.6, .55), (2.25, 1.0, 12.9, .5), (3.375, -2.6, 9.9, .6), (6.0, -1.9, 12.2, .5), (10.125, 2.3, 12.8, .5)))
-CRUSH_AT = (.36, 5.95)                       # where the big piece lands: across, away
+T = dict(crush=4.5, punch=8.25, body=9.0, kick=9.75, down1=10.875, down2=11.625, hits=((.75, -1.75, 12.6, .55), (2.25, 1.0, 12.9, .5), (3.375, -2.6, 9.9, .6), (6.0, -1.9, 12.2, .5), (10.125, 2.3, 12.8, .5)))
+CRUSH_AT = (.84, 5.95)                       # where the big piece lands: across, away
 RAMP_X, RAMP_D0, RAMP_D1 = .78, 6.5, 9.2     # the ramp's mouth; its near wall and its far one
 SLOPE = .30
 
@@ -456,7 +456,8 @@ def paint(img, t, people=True):
         _FX.append(effects())
     a = np.array(img.convert('RGB'))
     street(a)
-    fx = [it for th in _FX[0] for it in th.items(VIEW, t)]                         # (how far, paint(array))
+    view = VIEW if a.shape[1] == W else BL.View(eye=(0., EYE, 0.), f=F, horizon=HZ, near=1., w=a.shape[1])
+    fx = [it for th in _FX[0] for it in th.items(view, t)]                         # (how far, paint(array))
     todo = [(z + .001 * i, 0, fn) for i, (z, fn) in enumerate(fx)]
     todo += [(RAMP_D1 + .01, 0, ramp_back), (RAMP_D0 - .01, 0, ramp_front), (10.7, 0, lambda b: shadow(b, t)), (RAMP_D0 - .02, 0, lambda b: cracks(b, t)), (CRUSH_AT[1] - .1, 0, lambda b: big(b, t))]
     if people:
@@ -477,7 +478,9 @@ def _kind():
 
     @kind('dubai', params={'start': 'f'}, defaults={'start': None}, band=True)
     def dubai(p, img, cam, a, t):
-        paint(img, t - (START[0] if a['start'] is None else a['start']))
+        from places_telaviv import zoomed
+        cam = getattr(cam, 'cam', cam)
+        zoomed(img, t - (START[0] if a['start'] is None else a['start']), (cam.z, cam.cx, cam.cy), paint)
 
 
 if __name__ == '__main__':
