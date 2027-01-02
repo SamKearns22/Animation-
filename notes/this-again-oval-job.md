@@ -9,6 +9,7 @@ Drawn by its own small film, so nothing of the main plan is touched: `python3 so
 - **Why a stump:** his elbow hung behind the desk, so the forearm pointed at us: 11 of its 28 cm showed, then 17 in the first try. `blocks_people.lie_along` puts the elbow of anybody sat at a desk facing us on the desk, and the whole forearm lies along the edge: 28 of 28. `faults` names any that shows under four fifths; no number in the plan (`on the desk`) is now safe by itself.
 - **Plan:** `trump hand R: on the desk -.04 .05` in both scenes (his elbow as far from the picture's edge as it was).
 - **New last line, Sam's recording 4:** typed "Let's just stick to the plan and blow stuff up."; he says "stick with the plan" (four listens, certain), so the subtitle says "with". The shrug is on "Let's". The old one, "Eh, I don't know. Let's just have a normal day.", is source/audio/this-again-trump-as-sent.m4a; the new as sent: this-again-trump-2-as-sent.m4a.
+- **The last subtitle came .4 s late** (held back so the quick line could be read): `PIECE_FIX[2]` in source/this_again.py; PIECE_FIX had no effect on any film made from a plan until now (subtitles.pieces).
 - **How the final was made:** the store held 6 drawings only, so the two scenes were drawn and joined to the other six exactly as they were (`source/splice.py`).
 
 ## For the film: what the main chat copies

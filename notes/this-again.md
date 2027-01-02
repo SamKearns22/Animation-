@@ -2,11 +2,13 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **FINISHED, 2 Jan:** the final is made and sent to Sam: `animations/this-again-vertical.mp4` (1080x1920, 59 s, loudness -14.5), with Trump's redrawn face (his Y; Sam: "My other account has sent through files with new Trump face onto the main branch") in shots 1 and 8
+- **Newest work: branch `claude/trump-desk-arm`** (the new final, the arm, the new line, splice.py): the push to the main line was refused here. Merge it into the main line first
+- **FINISHED AGAIN, 2 Jan, at Sam's ask** ("New line for Trump at the end. Once implemented (the version with the place names) render new final."): `animations/this-again-vertical.mp4` (1080x1920, 58.7 s, loudness -14.5): his new last line "Let's just stick with the plan and blow stuff up." (he typed "to", the recording says "with"), Trump's forearm at full length on the desk in shots 1 and 8, place names as they were. The six war shots are dot for dot the last final's (`source/splice.py`)
 - **Caption credit (song licence):** 'Nightfall' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
 - "Democrats take Congress tomorrow" is true only if posted on 2 January, Washington time. No Hook Text (Sam's choice)
 - **Not checked by tool:** solid-room check ran out of memory both times; clipping check cannot read the Dubai or air base people
-- **Added, 2 Jan:** film place names (PLACE_NAMES in source/this_again.py; finish.py puts them on). Trump's resting arm is with session_01J1JB7XVSdHPFxNyHe28dj8; re-finish keeps the names
+- **Place names:** PLACE_NAMES in source/this_again.py; finish.py and splice.py put them on. Trump's arm and the new line: notes/this-again-oval-job.md, "Trump's arm on the desk"
+- **Next:** nothing, unless Sam gives a note
 
 ## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
 KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
@@ -47,7 +49,7 @@ Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.p
 | 20 | SHOT 7. A zoomed out expanse of the Middle East as missiles are exchanged between US bases and Israel, and Iran. |      |
 | 21 | SHOT 7. The music culminates with urgency. |      |
 | 22 | SHOT 8. Back to the White House. Nothing has changed. |      |
-| 23 | SHOT 8, line 2, Trump: "Eh. Let’s just have a normal day." |      |
+| 23 | SHOT 8, line 2, Trump: "Eh. Let’s just have a normal day." | replaced by Sam, 2 Jan: "Let's just stick to the plan and blow stuff up." (done; the recording says "with the plan") |
 | 24 | Open as many chats as you need. |      |
 | 25 | Research the references extensively for these scenes from today's images of the Iran-US conflict and from the initial 2026 conflict. |      |
 | 26 | Ensure you use the newest kits that contain yesterday's fixes |      |
@@ -78,6 +80,9 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 | # | shot | time | note | line | tool that let it through | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
 | 1 | 1, 8 | all | "Trump 3/4 face doesn't look right in terms of proportions. I think our current 3/4 kit doesn't adapt to the individual" (2 Jan, with a photo, to the Oval Office chat) | likeness, turned head | blocks_face: one rule slid everybody's front drawing; a person can now have their own three-quarter drawing, measured on their photo | no critique | done for Trump, new kind. Hegseth's stays as it is: asked whether to redo it, Sam said "Actually his turned face looks amazing here" (2 Jan) |
+| 2 | 1, 8 | all | "Trump's resting arm on the desk... looks like a stump here and the lower pencil lines are dancing around." (2 Jan) | contact, proportions, steady line | blocks_people.draw `only`: the arm over the desk was cut out by guesswork; now by its own shape. blocks_people.lie_along: the elbow on the desk; `faults` names a stump | no critique | done, seen before (the first fix mended the cut-out, not the way it is cut) |
+| 3 | 1, 8 | all | "Does that look proportional to you?" (2 Jan, of the first try at the arm) | proportions | the same: the forearm showed 17 of its 28 cm; all 28 now | no critique | done |
+| 4 | 8 | 55 s | "New line for Trump at the end": "Let's just stick to the plan and blow stuff up." (2 Jan, with his recording) | script | choice | no critique | choice: in; the recording says "with the plan", and so does the subtitle |
 
 ## Facts checked, 2 Jan 2027 (look again on the day it is posted)
 - US and Israel struck Iran again on the evening of 1 Jan (early 2 Jan in Tehran): PBS/AP, NBC. AP calls the timing "no coincidence": Democrats take over Congress the next day, 3 Jan. So line 1's "tomorrow" is true only if posted on 2 Jan.

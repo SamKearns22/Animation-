@@ -211,7 +211,7 @@ def pieces(ln, fix=None, most=4):
             a += share * ln.get('_dur', ln.get('end', 0) - ln.get('start', 0))
             out.append([c, max(out[-1][1] + 0.45, a)])
     out = fit(out, ln.get('_dur', ln.get('end', 0) - ln.get('start', 0)) + 0.45, ln.get('_pace') or SPEED)      # (_pace: a film's own delivery speed, `pace:` in its plan)
-    for i, at in ((fix or {}).get(ln.get('n'), {}) or {}).items():
+    for i, at in ((fix or {}).get(ln.get('n', ln.get('no')), {}) or {}).items():
         out[i][1] = at
     ln['_pieces'] = [tuple(p) for p in out]
     return ln['_pieces']

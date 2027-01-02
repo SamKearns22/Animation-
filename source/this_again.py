@@ -33,6 +33,7 @@ blocks_hold.turns(FROM_PLAN, dict(hegseth=[(-1., -.7, -.5)], trump=[(-1., .6, .2
 # Sam, 2 Jan: "Place names like they do in films": (from s, to s, name). finish.py puts them on with the subtitles; none on the
 # White House or the view from space.
 PLACE_NAMES = [(6.25, 10.75, 'TEHRAN'), (13.75, 18.25, 'NORTHERN IRAN'), (21.25, 25.75, 'KUWAIT'), (30.25, 34.75, 'TEL-AVIV'), (36.25, 40.75, 'DUBAI')]
+PIECE_FIX[2] = {1: .80, 2: 1.46}      # noqa: F821  his last line is quick: held for reading, "and blow stuff up." came .4 s after he began it; now it lands with his voice
 
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)

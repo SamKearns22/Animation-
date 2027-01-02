@@ -77,10 +77,9 @@ def splice(film, old, out, clips):
     print(loudness.level(out) or 'Loudness: a silent film, nothing to set', flush=True)
     for f in loudness.faults(out):
         print('LOUDNESS: ' + f, flush=True)
-    new = [(t0, t1) for name, t0, t1 in shots if name in clips]
-    clipstamp.stamp_parts(out, [(film, a, b, fps, 'full') for a, b in new])                     # the new shots checked as they are now; what the old file's stamp said of the others goes with it
-    rec = clipstamp.load(out)
-    rec['limits'] = [*rec.get('limits', ()), f'the other shots are the pictures of {os.path.basename(old)}, whose own stamp said: {len(was.get("faults", ()))} faults, {len(was.get("untested", ()))} untested']
+    got = [clipstamp.load(c) or dict(faults=[], untested=[f'{os.path.basename(c)}: no clipping stamp']) for c in clips.values()]      # the new shots were checked as they were drawn (again, it was five minutes for nothing)
+    rec = dict(kind='checked', faults=[x for g in got for x in g.get('faults', ())], untested=[x for g in got for x in g.get('untested', ())],
+               limits=[f'the other shots are the pictures of {os.path.basename(old)}, whose own stamp said: {len(was.get("faults", ()))} faults, {len(was.get("untested", ()))} untested'], world=[x for g in got for x in g.get('world') or ()])
     print(clipstamp.checks_line(clipstamp.write(out, rec)), flush=True)
     for x in rec['faults'] + rec['untested']:
         print('  ' + x, flush=True)
