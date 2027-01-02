@@ -2,10 +2,10 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 74 (nothing drawn before his Y to the beats), 3, 97. This is the film's main chat: it asks Sam about the film
+- **Rules that bite next:** 3, 97, 104. This is the film's main chat: it asks Sam about the film
 - **Done:** 2 Jan: brief written down, have/adapt/new list, news checked, reference links in references/this-again/sources.tsv (still to find: a Dubai policeman's uniform, a Tehran street from the ground, a Shahed close up), Nightfall measured, beats in notes/this-again-beats.md
-- **Next:** on his Y, open five side chats at once (notes/this-again-parts.md), Opus, high; this chat writes the plan, cuts the song, joins
-- **Needs Sam:** his Y to the beats, four answers (Hegseth's seat, Dubai, the crushed man, piano alone), his recording of the two lines
+- **Next:** beats agreed 2 Jan; five side chats opened (notes/this-again-parts.md), Opus, high; this chat writes the plan, cuts the song, joins
+- **Needs Sam:** his recording of the two lines and the spare first sentence
 - **Read:** (which sections of which guide; nothing else)
 - **Lost / Added:** (what fixes took away, what I added)
 - **Open rule requests:** (or "none")
@@ -84,6 +84,8 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 - **Filming:** it is the UAE's law, not Saudi Arabia's. A British tourist of 60 was charged in Dubai in March 2026 for filming missiles (ITV, LBC); 21 people charged together.
 - Debris killed a driver in Al Barsha, Dubai, 7 March 2026. Dubai has no public bomb shelters: people ran to underground car parks (The National).
 
+**Sam's answers, 2 Jan:** 1 "Y" (my pick: Hegseth sits on the CORNER OF THE DESK, higher than Trump) · 2 "Make it UAE" (Dubai stays; the place, signs, uniforms and the ban are the UAE's; nothing says Saudi Arabia) · 3 "1" (debris and dust hide the crushed man, no blood, no legs) · 4 "Y" (piano alone, no explosion sounds) · 5 "Y" (the beats, and security running past the crushed man)
+
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - **What we draw (decided at the start, 2 Jan):** satire of two public figures starting a war out of spite over an election. Trump and Hegseth are our own flat drawings; everybody else is invented. The dead are never the joke: the joke is the two men's boredom.
 - **All five places at one moment, which is true:** about sunrise in Iran it is just after sunrise in the UAE and still dark in Tel Aviv.
@@ -127,7 +129,7 @@ Screenplay and title: given 02 Jan 2027 (the film's start)
 | brief lines | thing (in Sam's kind of words) | HAVE / ADAPT / NEW / NONE | file | what changes, or the nearest piece looked at |
 |---|---|---|---|---|
 | 3, 22, 23 | Trump, sat slumped at the desk, eyes up; says his line | ADAPT | references/faces/trump, source/blocks_trump.py, source/blocks_seats.py | his head, suit and tie are built; he has only stood so far: sitting, slumped, behind the desk |
-| 4, 5, 6 | Hegseth with the toy missile and toy F-16, zooming, sweeping arcs, eyes on the missile | ADAPT | source/blocks_hegseth.py, source/toys.py (`plays: toys near`) | built standing and facing us; now on the corner of the desk (or a chair), one hand sweeps the plane, his eyes follow the missile |
+| 4, 5, 6 | Hegseth with the toy missile and toy F-16, zooming, sweeping arcs, eyes on the missile | ADAPT | source/blocks_hegseth.py, source/toys.py (`plays: toys near`) | built standing and facing us; now sat on the corner of the desk, one hand sweeps the plane, his eyes follow the missile |
 | 3, 22 | The Oval Office by day | HAVE | story/auld_trump-places.txt (`oval office`, `sky day`), source/places_auld_trump.py | a new view that holds the desk and both men; exactly the same view in shots 1 and 8 |
 | 7, 21 | Nightfall, cut to the film | ADAPT | music/README.md; the mix without solo strings | from 1:28.03: 42.0 s of build, the bass lands at 2:10.03; bars of 1.5 s (160 beats a minute, measured) |
 | 8 | Central Tehran in the morning: flat roofs, tower blocks, the snowy Alborz behind, a wide road with moving traffic | NEW | nearest: source/places_miami.py (a city from the air) | places_tehran.py; flat cars, buses, yellow taxis that drive in lanes |

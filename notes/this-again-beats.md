@@ -1,9 +1,9 @@
 # This Again…: beat sheet
 
-Beat sheet agreed by Sam: (not yet; sent 2 Jan)
+Beat sheet agreed by Sam: 2 Jan 2027 ("Y / Make it UAE / 1 / Y / Y")
 
 **Shot 1: the Oval Office, day** (about 5.5 s; no music)
-Trump slumped behind the desk, eyes up at Hegseth. Hegseth at its right, sweeping the toy plane round the toy missile.
+Trump slumped behind the desk, eyes up at Hegseth. Hegseth sat on the desk's right-hand corner like a kid, legs hanging, so Trump has to look up at him; sweeping the toy plane round the toy missile.
 Line 1, Hegseth: "Hey, Democrats get in tomorrow. What do you want to do today?"
 - Wants: Hegseth, for the missile to catch the plane. Trump, something to do.
 - Feels: two bored boys on the last day of the holidays.
