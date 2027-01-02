@@ -16,8 +16,8 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     song: auld-lang-syne | from 28.34, fade 2.5       one piece of music all through, from there in the track, faded out at the end (source/audio/NAME.m4a, its words' times in NAME.words.json, its beats in NAME.beats.json: songs.py)
     line 1 A+B+C: The words. | at 0, takes 7.8, sung  a line of the song, sung by all of them together: their mouths go by the track's own words; a held note is a held vowel. The track itself is laid once, whole (`song:`), so nothing is cut in it
     sound: glass smash | at TIME, gain .8             an effect from the store by name or number (`sounds.py find`), or a FILE; its real start on the TIME
-    music: FILE | from TIME, to TIME, gain .8         a piece of music (source/audio) under a stretch of the film: its very first instant on the first TIME (`sound:` lines a file up by its
-                                                      first LOUD moment, which starts a quiet opening many seconds early), stopped dead on the second
+    music: FILE | from TIME, to TIME, gain .8, skip 3  a piece of music (source/audio) under a stretch of the film: its very first instant on the first TIME (`sound:` lines a file up by its
+                                                      first LOUD moment, which starts a quiet opening many seconds early), stopped dead on the second. `skip`: seconds of its front left out (whole bars, when a shot gets shorter)
     effects: under the voices                         a bang still hits at full force, then drops well under whoever is speaking (audiokit.give_way): in the template, so every new film has it
     ## shot NAME: to TIME                             a shot; it starts where the one before ends. The last is `to end +.8` (end: the end of the last line)
     join: later                                       time has passed since the shot before (else everybody carries straight on over the cut: playing.py)
@@ -211,9 +211,9 @@ def parse(text):
         elif head == 'music':
             words, *opt = split(val, r'\s\|\s')
             o = dict(x.split(' ', 1) for x in split(opt[0], ',')) if opt else {}
-            if not {'from', 'to'} <= set(o) or set(o) - {'from', 'to', 'gain'}:
+            if not {'from', 'to'} <= set(o) or set(o) - {'from', 'to', 'gain', 'skip'}:
                 raise bad('`music: FILE | from TIME, to TIME, gain .8`')
-            D['music'].append(dict(file=words, frm=o['from'], to=o['to'], gain=float(o.get('gain', 1.)), n=n))
+            D['music'].append(dict(file=words, frm=o['from'], to=o['to'], gain=float(o.get('gain', 1.)), skip=float(o.get('skip', 0)), n=n))
         elif shot is None:
             raise bad('before the first shot only look, pace, hook, line, sound and music')
         elif head == 'view':
@@ -2131,6 +2131,7 @@ def film(g, name):
         import blocks_falls as FA
         import swearcheck
         n = int((F.dur + .3) * F.sr)
+        music = np.zeros(n)                                                                       # kept apart: the levelling that evens out voices would flatten a piece that builds (This Again)
         voice, rest = np.zeros(n), np.zeros(n)                                                    # no room tone: it comes up as a hiss (Sam, 19 Oct)
         for ln in F.lines:
             if ln['_voice'] is not None and not ln['sung']:
@@ -2144,11 +2145,13 @@ def film(g, name):
             filmkit.place(rest, MA.load(f), at=F.when(q['at'], q['n']), sr=F.sr, gain=q['gain'])
         for q in F.D['music']:
             a, b = (int(F.when(q[k], q['n']) * F.sr) for k in ('frm', 'to'))
-            y = MA.load(_sound(q))[:max(0, min(b, n) - a)] * q['gain']
+            y = MA.load(_sound(q))[int(q['skip'] * F.sr):][:max(0, min(b, n) - a)] * q['gain']
+            if q['skip']:
+                y[:int(.01 * F.sr)] *= np.linspace(0, 1, len(y[:int(.01 * F.sr)]))                # begun in the middle of the piece: no click
             if (b - a) / F.sr > len(y) / F.sr + .05 and b <= n:
                 print(f"  MUSIC SHORT: {q['file']} runs out {(b - a - len(y)) / F.sr:.1f} s before its end in the plan (line {q['n']})")
             y[-int(.03 * F.sr):] *= np.linspace(1, 0, len(y[-int(.03 * F.sr):]))                  # dead on the cut, without a click
-            rest[a:a + len(y)] += y
+            music[a:a + len(y)] += y
         for w in F.cast:                                                                          # the thud of a fall, on the drawing he lands on (blocks_falls; `quiet` after the fall leaves it out)
             for k in F.moves[w]:
                 if k['kind'] == 'does' and F.shot(k['t0'] + 1e-6) is not None:
@@ -2161,6 +2164,8 @@ def film(g, name):
         if np.abs(voice).max() > 1e-6:                                                            # -16 LUFS, never squashed by more than 3 dB (it crackles on a phone)
             mix, k = MA.master(mix, end)
             voice, rest = voice * k, rest * k
+        if F.D['music']:
+            mix, rest = MA.smooth_limit(mix + music, -1.0), rest + music
         mix[end:] = 0
         return (mix, voice, rest) if stems else mix
 
