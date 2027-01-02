@@ -70,3 +70,6 @@ Shot 4: the air defence vehicle that is firing hard rounds need more work. Curre
 
 Shot 6: Shave a few seconds off the front as people are running in. Have the person with the phone step back urgently before it lands, give him a real shocked expression. Have him lower the phone slightly a second before he is hit by security. Security's sequence is really good but there are jumps in the frames so it needs smoothening out. Once he is on the ground, he is hovering slightly off it. Security shouldn't do little jumps backwards once he's on the ground, they should go straight to kicking him. Give him a black eye from the first punch. Ensure the kicks are well aimed and don't clip behind him.
 
+### 2027-01-02T10:29:50
+One more thing. The buildings in Tehran have a lot of rudimentary cuboids on top of them: they should become something more tangible.
+
