@@ -1,0 +1,7 @@
+The solid room: this_again_oval 1.50-1.50 s, 1 frames at 12 a second
+  THROUGH: RAN on 1 frames of 1
+  SEEN: RAN on 1 frames of 1
+  OWN: RAN on 1 frames of 1
+  1.50-1.50 s  THROUGH  trump armL into the desk's level panel at 0.81 m by 5 cm (worst at 1.50 s)  [world-01.jpg]
+  1.50-1.50 s  THROUGH  trump body into the desk's level panel at 0.81 m by 11 cm (worst at 1.50 s)  [world-02.jpg]
+  1.50-1.50 s  THROUGH  trump forearmL into the desk's level panel at 0.81 m by 4 cm (worst at 1.50 s)  [world-03.jpg]

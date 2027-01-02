@@ -13,3 +13,37 @@ oval desk: at 0 0, depth 5.9, top bare (the desk)
 ## view: oval desk (shots 1 and 8: Trump behind the desk, Hegseth sat on its right-hand corner)
 camera: at 0.43 -3, facing 0, up 1.45, horizon 800, lens 6050
 people: trump 9.5, hegseth 8.55
+
+# ---------------------------------------------------------------- shots 5 and 7, the skies chat: from here
+# `start`: the second on the film's clock when the shot begins. Everything in the shot is timed from it: move it with the cut.
+
+# place: telaviv
+colours: sky 27 33 48
+## view: telaviv (Tel Aviv from a distance, before dawn)
+camera: up 45, horizon 1530, lens 2600
+telaviv: x -200 to 200, z 0 to 200, depth 900, start 29.5 (Tel Aviv and everything in its sky)
+
+# place: mideast
+colours: sea 86 128 146
+## view: mideast (the Middle East from very high up, at dawn)
+camera: up 1, horizon 960, lens 1000
+mideast: x -2 to 2, z 0 to 3, depth 3, start 47.5 (the whole map and every missile)
+
+# ---------------------------------------------------------------- shots 5 and 7, the skies chat: to here
+
+# ---------------------------------------------------------------- shots 2 and 3, the Iran chat: from here
+# `start`: the second on the film's clock when the shot begins. Everything in the shot is timed from it: move it with the cut.
+
+# place: tehran
+colours: sky 238 224 186
+## view: tehran (central Tehran from a roof, in the morning)
+camera: up 25, horizon 900, lens 1750
+tehran: x -300 to 300, z 0 to 200, depth 900, start 5.5 (Tehran, its traffic and the strikes)
+
+# place: desert
+colours: sky 168 130 122
+## view: desert (the desert at first light)
+camera: up 2.3, horizon 1290, lens 1500
+moab desert: x -600 to 600, z 0 to 900, depth 2200, start 13 (the desert and the bomb)
+
+# ---------------------------------------------------------------- shots 2 and 3, the Iran chat: to here

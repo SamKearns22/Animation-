@@ -1,15 +1,1 @@
-# This Again…: the places (the words: source/places.py). One block a place, each written by the chat that draws it (notes/this-again-parts.md); nobody touches another's block. Metres: x across, z up, depth away from the camera.
-
-# place: oval
-colours: wall 230 219 190
-
-## plan (the Oval Office by day, front on; the lens stands at 0 0. Auld Lang Syne's room: source/places_auld_trump.py)
-oval room: at 0 0, depth 7.8, sky day (the curved wall, windows, curtains, floor and blue carpet)
-press flag: at -0.66 0, depth 7.25, shows us, spread 0.27 0.27 (the US flag)
-press flag: at 1.34 0, depth 7.25, shows blue, spread 0.27 0.27 (the blue eagle flag)
-oval chair: at -0.02 0, depth 6.95 (the tall chair)
-oval desk: at 0 0, depth 5.9, top bare (the desk)
-
-## view: oval desk (shots 1 and 8: Trump behind the desk, Hegseth sat on its right-hand corner)
-camera: at 0.43 -3, facing 0, up 1.45, horizon 800, lens 6050
-people: trump 9.5, hegseth 8.55
+this_again-places.txt
