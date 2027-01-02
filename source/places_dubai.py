@@ -8,7 +8,7 @@ Photos: natl3-050, dubai-uniform-* in references/this-again/sources.tsv. The peo
   VIEW ................. the camera: eye 2 m up, horizon 860, lens 1300. xy(x, y, d): metres across, up and away to dots
   street(a) ............ sky, towers, road, palms (drawn once and kept);  ramp_back(a), ramp_front(a): the car park ramp, its far inside and its near wall, people between the two
   big(a, t) ............ the heavy jagged piece: falls by weight, lands at T['crush'] and stays;  effects(t): blast's things
-    python3 source/places_dubai.py OUT.jpg T [T ...]      stills in the house look, side by side
+    python3 source/places_dubai.py OUT.jpg T [T ...]      stills in the house look, side by side;  OUT.mp4: the whole 12 seconds
 """
 import math
 import os
@@ -442,7 +442,7 @@ def effects():
     TH = []
     for i, (t1, hx, hd, s) in enumerate(T['hits']):
         TH += [Bit(i, t1, hx, hd, s), BL.Burst(40 + i, (hx, .35, hd), t1, s * 2.0), BL.Debris(50 + i, (hx, .1, hd), t1, 7, .10, 5.), BL.Fire(60 + i, (hx, 0, hd), s * 1.3, t1 + .15, s * 1.25, grow=lambda t, t1=t1: max(.45, min(1., 1 - (t - t1 - 2.) / 5.))), BL.Smoke(70 + i, (hx, .5, hd), s * .9, t1 + .2, rise=1.7, wind=-.35, life=2.3, every=.26, until=t1 + 3.4)]
-    TH += [BL.Dust(3, (x, 0, d - .35), tc - .10, reach=3.0, size=1.0, life=2.6, tall=1.1), BL.Dust(4, (x, 0, d + .5), tc - .10, reach=2.6, size=1.25, life=3.2, tall=1.5),
+    TH += [BL.Dust(3, (x, 0, d - .35), tc - .06, reach=3.0, size=1.0, life=2.6, tall=1.1), BL.Dust(4, (x, 0, d + .5), tc - .06, reach=2.6, size=1.25, life=3.2, tall=1.5),
            BL.Debris(6, (x, .2, d - .3), tc, 20, .17, 6.5, colours=[CHAR, CONC, dk(PAVE, .8), CHAR_L]), BL.Smoke(8, (x - .05, 1.8, d + .25), .42, tc + .6, rise=1.5, wind=-.35, life=2.6, every=.3)]
     return TH
 
@@ -483,6 +483,11 @@ def _kind():
 if __name__ == '__main__':
     import practice
     out, *ts = sys.argv[1:]
+    if out.endswith('.mp4'):                 # the practice clip, whole
+        import blocks_dubai
+        blocks_dubai.fight()
+        practice.clip(out, paint, 12.)
+        sys.exit()
     bare = '--bare' in ts
     practice.strip(out, lambda im, t: paint(im, t, not bare), [float(t) for t in ts if t[0] != '-'], tall=1150)
 else:

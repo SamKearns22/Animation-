@@ -411,7 +411,7 @@ def _victim(t):
 
 # ------------------------------------------------------------------------------------------------ the man with the phone, and the two who come for it
 AWAY = 4.7                              # how far off all three of them are
-HIM = -.66                              # where he stands
+HIM = -.46                              # where he stands
 AIM = [(0, 1.60, 24), (1.2, 1.62, 30), (2.4, 1.60, 20), (3.6, 1.63, 34), (4.4, 1.62, 36), (4.62, 1.52, 8), (5.1, 1.50, 2), (6.4, 1.49, 0), (8.2, 1.50, 2)]      # the phone: when, how high, leaning back how far
 GAPE = dict(open=1.4, brow=1.15, brow_in=.75, mo=1., mw=.16, teeth=.3)
 UPSET = dict(open=1.15, brow=.7, brow_in=.7, mo=.35, mw=.15)
@@ -472,7 +472,10 @@ def fight():
     # the second runs on round behind him, turns, and kicks him in the back: down he goes on his face
     f = BF.fall('shoved_on', 'du_expat')
     i0 = BF.FALLS['shoved_on']('du_expat', 1.)['i']
-    fl = f['F'][i0:]
+    fl = [dict(g) for g in f['F'][i0:]]
+    z0 = float(fl[0]['root'][2])
+    for g in fl:                                                                             # a kick, not a shove off a cliff: he goes down nearer where he stood, and stays in the picture
+        g['root'] = np.array([g['root'][0], g['root'][1], z0 + .74 * (g['root'][2] - z0)], float)
     k0 = AC.read(E.q, fl[0])
     sz = E.mid() - k0['hip'][0]
     E.rest(T['kick'])
@@ -513,7 +516,7 @@ def fight():
     lie = []
     go = []                                                                                  # from bent over his belly into the fall, over the first few pictures of it
     for j in range(8):
-        d, u = _shift(AC.read(E.q, fl[j]), sz), (j / 7.) ** 1.3
+        d, u = _shift(AC.read(E.q, fl[j]), sz), min(1., j / 5.)
         go.append((j / FPS, {m: np.asarray(hunch[m], float) * (1 - u) + np.asarray(d[m], float) * u for m in d}, 'line'))
     go = AC.play(E.q, go)
     fl = [dict(g, root=np.asarray(g['root'], float) - [0, 0, sz]) for g in go[:7]] + list(fl[7:])
