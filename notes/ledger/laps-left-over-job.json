@@ -5,82 +5,82 @@
   {
    "date": "2027-01-02",
    "chat": "8a38ea03",
-   "stage": "auto",
+   "stage": "process",
    "round": null,
    "notes": 1,
    "repeats": [],
    "model": "opus",
-   "cost": 5.77,
-   "src": "estimate",
+   "cost": 7.39,
+   "src": "app",
    "sid": "session_01J1JB7ZK8Zmzy2c35zWSJpV",
    "effort": "xhigh",
-   "steps": 171,
-   "hist_k": 366,
+   "steps": 195,
+   "hist_k": 151,
    "kinds": {
-    "tool search": 30.1,
-    "whole-file .py read": 1.7,
-    "renders": 3.1,
-    "pictures": 12.3,
+    "tool search": 29.1,
+    "whole-file .py read": 1.5,
+    "renders": 3.0,
+    "pictures": 12.1,
     "reading notes": 0.5,
-    "reading chat records": 0.3,
+    "reading chat records": 0.4,
     "tool lookups": 0.1,
     "app tools (chats, files sent)": 0.4,
     "running checks and tools": 0.1,
     "small shell commands (listing, moving, copying)": 0.7,
-    "Claude's words (thinking and writing)": 37.1,
-    "start-up reading": 11.9,
-    "messages and reminders": 1.8
+    "Claude's words (thinking and writing)": 35.9,
+    "start-up reading": 14.2,
+    "messages and reminders": 2.0
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 176,
+    "tool search": 194,
     "whole-file .py read": 9,
     "page.py": 0,
     "routine": 0,
-    "renders": 16,
-    "pictures": 79,
-    "other": 37
+    "renders": 19,
+    "pictures": 87,
+    "other": 41
    },
    "split": {
-    "usd": 21.1144,
-    "total": 21.1144,
+    "usd": 23.029,
+    "total": 23.029,
     "floor_k": 33,
     "blocks": {
-     "new writes": 34.7,
-     "carried history": 27.6,
-     "Claude's words": 24.5,
-     "start-up floor": 13.2
+     "new writes": 34.2,
+     "carried history": 26.1,
+     "Claude's words": 23.9,
+     "start-up floor": 15.7
     },
     "origins": {
-     "Claude's words": 41.0,
-     "result: tool search": 29.7,
-     "start-up floor": 13.2,
-     "result: pictures": 12.0,
-     "messages and reminders": 2.0,
-     "result: other": 1.3,
+     "Claude's words": 39.7,
+     "result: tool search": 28.5,
+     "start-up floor": 15.7,
+     "result: pictures": 11.9,
+     "messages and reminders": 2.2,
+     "result: other": 1.2,
      "result: whole-file .py read": 0.5,
      "result: renders": 0.3
     },
     "named": {
-     "reading kit code": 22.1,
-     "writing code": 18.9,
-     "thinking": 17.1,
-     "start-up reading (rules, tools, first files)": 13.2,
-     "looking at pictures": 12.0,
-     "reading notes": 4.2,
+     "reading kit code": 20.7,
+     "writing code": 18.0,
+     "thinking": 16.4,
+     "start-up reading (rules, tools, first files)": 15.7,
+     "looking at pictures": 11.9,
+     "reading notes": 4.4,
      "commands": 3.4,
      "running checks and tools": 2.8,
-     "background-job notices": 1.2,
-     "writing notes": 1.0,
-     "reading guides": 0.9,
+     "background-job notices": 1.3,
+     "writing notes": 1.2,
+     "reading guides": 0.8,
      "the app's notices and reminders": 0.6,
+     "reading chat records": 0.5,
      "renders": 0.5,
      "start-up and handover tools": 0.5,
-     "reading chat records": 0.5,
-     "messages to Sam": 0.4,
+     "messages to Sam": 0.5,
+     "our hooks (start-up, checks after each step)": 0.3,
      "small shell commands (listing, moving, copying)": 0.2,
-     "helper and chat prompts": 0.2,
-     "our hooks (start-up, checks after each step)": 0.2,
+     "helper and chat prompts": 0.1,
      "git and saving": 0.1,
      "app tools (chats, files sent)": 0.1
     },
@@ -187,7 +187,7 @@
       0.0054
      ]
     ],
-    "base_pct": 5.5
+    "base_pct": 5.7
    },
    "search": {
     "show": 0,
@@ -1813,7 +1813,9 @@
      ]
     ]
    },
-   "notes_auto": 1
+   "notes_auto": 1,
+   "usd": 27.06,
+   "account": "B"
   }
  ],
  "checks": {}
