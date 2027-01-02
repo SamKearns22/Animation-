@@ -2,16 +2,11 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 3, 70, 104. Sam, 2 Jan 11:55: "The laps are finished. Not going for a hook text. Once everything in, go for final render, sonnet chat." That is his clear Y for the final; nothing is left to ask him
-- **Done:** everything is in the plan: his notes of rounds 1 and 2, the desert he passed, the louder piano, the finished laps (merged from claude/magical-thompson-api6wc; passed by him there: "That looks so, so much better"). Shots 1 and 8 redrawn small with the laps and looked at
-- **Next (Sonnet, low: a routine render from a finished plan):** the final. In the background: `nohup python3 source/this_again.py final source/data/this_again-clean.mp4 > /tmp/final.log 2>&1 &` (no --small, no --span). See frames moving within 2 minutes; tell Sam 25, 50 and 75% in one line each. If it dies, start the same command again: drawn pictures are kept. Then `python3 source/finish.py source/data/this_again-clean.mp4 animations/this-again-vertical.mp4 --film this_again` and look at one sheet: every cut (0, 6.25, 13.75, 21.25, 30.25, 36.25, 45.25, 54.25, 59 s), every subtitle, and the size (1080x1920, 59 s)
-- **The final is with** session_01J1JB7Yg3dRCo9F2RBEcFf2 ("This Again… final render"), opened 2 Jan 12:12 UTC; do not open it again. It is the film's main chat now; the chat before it is finished
-- **NEW, Sam's Y, 2 Jan 12:21: Trump's redrawn face goes into this final** (references/faces/trump/trace.py on the main line; notes/this-again-oval-job.md, last section). Only the two Oval Office scenes change, and both are DONE at full size (12:45 UTC, looked at, clipping check clean, shadows steady): `animations/parts/this-again-oval-1.mp4` (from 0 s) and `this-again-oval-8.mp4` (from 54.25 s). **So: let your render run on as it is, redraw nothing; then** `python3 source/splice.py source/data/this_again-clean.mp4 source/data/this_again-clean-face.mp4 0:animations/parts/this-again-oval-1.mp4 54.25:animations/parts/this-again-oval-8.mp4`, **then finish.py on that file.** Do not send Sam the film with the old face.
-- **Draw nothing, change nothing:** a fault goes to Sam in one line, with what it is and when
-- **Send Sam:** the film in the chat; the caption's credit line, needed by the song's licence: 'Nightfall' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au ; and one line: "Democrats take Congress tomorrow" is true only if it is posted on 2 January (Washington time); the news was looked at again at midday, 2 Jan: strikes going on, no ceasefire
-- **No Hook Text** (his choice). The plan's "trump does nothing while hegseth says it" is meant: he is listless, and Sam passed it
-- **Read:** this block only
-- **For Claude:** the automatic clipping check cannot read the people of Dubai or the air base: say so on the Checks line; both were looked at by eye. Branch claude/children-kit is another job's, not merged
+- **FINISHED, 2 Jan:** the final is made and sent to Sam: `animations/this-again-vertical.mp4` (1080x1920, 59 s, loudness -14.5), with Trump's redrawn face (his Y; Sam: "My other account has sent through files with new Trump face onto the main branch") in shots 1 and 8
+- **Caption credit (song licence):** 'Nightfall' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- "Democrats take Congress tomorrow" is true only if posted on 2 January, Washington time. No Hook Text (Sam's choice)
+- **Not checked by tool:** solid-room check ran out of memory both times; clipping check cannot read the Dubai or air base people
+- **Next:** nothing, unless Sam gives a note
 
 ## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
 KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
