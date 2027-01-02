@@ -530,7 +530,7 @@ class Vomit:
         u = r.uniform(-1, 1, n)
         self.x, self.y = (x0 + x1) / 2 + u * (x1 - x0) * .42, r.uniform(.1, .8, n) * top * (.35 if dust else 1.)
         power = 1 - .55 * self.b / secs
-        self.vx, self.reach = u * r.uniform(1.5, 5., n) * (1.5 if dust else 1.), reach * r.uniform(.25, 1., n) * power
+        self.vx, self.reach = u * r.uniform(1.5, 5., n) * (1.2 if dust else 1.), reach * r.uniform(.25, 1., n) * power
         self.r = r.uniform(.45, 1.3, n) * (.85 if dust else 1.) * (.6 + .4 * power)
         self.rise = r.uniform(.6, 2.6, n) * (.35 if dust else 1.)
         self.hot, self.life = r.uniform(.16, .34, n), r.uniform(.8, 1.5, n) * (1.6 if dust else 1.)
@@ -587,7 +587,7 @@ def _cast(guns, launch, strike, blast):
     F += [B.Debris(1, tuple(h), strike, 7, .35, 7., WH, colours=[ROOF, ROOF2, RIB], stay=False),
           B.Burst(2, tuple(h + [0, 1.2, 0]), b, 7.5), B.Burst(3, tuple(h + [.6, 5.5, 0]), b + .1875, 5.5), B.Debris(4, tuple(h + [0, 1, 0]), b, 26, .7, 21., 0., colours=[ROOF, ROOF2, RIB, DARK], near=10., quick=1.15),
           B.Fire(5, tuple(h + [0, -.9, 0]), 4.6, b, 7., near=.6), B.Smoke(6, tuple(h + [0, 2., .2]), 4.2, b + .15, 6.2, -1.5, 4.4, .075, 2.1),
-          Vomit(7, DX0, DX1, DH, D, b, 1.6, 11.), Vomit(8, DX0 - 1, DX1 + 1, DH, D, b + .08, 1.5, 12.5, 190, True),
+          Vomit(7, DX0, DX1, DH, D, b, 1.6, 7.6), Vomit(8, DX0 - 1, DX1 + 1, DH, D, b + .08, 1.5, 8.4, 190, True),
           B.Debris(9, ((DX0 + DX1) / 2, 2.5, D - 4), b, 18, .45, 13., 0., colours=[DOOR, TAN2, DARK, STEEL], near=0.),
           B.Fire(10, ((DX0 + DX1) / 2, 0., D), 9.2, b + .35, 7.4, near=.7), B.Smoke(11, ((DX0 + DX1) / 2, DH + .2, D), 7., b + .55, 6.5, -1.6, 2.6, .12, 1.3, near=.1)]
     return S, R, T, F
@@ -678,16 +678,14 @@ def scene(img, t, guns=None, launch=None, strike=None, blast=None, people=True):
     return img
 
 
-def _register():
-    from places_parts import kind
+if True:
+    from places_parts import kind                                                # noqa: E402  (at the foot: it loads this file in its turn)
 
     @kind('airbase', params={'start': 'n', 'guns': 'n', 'strike': 'n'}, defaults={'start': 0., 'guns': CLOCK['guns'], 'strike': CLOCK['strike']}, plan=True, band=True, still=False)
     def h_airbase(p, img, cam, a, t):
         k = a['strike'] - CLOCK['strike']
         scene(img, max(0., (t or 0.) - a['start']), a['guns'], tuple(q + k for q in CLOCK['launch']), a['strike'])
 
-
-_register()
 
 if __name__ == '__main__':
     import practice as PR

@@ -1,0 +1,32 @@
+# This Again…: shot 4 (the UAE air base and the Shahed swarm), 2 Jan 2027: DONE
+
+## For the film
+One line in story/this_again-places.txt (`# place: airbase`, view `airbase`) draws the whole shot, its running crew too: the plan needs no people for it. Camera still.
+- **`start 20.5`** in that line is the film second the shot begins: **move it with the cut.** `guns 3` and `strike 6` are seconds after that; moving `strike` moves the Patriots and the explosion with it.
+- Files: source/places_airbase.py (the base and everything that happens), source/blocks_airbase.py (the crew; `RUNS` is who runs when and where), source/drone.py (`kind='shahed'`, the Cuban drone is unchanged).
+- Tested through places.py at the film's own size (2160 x 3840): 1 to 2 s a drawing, plus about 30 s once to work out the runs. Not yet inside a film plan.
+
+| seconds in | what happens (for the sound too) |
+|---|---|
+| 0 | red alarm lamps turning, five or six crew in sight, running; a few specks over the sun, more and more of them |
+| 3 | the near tracer gun opens up; two more, far off, at 3.375 and 3.75. Drones burst about every .375 s from 3.6 to 9 |
+| 3.75, 4.5, 5.25 | a Patriot leaves the launcher on the right; each hits a drone 1.35 s later |
+| 6.0 | the drone goes in through the warehouse roof; the hole is seen alone for two drawings |
+| 6.19 | flame and dust out of the door, flame and roof sheets out of the same hole |
+| 6 to 8.5 | two of the crew dive and stay low, two stumble and run on |
+| to 9 and after | the hole, the bent doors, the soot, both fires and the smoke stay; big drones pass over our heads. It can run past 9 s: about 10 s before the runners thin out |
+
+## Pictures (notes/this-again-pics/)
+shot4-airbase.jpg (6.9 s in, 1080 x 1920) and shot4-airbase-small.mp4 (9 s, silent).
+
+## What I chose
+- The warehouse faces us with its roof sloping towards us, so the roof, the hole and the door are all in one still picture.
+- The drones are dark against the sunrise (one of the two in the museum photo is), true size: 3.5 m long.
+- Everyone wears plain sand clothes, armour and helmets, or a yellow ground-crew vest: no badge, flag, name or maker's mark anywhere. Jets and launchers are unmarked too.
+- Nobody is hit: the fire and dust stop short of everyone.
+
+## What it cannot do
+- Still camera only: a push-in would have to enlarge the finished picture.
+- No sound made.
+- The crew are about a seventeenth of the picture's height: they read as running people, not as faces.
+- The uniform is plain sand, not camouflage: a pattern that small would shimmer.

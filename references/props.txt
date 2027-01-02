@@ -223,3 +223,4 @@ bank ground: references/auld-ending1/eye-thames-night.jpg
 # This Again (2 Jan 2027). Sam's own photo for shot 5 is a press photo and the project is public, so what is kept is a plain chart of where everything in it stands (from notes/this-again.md); the second view is a link in references/this-again/sources.tsv
 telaviv: references/this-again/telaviv-positions.png
 mideast: references/this-again/mideast-plain-map.png   # drawn straight from Natural Earth's public domain data, no camera
+airbase: references/this-again/airbase-plan.png   # our own measured plan; the photos it is from are links in sources.tsv (press photos, not saved: public project)

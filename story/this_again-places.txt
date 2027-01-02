@@ -30,3 +30,14 @@ camera: up 1, horizon 960, lens 1000
 mideast: x -2 to 2, z 0 to 3, depth 3, start 47.5 (the whole map and every missile)
 
 # ---------------------------------------------------------------- shots 5 and 7, the skies chat: to here
+
+# ---------------------------------------------------------------- shot 4, the air base chat: from here
+# One line draws the whole shot, its crew too. `start`: the second on the film's clock when the shot begins: move it with the cut. `guns`, `strike`: seconds after that.
+
+# place: airbase
+colours: sand 190 158 124
+## view: airbase (the UAE air base just after sunrise, the swarm coming out of the sun)
+camera: up 15, horizon 760, lens 1150
+airbase: x -200 to 200, z 0 to 200, depth 400, start 20.5, guns 3, strike 6 (the air base, its crew and the swarm)
+
+# ---------------------------------------------------------------- shot 4, the air base chat: to here
