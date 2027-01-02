@@ -53,10 +53,11 @@ def seat_h(who):
     return (s['ankle'] + s.get('heel', 0) + s['shin'] - FL._under(s) + .030) * s['size']
 
 
-def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0., legs=None):
+def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0., legs=None, faces=0):
     """Sat facing +z. lean: how far the body tips forward (degrees; less than 0: against the back), slump: a rounder back, knees: how far apart (metres further than the hips; not said: as that person sits, blocks_sat.knees),
     feet: how far in front of the knees the ankles are (metres), tuck: each foot further back (left, right).
-    legs: None, 'together' (knees and feet), 'apart', 'ankles' (crossed at the ankles) or 'crossed' (one knee over the other)."""
+    legs: None, 'together' (knees and feet), 'apart', 'ankles' (crossed at the ankles) or 'crossed' (one knee over the other).
+    faces: turned in to the right of the picture 1, the left -1: the leg on top then points the way he faces (the other one comes at us end on, a thin stick)."""
     s = B.CAST[who] if isinstance(who, str) else who
     k = s['size']
     import blocks_sat
@@ -82,7 +83,7 @@ def sit(who, h=None, lean=0., slump=0., knees=None, feet=.05, tuck=None, head=0.
         an[2] = J['hip' + sd][2] + min(z, .9995 * math.sqrt(max(((s['thigh'] + s['shin']) * k) ** 2 - (J['hip' + sd][1] - an[1]) ** 2, .01)))
         B.reach(f, who, 'leg' + sd, an, pole=np.array([B.SG[sd] * (.75 if legs == 'ankles' else .10), 1., .25]))
     if legs == 'crossed':
-        over(f, who, 'R' if tuck[0] > tuck[1] else 'L')
+        over(f, who, ('R' if faces > 0 else 'L') if faces else 'R' if tuck[0] > tuck[1] else 'L')
     f['seat'] = h
     f['arms'] = dict(L='lap', R='lap')
     return f
