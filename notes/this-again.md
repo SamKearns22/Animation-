@@ -2,14 +2,16 @@
 
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 3, 97, 104. This is the film's main chat: it asks Sam about the film
-- **Done:** 2 Jan: brief written down, have/adapt/new list, news checked, reference links in references/this-again/sources.tsv (still to find: a Dubai policeman's uniform, a Tehran street from the ground, a Shahed close up), Nightfall measured, beats in notes/this-again-beats.md
-- **Next:** beats agreed 2 Jan; five side chats opened (notes/this-again-parts.md), Opus, high; this chat writes the plan, cuts the song, joins
-- **Needs Sam:** his recording of the two lines and the spare first sentence
-- **Read:** (which sections of which guide; nothing else)
-- **Lost / Added:** (what fixes took away, what I added)
-- **Open rule requests:** (or "none")
-- **For Claude:** (code names, files, commands; the film's `MAP` is in its first lines)
+- **Rules that bite next:** 3, 97, 104. This is the film's main chat: it alone asks Sam about the film
+- **Done:** third animatic sent 2 Jan (animations/this-again-vertical.mp4, 59 s, small size): his voice, every note of rounds 1 and 2, the new desert, the louder piano
+- **Next:** his Y or notes. On a clear Y, the final: `python3 source/this_again.py final source/data/this_again-clean.mp4` (no --small), then `python3 source/finish.py source/data/this_again-clean.mp4 animations/this-again-vertical.mp4 --film this_again`. Opus, medium
+- **Needs Sam:** Y or notes; when he posts (today with the lap as it is, or later with the proper lap, which needs "today" re-recorded for "tomorrow"); his Hook Text
+- **The lap:** his other account works on branch claude/magical-thompson-api6wc (not merged: not finished at 11:25, 2 Jan). When he says it is done: merge it, redraw shots 1 and 8 only
+- **Read:** this file's Notes; nothing else
+- **Lost / Added:** added in the desert (chat B, his ask there): shock ring, burning wreckage, the blast racing under us. Nothing lost
+- **Before posting:** look at the news again (Facts checked); give him the credit line in music/README.md for the caption
+- **Open rule requests:** none
+- **For Claude:** redraw one shot: `python3 source/this_again.py final source/data/this_again-pN.mp4 --small --nosubs --span A B` (--nosubs, or finish.py lays a second subtitle on top); cuts at 0, 6.25, 13.75, 21.25, 30.25, 36.25, 45.25, 54.25, 59 s; join with ffmpeg concat and the plan's own soundtrack(), then finish.py. Branch claude/children-kit is another job's, not merged
 
 ## Plan extras (rules 24, 26, 28, 100): one row per person, set, prop, pose and move in the brief
 KNOWN (its catalogue row) or NEW (drawn alone and looked at before the cast sheet). A prop's cell starts "NEW prop" or "KNOWN prop", one prop a row, reused ones too; once built, a NEW prop's cell names every function that draws it:
@@ -104,6 +106,7 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 - **Part C in, 2 Jan 09:20** (shot 4; notes/this-again-airbase-job.md): looked at frame by frame, good; the tower, masts and wall of Sam's own photo are in (09:25); clip with music sent to Sam.
 - **Part A in, 2 Jan 09:23** (shots 1 and 8; notes/this-again-oval-job.md): good; silent practice clip sent to Sam.
 - **ROUND 2, Sam's notes on the second animatic (2 Jan, his words), all done by the main chat the same hour:** "Can we make H's plane movements wider and more gradual, and his head movements slower to compensate" (source/toys.py, `toys_sat`: one arc in 3.5 s, not 1.55, 64 cm across, not 52; the head turns at a third of its speed). "start with Trump looking up at him. He starts currently looking at the camera" (plan: `trump looks: at hegseth` all through). "Fix Trump's collar and tie" (blocks_flat `_inward`: the collar slid by a full turn's numbers on a man turned only a little, so the knot left the tie: mended for everybody; `knot=1.45` in Trump's look). Shots 1 and 8 redrawn for the third animatic.
+- **ROUND 2, the rest (2 Jan, his words):** "Could you make the piano a bit louder?" (choice: `gain 1.35` on the plan's music line, about 2.6 dB; its loudest part is now the loudest thing in the film; it never plays under a voice). "Can you make the desert explosion scene more of a showstopper scene?" (asked in chat B, drawn there: notes/this-again-iran-job.md, Round 2; shot 3 redrawn into the film). Found by me: two subtitles on top of each other for one frame at 4.83 s, in the second animatic too: the stretch had been drawn with its subtitles in and finish.py laid its own; film_plan now says so as it renders.
 - **Second animatic sent to Sam, 2 Jan 11:21** (animations/this-again-vertical.mp4, 59 s): his voice and every note of round 1 in. Clipping: shots 1 to 5, 7 and 8 no real faults (the air base crew cannot be tested); **Dubai's people cannot be tested at all** (drawn as part of the place): looked at drawing by drawing. Made in stretches (`--span`, joined; the soundtrack laid once, whole).
 - **Still open:** his Y or notes; his Hook Text; **the lap** (his other account, notes/lap-kit-job.md: when he says it is done, merge and redraw shots 1 and 8 only, nothing in the plan changes); "tomorrow" in line 1 is true only on 2 Jan: posted later it needs his "today" take; the news re-checked before posting; the Nightfall credit line for the caption (music/README.md).
 - **The final:** only after his clear Y. `python3 source/this_again.py final source/data/this_again-clean.mp4`, then finish.py; watch the memory lines (the helpers are now replaced when they hold too much).

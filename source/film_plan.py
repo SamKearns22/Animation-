@@ -2338,6 +2338,8 @@ def main(g, a=None):
             beside.tell(name, a[1], at=(float(a[a.index('--span') + 1]), min(g['DUR'], float(a[a.index('--span') + 2]))))
         if not g['SUBS_IN_PICTURE']:
             print(f'no subtitles in this render: finish it with  python3 source/finish.py {a[1]} OUT.mp4 --film {mod}')
+        else:                                                       # (This Again, 2 Jan: two subtitles on top of each other for a moment, as finish.py laid its own over a stretch that had them)
+            print('this clip HAS its subtitles: a stretch to be joined and finished is drawn with --nosubs, or finish.py lays a second set on top')
     else:
         raise SystemExit(main.__doc__)
 
