@@ -41,3 +41,5 @@ The song: bars of 1.5 s, beats every .375 s, from each montage shot's first draw
 | 8 | 56.5 to 61 | A | exactly shot 1's picture: same pose, toys, light. Trump: one small shrug on "Eh" |
 
 Part B: shot 2's light, smoke and buildings come from Sam's own two photos of 2 Jan: the first two rows of "References as checklists" in notes/this-again.md.
+
+Part C: shot 4's wall, wire, control tower, hangars and smoke come from Sam's own photo of 2 Jan: the "SAM'S OWN for shot 4" row of the same table.
