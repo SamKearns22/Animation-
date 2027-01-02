@@ -5180,68 +5180,84 @@
    "chat": "c7db4299",
    "stage": "auto",
    "round": null,
-   "notes": 0,
+   "notes": 3,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.07,
+   "cost": 0.34,
    "src": "estimate",
    "sid": "session_01J1JB7Yg3dRCo9F2RBEcFf2",
    "effort": "low",
-   "steps": 8,
-   "hist_k": 48,
+   "steps": 48,
+   "hist_k": 95,
    "kinds": {
-    "tool search": 6.8,
-    "routine": 2.5,
-    "tool lookups": 0.4,
-    "reading chat records": 3.1,
+    "film-file search": 0.5,
+    "tool search": 9.8,
+    "routine": 3.3,
+    "renders": 0.9,
+    "pictures": 2.8,
+    "tool lookups": 0.1,
+    "reading chat records": 0.8,
     "app tools (chats, files sent)": 2.7,
-    "start-up reading": 68.8,
-    "Claude's words (thinking and writing)": 14.4,
-    "messages and reminders": 1.4
+    "small shell commands (listing, moving, copying)": 0.8,
+    "reading kit code": 0.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 27.9,
+    "start-up reading": 24.2,
+    "Claude's words (thinking and writing)": 22.9,
+    "messages and reminders": 3.1
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 4,
+    "film-file search": 1,
+    "tool search": 17,
     "whole-file .py read": 0,
     "page.py": 0,
-    "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 5
+    "routine": 6,
+    "renders": 1,
+    "pictures": 5,
+    "other": 14
    },
    "split": {
-    "usd": 0.2523,
-    "total": 0.2523,
+    "usd": 1.2558,
+    "total": 1.2558,
     "floor_k": 37,
     "blocks": {
-     "start-up floor": 69.3,
-     "new writes": 18.2,
-     "Claude's words": 10.2,
-     "carried history": 2.3
+     "new writes": 47.8,
+     "start-up floor": 25.5,
+     "Claude's words": 15.1,
+     "carried history": 11.7
     },
     "origins": {
-     "start-up floor": 69.3,
-     "Claude's words": 14.5,
-     "result: tool search": 10.8,
-     "result: other": 2.6,
-     "result: routine": 1.4,
-     "messages and reminders": 1.4
+     "cache re-write": 29.4,
+     "start-up floor": 25.5,
+     "Claude's words": 24.1,
+     "result: tool search": 10.1,
+     "result: pictures": 4.1,
+     "messages and reminders": 3.3,
+     "result: routine": 1.5,
+     "result: other": 1.2,
+     "result: film-file search": 0.5,
+     "result: renders": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 69.3,
-     "start-up and handover tools": 10.1,
-     "commands": 9.5,
-     "thinking": 4.1,
-     "reading chat records": 2.3,
-     "renders": 1.4,
-     "our hooks (start-up, checks after each step)": 1.2,
-     "messages to Sam": 0.9,
-     "small shell commands (listing, moving, copying)": 0.6,
+     "memory lapses (re-paying for the whole chat)": 29.4,
+     "start-up reading (rules, tools, first files)": 25.5,
+     "thinking": 9.8,
+     "commands": 8.8,
+     "start-up and handover tools": 4.1,
+     "looking at pictures": 4.1,
+     "git and saving": 3.2,
+     "messages to Sam": 2.4,
+     "reading kit code": 2.4,
+     "writing code": 2.3,
+     "renders": 2.0,
+     "the app's notices and reminders": 1.3,
+     "our hooks (start-up, checks after each step)": 1.1,
+     "reading chat records": 0.9,
+     "writing notes": 0.8,
+     "background-job notices": 0.8,
+     "reading notes": 0.5,
+     "small shell commands (listing, moving, copying)": 0.4,
      "app tools (chats, files sent)": 0.2,
-     "git and saving": 0.1,
-     "background-job notices": 0.1,
-     "tool lookups": 0.1,
-     "the app's notices and reminders": 0.1
+     "messages from Sam": 0.1
     },
     "leftover": 0.0
    },
@@ -5250,16 +5266,20 @@
     "work_step": 3,
     "work_pct": 0.06,
     "reads": [],
-    "base_pct": 10.3
+    "base_pct": 13.9
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 1
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 3
+     "other": 10,
+     "film notes": 3,
+     "shared:blocks_face.py": 1,
+     "shared:limits.py": 1,
+     "shared:finish.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -5299,10 +5319,909 @@
       "sleep 240; tail -4 /tmp/final.log",
       "",
       197
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --format='%h %ad %",
+      "",
+      2010
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/this-again-oval-job.md notes/this-again-pics/trump-head-trial.jpg notes/le",
+      "git show origin/claude/create-claude-md-oe8z4g:notes/this-again-oval-job.md; git",
+      "",
+      8074
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --format='%h %ad %",
+      "",
+      831
+     ],
+     [
+      15,
+      "other",
+      "shared:blocks_face.py",
+      "notes/this-again-oval-job.md source/blocks_face.py source/rustic.py",
+      "git show origin/claude/create-claude-md-oe8z4g:notes/this-again-oval-job.md | se",
+      "",
+      5250
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "/home/user/Animation-/source/film_plan.py /home/user/Animation-/story/this_again",
+      "this_again.py final",
+      "",
+      1942
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/this_again-clean.mp4*",
+      "this_again.py final",
+      "",
+      2899
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "git status --short; git status -sb | head -1; git branch -a | head; git diff --s",
+      "",
+      441
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "notes/logs/animatic-times.tsv source/data/this_again-clean.mp4.clip.json",
+      "git checkout -q -b claude/this-again-final && git add notes/logs/animatic-times.",
+      "",
+      259
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "this_again.py final",
+      "",
+      692
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "source/data/this_again-clean.mp4",
+      "this_again.py final",
+      "",
+      1981
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "notes/this-again.md",
+      "git status --short; git branch --show-current; git fetch -q origin claude/create",
+      "",
+      1253
+     ],
+     [
+      38,
+      "other",
+      "film notes",
+      "notes/logs/animatic-times.tsv source/data/this_again-clean.mp4.clip.json notes/t",
+      "sed -i '/^<<<<<<< \\|^=======$\\|^>>>>>>> /d' notes/logs/animatic-times.tsv && git",
+      "",
+      1284
+     ],
+     [
+      39,
+      "other",
+      "shared:limits.py",
+      "notes/logs/animatic-times.tsv source/data/this_again-clean.mp4.clip.json notes/t",
+      "mkdir -p /tmp/claude-limits; __limits_o=/tmp/claude-limits/print-$$-$RANDOM.txt;",
+      "",
+      134
+     ],
+     [
+      41,
+      "other",
+      "shared:finish.py",
+      "source/data/this_again-clean.mp4 source/*.py source/finish.py source/handover.py",
+      "place.?name|lower.?left|def caption|title card|location (card|title|caption)",
+      "",
+      692
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 3
+  },
+  {
+   "date": "2027-01-02",
+   "chat": "90813fcd",
+   "stage": "auto",
+   "round": null,
+   "notes": 1,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.64,
+   "src": "estimate",
+   "sid": "session_01GznaAS9V1vJnciTz5Ut9M1",
+   "effort": "xhigh",
+   "steps": 63,
+   "hist_k": 289,
+   "kinds": {
+    "film-file search": 2.0,
+    "tool search": 24.8,
+    "whole-file .py read": 2.3,
+    "page.py": 0.4,
+    "renders": 2.9,
+    "pictures": 10.8,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "app tools (chats, files sent)": 0.8,
+    "reading notes": 0.1,
+    "reading chat records": 0.9,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 37.8,
+    "start-up reading": 14.2,
+    "messages and reminders": 2.7
+   },
+   "calls": {
+    "film-file search": 5,
+    "tool search": 55,
+    "whole-file .py read": 3,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 6,
+    "pictures": 24,
+    "other": 12
+   },
+   "split": {
+    "usd": 6.0112,
+    "total": 6.0112,
+    "floor_k": 46,
+    "blocks": {
+     "carried history": 34.5,
+     "new writes": 32.1,
+     "Claude's words": 20.2,
+     "start-up floor": 13.3
+    },
+    "origins": {
+     "Claude's words": 35.5,
+     "result: tool search": 25.4,
+     "result: pictures": 14.3,
+     "start-up floor": 13.3,
+     "result: whole-file .py read": 4.2,
+     "messages and reminders": 2.5,
+     "result: film-file search": 1.8,
+     "result: renders": 1.6,
+     "result: other": 0.9,
+     "result: page.py": 0.6
+    },
+    "named": {
+     "reading kit code": 15.2,
+     "looking at pictures": 14.3,
+     "writing code": 14.2,
+     "start-up reading (rules, tools, first files)": 13.3,
+     "thinking": 11.7,
+     "reading notes": 9.0,
+     "commands": 5.5,
+     "writing notes": 2.5,
+     "renders": 2.3,
+     "reading guides": 2.2,
+     "small shell commands (listing, moving, copying)": 2.0,
+     "messages to Sam": 1.7,
+     "running checks and tools": 1.5,
+     "the app's notices and reminders": 1.2,
+     "our hooks (start-up, checks after each step)": 1.0,
+     "reading chat records": 0.7,
+     "reading film code": 0.7,
+     "start-up and handover tools": 0.6,
+     "background-job notices": 0.3,
+     "git and saving": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 46,
+    "work_step": 21,
+    "work_pct": 0.71,
+    "reads": [
+     [
+      "source/blocks_face.py",
+      14.8,
+      0.2767
+     ],
+     [
+      "notes/this-again.md",
+      4.0,
+      0.0793
+     ],
+     [
+      "notes/auld-lang-syne-trump.md",
+      2.5,
+      0.0501
+     ],
+     [
+      "source/blocks_trump.py",
+      2.2,
+      0.0445
+     ],
+     [
+      "source/blocks_hegseth.py",
+      2.1,
+      0.0418
+     ],
+     [
+      "guides/satire.md",
+      1.9,
+      0.0373
+     ],
+     [
+      "source/blocks_flat.py",
+      2.0,
+      0.037
+     ],
+     [
+      "guides/film-quality-rules.md",
+      2.0,
+      0.0332
+     ],
+     [
+      "/tmp/f/s4.5.png",
+      1.6,
+      0.0314
+     ],
+     [
+      "/tmp/f/w/g2.jpg",
+      1.7,
+      0.0311
+     ],
+     [
+      "/tmp/f/refh.jpg",
+      1.6,
+      0.0307
+     ],
+     [
+      "/tmp/f/sheet1.jpg",
+      1.6,
+      0.0304
+     ],
+     [
+      "/tmp/f/w/o2.png",
+      1.7,
+      0.0297
+     ],
+     [
+      "/tmp/f/w/gs.png",
+      1.6,
+      0.0294
+     ],
+     [
+      "/tmp/f/w/sc.jpg",
+      1.7,
+      0.0283
+     ],
+     [
+      "/tmp/f/w/o1.png",
+      1.6,
+      0.0282
+     ],
+     [
+      "/tmp/f/w/o3s.png",
+      1.6,
+      0.0272
+     ],
+     [
+      "source/this_again_oval.py",
+      0.7,
+      0.013
+     ],
+     [
+      "source/this_again.py",
+      0.7,
+      0.013
+     ],
+     [
+      "story/this_again-people.txt",
+      0.5,
+      0.0089
+     ],
+     [
+      "source/nametest.py",
+      0.5,
+      0.0081
+     ],
+     [
+      "/tmp/f/reft.jpg",
+      0.1,
+      0.0024
+     ]
+    ],
+    "base_pct": 9.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 5
+    },
+    "other": {
+     "other": 23,
+     "shared:blocks_hegseth.py": 1,
+     "film notes": 13,
+     "shared:blocks_trump.py": 1,
+     "guides": 2,
+     "shared:blocks_face.py": 6,
+     "shared:blocks_flat.py": 1,
+     "shared:rustic.py": 2,
+     "shared:nametest.py": 1,
+     "shared:blocks_speech.py": 1,
+     "shared:house_look.py": 1,
+     "shared:framestore.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:splice.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      2153
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git grep -il hegseth origin/claude/create-claude-md-oe8z4g -- | sed 's/^[^:]*://",
+      "",
+      1785
+     ],
+     [
+      2,
+      "other",
+      "shared:blocks_hegseth.py",
+      "notes/this-again*.md source/this_again*.py source/blocks_hegseth.py source/block",
+      "wc -l notes/this-again*.md source/this_again*.py source/blocks_hegseth.py source",
+      "",
+      15855
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/this-again-oval-job.md notes/this-again-beats.md notes/this-again-parts.md",
+      "trump\\|hegseth",
+      "",
+      11397
+     ],
+     [
+      5,
+      "other",
+      "shared:blocks_trump.py",
+      "source/blocks_trump.py",
+      "head -c 30000 source/blocks_trump.py",
+      "",
+      8905
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "^## \\|^# ",
+      "",
+      7464
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "this.again",
+      "",
+      6305
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/f && ls animations | grep -i this; for t in 0.3 2.0 4.5; do ffmpeg",
+      "",
+      818
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/auld-lang-syne-trump.md",
+      "ls -la references/faces/trump references/faces/hegseth references/midterminal | ",
+      "",
+      10127
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "cd /tmp/f && python3 - <<'E' import cv2,numpy as np a=cv2.imread('s2.0.png');pri",
+      "",
+      547
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "source/this_again_oval.py source/this_again.py",
+      "cat source/this_again_oval.py source/this_again.py | cut -c1-400; (time timeout ",
+      "",
+      5357
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "notes/blocks-faces.md",
+      "cut -c1-700 notes/blocks-faces.md | head -90",
+      "",
+      6677
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "/tmp/f/reft.jpg",
+      "",
+      1440
+     ],
+     [
+      21,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "references/faces/trump/a*.jpg",
+      "",
+      8503
+     ],
+     [
+      23,
+      "other",
+      "shared:blocks_flat.py",
+      "source/blocks_flat.py",
+      "sed -n 2173,2262p source/blocks_flat.py | cut -c1-420 # all",
+      "",
+      7866
+     ],
+     [
+      24,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 518,712p source/blocks_face.py | cut -c1-360 # all",
+      "",
+      17451
+     ],
+     [
+      25,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 1028,1060p source/blocks_face.py | cut -c1-300; sed -n 1127,1235p source/",
+      "",
+      20732
+     ],
+     [
+      26,
+      "film",
+      "before show",
+      "source/blocks_face.py source/blocks_body.py source/blocks_flat.py source/blocks_",
+      "blocks_face.load\\|BF.load\\|F\\.load(\\|faces/",
+      "",
+      3792
+     ],
+     [
+      27,
+      "other",
+      "shared:rustic.py",
+      "source/rustic.py",
+      "^LOOK\\|^CANNOT\\|^NO LIST\\|^BESIDE",
+      "",
+      2672
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "q.py",
+      "",
+      715
+     ],
+     [
+      34,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "sed -n 1284,1318p source/blocks_face.py | cut -c1-330; sed -n 1510,1600p source/",
+      "",
+      6953
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "cd /tmp/f/w && (time python3 q.py /tmp/f/w/o1.png now /tmp/f/w/t1.py) 2>&1 | gre",
+      "",
+      103
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "cd /tmp/f/w && python3 - <<'E' s=open('t1.py').read() def r(a,b,n=1): global s a",
+      "",
+      544
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git fetch -q origin claude/create-claude-md-oe8z4g &&",
+      "",
+      807
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "cd /tmp/f/w && python3 - <<'E' s=open('t2.py').read() s=s.replace(\"import numpy ",
+      "",
+      86
+     ],
+     [
+      41,
+      "other",
+      "shared:nametest.py",
+      "source/nametest.py guides/film-quality-rules.md",
+      "104\\b",
+      "",
+      1877
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "cd /tmp/f/w && python3 - <<'E' s=open('t2.py').read() i=s.index(\"P['brows'] = \")",
+      "",
+      102
+     ],
+     [
+      44,
+      "film",
+      "before show",
+      "story/this_again-plan.txt source/*.py",
+      "listless\\|^## shot\\|looks:",
+      "",
+      1639
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "cd /tmp/f/w && nproc && free -g | sed -n 2p && python3 - <<'E' s=open('t3.py').r",
+      "",
+      1114
+     ],
+     [
+      48,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      8010
+     ],
+     [
+      51,
+      "film",
+      "before show",
+      "/home/user/Animation-/story/this_again-plan.txt",
+      "line 2\\|words",
+      "",
+      430
+     ],
+     [
+      52,
+      "other",
+      "film notes",
+      "notes/phone/made.tsv notes/phone/this_again_oval/place-dubai.log notes/phone/thi",
+      "git diff notes/phone/made.tsv | head -12; cat notes/phone/this_again_oval/place-",
+      "",
+      1763
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "/tmp/f/fd/t55.4.jpg",
+      "",
+      582
+     ],
+     [
+      56,
+      "other",
+      "film notes",
+      "notes/phone/made.tsv notes/phone/this_again_oval/place-dubai.log story/status.md",
+      "git checkout -- notes/phone/made.tsv && rm -f notes/phone/this_again_oval/place-",
+      "",
+      867
+     ],
+     [
+      59,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py",
+      "three\\|rustic.pencil",
+      "",
+      303
+     ],
+     [
+      60,
+      "other",
+      "shared:blocks_speech.py",
+      "source/blocks_speech.py source/film_plan.py",
+      "def kind",
+      "",
+      2359
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "/tmp/f/g{t}/t{t}.jpg",
+      "",
+      407
+     ],
+     [
+      62,
+      "other",
+      "film notes",
+      "notes/this-again-oval-job.md guides/kit-catalogue.md",
+      "git status --short; sed -n 48,58p notes/this-again-oval-job.md | cut -c1-200; se",
+      "",
+      1920
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "ls -la /tmp/f/g*/ | grep jpg; cp /tmp/f/w/card.jpg /tmp/f/w/card6.jpg",
+      "",
+      376
+     ],
+     [
+      65,
+      "other",
+      "film notes",
+      "notes/this-again-pics/trump-head-trial.jpg notes/this-again-oval-job.md",
+      "git checkout -q -B claude/pensive-davinci-g22ygi origin/claude/pensive-davinci-g",
+      "",
+      197
+     ],
+     [
+      67,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "^def for_sam",
+      "",
+      790
+     ],
+     [
+      74,
+      "other",
+      "film notes",
+      "notes/this-again-pics/trump-head-trial.jpg notes/this-again.md",
+      "git add notes/this-again-pics/trump-head-trial.jpg && git commit -q -F - <<'E' T",
+      "",
+      261
+     ],
+     [
+      76,
+      "other",
+      "film notes",
+      "notes/this-again.md",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      3657
+     ],
+     [
+      78,
+      "other",
+      "shared:blocks_face.py",
+      "source/blocks_face.py source/film_engine.py source/finish.py source/film_plan.py",
+      "redo\\|--span\\|--nostamp\\|splice",
+      "",
+      5859
+     ],
+     [
+      81,
+      "other",
+      "shared:rustic.py",
+      "notes/this-again-oval-job.md source/rustic.py source/blocks_face.py",
+      "python3 - <<'E' import re p='references/faces/trump/trace.py'; L=open(p,encoding",
+      "",
+      249
+     ],
+     [
+      83,
+      "film",
+      "before show",
+      "source/data/this_again* source/film_engine.py story/this_again-plan.txt",
+      "^-",
+      "",
+      2784
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "source/*.py",
+      "online store\\|frames/",
+      "",
+      1064
+     ],
+     [
+      88,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py source/film_engine.py",
+      "framestore",
+      "",
+      5862
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "bash /tmp/f/r/go.sh",
+      "",
+      905
+     ],
+     [
+      90,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "wav",
+      "",
+      1044
+     ],
+     [
+      91,
+      "other",
+      "film notes",
+      "source/*.py guides/*.md notes/this-again.md",
+      "splic\\|join\\|stitch",
+      "",
+      1233
+     ],
+     [
+      92,
+      "other",
+      "shared:splice.py",
+      "source/splice.py notes/known-fixes.md",
+      "splic",
+      "",
+      1575
+     ],
+     [
+      93,
+      "other",
+      "film notes",
+      "notes/this-again-oval-job.md notes/this-again-pics/trump-head-trial.jpg guides/k",
+      "python3 - <<'E' p='notes/this-again-oval-job.md'; s=open(p,encoding='utf-8').rea",
+      "",
+      336
+     ],
+     [
+      94,
+      "other",
+      "film notes",
+      "notes/ledger/sam/2rbecff2.md",
+      "git show FETCH_HEAD:notes/ledger/sam/2rbecff2.md | tail -12 | cut -c1-900; tail ",
+      "",
+      351
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "[t]his_again.py",
+      "",
+      998
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "tail -5 /tmp/f/r/a.log | cut -c1-260; tail -2 /tmp/f/r/b.log 2>/dev/null | cut -",
+      "",
+      469
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "sed -n '/SHADOWS/,$p' /tmp/f/r/a.log | cut -c1-330; echo ---; tail -3 /tmp/f/r/b",
+      "",
+      828
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "git status --short; for f in $(git ls-files --others --exclude-standard); do ech",
+      "",
+      254
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "source/data/world/--main--/oval1.mp4/report.txt source/data/world",
+      "cat \"source/data/world/--main--/oval1.mp4/report.txt\"; git ls-files source/data/",
+      "",
+      520
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "notes/this-again.md source/data/world notes/ledger/sam/2rbecff2.md",
+      "new Trump\\|NEW, Sam",
+      "",
+      1506
+     ]
+    ]
+   },
+   "notes_auto": 1
   }
  ],
  "checks": {}

@@ -89,11 +89,15 @@ def _head(d, sex, age, no):
     sk = _near(skin, [q['skin'] for q in FO.SKINS])
     col = list(FO.HAIRS)[_near(hair, list(FO.HAIRS.values()))]
     shape, nose = _shape_word(d.get('face_m') or {})
-    base = ('boy' if sex == 'm' else 'girl') + ('-15' if age >= 13 else '') if age else 'man' if sex == 'm' else 'woman'
-    if age and cut not in ('parted', 'curls', 'crop') or not age and sex == 'm' and cut in WOMENS:
-        if cut not in ('tied', 'bob', 'long') or not age or sex == 'm':
-            no.append(f'the haircut "{st}" on a {"child" if age else "man"} (the kit\'s own is drawn)')
+    kid = f"{'boy' if sex == 'm' else 'girl'}-{SH.shape('', sex, age)['kid']}" if age and age < 18 else None      # a child: grown from our grown-ups at the age of their body, so every haircut works (blocks_young)
+    base = kid or ('man' if sex == 'm' else 'woman')
+    if sex == 'm' and cut in WOMENS:
+        no.append(f'the haircut "{st}" on a {"boy" if kid else "man"} (the kit\'s own is drawn)')
         cut = 'parted'
+    elif kid and st == 'fringe':
+        cut = 'fringe' if sex == 'm' else 'bobfringe'
+    elif kid and not d.get('hair_style'):                                # nothing was said about their hair: a child's own cut for that age
+        cut = FO.KIDCUT[kid.split('-')[0]][int(kid.split('-')[1])]
     beard = None                                                         # (Sam's Y to every kind, 25 Dec)
     if d.get('beard') is not None or d.get('full_beard'):
         beard = dict(moustache='tache', droopy='droopy', goatee='goatee', santa='long', long='long').get(d.get('beard_style'), 'stubble' if d.get('beard_thin') else 'full')
