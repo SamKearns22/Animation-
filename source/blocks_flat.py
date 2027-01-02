@@ -1177,6 +1177,9 @@ def _torso(S, G):
             over = lambda up: S.poly([c_ + n_ * up * k - d_ * .03 * k, c_ - n_ * .4 * k, c_ - n_ * .4 * k + d_ * .6 * k, c_ + n_ * up * k + d_ * .6 * k])      # noqa: E731
             m = m & ~(G['near_leg'] & over(.4)) & ~over(.100 * (.35 + .65 * s['limb']) * s.get('thighs', 1.))
     S.shape(m, s['robe'] if s['wear'] == 'robe' and v == 'back' else s['top'], hide=bare)
+    coat_ = not G['side'] and G.get('sat') and s['wear'] == 'two_piece' and not _high(G)      # sat facing us, the coat lies on his thighs, and so does all that is drawn on it
+    if coat_:
+        import blocks_sat
     if not G['side']:
         for d in W.DESIGN[s.get('design', s['wear'])](s, n) if not _kit(s, 'paint') else ():
             if bool(d.get('back')) != (v == 'back') or d.get('hem') or 'c' in d and tuple(d['c']) in (s.get('sleeve'), s.get('robe')):
@@ -1190,7 +1193,9 @@ def _torso(S, G):
             if not s.get('tie') and s['wear'] == 'two_piece' and d.get('c') == s['shirt']:
                 p[:, 1] = np.minimum(p[:, 1], .500)                       # no shirt above an open collar
             p = p * np.stack([1 + (s['wide'] - 1) * np.clip(np.abs(p[:, 0]) / .09, 0, 1), np.ones(len(p))], 1)      # lapels and pockets widen with the chest
-            q = S.pt(body(G, p if v == 'front' else p * [-1, 1]))
+            if coat_ and len(p) < 12 and np.ptp(p, axis=0).max() > .05:      # a long straight edge bends with the cloth
+                p = blocks_sat._walk(np.vstack([p, p[:1]]) if cl else p, int(np.ptp(p, axis=0).sum() * 160) + 8)
+            q = S.pt(blocks_sat.drape(G, p) if coat_ else body(G, p if v == 'front' else p * [-1, 1]))
             if 'c' in d:
                 f = S.mask()
                 cv2.fillPoly(f, [np.round(q * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
@@ -1198,6 +1203,8 @@ def _torso(S, G):
                 S._ink(f, 0, 0, B.face_of(s).P['col']['shade'] if d['c'] == 'skin' else d['c'])
             if d.get('w'):
                 S.stroke(q, max(d['w'] * .85, 1.05 if d.get('sheet') else 0), d.get('col', INK), clip=m, closed=bool(cl))
+        if coat_:
+            blocks_sat.coat_creases(S, G, m)
         if _kit(s, 'paint'):
             _kit(s, 'paint')(S, G, m)
         for e in S.edge(m):
@@ -1285,6 +1292,8 @@ def _side_suit(S, G, m):
     if th and s.get('tie'):
         lap = [(min(x, x + (th[0] - .040 - (f(.455) - .058)) * float(np.clip((y - .36) / .10, 0, 1))), y) for x, y in lap]
     S._ink(np.minimum(S.poly(at(np.vstack([_curve(lap, False), inn]))), m), 0, 0, s['top'])
+    if _kit(s, 'cloth'):                                             # a pattern in the cloth itself (a check)
+        _kit(s, 'cloth')(S, G, m)
     S.line(at(inn), .9, clip=m)
     S.line(at(_curve(lap, False)), .85, clip=m)
     S.stroke(S.edge(m)[0], 1, closed=True)
@@ -2053,6 +2062,8 @@ def _sliver(S, G, path, m, hand, Sh, col):
     if G['s']['wear'] == 'robe':                                        # a long coat's skirts are pieces of their own from the waist down
         low = low & S.poly(body(G, [(-.6, .115), (.6, .115), (.6, .6), (-.6, .6)]))
     g = _close(full, .050 * k * S.px) & ~full & low
+    if (g > 127).any():                                                 # only beside the arm: the top of an open coat's V, far from it, is no such gap (2 Jan: it was filled in and came out round)
+        g[cv2.distanceTransform((m < 128).astype(np.uint8), cv2.DIST_L2, 3) > .10 * k * S.px] = 0
     if (g > 127).sum() < 4 * S.lw ** 2:
         return
     a = path[path[:, 1] > path[-1, 1] + .03 * k]                        # between the arm's middle and his own, down to the cuff

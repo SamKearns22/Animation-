@@ -20,11 +20,13 @@ import blocks_body as B
 import blocks_flat as FL
 from blocks_body import SG
 
-KNEES = dict(m=.085, f=.035, child=.045, skirt=-.030)                # metres further out than the hips (a man's knee centres .35 m apart: six photos, .6 to .9 of his shoulders)
-COVER = .36                                                          # how much of the thigh, hip to knee, a coat's hem covers on its outer side
+KNEES = dict(m=.100, f=.035, child=.045, skirt=-.030)                # metres further out than the hips (a man's knee centres .35 m apart: six photos, .6 to .9 of his shoulders)
+COVER = .42                                                          # how much of the thigh, hip to knee, a coat's hem covers on its outer side
 SOCK = .050                                                          # how far the trouser end rides up the shin, metres
 SOFT = .009                                                          # how soft cloth's corners are, metres
-APEX = .078                                                          # a buttoned coat parts from here down (height over the hips)
+APEX = .108                                                          # a buttoned coat parts from here down, just under its button (height over the hips): a point, and straight edges from it
+WAIST = .100                                                         # sat, a coat breaks here: above it, it hangs from the shoulders; below it, it lies on the thighs
+CORNER = .30                                                         # its two front corners: this share of a thigh's half width inside the thigh's middle
 smooth = lambda x: (lambda q: q * q * (3 - 2 * q))(float(np.clip(x, 0, 1)))      # noqa: E731
 
 
@@ -96,7 +98,7 @@ def _leg(S, G, sd, w):
     r0 = np.interp(t, [0, .12, .3, .46, .53, .62, .8, .93, 1], [.084, .085, .079, .069, .066, .065, .061, .060, .062])
     i = int(np.argmin(np.linalg.norm(path - K, axis=1)))
     v = np.clip((t - t[i]) / max(1e-6, 1 - t[i]), 0, 1)                 # down the shin
-    r1 = np.where(np.arange(len(t)) <= i, .086, np.interp(v, [0, .2, .55, .9, 1], [.088, .084, .076, .069, .069]))
+    r1 = np.where(np.arange(len(t)) <= i, .086, np.interp(v, [0, .2, .55, .9, 1], [.088, .081, .070, .062, .061]))
     rr = (r0 * (1 - w) + r1 * w) * k * lk * np.interp(t, [0, .30, .62, 1], [th, th, sn, sn])
     m = S.tube(path, rr)
     # the trouser end: stood it hangs over the shoe, sat it is pulled up and ends above it
@@ -152,12 +154,16 @@ def legs(S, G, sides):
     M = {sd: _leg(S, G, sd, w) for sd in (far, near)}
     mf, mn = M[far][0], M[near][0]
     pen = lambda m, n=2.: cv2.dilate(m, np.ones((2 * int(n * S.lw) + 1,) * 2, np.uint8))      # noqa: E731
-    top = mn | S.poly(np.array([G['hip' + far] + [0, .10 * k], G['hip' + near] + [0, .10 * k], G['hip' + near] + [0, -.02 * k], C, G['hip' + far] + [0, -.02 * k]]))      # the near leg, and the front of the trousers between the two thighs
+    up = FL.body(G, [(.055, APEX + .05), (-.055, APEX + .05)])           # the front of the trousers goes up under the coat as far as its button: no daylight at the top of the coat's V
+    up = up[np.argsort(up[:, 0] * (1 if G['hip' + far][0] < G['hip' + near][0] else -1))]
+    top = mn | S.poly(np.array([G['hip' + far] + [0, .08 * k], *up, G['hip' + near] + [0, .08 * k], G['hip' + near] + [0, -.02 * k], C, G['hip' + far] + [0, -.02 * k]]))      # the near leg, and the front of the trousers between the two thighs
     gap = abs(G['knL'][0] - G['knR'][0]) / k - .180 * lk * th            # daylight between the knees
     r_ = float(np.clip(gap * .30, 0, .045)) * k * S.px
     arch = FL._close(mf | top, r_) & ~(mf | top) if r_ > 1 else S.mask()      # the two inner seams meet in a round arch, never a slit
     low = S.mask()
-    low[max(0, int(S.pt(C)[1] + .010 * k * S.px)):] = 255
+    y_ = int(S.pt(C)[1] + .010 * k * S.px)
+    a_ = np.nonzero(arch[max(0, y_):max(1, y_ + int(.12 * k * S.px))].any(1))[0] if r_ > 1 else ()
+    low[max(0, y_ + (int(a_[-1]) if len(a_) else 0)):] = 255              # where there is daylight between the thighs, nothing above it is a line: one cloth
     top = top | arch
     for sd in (far, near):
         if not boot:
@@ -168,12 +174,16 @@ def legs(S, G, sides):
         if sd == far:
             S.shape(mf, col, hide=pen(top), soft=SOFT * k * S.px)
     S.shape(top, col, hide=(cv2.erode(mf, np.ones((2 * int(S.lw) + 1,) * 2, np.uint8)) & ~low) | (pen(arch) & pen(mf, 1.)), soft=SOFT * k * S.px)      # no line where the far thigh grows out of the same trousers
+    if r_ > 1:                                                          # the daylight between the legs has ONE unbroken line round its top (Sam, 2 Jan: it broke where the two legs join)
+        near_ = cv2.dilate(arch, np.ones((2 * int(.016 * k * S.px) + 1,) * 2, np.uint8)) if arch.any() else S.mask()
+        for e in S.edge(mf | top, SOFT * k * S.px):
+            S.stroke(e, 1., clip=near_, closed=True)
     for sd in (far, near):                                              # boots, a kit's own pockets: over the cloth
         m, path, rr = M[sd]
         if boot:
             FL._boot(S, G, sd, s['shoe'], *boot)
         if FL._kit(s, 'leg'):
-            FL._kit(s, 'leg')(S, G, sd, path, rr, m)
+            FL._kit(s, 'leg')(S, G, sd, path, rr, m if sd == near else m & ~mn)
     if w > .3:
         _creases(S, G, far, near, M, C, w)
 
@@ -192,8 +202,27 @@ def _creases(S, G, far, near, M, C, w):
         for o, ln, at in ((-1, .050, .066), (1, .034, .086)):             # longer on the inside, where the cloth is pinched
             a = K + x * o * r + d * at * k
             S.line([a - x * o * q * ln * k * w + d * (-.020 * q * (2 - q)) * k for q in np.linspace(0, 1, 8)], .8, clip=c)
-    mid = (G['hipL'] + G['hipR']) / 2
-    S.line([mid + (C - mid) * q + [0, .012 * k] for q in np.linspace(-.9, 1, 8)], .8, clip=M[far][0] | M[near][0] | S.poly(np.array([G['hip' + far], G['hip' + near], C])))
+    a, b = FL.body(G, [(.003, APEX - .01)])[0], top_of_gap(S, G, M[far][0] | M[near][0], C)      # the front seam: from the coat's button to the very top of the gap, never loose in the cloth (Sam, 2 Jan)
+    S.line(_walk([a, a * .45 + b * .55 + [0, .004 * k], b], 12), .8)
+
+
+def top_of_gap(S, G, m, C):
+    """The highest point of the daylight between two seated legs (or where their inner seams meet, when they touch)."""
+    o, x = S.pt(np.array([0., 0.])), sorted(S.pt(np.array(G['kn' + sd], float))[0] for sd in 'LR')
+    y0, y1 = int(S.pt(C + [0, .05 * G['k']])[1]), int(S.pt(C - [0, .16 * G['k']])[1])
+    xa, xb = max(0, int(x[0])), max(1, int(x[1]))
+    hole = S.im[max(0, y0):max(1, y1), xa:xb]
+    lab = m[max(0, y0):max(1, y1), xa:xb] < 128
+    if not lab.size or not hole.size:                                    # his lap is out of the picture
+        return C
+    col = np.array(G['s']['legs'][:3], int)
+    lab = lab & (np.abs(hole.astype(int) - col).max(-1) > 12)            # not the trousers' own front, which joins the two legs
+    lab = cv2.erode(lab.astype(np.uint8), np.ones((int(5 * S.lw) | 1,) * 2, np.uint8))      # wider than a pen line
+    if not lab.any():
+        return C
+    i = int(np.nonzero(lab.any(1))[0][0])
+    j = float(np.nonzero(lab[i])[0].mean())
+    return np.array([(xa + j - o[0]) / S.px, (o[1] - max(0, y0) - i + 2.5 * S.lw) / S.px])
 
 
 # ------------------------------------------------------------------------------------------------ what is worn over them
@@ -205,22 +234,67 @@ def _walk(p, n):
     return np.stack([np.interp(u, L, p[:, j]) for j in (0, 1)], 1)
 
 
-def coat_edge(G, sg, side, apex):
-    """One half of a buttoned coat's lower edge, from the side of the body (side) over the thigh to where the fronts part (apex), points of the picture. sg: 1 the right of the picture."""
+def _lap(G, sg):
+    """Where a coat's hem lies on the thigh at one side of the picture (sg 1: the right): (its front corner, its outer end, the thigh's hip, direction, outwards, half width)."""
     k = G['k']
     lk, th, _ = _sizes(G)
     sd = max('LR', key=lambda q: G['hip' + q][0] * sg)
     H, K, u, L, n = thigh(G, sd)
     r = .090 * k * lk * th
-    L = max(L, .06 * k)
-    far = min(COVER * L, .085 * k)
-    eo = H + u * far * 1.04 + n * (r + .006 * k)                         # out at the side it goes round the thigh
+    far = float(np.clip(COVER * L, .050 * k, .100 * k))
+    lean = float(u[0]) * sg                                              # a thigh that goes off to the side: the hem still hangs nearly level, so it lies further along on top of it and less far underneath
+    return H + u * far * (1 - .30 * lean) - n * r * CORNER * (1 - .5 * abs(lean)), H + u * far * (1.02 + (.75 if lean > 0 else 1.5) * lean) + n * (r + .009 * k), H, u, n, r
+
+
+def coat_edge(G, sg, side, apex):
+    """One half of a buttoned coat's lower edge, from the waist's side (side) out over the thigh, nearly straight across it, round a small corner and straight up to the button (apex). Points of the picture."""
+    k = G['k']
+    ci, eo, H, u, n, r = _lap(G, sg)
     if (eo - side)[0] * sg < 0:                                          # a belly wider than the thighs: the coat hangs from the belly
         eo = np.array([side[0] - sg * .004 * k, eo[1]])
-    em, ec = H + u * (far + .012 * k) + n * r * .30, H + u * (far + .012 * k) - n * r * .34      # nearly straight across the thigh's top
-    ei = H + u * (far - .022 * k) - n * r * .60                          # the rounded corner of the front
-    ef = ei * .5 + apex * .5
-    return FL._curve(np.array([side, side, (side + eo) / 2 + n * .004 * k, eo + [0, .012 * k], eo - n * .010 * k - [0, .002 * k], em, ec, ei, ef, apex, apex]), False)
+    out = []
+    for q in (.25, .6):                                                  # the thigh's own outline, where it is further out than a straight line: the coat goes round it, no thigh shows above the hem
+        b = H + n * (r + .010 * k) + (eo - H - n * (r + .009 * k)) * q
+        c = side + (eo - side) * float(np.clip((side - b)[1] / max(1e-6, (side - eo)[1]), 0, 1))
+        out.append(b if (b - c)[0] * sg > 0 and b[1] < side[1] - .012 * k else c + [sg * .004 * k, 0])
+    w_ = eo - ci
+    return FL._curve(np.array([side, side, *out, eo + [0, .010 * k], eo, eo - w_ * .06 + u * .006 * k, ci + w_ * .55 + u * .010 * k, ci + w_ * .20 + u * .007 * k, ci + w_ * .03 - u * .006 * k, ci * .90 + apex * .10, ci * .5 + apex * .5, apex, apex]), False)
+
+
+def drape(G, p):
+    """Points of a coat's drawing (x across, y up; a standing body's metres) in the picture, sat: what is under the waist lies on the thighs with the cloth it is drawn on (pockets, a check, the undone button)."""
+    k, w = G['k'], smooth(G['sat'])
+    p = np.asarray(p, float)
+    if len(p) > 2 and np.ptp(p[:, 0]) < .03 and np.ptp(p[:, 1]) < .03 and abs(p[:, 0].mean()) < .02 and p[:, 1].mean() < APEX:      # the lower button is undone: it sits on the edge its own side has
+        p = p + [(-.022 - p[:, 0].mean()) * w, 0]
+    if np.abs(p[:, 0]).max() < .012 and np.ptp(p[:, 1]) > .10:           # the line down the coat's front stops where the coat falls open
+        p = np.stack([p[:, 0], p[:, 1] * (1 - w) + np.maximum(p[:, 1], APEX) * w], 1)
+    q = FL.body(G, p)
+    low = p[:, 1] < WAIST
+    if not low.any() or w <= 0:
+        return q
+    wide = FL._w(G, WAIST)[0]
+    base = FL.body(G, np.stack([p[:, 0], np.full(len(p), WAIST)], 1))
+    t = ((WAIST - p[:, 1]) / (WAIST + .100))[:, None]                     # 0 the waist, 1 the hem
+    c = ((np.abs(p[:, 0]) - .004) / (wide - .004))[:, None]               # 0 the front edge, 1 the side
+    to = q.copy()
+    for sg in (1, -1):
+        i = low & ((p[:, 0] > 0) == (sg > 0))
+        if i.any():
+            ci, eo = _lap(G, sg)[:2]
+            to[i] = base[i] + (ci + (eo - ci) * c[i] - base[i]) * t[i]
+    return q * (1 - w) + to * w
+
+
+def coat_creases(S, G, m):
+    """What says that the coat has sat down with him: it is pinched at the button and folded at the waist. A few short lines, never a shade."""
+    k, w = G['k'], smooth(G['sat'])
+    if w < .35:
+        return
+    wide = FL._w(G, WAIST)[0]
+    for p in ([(wide * 1.0, .128), (wide * .84, .121), (wide * .66, .124)], [(-wide * 1.0, .116), (-wide * .80, .110), (-wide * .58, .114)], [(.030, .112), (.052, .100), (.078, .096)], [(-.030, .110), (-.048, .100), (-.066, .097)]):
+        q = FL.body(G, p)
+        S.line(_walk(FL._curve(q, False), 14), .75 * w, clip=m)
 
 
 def hem(G, P, n):
@@ -228,13 +302,14 @@ def hem(G, P, n):
     s, k, w = G['s'], G['k'], smooth(G['sat'])
     N = 41
     P = np.asarray(P, float)
-    lower = P[:n, 1] < .055
+    coat = s['wear'] == 'two_piece' and not FL._high(G)
+    lower = P[:n, 1] < (WAIST if coat else .055)
     i = int(np.argmax(lower)) if lower.any() else n - 1                  # from here down the cloth is in the lap
     top_r, top_l = FL.body(G, P[:i]), FL.body(G, P[2 * n - i:])
     stand = _walk(np.vstack([P[i:n], P[n:2 * n - i]]), 2 * N - 1)
     stand = FL.body(G, stand)
     a, b = top_r[-1], top_l[0]
-    if s['wear'] == 'two_piece' and not FL._high(G):
+    if coat:
         ap = FL.body(G, [(.003, APEX)])[0]
         R, L_ = _walk(coat_edge(G, 1, a, ap), N), _walk(coat_edge(G, -1, b, ap), N)
         sat = np.vstack([R, L_[::-1][1:]])
