@@ -170,6 +170,29 @@ def pencil(F, side=False):
     return getattr(F, key)
 
 
+def swept(F):
+    """The pencil on a head that has its own three-quarter drawing (`three` in its trace): short lines along the way its strands are combed (`three['sweep']` adds paths where there are none), [dict(p, w, a)], on the drawing itself.
+    Such a head had none until 2 Jan 2027, and Trump's hair looked plain beside Hegseth's (Sam: "How could we improve Trump and bring him in line to the same quality"). Worked out once a face."""
+    if not hasattr(F, '_swept'):
+        import blocks_face as BF
+        W = F.P['three']; r = np.random.default_rng(5); n = 60 if sum(F.P['col']['hair']) > 480 else 90; out = []
+        flow = [np.asarray(q, float) for q in [s['p'] for s in W.get('strands', ())] + list(W.get('sweep', ()))]
+        shapes = [BF.smooth(q, 200, True).astype(np.float32) for q in list(W['hair']) + list(W.get('rear', ()))]
+        if flow and shapes:
+            mid, way = np.vstack([(f[1:] + f[:-1]) / 2 for f in flow]), np.vstack([f[1:] - f[:-1] for f in flow]); way = way / np.linalg.norm(way, axis=1)[:, None]
+            lo, hi = np.vstack(shapes).min(0), np.vstack(shapes).max(0)
+            for _ in range(2000):
+                if len(out) >= n:
+                    break
+                L, q = r.uniform(16, 42), [r.uniform(lo, hi)]
+                for _ in range(3):
+                    w = np.exp(-(np.linalg.norm(mid - q[-1], axis=1) / 16) ** 2) + 1e-9; v = (way * w[:, None]).sum(0); q.append(q[-1] + v / max(np.linalg.norm(v), 1e-9) * L / 3)
+                if max(min(cv2.pointPolygonTest(f[:, None], tuple(map(float, k)), True) for k in q) for f in shapes) > 4:
+                    out.append(dict(p=[tuple(k) for k in q], w=r.uniform(.9, 1.5), a=r.uniform(.45, .85)))
+        F._swept = out
+    return F._swept
+
+
 def calm(op, iris, high):
     """(how open the lids are now, how much smaller the iris): op open before, iris its radius, high the eye's height when fully open."""
     to = max(op * CALM, min(op, FLOOR * 2 * iris / max(high, 1e-6)))
