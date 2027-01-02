@@ -35,4 +35,5 @@ P = dict(house=True, skull_to=100, lw=2.7, mouth_y=117, jaw_drop=26, rest=dict(l
     # taken for sorrow while he talks (blocks_speech.kind), and he frowned on the words that matter
     looks=dict(
         toy=dict(smile=1.4, wide=.9, brow=2.1, worry=.3, frown=-.95, lids=1.32, squint=.15, jaw=.8),            # shot 3: brows right up, delighted
+        intent=dict(smile=.25, brow=.9, worry=.2, frown=-.75, lids=.95, squint=.05, jaw=0.),      # This Again (2 Jan): lost in his toys, bored otherwise; the knit brow off, so that he is a boy on a desk and not a cross man
         **{'toy big': dict(smile=1.7, wide=1.15, brow=2.7, worry=.3, frown=-1.0, lids=1.40, squint=.15, jaw=.95)}))         # shot 5: beside himself

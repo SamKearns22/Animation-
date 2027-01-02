@@ -1,0 +1,27 @@
+# This Again…, part A's practice: shots 1 and 8 by themselves, silent, with made-up timing (notes/this-again-oval-job.md). Not the film: that is story/this_again-plan.txt.
+pace: 1
+
+line 1 hegseth: Hey, Democrats get in tomorrow. What do you want to do today? | at 0.9, takes 3.7
+line 2 trump: Eh. Let's just have a normal day. | at 6.5, takes 2.4
+
+## shot oval 1: to 5.5
+view: oval desk
+people: trump, hegseth
+trump: at -0.03 6.5, faces us
+hegseth: at 0.63 5.55, faces us
+trump sits: 0.46, slumped
+hegseth sits: 0.81
+trump hand R: on the desk .13 .14
+trump looks: down | at hegseth from "Hey"
+trump face: listless
+hegseth plays: toys sat
+hegseth face: intent
+
+## shot oval 8: to 10
+view: oval desk
+people: trump, hegseth
+trump looks: at hegseth
+trump face: listless
+hegseth plays: toys sat
+hegseth face: intent
+trump shrugs: slight at "Eh"

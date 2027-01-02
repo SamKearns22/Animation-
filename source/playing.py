@@ -35,7 +35,7 @@ LISTEN = .8                      # s: a line shorter than this asks nothing of a
 HIDDEN = .4                      # the share of a speaker's face that may be behind something, or outside the picture, before it is said
 PAUSE = 2.                       # s: a silence in which nothing at all is written to happen
 ALIKE = 12.                      # how near two colours are when a viewer calls them the same (CIE Lab distance)
-DOES = ('face', 'looks', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'points', 'shuffles', 'sighs')
+DOES = ('face', 'looks', 'arms', 'hand R', 'hand L', 'nods', 'shakes', 'turns', 'walks', 'runs', 'sits', 'does', 'topples', 'types', 'leans', 'points', 'shuffles', 'sighs', 'shrugs', 'plays')
 CARRIED = ('face', 'looks', 'arms', 'hand R', 'hand L', 'turns')
 
 
@@ -163,7 +163,7 @@ def joins(F):
 # -------------------------------------------------------- told: acting
 def _done(F, w, a, b):
     """What somebody is written to do between a and b (a look counts when it was given a time: the rest of the eyes look after themselves)."""
-    return [k for ch in DOES for k in F.K[w][ch] if (a <= k['t0'] <= b or a <= k['t1'] <= b) and (ch != 'looks' or k['given'] != (None, None))]
+    return [k for ch in DOES for k in F.K[w][ch] if (a <= k['t0'] <= b or a <= k['t1'] <= b or ch == 'plays' and k['t0'] <= a and k['t1'] >= b) and (ch != 'looks' or k['given'] != (None, None))]
 
 
 def acting(F):

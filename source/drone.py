@@ -16,6 +16,8 @@
                          up: degrees we look up at them (14 from the water, shot 1; -24 from the air, shot 2)
   bench(img, x, y, scale, seed, way) ....... a trestle bench with a drone in bits on a foam block: x, y the floor under its middle; way 1 or -1: which way it points; turn: how far round (0 at us); dark: its colours in a dim place
   SPAN, LONG ........... its size, metres (source/sizes.py 'cuban drone')
+  kind='shahed' ........ a word of draw, many and flyer: the Iranian Shahed-136 instead (This Again, 2 Jan 2027, links in references/this-again/sources.tsv): 2.5 m across, 3.5 m long, one thick
+                         delta, a blunt nose well out in front, fins up and down at the tips, a propeller pushing behind; grey, or coat='dark'. No badge. Checked at 'front', 'right', 'left', 'behind'
 
     python3 source/drone.py OUT.jpg       its sheet: every side, beside sam-4
 Map: parts 40 | laying them flat 95 | pen 130 | draw 175 | many, nose 250 | bench 285 | the sheet 350
@@ -161,7 +163,71 @@ def tone(c, k):
 
 
 # ------------------------------------------------------------------------------------------------ one drone
-def _paint(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., turn=0., near=None, dark=1., opened=False, coat=None):
+SH_SPAN, SH_LONG = 2.5, 3.5                                     # m: the Shahed-136 (Janes, CSIS)
+SH_BODY = [_ring(v, a, b, .05, 14) for v, a, b in ((.95, .215, .215), (.3, .20, .21), (-.9, .17, .18), (-1.28, .15, .15))]
+SH_NOSE = [_ring(v, a, a, .05, 14) for v, a in ((.94, .222), (1.25, .21), (1.52, .15), (1.68, .075))] + [[(0, 1.75, .05)]]
+SH_HUB = [_ring(-1.27, .17, .17, .05, 10), _ring(-1.52, .09, .09, .05, 10)]
+
+
+def _shahed(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., turn=0., near=None, dark=1., coat=None):
+    """One Shahed-136. Small it is a plain dark mark: two wings and a middle."""
+    r = random.Random(seed * 7919 + 13)
+    main = tone((84, 82, 86) if coat == 'dark' else (186, 184, 176), r.uniform(.95, 1.04) * dark)
+    L = _Lay(x, y, scale, side, bank, climb, turn, near)
+    wide = SH_SPAN * scale
+    if wide < 24:                                                # a speck: a flat V with a dot in it
+        k = max(1., 6.5 / max(wide, .4))
+        L.k *= k
+        w = wide * k
+        col = tone(main, .62)
+        fill(arr, _hull(L([(-1.25, -1.2, .05), (0, .6, .05), (1.25, -1.2, .05), (0, -1.2, .0)])), col)
+        q = L([(-1.25, -1.2, .05), (0, -1.0, .05), (1.25, -1.2, .05)])
+        stroke(arr, q, max(1., w / 9), r, col, shut=False)
+        if w > 9:
+            c = L([(0, 1., .05)])[0]
+            cv2.circle(arr, tuple(int(v) for v in _i(c)), int(max(1., .21 * L.k) * (1 << _S)), (*col, 255)[:arr.shape[2]], -1, cv2.LINE_AA, _S)
+            for s in (-1, 1):
+                stroke(arr, L([(s * 1.25, -1.3, .42), (s * 1.25, -1.3, -.30)]), max(1., w / 14), r, col, shut=False)
+        return L
+    below = L.faces((0, 0, -1))
+    pen = min(houseline.line(2.6, 2.6, max(1., rustic.PAGE[0])) if rustic.fine() else 2.6, max(1., wide / 120))
+    ink = INK if dark > .6 else tone(INK, .7)
+    todo = []
+
+    def part(pts, col, after=None, k=1.):
+        q = _hull(L(pts))
+
+        def go():
+            fill(arr, q, col)
+            stroke(arr, q, pen * k, r, ink)
+            if after and wide > 60:
+                after()
+        todo.append((L.deep(pts), go))
+
+    line_ = lambda pts, k=.6: stroke(arr, L(pts), max(1., pen * k), r, ink, shut=False)      # noqa: E731
+    for s in (-1, 1):
+        z = -.045 if below else .075
+        wing = [(s * u, v, .015 + q * (1. if u < 1 else .5)) for u, v in ((.14, .62), (1.18, -1.0), (1.25, -1.24), (.14, -1.20)) for q in (.055, -.055)]
+        part(wing, tone(main, .84 if below else 1.), lambda s=s, z=z: (line_([(s * .24, -1.02, z), (s * 1.16, -1.06, z)]), line_([(s * .72, -1.04, z), (s * .72, -1.22, z)])))
+        fin = [(s * 1.25, v, h) for v, h in ((-.98, .03), (-1.22, .42), (-1.52, .42), (-1.40, .0), (-1.50, -.30), (-1.24, -.30))]
+        part(fin, tone(main, .93))
+    for rings, c, k in ((SH_BODY, tone(main, .95 if below else 1.06), 1.), (SH_HUB, tone(DARK, dark), .8)):
+        part(sum(rings, []), c, k=k)
+    part(sum(SH_NOSE, []), tone(main, 1.1 if coat == 'dark' else .9))
+    if wide > 34:
+        a = r.uniform(0, math.pi) + t * 29.
+        ca, sa = math.cos(a), math.sin(a)
+        blade = [(ca * d - sa * w, -1.56, .05 + sa * d + ca * w) for d, w in ((-.42, .01), (-.25, .05), (0, .02), (.25, -.01), (.42, -.01), (.25, -.05), (0, -.02), (-.25, .01))]
+        q = L(blade)
+        todo.append((L.deep(blade), lambda: (fill(arr, q, tone(DARK, dark)), stroke(arr, q, 1., r, ink))))
+    for _, go in sorted(todo, key=lambda e: -e[0]):
+        go()
+    return L
+
+
+def _paint(arr, x, y, scale, side='behind', bank=0., seed=0, t=0., climb=0., turn=0., near=None, dark=1., opened=False, coat=None, kind='cuban'):
+    if kind == 'shahed':
+        return _shahed(arr, x, y, scale, side, bank, seed, t, climb, turn, near, dark, coat)
     r = random.Random(seed * 7919 + 11)
     grey = r.random() < .25 if coat is None else coat == 'grey'
     main = tone(GREY if grey else CREAM, r.uniform(.94, 1.03) * dark)
@@ -286,7 +352,7 @@ def _wires(arr, L, wide, pen, r, dark, ink):
 
 def _reach(it):
     n = it.get('near')
-    return SPAN * .56 * it['scale'] * (1. if n is None else n / max(.25, n - 1.2)) + 8
+    return (SH_LONG * .62 if it.get('kind') == 'shahed' else SPAN * .56) * it['scale'] * (1. if n is None else n / max(.25, n - 1.2)) + 8
 
 
 def _apply(img, items):

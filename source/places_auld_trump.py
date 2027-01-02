@@ -4,7 +4,7 @@ real size. The flags are the press room's own (press flag: shows us | blue).
 
   oval room ........ the curved wall in pale stripes, its white cornice, the ceiling; three tall windows with gold curtains and swags; the wood floor and the blue carpet with its flowered border
                      (sky: night | day, what is outside; ahead: how far the floor and ceiling come towards us)
-  oval desk ........ the big carved oak desk, front on: panelled ends, a plain oval in the middle, a telephone, a pen stand
+  oval desk ........ the big carved oak desk, front on: panelled ends, a plain oval in the middle, a telephone, a pen stand (`top bare`: nothing on it)
   oval chair ....... the tall leather chair behind it
 """
 import math
@@ -148,7 +148,7 @@ def _carpet(F, near, col):
     _eagle(put, 1., True)
 
 
-@piece('oval desk', (1.83, 1.05, .81))
+@piece('oval desk', (1.83, 1.05, .81), {'top': 's'}, {'top': 'full'})
 def oval_desk(p, img, cam, a, t):
     """Front on: a heavy top, a panelled end either side of a wide middle panel with a plain oval, a stepped foot."""
     F = Fr(a, p)
@@ -172,6 +172,8 @@ def oval_desk(p, img, cam, a, t):
     F.poly(o, dk(c, .86), INK, DT)
     F.poly([(u * .78, v, .375 + (z - .375) * .80) for u, v, z in o], dk(c, 1.02), INK, DT)
     F.box((-w, w, -d, d, h - .07, h), dk(c, 1.08))
+    if a['top'] == 'bare':
+        return
     F.box((.44, .66, -.18, .04, h, h + .055), (44, 44, 50))                                                           # the telephone, a pen stand
     F.box((.43, .49, -.19, .05, h + .055, h + .095), (58, 58, 66))
     F.box((-.66, -.40, -.16, -.04, h, h + .03), dk(c, .62))

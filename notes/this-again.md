@@ -19,7 +19,9 @@ Eyelines, holds, every sound effect and every bleeped word are listed under the 
 
 | thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage |
 |---|---|---|---|---|
-|   |   |   |   |   |
+| press flag, 2 of them | set piece, drawn in places_pressroom.press_flag | press flag; 1x | photo references/first-strike/sam-7-hegseth-podium-pointing.jpg; put in by film_plan | drawn |
+| the tall chair | set piece, drawn in places_auld_trump.oval_chair | oval chair; 1x | photo references/midterminal/oval-1-desk-gold.jpg; put in by film_plan | drawn |
+| the desk | set piece, drawn in places_auld_trump.oval_desk | oval desk; 1x | photo references/midterminal/oval-1-desk-gold.jpg; put in by film_plan | drawn |
 
 Shot board sent: (rule 11: `rough.py board FILM OUT.jpg`, send it, then `rough.py sent FILM OUT.jpg --delivered --board`)
 
@@ -90,7 +92,7 @@ Every chat on this film writes each of Sam's notes as a ROW here; `handover.py e
 
 **Sam's answers, 2 Jan:** 1 "Y" (my pick: Hegseth sits on the CORNER OF THE DESK, higher than Trump) · 2 "Make it UAE" (Dubai stays; the place, signs, uniforms and the ban are the UAE's; nothing says Saudi Arabia) · 3 "1" (debris and dust hide the crushed man, no blood, no legs) · 4 "Y" (piano alone, no explosion sounds) · 5 "Y" (the beats, and security running past the crushed man)
 
-**Slip, 2 Jan:** five press photos (euro-059, tehran-march, tehran-today, tehran-today2, theprint-011) went into the public project in commit 4bc2419eb, because this chat's page wrongly said git ignored source/data. Taken out of the current version and the folder ignored the same hour; they are still in the history (commit 4bc2419eb), and clearing that rewrites the main line: Sam's decision, asked 2 Jan. None of his own photos went in.
+**Slip, 2 Jan:** five press photos (euro-059, tehran-march, tehran-today, tehran-today2, theprint-011) went into the public project in commit 4bc2419eb, because this chat's page wrongly said git ignored source/data. Taken out of the current version and the folder ignored the same hour; they are still in the history (commit 4bc2419eb), and clearing that rewrites the main line: **Sam, 2 Jan: "N. It's public record now." The history stays as it is; do not ask again.** None of his own photos went in.
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - **What we draw (decided at the start, 2 Jan):** satire of two public figures starting a war out of spite over an election. Trump and Hegseth are our own flat drawings; everybody else is invented. The dead are never the joke: the joke is the two men's boredom.
@@ -98,7 +100,10 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 - **The song is cut:** source/audio/this-again-nightfall.m4a, 51.0 s, 1:28.03 to 2:19.03 of the mix without solo strings; its first instant is shot 2's first drawing, 42.0 s in is shot 7's; the last 6 s rise by 2 dB; it stops dead on shot 8.
 - **Side chats, 2 Jan:** A session_01J1JB7Zk2XMiMSnR9nBmnGp · B session_01J1JB7Voy3UEujua8vCoC2F · C session_01J1JB7WMg3AF8Z6qtHWcZzN · D session_01J1JB7XqbLpq7eKs6KZNTjA · E session_01J1JB7WbJ5YnbXdrQNiR3u5
 - **Part D in, 2 Jan 09:11** (shots 5 and 7; notes/this-again-skies-job.md): looked at on one sheet, good; clips with the music sent to Sam.
-- **Part B in, 2 Jan 09:15** (shots 2 and 3; notes/this-again-iran-job.md): desert good, clip with music sent to Sam; Tehran good but its falling missiles cannot be seen: sent back to chat B.
+- **Part B in, 2 Jan 09:15** (shots 2 and 3; notes/this-again-iran-job.md): desert good, clip with music sent to Sam; Tehran mended 09:18 (its missiles are seen falling), clip sent to Sam.
+- **Part C in, 2 Jan 09:20** (shot 4; notes/this-again-airbase-job.md): looked at frame by frame, good; the tower, masts and wall of Sam's own photo are in (09:25); clip with music sent to Sam.
+- **Part A in, 2 Jan 09:23** (shots 1 and 8; notes/this-again-oval-job.md): good; silent practice clip sent to Sam.
+- **The film is joined** (story/this_again-plan.txt): all but shot 6; `faults` clean. Every time hangs on the end of line 1, so the recording moves the cuts, the song (`music:`) and each scene's `start` by itself: nobody moves a `start` by hand now. **When Dubai comes:** split shot mideast in two: `## shot dubai: to line 1 end +42.6`, then `## shot mideast: to line 1 end +51.6`. `pace: 1`, as the cuts are on the music: tell Sam with the animatic.
 - **The cut (first guess, seconds):** 1 Oval 5.5 · 2 Tehran 7.5 · 3 desert 7.5 · 4 air base 9 · 5 Tel Aviv 6 · 6 Dubai 12 (the five = 42.0, the song's build from 1:28.03) · 7 Middle East 9 (lands on the bass, 2:10.03) · 8 Oval 4.5, silence. About 61 s. Every cut in the montage is on a bar (1.5 s).
 - 
 

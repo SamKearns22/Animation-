@@ -27,5 +27,8 @@ import film_plan                 # noqa: E402
 
 film_plan.film(globals(), 'this_again')
 
+import blocks_hold               # noqa: E402
+blocks_hold.turns(FROM_PLAN, dict(hegseth=[(-1., -.7, -.5)], trump=[(-1., .6, .25)]))      # noqa: F821  both men turned a little in (notes/this-again-oval-job.md)
+
 if __name__ == '__main__':
     main()                       # noqa: F821  (film_plan gave it)
