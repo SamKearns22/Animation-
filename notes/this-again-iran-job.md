@@ -26,6 +26,9 @@ Done inside the locked camera, length and hit time (1.5). All times below are af
 - .95 to 2.7 s: the blast's front races over the sand and passes under us (a good place for a boom); bushes are flattened as it passes; grit and twigs fly by until the end
 - the dust wall is higher, its top edge lit by the fire
 
+## Round 3, Sam in this chat (2 Jan): "The black buildings need to disappear behind the explosion graphic rather than vanishing when it touches them, or alternatively visibly break apart and disintegrate"
+Both are done. Why the first version failed: each building was taken away on a clock (`gone`), not by the fire, and its broken halves shrank to nothing. Now `edge_of_fire` is the one front everything asks: `surge` draws it, lumpy like the cap, IN FRONT of the site, and `installation` breaks a building up (`rubble`, 15-dot pieces) only where that front has reached. The last building goes about .9 s after the hit; the last pieces are down by 2.1 s. The burning wreckage now comes out from behind the cloud (`OUT`). Camera, length and times unchanged.
+
 ## Choices made
 - The towers fall away from the avenue, so nothing comes down on the cars. No people anywhere, and nobody seen in the cars.
 - The Milad Tower stands far off on the left, so it reads as Tehran. The mountains are fainter than the beat sheet's words, as in Sam's first photo, but still snowy.
