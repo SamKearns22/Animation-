@@ -14,3 +14,6 @@ Does that look proportional to you?
 ### 2027-01-02T15:48:18
 Taking a while.
 
+### 2027-01-02T21:35:29
+Can I have a version beneath 20mb
+
