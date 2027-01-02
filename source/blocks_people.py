@@ -342,6 +342,7 @@ class Actor:
         return {}, 0.
 
     elbows = {}                                               # {'R': how far out to the side that reaching arm's elbow points, 0 straight down}; not named: the usual, well out
+    along = {}                                                           # side -> the picture's turn: a forearm laid along a desk (lie_along)
 
     def at(self, t, arms=None, reach=None, look=0., face=None, turn=0., nod=0., view='front', lean=0.):
         """The frame at t. arms: hands by name, as blocks_poses ('folded', {'R': 'chin'}); reach: {'R': (x, y, z, how far it has come 0 to 1)} a hand put at a place, metres from between the feet (x to
@@ -377,11 +378,29 @@ class Actor:
                 s_, L_ = J['sh' + sd], .955 * (np.linalg.norm(J['el' + sd] - J['sh' + sd]) + np.linalg.norm(J['wr' + sd] - J['el' + sd]))
                 flat = math.hypot(to[0] - s_[0], to[1] - s_[1])
                 to[2] = to[2] * (1 - hangs) + (s_[2] + math.sqrt(max(0., L_ * L_ - flat * flat))) * hangs
-            B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=np.array([B.SG[sd] * (1 - .80 * hangs), -.6 - .4 * hangs, -.2 - .30 * hangs]) if sd not in self.elbows else np.array([B.SG[sd] * self.elbows[sd], -1., -.1]))
+            pole = np.array([B.SG[sd] * (1 - .80 * hangs), -.6 - .4 * hangs, -.2 - .30 * hangs]) if sd not in self.elbows else np.array([B.SG[sd] * self.elbows[sd], -1., -.1])
+            if sd in self.along:
+                to, el = lie_along(J, sd, to, self.along[sd])
+                pole = B.unit(pole) * (1 - w) + B.unit(el - (J['sh' + sd] + to) / 2) * w
+            B.reach(f, self.who, 'arm' + sd, J['wr' + sd] * (1 - w) + to * w, pole=pole)
             f['R'][B.B['hand' + sd]] = f['R'][B.B['farm' + sd]].copy()
             if f.get('arms') and sd in f['arms']:                       # sat, his hands lie in his lap by name: the one that reaches does not
                 f['arms'] = {q: v for q, v in f['arms'].items() if q != sd}
         return PO.turn(f, view) if view != 'front' else f
+
+
+def lie_along(J, sd, to, R):
+    """(wrist, elbow) of an arm laid on a desk by somebody sat at it, facing us: the elbow on the desk beside him, as high and as far ahead as the hand, so that the whole forearm lies along the edge and its real length shows.
+    The elbow hung by his side, behind the desk's edge, and the forearm came out at us: 17 of its 28 cm showed, a stump (Sam, 2 Jan: "Does that look proportional to you?"). How far ahead the hand lies cannot be told from the front, so
+    that is what gives. R: turns the picture's axes into his own (he may be sat a little turned)."""
+    sh, wr = R.T @ J['sh' + sd], R.T @ to
+    up, fore = np.linalg.norm(J['el' + sd] - J['sh' + sd]), np.linalg.norm(J['wr' + sd] - J['el' + sd])
+    room = up * up - (sh[1] - wr[1]) ** 2                                 # what the upper arm has left, sideways and ahead, once it has come down to the desk
+    far = math.sqrt(max(0., room))
+    x = float(np.clip(wr[0] + B.SG[sd] * fore, sh[0] - far, sh[0] + far))
+    el = np.array([x, wr[1], sh[2] + math.sqrt(max(0., room - (x - sh[0]) ** 2))])
+    wr = np.array([wr[0], wr[1], el[2] + math.sqrt(max(0., fore * fore - (wr[0] - x) ** 2))])
+    return R @ wr, R @ el
 
 
 def restless(t, no):
@@ -455,13 +474,12 @@ def laugh(f, t, left, who=0, much=1., dots=999., body=None):
 
 # ------------------------------------------------------------------------------------------------ into a film's picture
 boxes = {}
-INKED = [False]
 
 
 FINE = [None]                  # dots drawn for each dot of the page, each way; None: 3 (2 at full size). A review copy is half the page's size already (film_engine)
 
 
-def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None, shade=None):
+def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, depth=None, only=None, shade=None, twice=False):
     """Someone in frame f (or a drawing G already laid flat) on the film's picture. x, floor: where between their feet is, in the film's dots; m: metres a dot (at zoom 1); cam: body.Cam.
     shade(rgb) -> rgb: the light where they stand (a drive gone dark). first(S, G): something drawn behind them. The picture may be clear (RGBA): only the dots they cover change.
     depth: metres from the lens to their middle (or draw them inside cover.person(img, who, depth), or stand them on a set camera's floor point). With it the clipping checks see every
@@ -495,14 +513,14 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
     name = who if isinstance(who, str) else who.get('who')
     k_, rec, zb = 1080. / img.size[0], cover.REC[0] is not None and cover.REC[0].mode == 'cover', cover.depths_of(img)
     (name, d) = (name, float(depth)) if depth is not None else cover.flat_depth(name, X * k_, Y * k_) if rec or zb is not None else (name, None)
-    follow, parts, theirs = rec or zb is not None and d is not None, [], []
+    follow, parts, theirs, cut = rec or zb is not None and d is not None, [], [], []
 
     def page(bg):
         S = FL.Sheet((w, h), at, ppm, ss=ss)
         S.im[:] = bg
         S.lw = houseline.nib(S.px, ss, SS)
         S.page = SS
-        S.again = bool(only)
+        S.again, S.twice = tuple(only or ()), twice
         if shadow and not clear:
             FL.shadow(S, G)
         if first:
@@ -516,6 +534,10 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         else:
             FL.person(S, G)
         parts[:] = (S.labels(), S.names, S.lab) if follow else ()
+        if only:                                                        # cut out by its own shape, dot for dot, line and all. It was pieced together from the dots whose colour had changed and a map half as fine: the line under a sleeve on a desk broke into dashes that moved as he did (Sam, 2 Jan, after two mendings of the pieces)
+            m_ = np.maximum.reduce([S.whole[q] for q in only])
+            S.im[m_ == 0] = bg[m_ == 0]
+            cut.append(cv2.resize((m_ > 0).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA))
         return S.im
     if clear:                                                           # alone on a clear page: what differs from a colour nobody wears, close to the ink's own so that no edge carries a rim of it
         bg = np.zeros((h * ss, w * ss, 3), np.uint8) + np.array(np.array(B.INK) + 2, np.uint8)
@@ -523,7 +545,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
         bg = np.repeat(np.repeat(under[..., :3], ss, 0), ss, 1)
     out = page(bg)
     own = theirs[-1] if theirs else None
-    a = cv2.resize((out != bg).any(-1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
+    a = cut[0] if only else cv2.resize((out != bg).any(-1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
     c = cv2.resize(out, (w, h), interpolation=cv2.INTER_AREA)
     c = c if shade is None else shade(c)
     trim = (bx[0] - x0, bx[1] - y0, bx[2] - x0, bx[3] - y0)
@@ -540,18 +562,7 @@ def draw(img, cam, who, f, x, floor, m, view='front', first=None, shadow=True, d
             z = zb[bx[1]:bx[3], bx[0]:bx[2]]
             win = (t(a) > 0) & (t(near) <= z + cover.NEAR_TOL)
             if only:
-                win = np.isin(t(lab), [names.index(q) + 1 for q in only if q in names]).astype(np.uint8)      # (a dot already his own colour is not named: the gaps are closed, or the thing's ink shows through his hand)
-                n_, c_, st_, _ = cv2.connectedComponentsWithStats(win, connectivity=8)              # a scrap of the body's own outline that the arm repainted is not arm: it stood on the desk as a black speck (First Strike, 28 Dec)
-                if n_ > 2:
-                    win = (np.r_[False, st_[1:, cv2.CC_STAT_AREA] > .02 * st_[1:, cv2.CC_STAT_AREA].max()][c_]).astype(np.uint8)
-                win = (t(a) > 0) & (cv2.morphologyEx(win, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0)
-                if INKED[0]:                                    # a whole arm over somebody (blocks_hold.over): its own line all the way round it, not in dashes where the line has no name
-                    r_ = int(np.ceil(ppm * .0045))
-                    e_ = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1,) * 2)      # noqa: E731
-                    win = win & (cv2.dilate(cv2.morphologyEx(win.astype(np.uint8), cv2.MORPH_OPEN, e_(r_)), e_(r_)) > 0)      # a thread of the coat's own line that the arm repainted hangs off the sleeve: not arm
-                    dark = (t(a) > 0) & (np.abs(t(c).astype(int) - np.array(B.INK)).max(-1) < 34)      # the pen's own colour, not any dark cloth: a navy coat came along as a fringe under his hand (This Again, 2 Jan)
-                    for _ in range(int(np.ceil(ppm / 420.))):
-                        win = win | dark & (cv2.dilate(win.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
+                win = t(a) > 0
             else:
                 win = cover.apart(name, d, bx, z, t(a) > 0, win)        # two people who do not touch: the nearer whole over the further
             z[win] = t(far)[win]

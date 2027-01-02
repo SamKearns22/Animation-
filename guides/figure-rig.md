@@ -20,6 +20,7 @@ The old solid people (`views.py`, `moves.py`, `sitting.py`, `solid_seat.py`, `fi
 
 ## 3. Limbs
 - **Say where the hand or foot goes; the elbow or knee is worked out.** Never longer than it is; foreshortening only shortens. If the hand can't reach, move the body or the prop.
+- **An arm laid on a desk by somebody sat at it, facing us:** the elbow is on the desk too, beside him, and the forearm lies along the edge at its full length (Sam, 2 Jan: a forearm pointing at us "looks like a stump"). The tool does it, and the plan's fault list names one that shows under four fifths.
 - A relaxed elbow never wings out sideways: that is for hands on hips and big gestures. A hand to the chin brings the elbow forward. A hand flung up past the shoulder goes out to the side on the way.
 - **Bend, don't tilt:** a lean bends at waist and knees with the feet planted. Only somebody falling goes over like a plank.
 

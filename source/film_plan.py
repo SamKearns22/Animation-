@@ -29,7 +29,7 @@ THE PLAN, story/NAME-plan.txt ('#' starts a comment; a key's parts are split by 
     A looks: at B | us from TIME                      also down, reading (the head bowed over a page), up, left, right, up left, up right, crossed (his eyes go in to his nose), or a thing's name. Leave it out: a speaker looks at whom he speaks to, the others at the speaker; `speaker`: back to that
     A face: furious | smug big from TIME                actingset's feelings, slight / clear / big; `calm`; `shut`: eyes closed; or one of this person's own looks (looks=dict(...) in references/faces/NAME/trace.py: Charles has warm, grave, sour, betrayed, unimpressed, shout)
     A arms: folded | R chin L support by TIME         blocks_poses' places by name; hang, folded, hips, thinking, lap, clasped, behind ...
-    A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out; `.16 .12`: and that far on to it from his side), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
+    A hand R: on the table by TIME fast | rest by T   a hand put ON a thing of the set (`on the table .16`: that far out from his middle; .24 left out, and sat at a desk facing us 0, so that his forearm lies along it and is no stump; `.16 .12`: and that far on to it from his side), on a person (`on B`: the near shoulder), `in B's L`: hand in hand, or `to X Y` (metres from between the feet)
                                                       `on the rail .42`: aboard a boat, the hand on her rail, .42 m ahead of him, and it stays on it as she pitches
     A leans: 7 | 19 from TIME                         the body forward from the hips, degrees (30 at most, minus is back), the feet where they are: over a desk, his weight on his hands; sat, his back goes forward (from the side)
                                                       (`arms:` while a hand lies on a thing: it goes from there to the gesture, and `hang` takes it back there)
@@ -96,6 +96,7 @@ FPS = 12
 TITLE = ()                       # no title card: the house rule since 15 Oct (Dumbsday lessons 3, Sam's Y 20 Dec)
 FRAMES = dict(whole=1.24, knees=.88, waist=.68, chest=.54, face=.42)     # how much of a standing person's height the picture's height shows
 CROWN = .17                      # the top of the head this far down the picture (under TikTok's own bar)
+STUMP = .8                     # a forearm laid on a desk shows at least this share of its length to the lens, or it reads as a stump (Sam, 2 Jan: Trump's showed 11 of 28 cm)
 WALK = dict(walks=('walk', .65, 1.45), runs=('run', .7, 1.35))           # the recording, and how much slower or faster than life it may go
 SWINGS = ((0., 0.), (3 / 12, 1.), (7 / 12, -.9), (11 / 12, .65), (15 / 12, -.4), (19 / 12, 0.))      # a head shake: seconds, how far; eased from one to the next, so it starts, turns and stops softly
 SHAKE = 2.2
@@ -1121,7 +1122,7 @@ class Film:
             if abs(math.sin(math.radians(self.level(s['view'])[1].get('facing', 0.)))) < .05:           # a camera square to the plan: its front edge, as it always was
                 ends = sorted((self.seen(s['view'], p.x0, p.d0)[0], self.seen(s['view'], p.x1, p.d0)[0]))
             ahead = dict(right=.38, left=-.38).get(view, 0.) * (1. if len(to) < 3 else .8)
-            tx = float(np.clip(x + out * (to[2] if len(to) > 2 else min(.24, .3 * (ends[1] - ends[0])) if c_.get('facing', 0.) and view == 'front' else .24) + ahead, ends[0] + r, max(ends[0] + r, ends[1] - r)))
+            tx = float(np.clip(x + out * (to[2] if len(to) > 2 else (.06 if any(q and q['at'] and q['at'][0] == 'on' for q in self.now(self.K[w]['hand ' + 'LR'[sd == 'L']], t)[:2]) else 0.) if view == 'front' and self.rests_arm(w, to, t) else min(.24, .3 * (ends[1] - ends[0])) if c_.get('facing', 0.) and view == 'front' else .24) + ahead, ends[0] + r, max(ends[0] + r, ends[1] - r)))
             ty, ds = p.z1 + .75 * r + (self.lifted(w, sd, t) if p.it['kind'] == 'keyboard' else 0.), (min(q[1] for q in box), max(q[1] for q in box))
             into = min(.075, (ds[1] - ds[0]) / 2) if c_.get('facing', 0.) and view == 'front' else min(r, (ds[1] - ds[0]) / 2) if cam.tilt else 0.       # from the front, on the thing and not at its edge (his hands stopped behind the keyboard)
             into = min(float(to[3]), ds[1] - ds[0]) if len(to) > 3 else into                   # the plan says how far on to it (`on the lectern .36 .16`)
@@ -1141,6 +1142,13 @@ class Film:
             sh = .82 * tall - (0. if h is None else .50 * tall - h - .03)
             z = math.sqrt(max(.02 ** 2, z * z + (sh - ty + mk['up']) ** 2 - (sh - (Y0 - Y) / k) ** 2))
         return np.array([(X - X0) / k, (Y0 - Y) / k, z])
+
+    def rests_arm(self, w, to, t):
+        """Is this a hand laid on a desk or table by somebody sat at it (not on keys or a wheel, where hands go where they work)?"""
+        if to[0] != 'on' or to[1] in self.cast or (self.now(self.K[w]['sits'], t)[0] or {}).get('h') is None:
+            return False
+        p = self.thing(self.shot(t)['view'], to[1])
+        return p is not None and p.it['kind'] not in ('keyboard', 'wheel')
 
     def named_at(self, w, mk, sd, name, t, view):
         """Where a hand is, as spot(), in one of blocks_poses' named places."""
@@ -1233,9 +1241,11 @@ class Film:
         p, q, u = self.now(K['leans'], t)
         lean = 0. if h is None else (p['deg'] if p else 0.) * (1 - u) + (q['deg'] if q else 0.) * u
         fore, seen_ = self.ahead(s, w, t) if h is None else (0., 0.)
+        on_desk = [] if h is None or view != 'front' or toy else [sd for sd in go if any(q and q['at'] and self.rests_arm(w, q['at'], t) for q in self.now(K['hand ' + sd], t)[:2])]      # his forearm lies along the desk (blocks_people.lie_along)
         best = (9., None)
         for tries in range(8 if reach else 1):                                               # the hand's own middle comes to the place, not the wrist: put, look where it came out, put again; the closest try is kept (the last one was, however far it had swung past: a hand near his middle hung in the air with the arm folded, 28 Dec)
             act.elbows = {sd: .45 for sd in toy['hands']} if toy else dict(getattr(self, 'elbows', {}).get(w, {}))                                              # playing, his elbows hang as anyone's do; straight out they looked like wings
+            act.along = {sd: B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) for sd in on_desk if sd in go}
             f = act.at(t, arms=arms or None, reach={sd: (*(B_.Ry(-P.FL.VIEWS[view] - inn * P.FL.INWARD) @ go[sd]), far) for sd, (_, far) in reach.items()}, look=eyes[0], turn=turn, nod=nod, lean=lean_ if toy else lean)
             if inn:
                 f['turned'] = inn
@@ -1762,7 +1772,7 @@ class Film:
         if p['behind'] and p['behind'][0] == 'chair':
             first = (lambda S, G: P.FL.seat_behind(S, G, p['behind'][1])) if p['view'] == 'back' and p['behind'][1].get('yaw') == 180. else lambda S, G: P.FL.chair(S, **p['behind'][1])      # noqa: E731
         among = any('told' in q.kind for q in self.pieces(p['set']))                          # in a place with a crowd of its own nobody has a shadow, or only the shot's own people would
-        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, depth=p['d'] - p['f']['fore'] if p['f'].get('fore') else None, shade=self.shade(p['set'], p['f'].get('lit', 0.)))
+        G = P.draw(img, cam, p['who'], p['f'], p['X'], p['Y'], p['m'], view=p['view'], first=None if only else first, shadow=shadow and not only and not among, only=only, depth=p['d'] - p['f']['fore'] if p['f'].get('fore') else None, shade=self.shade(p['set'], p['f'].get('lit', 0.)), twice=bool(p['on'] or p.get('twice')))
         if only:
             return G
         dot = lambda q: cam.P(p['X'] + q[0] / p['m'], p['Y'] - q[1] / p['m'])                 # noqa: E731
@@ -1790,11 +1800,7 @@ class Film:
             def go(im):
                 n = cover.mark()
                 with cover.person(im, p['who'], p['d'], touch=p['touch']):
-                    P.INKED[0] = True                                                     # the whole arm with its own line all round it: without, the sleeve ended on the desk in a jagged, unlined edge with a scrap of ink beside it (This Again, 2 Jan)
-                    try:
-                        self.draw_one(im, cam, p, only=tuple('arm' + sd for sd in sds))
-                    finally:
-                        P.INKED[0] = False
+                    self.draw_one(im, cam, p, only=tuple('arm' + sd for sd in sds))
                 for q in (cover.REC[0].items[n:] if cover.REC[0] is not None else ()):          # lying on it, and on what it stands on: a hand on a keyboard on a desk is no fault
                     q['on'] = under
             return go
@@ -2055,6 +2061,11 @@ class Film:
                             off, t = miss, t_
                     if off > .03:
                         out.append(f'line {k["n"]}: {w}\'s {dict(L="left", R="right")[sd]} hand cannot get {k["what"]}: {off * 100:.0f} cm short at {t:.2f} s (stand nearer, or use the other hand)')
+                    if view == 'front' and self.rests_arm(w, k['at'], t):
+                        a, b = (G['J'][j + sd] for j in ('el', 'wr'))
+                        short = float(np.hypot(*(G['wr' + sd] - G['el' + sd])) / max(1e-6, np.linalg.norm(a - b)))
+                        if short < STUMP:
+                            out.append(f'line {k["n"]}: {w}\'s {dict(L="left", R="right")[sd]} arm would look like a stump: it points at us and {short:.0%} of his forearm shows. Nearer his middle it lies along the edge: `{re.sub(r"( -?[0-9]*[.]?[0-9]+)+$", "", k["what"])}` with 0, or no number, after it')
         return out
 
     def face_tall(self, w, t):

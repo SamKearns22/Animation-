@@ -296,7 +296,7 @@ def person(S, G, bare, painted=None):
     def big(a):
         a = cv2.resize(cv2.GaussianBlur(a, (0, 0), .9), (W * q, H * q), interpolation=cv2.INTER_LINEAR)
         return cv2.copyMakeBorder(a, 0, max(0, th - H * q), 0, max(0, tw - W * q), cv2.BORDER_REPLICATE)[:th, :tw]
-    _lay(S.im, at, bare, mask, big(out[0]) / px, big(out[1]) / px, big(out[2]) * min(1., size), 1. / px, getattr(S, 'hard', None))
+    _lay(S.im, at, bare, mask, big(out[0]) / px, big(out[1]) / px, big(out[2]) * min(1., size), 1. / px, getattr(S, 'hard', None), S.whole.values())
 
 
 def thing(S, bare, at, turn=0., cut=3., ref=None):
@@ -337,8 +337,9 @@ def straight(S, draw):
     S.hard[1][m] = S.im[m]
 
 
-def _lay(im, at, bare, mask, dx, dy, pen, dot, hard=None):
-    """The piece `at` of im moved by dx, dy, its lines thicker where the pen presses; what was bare shows where an edge has gone in."""
+def _lay(im, at, bare, mask, dx, dy, pen, dot, hard=None, along=()):
+    """The piece `at` of im moved by dx, dy, its lines thicker where the pen presses; what was bare shows where an edge has gone in.
+    along: masks that go with it, so that a part cut out by its own shape keeps its own rippled line."""
     a, b, mask = im[at], bare[at], mask[at]
     Y, X = np.mgrid[:a.shape[0], :a.shape[1]].astype(np.float32)
     if hard is not None:                                          # the ripple dies away towards what they hold, so the thing is straight and the hand's edge still meets it (pasted back over, it cut the hand's line)
@@ -355,6 +356,9 @@ def _lay(im, at, bare, mask, dx, dy, pen, dot, hard=None):
     fat = cv2.erode(o, el)
     pen = np.asarray(pen * (cv2.dilate(on.astype(np.uint8), el) > 0), np.float32)
     im[at] = cv2.blendLinear(o, fat, 1 - pen, pen)
+    for m in along:
+        q = (cv2.remap(m[at], X, Y, cv2.INTER_LINEAR) > 127).astype(np.uint8)
+        m[at] = cv2.erode(np.where(pen > .02, cv2.dilate(q, el), q), np.ones((3, 3), np.uint8)) * 255      # less its outermost dot, which is half what lies under it (a navy thread below the line)
 
 
 # ------------------------------------------------------------------------------------------------ the set

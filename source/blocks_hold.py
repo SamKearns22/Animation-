@@ -128,17 +128,14 @@ def over(F, G):
     now, drawn = _now(F), F.draw_one
 
     def draw_one(img, cam, p, shadow=True, only=None):
+        if any(q[0] == p['who'] and q[3] <= now['t'] < q[4] for q in G):
+            p = dict(p, twice=True)
         out = drawn(img, cam, p, shadow, only)
         if not only:
             for who, sd, on, a, b in G:
                 if on == p['who'] and a <= now['t'] < b and who in now['them']:
-                    import blocks_people as P
                     with _by_hand(end=True):
-                        P.INKED[0] = True
-                        try:
-                            drawn(img, cam, now['them'][who], False, ('arm' + sd,))
-                        finally:
-                            P.INKED[0] = False
+                        drawn(img, cam, now['them'][who], False, ('arm' + sd,))
         return out
     F.draw_one = draw_one
 
