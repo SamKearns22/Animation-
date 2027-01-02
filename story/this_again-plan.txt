@@ -10,11 +10,11 @@ line 2 trump: Eh. Let's just have a normal day. | at line 1 end +52.5, takes 2.4
 ## shot oval 1: to line 1 end +.6
 view: oval desk
 people: trump, hegseth
-trump: at -0.03 6.5, faces us
+trump: at -0.03 6.62, faces us
 hegseth: at 0.63 5.55, faces us
 trump sits: 0.46, slumped
 hegseth sits: 0.81
-trump hand R: on the desk .13 .14
+trump hand R: on the desk .13 .05
 trump looks: down | at hegseth from "Hey"
 trump face: listless
 hegseth plays: toys sat
@@ -36,6 +36,10 @@ people: nobody
 view: telaviv
 people: nobody
 
+## shot dubai: to line 1 end +42.6
+view: dubai
+people: nobody
+
 ## shot mideast: to line 1 end +51.6
 view: mideast
 people: nobody
@@ -43,11 +47,11 @@ people: nobody
 ## shot oval 8: to end +.9
 view: oval desk
 people: trump, hegseth
-trump: at -0.03 6.5, faces us
+trump: at -0.03 6.62, faces us
 hegseth: at 0.63 5.55, faces us
 trump sits: 0.46, slumped
 hegseth sits: 0.81
-trump hand R: on the desk .13 .14
+trump hand R: on the desk .13 .05
 trump looks: at hegseth
 trump face: listless
 hegseth plays: toys sat

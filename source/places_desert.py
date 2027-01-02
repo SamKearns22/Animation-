@@ -127,14 +127,15 @@ def bush(seed):
     x = np.linspace(-.34, .34, n) + r.uniform(-.06, .06, n)
     up = tall * (.62 - 1.9 * x ** 2) * r.uniform(.55, 1.05, n)
     mass = [(B.LUMP[int(r.integers(len(B.LUMP)))], x[i], up[i] * .72, r.uniform(.13, .2), up[i] * .62 + .05) for i in range(n)]
-    twig = []
-    for i in range(30):
-        g = r.uniform(.06, .94) * np.pi
-        p = np.array([-.2 * np.cos(g) * -1 * r.uniform(0, 1), .03])
-        line, far = [p], r.uniform(.3, .46)
+    twig = []                                                               # every twig starts in the sand, along the whole foot, and fans out
+    for i in range(34):
+        x0 = r.uniform(-.34, .34)
+        g, far = np.pi / 2 - x0 * 2. + r.uniform(-.22, .22), tall * r.uniform(.8, 1.3) * (1 - .9 * x0 ** 2)
+        p = np.array([x0, 0.])
+        line = [p]
         for k in range(3):
-            g += r.uniform(-.25, .25)
-            p = p + np.array([np.cos(g) * .66, np.sin(g) * .9 * tall / .5]) * far * .62
+            p = p + np.array([np.cos(g), np.sin(g)]) * far / 3
+            g += r.uniform(-.24, .24)
             line.append(p)
         twig.append(np.array(line))
     return mass, twig, tall
@@ -194,22 +195,32 @@ def ground(a, t):
         if on:
             v = np.array([x, z]) - foot
             v = v / np.hypot(*v) * s * tall * min(7., 1300. / max(up, 60.))
-            m = np.array([(-.46, 0), (-.4, .5), (-.24, .78), (-.08, .92), (.06, 1.), (.2, .8), (.36, .6), (.46, 0)]) * (1, 1 if k % 2 else .9)
+            m = np.array([(-.47, 0), (-.44, .5), (-.3, .8), (-.1, .92), (.06, 1.), (.24, .84), (.42, .55), (.47, 0)]) * (1, 1 if k % 2 else .9)
             q = np.stack([x + m[:, 0] * s + v[0] * m[:, 1], 0 * m[:, 0], np.maximum(z + v[1] * m[:, 1], max(min(edge, z), 2.))], 1)
             B.poly(a, VIEW.xy(q), shadow(t), 0)
         fine = px * s > 26
         ln = B.INK if on else (40, 36, 44)
-        edge_c = mix(BUSH, mix(RIM, ORANGE, warm(t) * .6), .35 + .65 * light(t)) if on else BUSH
-        for g in twig if fine else ():
-            B.poly(a, put(g, 1.12), None, 1, mix(BUSH, RIM, light(t) * .7) if on else ln, False)
+        k_on = light(t) if on else 0.
+        bright = mix(BUSH, mix(RIM, ORANGE, warm(t) * .6), .35 + .65 * k_on) if on else BUSH
+        body = mix(BUSH, (116, 98, 78), k_on)
         w = B.LINE if fine else 1
-        if on:                                                                # lit from behind: a hard bright edge, its near side dark
-            B.heap(a, mound(1.), edge_c, w)
-            B.heap(a, mound(.9, .05), mix(BUSH, (128, 104, 82), light(t)), 0.)
+        for g in twig if fine else ():                                        # the tips that stand clear of it, lit
+            B.poly(a, put(g, 1.06), None, 1, mix(BUSH, RIM, k_on * .7) if on else ln, False)
+        x0, x1, y1 = int(max(0, X - 1.2 * s * px)), int(min(a.shape[1], X + 1.2 * s * px + 2)), int(round(Yy - .03 * s * px))
+        under = a[y1:, x0:x1].copy()                                          # it stands ON the sand: nothing of it goes below its foot
+        if on:                                                                # the blast is behind it: only its top edge is bright, all that faces us is dark, right down to the sand
+            B.heap(a, mound(1.), bright, w)
+            B.heap(a, mound(1., .07), body, 0.)
+            B.heap(a, [(u, X + mx * .8 * s * px, Yy - .02 * s * px, rx * 1.25 * s * px, .16 * s * px) for u, mx, my, rx, ry in mass], body, 0.)
         else:
             B.heap(a, mound(1.), BUSH, w if fine else 0.)
+        if x1 > x0:                                                           # its foot: rounded towards us, with a few uneven tufts, never a ruled line
+            u = (np.arange(x0, x1) - X) / (s * px)
+            foot_y = Yy + s * px * (.055 * np.sqrt(np.clip(1 - (u / .5) ** 2, 0, 1)) + .014 * np.sin(u * 31 + k) + .01 * np.sin(u * 67 + 2 * k) - .02)
+            bare = np.arange(y1, a.shape[0])[:, None] > foot_y[None]
+            a[y1:, x0:x1][bare] = under[bare]
         for g in (twig[::2] if fine else ()):
-            B.poly(a, put(g * .85), None, 1, mix(BUSH, (20, 18, 22), .6), False)
+            B.poly(a, put(g * (1, .9)), None, 1, mix(BUSH, (20, 18, 22), .6), False)
 
 
 def shadow(t):
